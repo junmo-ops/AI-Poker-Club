@@ -1,0 +1,25 @@
+{
+  "checks": [
+    {
+      "seats": 2,
+      "bb": 10,
+      "depth": 50,
+      "stack": 500
+    },
+    {
+      "seats": 3,
+      "bb": 50,
+      "depth": 200,
+      "stack": 10000
+    },
+    {
+      "seats": 4,
+      "bb": 20,
+      "depth": 100,
+      "stack": 2000
+    }
+  ],
+  "freeModelRequests": 0,
+  "originalRestored": true,
+  "errors": []
+}

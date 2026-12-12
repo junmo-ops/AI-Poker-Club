@@ -10,6 +10,7 @@ import {
 import { PlayerAvatar } from '@/components/PlayerAvatar'
 import { PlayingCard } from '@/components/PlayingCard'
 import type { Card } from '@/lib/poker/cards'
+import type { FreeSpec } from '@/config/freeTable'
 import type { SeatMeta } from '@/store/game'
 import { useProfile } from '@/store/profile'
 import { deriveReads, READS_MIN_HANDS, type SeatStats } from '@/lib/reads'
@@ -24,6 +25,7 @@ export function PlayerDialog({
   stats,
   hole,
   equity,
+  free,
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
@@ -40,6 +42,7 @@ export function PlayerDialog({
    */
   hole?: readonly Card[] | null
   equity?: number | null
+  free?: FreeSpec
 }) {
   const money = useMoney()
   const record = useProfile((s) =>
@@ -48,7 +51,9 @@ export function PlayerDialog({
   if (!seat) return null
 
   // Cast characters carry their history: reads accumulate across sessions.
-  const career = record?.stats
+  const index = Number(seat.id.slice(2))
+  const model = free?.profiles[index]
+  const career = free ? undefined : record?.stats
   const reads = deriveReads(career ?? stats)
 
   return (
@@ -66,9 +71,21 @@ export function PlayerDialog({
 
         <div className="mt-1 grid grid-cols-2 gap-2">
           <Stat label="桌上筹码" value={money(stack)} />
-          <Stat label="筹码总额" value={money(seat.bankroll ?? 0)} />
+          {free ? (
+            <Stat label={`座位 ${index + 1} · 配置`} value={model ? `模型 ${model}` : '传统 AI'} />
+          ) : (
+            <Stat label="筹码总额" value={money(seat.bankroll ?? 0)} />
+          )}
         </div>
 
+        {free && seat.lastMove && (
+          <p className="text-center text-xs text-muted-foreground">
+            上次行动 ·{' '}
+            {seat.lastMove.source === 'classic'
+              ? '传统 AI'
+              : `${seat.lastMove.source === 'llm' ? '模型决策' : '降级为传统 AI'} · ${seat.lastMove.ms} 毫秒`}
+          </p>
+        )}
         {/* The spectator's view: what they are holding and what it is worth
             right now. Absent entirely at a live table. */}
         {hole && hole.length > 0 && (
@@ -129,7 +146,7 @@ function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl bg-foreground/[0.04] px-3 py-2.5 text-center">
       <div className="text-2xs uppercase tracking-wider text-muted-foreground">{label}</div>
-      <div className="mt-0.5 text-sm font-semibold tabular-nums">{value}</div>
+      <div className="mt-0.5 text-sm font-semibold tabular-nums wrap-anywhere">{value}</div>
     </div>
   )
 }

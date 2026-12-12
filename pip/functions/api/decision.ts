@@ -1,29 +1,6 @@
 import type { DecisionView } from '../../src/lib/llm/bridge'
 
-interface Env {
-  [binding: `LLM_PROFILE_${string}`]: string | undefined
-  LLM_TIMEOUT_MS?: string
-  LLM_API_ENDPOINT?: string
-  LLM_MODEL?: string
-  LLM_API_KEY?: string
-  LLM_FORMAT?: string
-  LLM_ORIGIN?: string
-}
-// Only server-defined bindings may supply credentials, endpoints and model IDs.
-// Never inherit DEFAULT credentials for partially configured named profiles.
-function resolveProfile(name: string, env: Env): Env | null {
-  if (name === 'DEFAULT') return env
-  if (!/^[A-Z][A-Z0-9_]{0,31}$/.test(name)) return null
-  const read = (field: string) => env[`LLM_PROFILE_${name}_${field}`]
-  return {
-    LLM_API_ENDPOINT: read('API_ENDPOINT'),
-    LLM_MODEL: read('MODEL'),
-    LLM_API_KEY: read('API_KEY'),
-    LLM_FORMAT: read('FORMAT'),
-    LLM_TIMEOUT_MS: read('TIMEOUT_MS'),
-  }
-}
-
+import { type Env, resolveProfile, configured } from '../../src/lib/llm/serverProfiles'
 const prompt =
   '你在玩无限注德州扑克，目标是提高虚拟筹码期望。根据自己的底牌与公开信息，从 options 选择一项。To 表示本街投入总额。只返回 JSON 对象 {"choice":"选项"}。'
 const json = (body: unknown, status = 200) =>
@@ -94,15 +71,7 @@ async function infer(v: DecisionView, env: Env, signal: AbortSignal) {
     LLM_API_ENDPOINT: url,
     LLM_FORMAT: format = 'json_schema',
   } = env
-  if (
-    !key ||
-    !model ||
-    !url ||
-    !URL.canParse(url) ||
-    new URL(url).protocol !== 'https:' ||
-    !['json_schema', 'json_object'].includes(format)
-  )
-    return fail('unconfigured', 503)
+  if (!configured(env) || !key || !model || !url) return fail('unconfigured', 503)
   const schema = {
     type: 'object',
     required: ['choice'],

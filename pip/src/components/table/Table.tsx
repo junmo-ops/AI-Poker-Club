@@ -23,6 +23,7 @@ import { HandsHelpDialog } from './HandsHelpDialog'
 import { LeaveDialog } from './LeaveDialog'
 import { PlayerDialog } from './PlayerDialog'
 import { RunRecap } from './RunRecap'
+import { saveFree } from '@/lib/freeSave'
 import { useGame } from '@/store/game'
 import { useProfile } from '@/store/profile'
 import { useSync } from '@/store/sync'
@@ -69,6 +70,8 @@ export function Table() {
     recap,
     talk,
     cashInvested,
+    freeNotice,
+    pauseFree,
     member,
     nextHand,
     rebuy,
@@ -441,12 +444,15 @@ export function Table() {
           <AppBar
             className="z-20"
             leading="back"
-            backLabel="牌场"
+            backLabel={venue.free ? '暂停' : '牌场'}
             showWordmark={false}
             // The first game: onboarding offers the account right after it,
             // so the bar doesn't as well.
             account={venue.id !== WELCOME_TABLE.id}
-            onBack={() => setLeaveOpen(true)}
+            onBack={() => {
+              pauseFree(true)
+              setLeaveOpen(true)
+            }}
             title={
               <>
                 <span className="text-sm font-medium text-muted-foreground">{venue.name}</span>
@@ -461,6 +467,11 @@ export function Table() {
             actions={isMobile ? undefined : tableControls}
           />
 
+          {venue.free && freeNotice && (
+            <p role="status" className="text-center text-xs text-muted-foreground">
+              {freeNotice}
+            </p>
+          )}
           {/* the stage: the table, the seats on its rail, and what is on the cloth */}
           <div
             className={cn(
@@ -600,7 +611,11 @@ export function Table() {
           <HandHistoryDialog open={historyOpen} onOpenChange={setHistoryOpen} />
           <LeaveDialog
             open={leaveOpen}
-            onOpenChange={setLeaveOpen}
+            onOpenChange={(open) => {
+              pauseFree(open)
+              setLeaveOpen(open)
+            }}
+            onSave={venue.free ? goHome : undefined}
             buyIn={venue.cash ? cashInvested : venue.buyIn}
             stack={hero?.stack ?? 0}
             cashOut={cashOutValue(venue, hero?.stack ?? 0)}
@@ -608,10 +623,18 @@ export function Table() {
             daily={venue.daily === true}
             cash={venue.cash === true}
             score={venue.scoreHands !== undefined}
-            onConfirm={cashOutAndLeave}
+            onConfirm={
+              venue.free
+                ? () => {
+                    if (venue.free) saveFree({ spec: venue.free })
+                    goHome()
+                  }
+                : cashOutAndLeave
+            }
             onReview={canReview ? cashOutAndReview : undefined}
           />
           <PlayerDialog
+            free={venue.free}
             hole={spectatorHole}
             equity={spectatorWin}
             open={viewId !== null}
@@ -669,30 +692,41 @@ export function Table() {
                 <EndOverlay
                   key="bust-cash"
                   title="筹码用完了"
-                  subtitle="牌局还在继续，可以重新买入，也可以结束本局。"
+                  subtitle={
+                    venue.free
+                      ? '本桌已结束，大厅筹码不受影响。'
+                      : '牌局还在继续，可以重新买入，也可以结束本局。'
+                  }
                   onPeek={peek}
                   onHome={goHome}
                   onReview={canReview ? goReview : undefined}
                   primaryLabel={
-                    freerollOffered
-                      ? '参加免费赛'
-                      : roll >= venue.buyIn
-                        ? `重新买入 · ${money(venue.buyIn)}`
-                        : undefined
+                    venue.free
+                      ? '重新开桌'
+                      : freerollOffered
+                        ? '参加免费赛'
+                        : roll >= venue.buyIn
+                          ? `重新买入 · ${money(venue.buyIn)}`
+                          : undefined
                   }
                   onPrimary={
-                    freerollOffered
+                    venue.free
                       ? () => {
-                          sound.play('call')
                           leave()
-                          router.push(`/play/${KITCHEN_TABLE.id}`)
+                          router.replace('/game/free')
                         }
-                      : roll >= venue.buyIn
+                      : freerollOffered
                         ? () => {
                             sound.play('call')
-                            rebuy()
+                            leave()
+                            router.push(`/play/${KITCHEN_TABLE.id}`)
                           }
-                        : undefined
+                        : roll >= venue.buyIn
+                          ? () => {
+                              sound.play('call')
+                              rebuy()
+                            }
+                          : undefined
                   }
                 />
               ) : (

@@ -46,6 +46,7 @@ export function venueTag(venue: Venue): string | null {
 }
 
 export interface Venue extends MembersOnly {
+  free?: import('./freeTable').FreeSpec
   id: string
   name: string
   tagline: string
@@ -1121,6 +1122,7 @@ export function dailyFor(peakRoll: number): Venue {
  */
 export function houseStack(venue: Venue): boolean {
   return (
+    !!venue.free ||
     venue.freeroll === true ||
     venue.daily === true ||
     venue.welcome === true ||

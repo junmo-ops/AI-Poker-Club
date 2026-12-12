@@ -5,6 +5,7 @@
 
 'use client'
 
+import { saveFree } from '@/lib/freeSave'
 import { seatProfiles } from '@/lib/llm/seats'
 import { requestMove, logMove } from '@/lib/llm/bridge'
 import { create } from 'zustand'
@@ -94,6 +95,8 @@ export interface SeatMeta {
   style?: string
   bio?: string
   bankroll?: number
+  /** Last submitted free-table action, never the model request or cards. */
+  lastMove?: { source: 'classic' | 'llm' | 'fallback'; ms: number }
   /** Which cast character sits here (see config/cast.ts). */
   characterId?: string
   /** This seat's AI profile: the venue's, nudged by the character. */
@@ -211,6 +214,9 @@ interface GameState {
   sitDown: (venue: Venue, human: { name: string; avatar: AvatarSpec; member: boolean }) => void
   /** Rebuild an interrupted table from its snapshot (no buy-in taken). */
   resumeTable: (venue: Venue, snapshot: TableSnapshot, member: boolean) => void
+  freePaused: boolean
+  freeNotice: string | null
+  pauseFree: (paused: boolean) => void
   pauseAI: (paused: boolean) => void
   act: (action: Action) => void
   nextHand: () => void
@@ -319,6 +325,7 @@ export interface TableSnapshot {
    * Set between the deal and the hand ending; absent between hands. Present
    * means "play this hand on", absent means "deal hand `handIndex`".
    */
+  start?: typeof handStart
   live?: LiveHand
 }
 
@@ -595,6 +602,13 @@ function recordStep(prev: HandState, action: Action, next: HandState) {
 }
 
 export const useGame = create<GameState>((set, get) => {
+  function persistHand(snapshot: TableSnapshot) {
+    const spec = get().venue?.free
+    if (!spec) return saveTableSnapshot(snapshot)
+    if (!saveFree({ spec, snapshot: { ...snapshot, start: handStart } }))
+      set({ freeNotice: '本机存储不足，最新进度未保存' })
+  }
+
   /** Seat configs (id/name/stack) for players still holding chips, in seat order. */
   function liveSeatConfigs(): SeatConfig[] {
     return get()
@@ -616,7 +630,7 @@ export const useGame = create<GameState>((set, get) => {
     // A spectated table is over for the player: busting cleared the snapshot,
     // and writing one now would let a reload resume it as the player's own run.
     if (status === 'watching') return
-    saveTableSnapshot({
+    persistHand({
       venueId: venue.id,
       seats,
       buttonSeatId,
@@ -675,9 +689,11 @@ export const useGame = create<GameState>((set, get) => {
     // busy session doesn't drown the signal; anonymous.
     trackOnce('first-hand')
     // And whether this device played last week too (lib/returning). Once a week.
-    notePlayedThisWeek()
-    // Last week's hands and days, for the line on Home (lib/lastWeek). Not a table being watched.
-    if (get().status !== 'watching') noteHandThisWeek()
+    if (!venue?.free) {
+      notePlayedThisWeek()
+      // Last week's hands and days, for the line on Home (lib/lastWeek). Not a table being watched.
+      if (get().status !== 'watching') noteHandThisWeek()
+    }
     currentEvents = []
     // The table as the cards land, before anybody has acted: stacks after the
     // blinds, and the blinds themselves sitting in front. The review's first
@@ -769,10 +785,12 @@ export const useGame = create<GameState>((set, get) => {
       // betting policy. Everything after this — the sound, the history, the
       // snapshot — is identical, because to the rest of the loop a discard is
       // just another action somebody took.
-      const model = models.get(toAct.id)
+      const model = venue.free
+        ? venue.free.profiles[Number(toAct.id.slice(2))]
+        : models.get(toAct.id)
       const useModel =
         model &&
-        heroLive &&
+        (heroLive || venue.free) &&
         !venue.daily &&
         !quick &&
         !cur.mystery &&
@@ -799,7 +817,16 @@ export const useGame = create<GameState>((set, get) => {
       const next = applyAction(cur, action)
       logMove(toAct.id, index, cur.street, action, result)
       recordStep(cur, action, next)
-      set({ hand: next })
+      if (venue.free) {
+        const source = result?.source ?? 'classic'
+        set({
+          hand: next,
+          seats: get().seats.map((s) =>
+            s.id === toAct.id ? { ...s, lastMove: { source, ms: result?.ms ?? 0 } } : s,
+          ),
+          freeNotice: source === 'fallback' ? '模型调用失败，本次由传统 AI 代打' : null,
+        })
+      } else set({ hand: next })
       saveLiveHand()
       progress()
     }, delay)
@@ -842,6 +869,14 @@ export const useGame = create<GameState>((set, get) => {
     // No-ops at every table the review does not cover — nothing opened a
     // session there. The store never asks who is paying (see the `member`
     // field): collecting is free, the screen that reads it is not.
+    // Free chips, reads and coaching stay on this table. Do not append to the
+    // account's open review, ratings, stats, rewards or escrow.
+    if (venue.free) {
+      const won = (result?.payouts[HUMAN_ID] ?? 0) > 0
+      if (result) sound.play(won ? 'win' : result.showdown ? 'lose' : 'tap')
+      finishCashHand(hand, nextSeats, stackById, won, potSize(hand))
+      return
+    }
     const reviewed = appendReviewHand(record, priced)
     // The career table behind the report. Same rule: written at reviewed tables
     // only, for everybody, and the screen that reads it is the gated one.
@@ -1066,7 +1101,7 @@ export const useGame = create<GameState>((set, get) => {
     const newAwards = grantEarnedAwards(hand, venue, heroWon, false, knockedOut, eliminatedCount)
     heroLowTide = Math.min(heroLowTide, stackById.get(HUMAN_ID) ?? 0)
     // A refresh during the handover resumes with the next hand, chips intact.
-    saveTableSnapshot({
+    persistHand({
       venueId: venue.id,
       seats: nextSeats,
       buttonSeatId: nextButtonSeatId(
@@ -1112,7 +1147,7 @@ export const useGame = create<GameState>((set, get) => {
     const rebought = nextSeats.map((s) =>
       !s.isHuman && s.stack <= 0 ? { ...s, stack: tableStack } : s,
     )
-    const newAwards = grantEarnedAwards(hand, venue, heroWon, false, false, 0)
+    const newAwards = venue.free ? [] : grantEarnedAwards(hand, venue, heroWon, false, false, 0)
 
     // A score table: over when its hands are dealt or the stack is gone. The
     // chips are a score, never the Roll's (`houseStack`), so nothing is paid.
@@ -1140,8 +1175,11 @@ export const useGame = create<GameState>((set, get) => {
     if (!humanAlive) {
       clearTimers()
       // Nothing to resume — the buy-in is spent; a refresh re-seats fresh.
-      clearTableSnapshot()
-      useProfile.getState().recordRollPoint()
+      if (venue.free) saveFree({ spec: venue.free })
+      else {
+        clearTableSnapshot()
+        useProfile.getState().recordRollPoint()
+      }
       set({
         seats: rebought,
         hand,
@@ -1166,7 +1204,7 @@ export const useGame = create<GameState>((set, get) => {
       (bigPot ? maybeTalk('win', winnerSeat, get().handIndex, 0.5) : null)
 
     heroLowTide = Math.min(heroLowTide, stackById.get(HUMAN_ID) ?? 0)
-    saveTableSnapshot({
+    persistHand({
       venueId: venue.id,
       seats: rebought,
       buttonSeatId: nextButtonSeatId(
@@ -1296,7 +1334,7 @@ export const useGame = create<GameState>((set, get) => {
   }
 
   function dealNextHand() {
-    if (get().status !== 'handover') return
+    if (get().freePaused || get().status !== 'handover') return
     const live = get().seats.filter((s) => s.stack > 0)
     const nextButton = nextButtonSeatId(get().seats, get().buttonSeatId, live)
     set({ message: null })
@@ -1304,6 +1342,8 @@ export const useGame = create<GameState>((set, get) => {
   }
 
   return {
+    freePaused: false,
+    freeNotice: null,
     venue: null,
     seats: [],
     hand: null,
@@ -1399,8 +1439,10 @@ export const useGame = create<GameState>((set, get) => {
       // here is the player asking for exactly that; a pull is not, which is why
       // merely opening the app on a second device leaves the first one's
       // tournament alone.
-      profile.reclaimEscrow(deviceId())
-      profile.adjustRoll(-venue.buyIn) // pay the buy-in (your stack on the table)
+      if (!venue.free) {
+        profile.reclaimEscrow(deviceId())
+        profile.adjustRoll(-venue.buyIn) // pay the buy-in (your stack on the table)
+      }
       // Cash tables aren't tournaments — they don't count as entries and their
       // ids don't belong in the per-venue win/finish records.
       if (!venue.cash) {
@@ -1409,6 +1451,8 @@ export const useGame = create<GameState>((set, get) => {
       }
 
       set({
+        freePaused: false,
+        freeNotice: null,
         venue,
         seats,
         member: human.member,
@@ -1436,9 +1480,11 @@ export const useGame = create<GameState>((set, get) => {
       // table that is not reviewed must not leave the previous table's session
       // sitting there looking like it belongs to this one.
       // Whatever the last session still owed the account goes before it is replaced.
-      queueGameUpload(true)
-      if (reviewableVenue(venue)) startReviewSession(venue)
-      else clearReview()
+      if (!venue.free) {
+        queueGameUpload(true)
+        if (reviewableVenue(venue)) startReviewSession(venue)
+        else clearReview()
+      }
       dealHand(seats[0].id)
       // Someone might say hello — one line at most, often nobody.
       const speaker = aiSeats[Math.floor(Math.random() * aiSeats.length)]
@@ -1467,6 +1513,8 @@ export const useGame = create<GameState>((set, get) => {
       // Resume a Daily under its original day's seed, even across midnight.
       armDaily(venue.daily ? (snapshot.dailyDate ?? dailyDateKey()) : null)
       set({
+        freePaused: false,
+        freeNotice: null,
         venue,
         seats: snapshot.seats,
         member,
@@ -1492,7 +1540,9 @@ export const useGame = create<GameState>((set, get) => {
       // already in it are this table's. Anything else (a stale session from
       // another venue, or none) starts over, because appending this run's hands
       // to another table's session would be the one way this feature could lie.
-      if (reviewableVenue(venue)) {
+      if (venue.free) {
+        if (snapshot.start) handStart = snapshot.start
+      } else if (reviewableVenue(venue)) {
         const open = loadReview()
         if (!open || open.venueId !== venue.id || open.endedAt !== null) startReviewSession(venue)
       } else clearReview()
@@ -1518,15 +1568,22 @@ export const useGame = create<GameState>((set, get) => {
       progress()
     },
 
+    pauseFree: (paused) => {
+      if (!get().venue?.free) return
+      set({ freePaused: paused })
+      get().pauseAI(paused)
+    },
     pauseAI: (paused) => {
-      if (!models.size || get().status !== 'playing' || !get().aiThinkingId) return
+      if (get().freePaused && !paused) return
+      if ((!models.size && !get().venue?.free) || get().status !== 'playing' || !get().aiThinkingId)
+        return
       if (paused) clearTimers()
       else if (!pending) progress()
     },
 
     act: (action) => {
       const { hand } = get()
-      if (!hand || isHandComplete(hand)) return
+      if (get().freePaused || !hand || isHandComplete(hand)) return
       const toAct = hand.players[hand.toActIndex]
       if (!toAct || toAct.id !== HUMAN_ID) return
       playActionSound(action, hand)
@@ -1580,7 +1637,7 @@ export const useGame = create<GameState>((set, get) => {
 
     rebuy: () => {
       const { venue, seats, status } = get()
-      if (!venue?.cash || status !== 'busted') return
+      if (!venue?.cash || venue.free || status !== 'busted') return
       const profile = useProfile.getState()
       if (profile.roll < venue.buyIn) return
       clearTimers()
@@ -1601,7 +1658,7 @@ export const useGame = create<GameState>((set, get) => {
 
     leave: () => {
       clearTimers()
-      clearTableSnapshot()
+      if (!get().venue?.free) clearTableSnapshot()
       armDaily(null)
       // Standing up closes the session, unless it closed itself: busting and
       // winning are already stamped, and `endReviewSession` leaves those alone
@@ -1611,7 +1668,7 @@ export const useGame = create<GameState>((set, get) => {
       // less everything bought in, rebuys included. Not the stack: two venues
       // deal chips that are not Roll chips (see `cashOutValue`).
       const { venue: leaving, seats: leavingSeats, cashInvested: invested } = get()
-      if (leaving) {
+      if (leaving && !leaving.free) {
         const stack = leavingSeats.find((s) => s.id === HUMAN_ID)?.stack ?? 0
         endReviewSession({
           kind: 'stood-up',
@@ -1620,6 +1677,8 @@ export const useGame = create<GameState>((set, get) => {
         queueGameUpload(true)
       }
       set({
+        freePaused: false,
+        freeNotice: null,
         venue: null,
         seats: [],
         hand: null,

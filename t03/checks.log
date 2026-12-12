@@ -1,0 +1,43 @@
+T03 · pnpm build
+✓ Compiled successfully in 8.0s
+  Finished TypeScript in 27.9s ...
+✓ Generating static pages using 11 workers (198/198) in 5.4s
+├ ○ /game/free
+stamp-sw: cache keyed to pip-34dd79d
+Next dev HTTP 200 /game/free, /play/free
+T03 · pnpm test:all
+Found 6 warnings.
+Found 1 info.
+✅ Format check passed
+✅ Type check passed
+Found 6 warnings.
+Found 1 info.
+✅ Lint check passed
+  ✔ freeTable › catalog lists only configured public aliases and prioritises DeepSeek (150ms)
+  ✔ freeTable › all 36 fixed blind sizes use the ring engine without paying chips
+  ✔ freeTable › free table pause, mixed map, reload, handover and exit preserve original escrow, review and stats (4.3s)
+  ✔ freeTable › bust ends only the free table and cannot buy chips from the Roll (1.1s)
+  ✔ freeTable › free pause cancels in flight and a missing profile falls back visibly exactly once (2.3s)
+  ✔ lastHand › every end card offers the last hand, and steps aside for it
+  ✔ lastWeek › both stores count a hand
+  ✔ drillsAim › a spot still arrives quickly enough to deal on a tap (5.1s)
+  1994 tests passed
+✅ AVA tests passed
+✅ Knip check passed
+14 vulnerabilities found
+Severity: 1 low | 13 moderate
+✅ Audit passed
+✅ Everything passes!
+T03 · Chrome
+2 OK
+3 OK
+4 OK
+lobby
+create
+models
+table
+pause
+restored
+model-seat
+settled
+requests 19 rows 19 seats [ 'ai2', 'ai3', 'ai4', 'ai0', 'ai1' ]

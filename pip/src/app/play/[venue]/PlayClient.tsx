@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from 'react'
 import { useParams, useRouter } from 'next/navigation'
+import { loadFree } from '@/lib/freeSave'
+import { FREE_ID, freeVenue } from '@/config/freeTable'
 import { Table } from '@/components/table/Table'
 import { Splash } from '@/components/Splash'
 import { useProfile } from '@/store/profile'
@@ -37,8 +39,17 @@ export function PlayClient() {
     const resume = () => useGame.getState().pauseAI(false)
     window.addEventListener('pagehide', pause)
     window.addEventListener('pageshow', resume)
-    if (useGame.getState().venue?.id === venueId) resume()
+    if (
+      useGame.getState().venue?.id === venueId &&
+      (venueId !== FREE_ID || started.current === venueId)
+    )
+      resume()
+    const visibility = () => {
+      if (venueId === FREE_ID) document.hidden ? pause() : resume()
+    }
+    document.addEventListener('visibilitychange', visibility)
     return () => {
+      document.removeEventListener('visibilitychange', visibility)
       window.removeEventListener('pagehide', pause)
       window.removeEventListener('pageshow', resume)
       pause()
@@ -59,6 +70,20 @@ export function PlayClient() {
     const profile = useProfile.getState()
     if (!profile.created || !profile.avatar) {
       router.replace('/welcome')
+      return
+    }
+    if (venueId === FREE_ID) {
+      const saved = loadFree()
+      if (!saved || (!saved.snapshot && !saved.pending)) {
+        router.replace('/game/free')
+        return
+      }
+      const venue = freeVenue(saved.spec)
+      if (saved.snapshot) useGame.getState().resumeTable(venue, saved.snapshot, false)
+      else
+        useGame
+          .getState()
+          .sitDown(venue, { name: profile.name, avatar: profile.avatar, member: false })
       return
     }
     // `/play/custom` is one generated route standing in for every table a

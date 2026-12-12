@@ -28,6 +28,7 @@ import { YourGames } from './YourGames'
 import { HomeNumber } from './HomeNumber'
 import { SIDE_SHELF, RING_TABLES, THE_DAILY, tablePagePath, venueById } from '@/config/venues'
 import { CUSTOM_VENUE_ID, customVenue } from '@/config/customTable'
+import { loadFree } from '@/lib/freeSave'
 import { loadTableSnapshot } from '@/store/game'
 import { dailyDateKey, dailyNumber, dailyShareText } from '@/lib/daily'
 import { liveStreak } from '@/lib/streak'
@@ -64,6 +65,7 @@ export function Home() {
   const webb = characterById('webb')
   // Clock-derived copy renders client-side only (SSR has no local hour).
   const hydrated = useHydrated()
+  const free = hydrated ? loadFree() : null
   // Everything on this screen that opens a table is decided on the spendable
   // Roll and by the same functions the route uses (lib/sitDown, lib/nextUp): a
   // buy-in sitting on another device's table is not being broke, and it is not
@@ -118,6 +120,22 @@ export function Home() {
         <HomeNumber accent={accent} />
         {/* Last week's hands and days, for a player who played (lib/lastWeek). */}
         <LastWeekLine />
+        <div className="my-4 flex items-center gap-3 rounded-3xl border border-foreground/10 bg-foreground/[0.05] p-4">
+          <Link href="/game/free" className="min-w-0 flex-1">
+            <span className="block text-lg font-semibold">自由牌桌</span>
+            <span className="text-xs text-muted-foreground">
+              {free?.snapshot
+                ? `${free.spec.seats} 人桌 · 盲注 ${free.spec.bb / 2}/${free.spec.bb}`
+                : '独立筹码 · 自选 AI 对手'}
+            </span>
+          </Link>
+          <Link
+            href={free?.snapshot ? '/play/free' : '/game/free'}
+            className="shrink-0 rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground"
+          >
+            {free?.snapshot ? '继续游戏' : '创建牌桌'}
+          </Link>
+        </div>
         <DailyRewardSlot />
         {/* The item you are saving for, or one your chips now cover (lib/shopWant). */}
         <ShopWant

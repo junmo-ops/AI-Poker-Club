@@ -1,0 +1,104 @@
+{
+  "width": 390,
+  "requests": [
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "rows": [
+    {
+      "seat": "ai2",
+      "hand": 1,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 333,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai3",
+      "hand": 1,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 701,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai4",
+      "hand": 1,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 233,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 1,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 477,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai1",
+      "hand": 1,
+      "street": "preflop",
+      "action": "call",
+      "source": "llm",
+      "profile": "A",
+      "ms": 502,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai1",
+      "hand": 1,
+      "street": "flop",
+      "action": "bet",
+      "source": "llm",
+      "profile": "A",
+      "ms": 481,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai1",
+      "hand": 1,
+      "street": "turn",
+      "action": "bet",
+      "source": "llm",
+      "profile": "A",
+      "ms": 945,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai1",
+      "hand": 1,
+      "street": "river",
+      "action": "check",
+      "source": "llm",
+      "profile": "A",
+      "ms": 422,
+      "reason": null,
+      "degraded": false
+    }
+  ],
+  "errors": []
+}

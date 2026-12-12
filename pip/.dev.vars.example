@@ -5,7 +5,11 @@ LLM_MODEL=
 LLM_API_KEY=
 LLM_FORMAT=json_schema
 
-# Named profiles used by NEXT_PUBLIC_LLM_SEATS. DEFAULT uses the fields above.
+# T01 uses NEXT_PUBLIC_LLM_SEATS. T03 discovers complete profiles at runtime.
+# Optional LABEL is public in /api/models. Never put credentials or private IDs here.
+# LLM_LABEL=默认模型
+# LLM_PROFILE_A_LABEL=DeepSeek
+# LLM_PROFILE_B_LABEL=模型 B
 # Each profile requires its own HTTPS Chat Completions URL, model and key.
 LLM_PROFILE_A_API_ENDPOINT=
 LLM_PROFILE_A_MODEL=

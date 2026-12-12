@@ -1,3 +1,4 @@
+import { FREE_ID } from '@/config/freeTable'
 import { ALL_VENUES } from '@/config/venues'
 import { PlayClient } from './PlayClient'
 
@@ -7,7 +8,7 @@ import { PlayClient } from './PlayClient'
 export const dynamicParams = false
 
 export function generateStaticParams() {
-  return ALL_VENUES.map((v) => ({ venue: v.id }))
+  return [...ALL_VENUES.map((v) => ({ venue: v.id })), { venue: FREE_ID }]
 }
 
 export default function PlayPage() {

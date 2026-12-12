@@ -33,6 +33,7 @@ export function useServiceWorkerUpdate(): { updateReady: boolean; applyUpdate: (
   useEffect(() => {
     if (lastPath.current === pathname) return
     lastPath.current = pathname
+    if (pathname.startsWith('/play/')) return
     waiting?.postMessage({ type: 'SKIP_WAITING' })
   }, [pathname, waiting])
 
@@ -109,7 +110,7 @@ export function useServiceWorkerUpdate(): { updateReady: boolean; applyUpdate: (
   }, [])
 
   return {
-    updateReady: waiting !== null && prompt,
+    updateReady: waiting !== null && prompt && !pathname.startsWith('/play/'),
     applyUpdate: () => waiting?.postMessage({ type: 'SKIP_WAITING' }),
   }
 }

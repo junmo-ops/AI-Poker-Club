@@ -1,6 +1,6 @@
 'use client'
 
-import { modelTalkEnabled, subscribeTalk } from '@/lib/llm/talkPreference'
+import { pace, afterFold, modelTalkEnabled, subscribeTalk } from '@/lib/llm/talkPreference'
 import { useMemo, useState, useSyncExternalStore, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
@@ -53,6 +53,8 @@ type Point = { left: string; top: string }
 
 export function Table() {
   const router = useRouter()
+  const rhythm = useSyncExternalStore(subscribeTalk, pace.read, pace.server)
+  const foldedMode = useSyncExternalStore(subscribeTalk, afterFold.read, afterFold.server)
   const {
     hand,
     seats,
@@ -202,6 +204,7 @@ export function Table() {
   const buttonPlayerId = hand.players[hand.buttonIndex]?.id
   const activeId = hand.players[hand.toActIndex]?.id
   const hero = hand.players.find((p) => p.id === 'hero')
+  const speed = venue.free && hero?.status === 'folded' && foldedMode !== 'watch' ? 'quick' : rhythm
   // Up or down on the session, the same sum the stand-up dialog shows. A
   // freeroll or the Daily has none: the stack is the house's.
   const sessionResult =
@@ -459,7 +462,7 @@ export function Table() {
 
   return (
     <TableStyleContext.Provider value={tableStyle}>
-      <MotionConfig reducedMotion="user">
+      <MotionConfig reducedMotion={speed === 'quick' ? 'always' : 'user'}>
         <div data-felt className="relative isolate flex h-dvh w-full flex-col overflow-hidden">
           <TableRoom venueId={venue.id} accent={venue.accent} />
 
@@ -510,6 +513,7 @@ export function Table() {
             />
 
             <FeltStage
+              speed={speed}
               hand={hand}
               handIndex={handIndex}
               geometry={g}

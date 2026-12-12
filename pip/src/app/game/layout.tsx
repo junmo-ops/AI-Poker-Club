@@ -34,7 +34,7 @@ import type { Metadata } from 'next'
 // that someone reads it, and share links took 4 views in 30 days.
 export const metadata: Metadata = {
   robots: { index: false, follow: true },
-  title: '游戏大厅 · Pip',
+  title: '大厅 · AI 扑克俱乐部',
   description: '选择牌桌，入座开局。虚拟筹码，无广告。',
 }
 

@@ -36,7 +36,13 @@ export function PlayClient() {
 
   useEffect(() => {
     const pause = () => useGame.getState().pauseAI(true)
-    const resume = () => useGame.getState().pauseAI(false)
+    const resume = () => {
+      if (!document.hidden && useGame.getState().venue?.id === venueId)
+        useGame.getState().pauseAI(false)
+    }
+    // A reload can reject fetch before pagehide. Invalidate the turn before
+    // that rejection can commit a network fallback to the saved hand.
+    window.addEventListener('beforeunload', pause)
     window.addEventListener('pagehide', pause)
     window.addEventListener('pageshow', resume)
     if (
@@ -47,9 +53,14 @@ export function PlayClient() {
     const visibility = () => {
       if (venueId === FREE_ID) document.hidden ? pause() : resume()
     }
+    document.addEventListener('freeze', pause)
+    document.addEventListener('resume', resume)
     document.addEventListener('visibilitychange', visibility)
     return () => {
+      document.removeEventListener('freeze', pause)
+      document.removeEventListener('resume', resume)
       document.removeEventListener('visibilitychange', visibility)
+      window.removeEventListener('beforeunload', pause)
       window.removeEventListener('pagehide', pause)
       window.removeEventListener('pageshow', resume)
       pause()

@@ -25,7 +25,9 @@ export function FeltStage({
   back,
   compact,
   potWinners,
+  speed = 'standard',
 }: {
+  speed?: 'quick' | 'standard' | 'immersive'
   hand: HandState
   /** Keys the animations, so a new hand never inherits the last one's chips. */
   handIndex: number
@@ -38,7 +40,7 @@ export function FeltStage({
   potWinners: string[]
 }) {
   const money = useMoney()
-  const calm = useReducedMotion() === true
+  const calm = useReducedMotion() === true || speed === 'quick'
   const pot = potSize(hand)
   // Chips are counted in small blinds, so a stack reads the same at any stake.
   const unit = hand.smallBlind
@@ -62,7 +64,13 @@ export function FeltStage({
           {Array.from({ length: 5 }).map((_, i) => {
             const card = hand.community[i]
             return card ? (
-              <BoardCard key={`${card.rank}${card.suit}`} index={i} card={card} back={back} />
+              <BoardCard
+                tempo={calm ? 0 : speed === 'immersive' ? 1.5 : 1}
+                key={`${card.rank}${card.suit}`}
+                index={i}
+                card={card}
+                back={back}
+              />
             ) : (
               <BoardSlot key={`slot-${i}`} />
             )

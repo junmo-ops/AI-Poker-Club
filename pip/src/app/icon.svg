@@ -1,6 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- Pip poker chip — brand periwinkle (--color-pip) with classic rim ticks -->
-  <circle cx="16" cy="16" r="15" fill="#7C8CF0"/>
-  <circle cx="16" cy="16" r="12.5" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-dasharray="3.3 6.517" stroke-dashoffset="1.65"/>
-  <circle cx="16" cy="16" r="8.25" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.95"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+ <defs>
+  <linearGradient id="felt" x2=".32" y2="1"><stop stop-color="#203b44"/><stop offset="1" stop-color="#08161e"/></linearGradient>
+  <linearGradient id="chip" x2=".5" y2="1"><stop stop-color="#b0ffdd"/><stop offset="1" stop-color="#43dba5"/></linearGradient>
+ </defs>
+ <path fill="url(#felt)" d="M0 0h512v512H0z"/>
+ <g fill="none" stroke="url(#chip)">
+  <circle cx="256" cy="256" r="188" stroke-width="40"/>
+  <circle cx="256" cy="256" r="148" stroke-width="5"/>
+ </g>
+ <circle cx="256" cy="256" r="189" fill="none" stroke="#16303a" stroke-width="31" stroke-dasharray="61 87.44" stroke-dashoffset="30.5"/>
+ <path fill="#f2fff9" d="M256 135C229 175 153 213 153 266C153 323 220 337 249 295Q243 336 213 354H299Q269 336 263 295C292 337 359 323 359 266C359 213 283 175 256 135Z"/>
+ <path fill="#13333a" fill-rule="evenodd" d="M213 280L246 201H266L299 280H279L273 264H239L233 280ZM245 248H267L256 219Z"/>
 </svg>

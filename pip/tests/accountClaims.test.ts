@@ -92,7 +92,6 @@ const NO_ACCOUNT_PHRASING: Record<string, string> = {
   'src/app/tutorial/page.tsx': 'description only',
   'src/app/poker-odds-calculator/page.tsx': 'description only',
   'src/app/layout.tsx': 'the site-wide description and share card',
-  'src/app/manifest.ts': 'the install prompt',
   'src/app/opengraph-image.tsx': 'the share card',
   'src/app/hand/opengraph-image.tsx': 'the share card',
   'src/config/learn.ts': 'the guides’ search descriptions',

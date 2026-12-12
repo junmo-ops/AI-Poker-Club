@@ -118,15 +118,15 @@ function Row({ onClose, onInstall }: { onClose: () => void; onInstall: () => voi
           <X className="size-4" />
         </button>
         <img
-          src="/icons/icon-192.png"
+          src="/icons/club-192.png"
           alt=""
           width={44}
           height={44}
           className="size-11 shrink-0 rounded-xl shadow-md shadow-black/40 ring-1 ring-foreground/10"
         />
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold">Pip 德州扑克</p>
-          <p className="truncate text-xs text-muted-foreground">把 Pip 添加到主屏幕</p>
+          <p className="truncate text-sm font-semibold">AI 扑克俱乐部</p>
+          <p className="truncate text-xs text-muted-foreground">添加到主屏幕</p>
         </div>
         <button
           type="button"

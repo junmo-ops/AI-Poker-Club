@@ -7,7 +7,7 @@
 
 import { saveFree } from '@/lib/freeSave'
 import { seatProfiles } from '@/lib/llm/seats'
-import { modelTalkEnabled } from '@/lib/llm/talkPreference'
+import { turnTiming, talkRate, modelTalkEnabled } from '@/lib/llm/talkPreference'
 import { maySpeak, personaFor, freshTalk, type TalkMemory } from '@/lib/llm/persona'
 import { requestMove, logMove, view } from '@/lib/llm/bridge'
 import { create } from 'zustand'
@@ -133,7 +133,6 @@ const HUMAN_ID = 'hero'
 const MAX_REVIEWED_DECISIONS = 8
 // AI acts a touch slower while the human is still contesting the pot (so it's
 // followable), and briskly once the human has folded and is just spectating.
-const AI_DELAY_IN_HAND = 1050
 const AI_DELAY_FOLDED = 450
 /** A quick game's table (`Venue.scoreHands`) deals at Turbo pace: ten hands, not an evening. */
 const AI_DELAY_QUICK = 520
@@ -728,6 +727,7 @@ export const useGame = create<GameState>((set, get) => {
       bigBlind: blinds.bigBlind,
       blindLevel: blinds.level,
       handIndex: handIndex + 1,
+      freeNotice: null,
     })
     // A refresh from here on resumes into this exact hand.
     saveLiveHand()
@@ -768,17 +768,23 @@ export const useGame = create<GameState>((set, get) => {
     const hero = hand.players.find((p) => p.id === HUMAN_ID)
     const heroLive = hero?.status === 'active' || hero?.status === 'allin'
     const quick = get().venue?.scoreHands !== undefined
-    const delay = heroLive
-      ? quick
+    const free = !!get().venue?.free
+    const timing = turnTiming(free && hero?.status === 'folded')
+    const delay = quick
+      ? heroLive
         ? AI_DELAY_QUICK
-        : AI_DELAY_IN_HAND
-      : quick
-        ? AI_DELAY_QUICK_FOLDED
+        : AI_DELAY_QUICK_FOLDED
+      : free || heroLive
+        ? timing.delay
         : AI_DELAY_FOLDED
 
     set({ aiThinkingId: toAct.id, heroEquity: null })
     pending?.abort()
     if (turnTimer) clearTimeout(turnTimer)
+    if (free && typeof document !== 'undefined' && document.hidden) {
+      pending = null
+      return
+    }
     const turn = new AbortController()
     pending = turn
     const current = () => pending === turn && get().hand === hand && get().aiThinkingId === toAct.id
@@ -799,6 +805,7 @@ export const useGame = create<GameState>((set, get) => {
         : models.get(toAct.id)
       const useModel =
         model &&
+        !timing.accelerated &&
         (heroLive || venue.free) &&
         !venue.daily &&
         !quick &&
@@ -807,7 +814,16 @@ export const useGame = create<GameState>((set, get) => {
         get().status === 'playing'
       const index = get().handIndex
       const persona = useModel
-        ? personaFor(actor, speechOn() && maySpeak(view(cur), index, dialogue))
+        ? personaFor(
+            actor,
+            speechOn() &&
+              maySpeak(
+                view(cur),
+                index,
+                dialogue,
+                { rare: 4, normal: 2, often: 1 }[talkRate.read()],
+              ),
+          )
         : undefined
       const result = useModel
         ? await requestMove(cur, turn.signal, current, model, undefined, persona)
@@ -829,7 +845,7 @@ export const useGame = create<GameState>((set, get) => {
           : decideAction(cur, tableAi(seatAi ?? venue.ai, venue), rng, tableReads))
       playActionSound(action, cur)
       const next = applyAction(cur, action)
-      logMove(toAct.id, index, cur.street, action, result)
+      logMove(toAct.id, index, cur.street, action, result, timing.accelerated)
       recordStep(cur, action, next)
       // Only committed moves get a voice. Never schedule a second inference.
       if (persona?.speak && speechOn()) {
@@ -848,7 +864,13 @@ export const useGame = create<GameState>((set, get) => {
           seats: get().seats.map((s) =>
             s.id === toAct.id ? { ...s, lastMove: { source, ms: result?.ms ?? 0 } } : s,
           ),
-          freeNotice: source === 'fallback' ? '模型调用失败，本次由传统 AI 代打' : null,
+          freeNotice: timing.accelerated
+            ? '已弃牌 · 传统 AI 加速结算'
+            : source === 'fallback'
+              ? result?.reason === 'quota'
+                ? '模型调用已达限额，本次由传统 AI 代打'
+                : '模型调用失败，本次由传统 AI 代打'
+              : null,
         })
       } else set({ hand: next })
       saveLiveHand()

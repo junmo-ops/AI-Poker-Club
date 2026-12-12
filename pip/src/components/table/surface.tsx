@@ -214,28 +214,36 @@ export function BoardSlot() {
  * the card simply fades in face up.
  */
 export function BoardCard({
+  tempo = 1,
   card,
   index,
   back,
 }: {
   card: Card
   index: number
+  tempo?: number
   back: CardBackDesign
 }) {
-  const delay = index < 3 ? index * 0.13 : 0.05
+  const delay = tempo * (index < 3 ? index * 0.13 : 0.05)
   return (
     <motion.div
       style={{ perspective: 900 }}
       initial={{ opacity: 0, y: -26, scale: 0.9 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ type: 'spring', stiffness: 320, damping: 26, delay }}
+      transition={
+        tempo === 0 ? { duration: 0 } : { type: 'spring', stiffness: 320, damping: 26, delay }
+      }
     >
       <motion.div
         className="relative"
         style={{ transformStyle: 'preserve-3d' }}
         initial={{ rotateY: 180 }}
         animate={{ rotateY: 0 }}
-        transition={{ type: 'spring', stiffness: 170, damping: 19, delay: delay + 0.08 }}
+        transition={
+          tempo === 0
+            ? { duration: 0 }
+            : { type: 'spring', stiffness: 170, damping: 19, delay: delay + 0.08 * tempo }
+        }
       >
         <div style={{ backfaceVisibility: 'hidden' }}>
           <PlayingCard card={card} size="felt" />

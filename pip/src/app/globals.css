@@ -464,3 +464,9 @@ html[data-pip-app] [data-shell="tight"] > main {
   line-break: strict;
   text-wrap: pretty;
 }
+
+@media (display-mode: standalone) {
+  html:not([data-pip-app]) :is([data-shell], [data-felt], [data-screen]) {
+    padding-top: env(safe-area-inset-top);
+  }
+}

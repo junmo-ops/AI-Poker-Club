@@ -81,8 +81,8 @@ export function moment(v: PublicSpot) {
 }
 export type TalkMemory = { last: number; recent: string[]; offered: number }
 export const freshTalk = (): TalkMemory => ({ last: -2, recent: [], offered: 0 })
-export function maySpeak(v: PublicSpot, hand: number, m: TalkMemory) {
-  return hand - m.last >= 2 && hand !== m.offered && !!moment(v)
+export function maySpeak(v: PublicSpot, hand: number, m: TalkMemory, gap = 2) {
+  return hand - m.last >= gap && hand !== m.offered && !!moment(v)
 }
 
 // A closed, composable Chinese vocabulary. Never render arbitrary model prose,

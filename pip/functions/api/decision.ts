@@ -1,3 +1,4 @@
+import { takeQuota } from '../../src/lib/llm/quota'
 import {
   type Persona,
   rolePrompt,
@@ -7,7 +8,12 @@ import {
 } from '../../src/lib/llm/persona'
 import type { DecisionView } from '../../src/lib/llm/bridge'
 
-import { type Env, resolveProfile, configured } from '../../src/lib/llm/serverProfiles'
+import {
+  type Env,
+  resolveProfile,
+  configured,
+  localDevelopment,
+} from '../../src/lib/llm/serverProfiles'
 const prompt =
   '你在玩无限注德州扑克，目标是提高虚拟筹码期望。根据自己的底牌与公开信息，从 options 选择一项。To 表示本街投入总额。'
 const json = (body: unknown, status = 200) =>
@@ -136,7 +142,7 @@ async function infer(v: DecisionView, env: Env, signal: AbortSignal, persona?: P
   return result
 }
 
-// Development only. Configure the exact browser origin, never a wildcard.
+// Exact browser origin. Public traffic also passes the Access middleware.
 let active = 0
 export async function onRequestPost({ request, env }: { request: Request; env: Env }) {
   const origin = request.headers.get('origin')
@@ -172,6 +178,12 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
   active++
   try {
     if (request.signal.aborted) return fail('network')
+    if (!configured(profile)) return fail('unconfigured', 503)
+    if (!localDevelopment(request, env) || env.MODEL_BUDGET) {
+      const status = await takeQuota(env)
+      if (status !== 'ok') return fail(status, status === 'quota' ? 429 : 503)
+      if (controller.signal.aborted) return fail('timeout')
+    }
     return await infer(v, profile, controller.signal, persona)
   } catch (e) {
     return fail(

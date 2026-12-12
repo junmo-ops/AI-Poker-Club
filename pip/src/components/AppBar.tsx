@@ -205,12 +205,12 @@ export function AppBar({
           {showWordmark && (
             <span
               className={cn(
-                'mx-1 select-none text-xl font-semibold lowercase tracking-tight text-muted-foreground',
+                'mx-1 select-none text-sm font-semibold tracking-tight text-muted-foreground',
                 // With the sidebar the wordmark is all the bar has to say.
                 nav ? 'order-last' : 'hidden @[20rem]:inline',
               )}
             >
-              Pip
+              AI 扑克俱乐部
             </span>
           )}
           {/* Signed out only, and it vanishes permanently once there is an

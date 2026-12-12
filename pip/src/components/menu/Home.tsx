@@ -110,19 +110,12 @@ export function Home() {
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        className="flex flex-col items-start py-10 text-left lg:pt-2 lg:pb-8"
+        className="flex flex-col items-start pt-4 pb-8 text-left lg:pt-2 lg:pb-8"
       >
-        {/* Three levels and no more (Will, 2026-11-05): the greeting, the big
-            number with its day, then one quiet row of secondary stats. */}
-        <p className="text-sm text-muted-foreground">
-          {hydrated ? `${greetingFor(hour)}，${name}` : '\u00a0'}
-        </p>
-        <HomeNumber accent={accent} />
-        {/* Last week's hands and days, for a player who played (lib/lastWeek). */}
-        <LastWeekLine />
-        <div className="my-4 flex items-center gap-3 rounded-3xl border border-foreground/10 bg-foreground/[0.05] p-4">
+        <div className="mb-6 flex w-full items-center gap-3 rounded-3xl border border-primary/25 bg-primary/10 p-4">
           <Link href="/game/free" className="min-w-0 flex-1">
-            <span className="block text-lg font-semibold">自由牌桌</span>
+            <span className="block text-xs font-medium text-muted-foreground">AI Poker Club</span>
+            <span className="block text-lg font-semibold">自由 AI 牌桌</span>
             <span className="text-xs text-muted-foreground">
               {free?.snapshot
                 ? `${free.spec.seats} 人桌 · 盲注 ${free.spec.bb / 2}/${free.spec.bb}`
@@ -136,6 +129,14 @@ export function Home() {
             {free?.snapshot ? '继续游戏' : '创建牌桌'}
           </Link>
         </div>
+        {/* Three levels and no more (Will, 2026-11-05): the greeting, the big
+            number with its day, then one quiet row of secondary stats. */}
+        <p className="text-sm text-muted-foreground">
+          {hydrated ? `${greetingFor(hour)}，${name}` : '\u00a0'}
+        </p>
+        <HomeNumber accent={accent} />
+        {/* Last week's hands and days, for a player who played (lib/lastWeek). */}
+        <LastWeekLine />
         <DailyRewardSlot />
         {/* The item you are saving for, or one your chips now cover (lib/shopWant). */}
         <ShopWant

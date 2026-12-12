@@ -1,12 +1,4 @@
-// Pip service worker — a deliberately small, hand-rolled offline shell.
-// The whole game is client-side, so caching the shell + static assets makes
-// Pip fully playable offline after the first visit. No build-tool coupling.
-//
-// Strategy:
-//   - navigations: network-first, falling back to the cached shell ('/')
-//   - hashed static assets (/_next/static, icons, venue art): cache-first
-//   - everything else: straight to the network
-
+// Network-first documents, cache-first hashed assets. No API responses.
 // The cache name carries the build id (stamped in at build by
 // scripts/stamp-sw.mjs). Every deploy changes it, so the new worker installs a
 // fresh cache and `activate` purges the old one — that's the cache-bust. It also
@@ -14,7 +6,8 @@
 // hashed asset forever (see the response.ok guards below).
 // (`__BUILD_ID__` stays literal in dev, where the worker isn't registered.)
 const CACHE = 'pip-__BUILD_ID__'
-const SHELL = '/'
+const pages = ['/game', '/play/free', '/game/free', '/settings', '/welcome']
+const safe = (r) => r.status === 200 && !r.redirected && r.type === 'basic'
 
 // Note: no skipWaiting() here. On an update the new worker parks in "waiting"
 // until the app posts SKIP_WAITING (the player moving to another screen, or
@@ -22,7 +15,18 @@ const SHELL = '/'
 // On the very first install there's no active worker to wait behind, so it
 // activates immediately anyway.
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.add(SHELL)))
+  event.waitUntil(
+    caches.open(CACHE).then((cache) =>
+      Promise.all(
+        pages.map(async (path) => {
+          const r = await fetch(path, { cache: 'reload' })
+          if (!safe(r) || !r.headers.get('content-type')?.includes('text/html'))
+            throw Error('shell')
+          await cache.put(path, r)
+        }),
+      ),
+    ),
+  )
 })
 
 // The app asks the waiting worker to take over now.
@@ -34,7 +38,13 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((k) => /^pip-([a-f0-9]{7,64}|dev)$/.test(k) && k !== CACHE)
+            .map((k) => caches.delete(k)),
+        ),
+      )
       .then(() => self.clients.claim()),
   )
 })
@@ -52,38 +62,38 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url)
   if (url.origin !== location.origin) return
 
-  // App navigations: try the network, fall back to the cached shell offline.
+  if (url.pathname.startsWith('/api/')) return
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response.ok) {
-            const copy = response.clone()
-            caches.open(CACHE).then((cache) => cache.put(SHELL, copy))
-          }
-          return response
-        })
-        .catch(() => caches.match(SHELL)),
+      fetch(request).catch(async () => {
+        if (!url.search && pages.includes(url.pathname)) {
+          const hit = await (await caches.open(CACHE)).match(url.pathname)
+          if (hit) return hit
+        }
+        return new Response(
+          '<meta charset="utf-8"><meta name="viewport" content="width=device-width"><p>网络已断开，请联网后刷新。</p><a href="/game">返回大厅</a>',
+          { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } },
+        )
+      }),
     )
     return
   }
-
-  // Hashed/static assets: cache-first (immutable in practice).
   if (CACHE_FIRST.some((re) => re.test(url.pathname))) {
     event.respondWith(
-      caches.match(request).then(
-        (hit) =>
-          hit ??
-          fetch(request).then((response) => {
-            // Never cache errors: a 404 during a deploy's propagation window
-            // must stay transient, not become the asset forever.
-            if (response.ok) {
-              const copy = response.clone()
-              caches.open(CACHE).then((cache) => cache.put(request, copy))
-            }
-            return response
-          }),
-      ),
+      (async () => {
+        const cache = await caches.open(CACHE).catch(() => null)
+        const hit = await cache?.match(request)
+        if (hit) return hit
+        const response = await fetch(request)
+        if (
+          cache &&
+          safe(response) &&
+          !response.headers.get('content-type')?.includes('text/html')
+        ) {
+          await cache.put(request, response.clone()).catch(() => {})
+        }
+        return response
+      })(),
     )
   }
 })
@@ -103,8 +113,8 @@ self.addEventListener('push', (event) => {
     self.registration.showNotification(msg.title, {
       body: typeof msg.body === 'string' ? msg.body : '',
       tag: typeof msg.tag === 'string' ? msg.tag : undefined,
-      icon: '/icons/icon-192.png',
-      badge: '/icons/icon-192.png',
+      icon: '/icons/club-192.png',
+      badge: '/icons/club-192.png',
       data: { url: typeof msg.url === 'string' && msg.url.startsWith('/') ? msg.url : '/' },
     }),
   )

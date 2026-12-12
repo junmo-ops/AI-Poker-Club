@@ -30,13 +30,14 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://playpip.io'),
   // Feed discovery for readers — emitted as a <link rel="alternate"> on every page.
   alternates: { types: { 'application/rss+xml': 'https://playpip.io/rss.xml' } },
-  title: 'Pip · 德州扑克',
+  applicationName: 'AI 扑克俱乐部',
+  title: 'AI Poker Club · AI 扑克俱乐部',
   description: '在浏览器中与 AI 常客打德州扑克，使用虚拟筹码。',
   // Safari's Smart App Banner is not set here: pages opt in with APP_BANNER
   // (config/site.ts), so it never shows at a table or in the welcome steps.
   appleWebApp: {
     capable: true,
-    title: 'pip',
+    title: 'AI 扑克俱乐部',
     statusBarStyle: 'black-translucent',
   },
   // The og/twitter image comes from `app/opengraph-image.tsx` — Next wires it

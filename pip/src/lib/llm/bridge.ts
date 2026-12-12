@@ -101,7 +101,7 @@ export async function requestMove(
     if (!response.ok)
       return failed(
         typeof body?.error === 'string' &&
-          /^(unconfigured|invalid_request|origin|timeout|network|invalid_json|illegal_choice|provider_error|http_\d{3}|busy)$/.test(
+          /^(unconfigured|invalid_request|origin|timeout|network|invalid_json|illegal_choice|provider_error|http_\d{3}|busy|quota)$/.test(
             body.error,
           )
           ? body.error
@@ -136,6 +136,7 @@ export function logMove(
   street: string,
   action: Action | null,
   decision?: Decision,
+  accelerated = false,
 ) {
   const source = decision?.source ?? 'classic'
   console.info(
@@ -149,6 +150,7 @@ export function logMove(
       profile: decision?.profile ?? null,
       ms: decision?.ms ?? 0,
       reason: decision?.reason ?? null,
+      ...(accelerated ? { accelerated } : {}),
       degraded: source === 'fallback',
     }),
   )

@@ -1,4 +1,11 @@
 export interface Env {
+  ACCESS_ISSUER?: string
+  ACCESS_AUD?: string
+  MODEL_PER_MINUTE?: string
+  MODEL_PER_DAY?: string
+  MODEL_BUDGET?: {
+    prepare(sql: string): { bind(...values: number[]): { first(): Promise<unknown> } }
+  }
   [binding: `LLM_PROFILE_${string}`]: string | undefined
   LLM_TIMEOUT_MS?: string
   LLM_API_ENDPOINT?: string
@@ -37,5 +44,16 @@ export function configured(p: Env) {
     Number.isInteger(timeout) &&
     timeout >= 100 &&
     timeout <= 5000
+  )
+}
+
+// Only the local Pages process (including the existing same-subnet relay).
+export function localDevelopment(request: Request, env: Env) {
+  const origin = new URL(request.url).origin
+  return (
+    !env.ACCESS_AUD &&
+    !env.ACCESS_ISSUER &&
+    /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(origin) &&
+    (!env.LLM_ORIGIN || env.LLM_ORIGIN === origin)
   )
 }

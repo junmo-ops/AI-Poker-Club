@@ -3,7 +3,15 @@
 // The settings themselves, as grouped rows. The page (/settings) and the sheet
 // that opens over a table both draw these, so there is one of each switch.
 
-import { modelTalkEnabled, setModelTalk, subscribeTalk } from '@/lib/llm/talkPreference'
+import { Segmented } from '@/components/ui/segmented'
+import {
+  pace,
+  afterFold,
+  talkRate,
+  modelTalkEnabled,
+  setModelTalk,
+  subscribeTalk,
+} from '@/lib/llm/talkPreference'
 import { useId, useState, useSyncExternalStore } from 'react'
 import { usePathname } from 'next/navigation'
 import { motion } from 'framer-motion'
@@ -55,8 +63,25 @@ export function SoundGroup() {
 export function TableGroup() {
   return (
     <SettingsGroup label="牌桌设置">
+      <PreferenceRow title="游戏节奏" pref={pace} labels={['快速', '标准', '沉浸']} />
+      <PreferenceRow
+        title="自由桌弃牌后"
+        pref={afterFold}
+        labels={['观战', '快放', '传统 AI']}
+        hint={[
+          '完整观看后续行动',
+          '缩短动画和停顿，保留原对手决策',
+          '本手剩余行动由传统 AI 加速完成',
+        ]}
+      />
       <TableTalkRow />
       <ModelTalkRow />
+      <PreferenceRow
+        title="动态对话频率"
+        pref={talkRate}
+        labels={['偶尔', '适中', '频繁']}
+        hint={['发言后间隔至少四手', '发言后间隔至少两手', '每手最多一次，仍可保持沉默']}
+      />
       <HandCoachingRow />
     </SettingsGroup>
   )
@@ -202,6 +227,38 @@ function HapticsRow() {
   )
 }
 
+function PreferenceRow({
+  title,
+  pref,
+  labels,
+  hint,
+}: {
+  title: string
+  pref: {
+    read: () => string
+    server: () => string
+    pick: (i: number) => void
+    choices: readonly string[]
+  }
+  labels: string[]
+  hint?: string[]
+}) {
+  const selected = useSyncExternalStore(subscribeTalk, pref.read, pref.server)
+  const index = pref.choices.indexOf(selected)
+  return (
+    <fieldset className="min-w-0 px-4 py-3">
+      <legend className="float-left mb-2 w-full text-sm font-medium">{title}</legend>
+      <div className="clear-both">
+        <Segmented
+          value={index}
+          options={labels.map((label, value) => ({ label, value }))}
+          onPick={pref.pick}
+        />
+      </div>
+      {hint && <p className="mt-2 text-xs text-muted-foreground">{hint[index]}</p>}
+    </fieldset>
+  )
+}
 function ModelTalkRow() {
   const master = useProfile((s) => s.tableTalk)
   const enabled = useSyncExternalStore(subscribeTalk, modelTalkEnabled, () => true)

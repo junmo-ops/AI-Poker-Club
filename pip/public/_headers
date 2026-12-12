@@ -32,3 +32,8 @@
 # costs nothing at runtime.
 https://pip-web-9oj.pages.dev/*
   X-Robots-Tag: noindex
+
+/sw.js
+  Cache-Control: no-cache, must-revalidate
+/manifest.webmanifest
+  Cache-Control: no-cache, must-revalidate

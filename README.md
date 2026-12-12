@@ -1,0 +1,31 @@
+# AI Poker Club
+
+基于 Pip 的中文 AI 德州扑克项目，使用虚拟筹码，优先适配手机端。当前仓库收录 T00 可行性调研和可独立运行的单座位验证程序，尚未集成完整游戏界面。
+
+## 从这里开始
+
+- [调研报告与最小集成方案](t00/README.md) 追踪单机回合，说明异步决策接入点和部署选择。
+- [模块复用清单](t00/复用清单.md) 按仓库列出可复用代码、改造范围和复杂度。
+- [验证日志](t00/verification.log) 区分自动化测试、会话模型输入与独立 API 调用。独立 API 成功路径仍待验证。
+
+## 复现验证
+
+已在 Node.js 24 下验证。进入仓库根目录后执行以下命令。安装依赖后，自动化测试无需模型密钥或外部服务。
+
+```sh
+cd t00
+npm ci
+npm test
+```
+
+[probe.ts](t00/probe.ts) 运行固定牌局，[bridge.ts](t00/bridge.ts) 生成座位视图和合法动作菜单，[provider.ts](t00/provider.ts) 负责服务端模型调用。可选的在线验证需将 [.env.example](t00/.env.example) 复制为同目录的 .env.local 并填写配置，再按照[复现说明](t00/README.md#4-复现)运行。请勿提交密钥。
+
+## 来源与版本
+
+| 上游项目 | 调研版本 | 仓库内保留内容 |
+|---|---|---|
+| Pip | [b95a25a](https://github.com/playpip/pip-web/tree/b95a25a2952c1cb31cb6700c88710e5708e5e893) | [引擎及依赖快照](t00/upstream/)，路径相对原仓库 src/；[MIT 许可](t00/licenses/pip-web.txt) |
+| AI Hold'em | [327eb86](https://github.com/jonime/ai-holdem/tree/327eb86436910d1a63d9d99b42aef0b7b5ab3156) | Provider 和输出校验调研、[MIT 许可](t00/licenses/ai-holdem.txt) |
+| Texas Hold'em Agents | [1c7a4cd](https://github.com/Pangolin112/Texas_Holdem_Agents/tree/1c7a4cd3e8cce845bd28affebf3df451a58aaa88) | 人格、记忆和降级机制调研、[MIT 许可](t00/licenses/Texas_Holdem_Agents.txt) |
+
+三个版本均固定到调研时的提交。运行验证无需克隆上游仓库。后续更新 Pip 快照时，请同步更新版本链接并重新运行测试。

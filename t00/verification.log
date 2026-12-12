@@ -1,0 +1,25 @@
+
+> test
+> npm run build && node probe.cjs test
+
+
+> build
+> esbuild probe.ts --alias:@=./upstream --platform=node --bundle --outfile=probe.cjs
+
+PASS provider schema, 200 error, HTTP 429, bad JSON, stalled body
+PASS [
+  'fold',
+  'call',
+  'raiseTo20',
+  'raiseTo23',
+  'raiseTo35',
+  'raiseTo1000'
+] privacy, menu, fallback, timeout, stale, abort, short stack, check, flop
+
+node probe.cjs live (unconfigured, exit 1)
+{"mode":"live","source":"fallback","elapsedMs":12,"action":{"type":"fold"},"record":{"playerId":"bot","street":"preflop","type":"fold","to":0},"pot":[15,15],"stack":[1000,1000],"nextSeat":1}
+
+node probe.cjs stdin (interactive session model, no provider HTTP, 120s input window)
+{"street":"preflop","actor":0,"button":0,"bigBlind":10,"hole":[{"rank":"J","suit":"s"},{"rank":"T","suit":"d"}],"board":[],"pot":15,"callCost":10,"players":[{"stack":1000,"status":"active","committedThisStreet":0},{"stack":995,"status":"active","committedThisStreet":5},{"stack":990,"status":"active","committedThisStreet":10}],"history":[],"options":["fold","call","raiseTo20","raiseTo23","raiseTo35","raiseTo1000"]}
+{"choice":"raiseTo23"}
+{"mode":"stdin","source":"model","elapsedMs":5953,"action":{"type":"raise","amount":23},"record":{"playerId":"bot","street":"preflop","type":"raise","to":23},"pot":[15,38],"stack":[1000,977],"nextSeat":1}

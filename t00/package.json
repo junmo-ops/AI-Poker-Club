@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "pokersolver": "^2.1.4"
+  },
+  "scripts": {
+    "build": "esbuild probe.ts --alias:@=./upstream --platform=node --bundle --outfile=probe.cjs",
+    "test": "npm run build && node probe.cjs test"
+  }
+}

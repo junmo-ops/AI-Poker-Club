@@ -2,6 +2,10 @@
 
 基于 Pip 的中文 AI 德州扑克项目，使用虚拟筹码，优先适配手机端。当前已引入完整 Pip 和按座位分配的多模型适配层，可离线使用传统 AI。外部模型验证需要本机服务端配置。
 
+## T04 · AI 人格与动态牌桌对话
+
+- [阶段报告与真实验收](t04/README.md) · [人格提示词](t04/prompt.md) · [同牌局对照数据](t04/comparison.json) · [竖屏对话](t04/final/dialogue1-320.png)
+
 ## T03 · 自由 AI 牌桌
 
 - [开桌与验收](t03/README.md) · [开桌截图](t03/create.png) · [六人桌](t03/table.png) · [逐座位配置](t03/models.png)

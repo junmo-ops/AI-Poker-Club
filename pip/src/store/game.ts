@@ -7,7 +7,9 @@
 
 import { saveFree } from '@/lib/freeSave'
 import { seatProfiles } from '@/lib/llm/seats'
-import { requestMove, logMove } from '@/lib/llm/bridge'
+import { modelTalkEnabled } from '@/lib/llm/talkPreference'
+import { maySpeak, personaFor, freshTalk, type TalkMemory } from '@/lib/llm/persona'
+import { requestMove, logMove, view } from '@/lib/llm/bridge'
 import { create } from 'zustand'
 import type { AvatarSpec } from '@/lib/avatar'
 import { sound } from '@/lib/sound'
@@ -190,6 +192,7 @@ interface GameState {
   recap: Recap | null
   /** One quiet line of character flavour, heavily rationed (see docs/cast.md). */
   talk: string | null
+  spoken: string | null
   /** Chips bought in this session — the sit-in plus any rebuys. Drives the cash
    * table's cash-out P/L (which must count rebuys, not just the first buy-in). */
   cashInvested: number
@@ -325,6 +328,7 @@ export interface TableSnapshot {
    * Set between the deal and the hand ending; absent between hands. Present
    * means "play this hand on", absent means "deal hand `handIndex`".
    */
+  dialogue?: TalkMemory
   start?: typeof handStart
   live?: LiveHand
 }
@@ -602,7 +606,10 @@ function recordStep(prev: HandState, action: Action, next: HandState) {
 }
 
 export const useGame = create<GameState>((set, get) => {
+  let dialogue = freshTalk()
+  const speechOn = () => useProfile.getState().tableTalk && modelTalkEnabled()
   function persistHand(snapshot: TableSnapshot) {
+    if (dialogue.offered) snapshot.dialogue = dialogue
     const spec = get().venue?.free
     if (!spec) return saveTableSnapshot(snapshot)
     if (!saveFree({ spec, snapshot: { ...snapshot, start: handStart } }))
@@ -714,6 +721,7 @@ export const useGame = create<GameState>((set, get) => {
       newAwards: [],
       lastBounty: 0,
       talk: null,
+      spoken: null,
       seatStats: { ...seatStatsLive },
       buttonSeatId: configs[buttonIndex].id,
       smallBlind: blinds.smallBlind,
@@ -779,7 +787,8 @@ export const useGame = create<GameState>((set, get) => {
       turnTimer = null
       const cur = hand
       const venue = get().venue!
-      const seatAi = get().seats.find((s) => s.id === toAct.id)?.ai
+      const actor = get().seats.find((s) => s.id === toAct.id)
+      const seatAi = actor?.ai
       const rng = dailyAiRng ?? Math.random
       // The draw round is not a betting round, so it does not go through the
       // betting policy. Everything after this — the sound, the history, the
@@ -797,7 +806,12 @@ export const useGame = create<GameState>((set, get) => {
         cur.variant === 'holdem' &&
         get().status === 'playing'
       const index = get().handIndex
-      const result = useModel ? await requestMove(cur, turn.signal, current, model) : undefined
+      const persona = useModel
+        ? personaFor(actor, speechOn() && maySpeak(view(cur), index, dialogue))
+        : undefined
+      const result = useModel
+        ? await requestMove(cur, turn.signal, current, model, undefined, persona)
+        : undefined
       if (!current() || result?.source === 'cancelled') {
         if (result)
           logMove(toAct.id, index, cur.street, null, {
@@ -817,6 +831,16 @@ export const useGame = create<GameState>((set, get) => {
       const next = applyAction(cur, action)
       logMove(toAct.id, index, cur.street, action, result)
       recordStep(cur, action, next)
+      // Only committed moves get a voice. Never schedule a second inference.
+      if (persona?.speak && speechOn()) {
+        dialogue = { ...dialogue, offered: index }
+        const line = result?.say
+        if (line && !isHandComplete(next) && !dialogue.recent.includes(line)) {
+          dialogue = { ...dialogue, last: index, recent: [line, ...dialogue.recent].slice(0, 3) }
+          lastTalkHand = index
+          set({ spoken: `${characterById(persona.id)!.name}：${line}`, talk: null })
+        }
+      }
       if (venue.free) {
         const source = result?.source ?? 'classic'
         set({
@@ -1365,6 +1389,7 @@ export const useGame = create<GameState>((set, get) => {
     seatStats: {},
     recap: null,
     talk: null,
+    spoken: null,
     cashInvested: 0,
     member: false,
     score: null,
@@ -1379,6 +1404,7 @@ export const useGame = create<GameState>((set, get) => {
       tableReads = createTableMemory()
       heroTendencyFlushed = emptySeatStats()
       castFlushed = {}
+      dialogue = freshTalk()
       lastTalkHand = -TALK_MIN_GAP_HANDS
       // The Daily deals from a date seed — and sitting down burns today's shot
       // (abandoning counts as played; the shuffle is knowable).
@@ -1473,6 +1499,7 @@ export const useGame = create<GameState>((set, get) => {
         seatStats: {},
         recap: null,
         talk: null,
+        spoken: null,
         cashInvested: venue.buyIn,
         score: null,
       })
@@ -1509,7 +1536,15 @@ export const useGame = create<GameState>((set, get) => {
       castFlushed = live ? { ...live.castFlushed } : {}
       currentEvents = live ? live.events.slice() : []
       vpipThisHand = new Set(live?.vpip)
-      lastTalkHand = -TALK_MIN_GAP_HANDS
+      const saved = snapshot.dialogue
+      dialogue =
+        saved &&
+        Array.isArray(saved.recent) &&
+        Number.isSafeInteger(saved.offered) &&
+        Number.isSafeInteger(saved.last)
+          ? saved
+          : freshTalk()
+      lastTalkHand = dialogue.last >= 0 ? dialogue.last : -TALK_MIN_GAP_HANDS
       // Resume a Daily under its original day's seed, even across midnight.
       armDaily(venue.daily ? (snapshot.dailyDate ?? dailyDateKey()) : null)
       set({
@@ -1534,6 +1569,7 @@ export const useGame = create<GameState>((set, get) => {
         lastBounty: 0,
         recap: null,
         talk: null,
+        spoken: null,
         cashInvested: snapshot.cashInvested ?? venue.buyIn,
       })
       // A refresh mid-run keeps the session it was collecting — the hands
@@ -1700,6 +1736,7 @@ export const useGame = create<GameState>((set, get) => {
         seatStats: {},
         recap: null,
         talk: null,
+        spoken: null,
         cashInvested: 0,
         score: null,
       })

@@ -1,6 +1,7 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { modelTalkEnabled, subscribeTalk } from '@/lib/llm/talkPreference'
+import { useMemo, useState, useSyncExternalStore, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { HelpCircle, History } from 'lucide-react'
@@ -68,7 +69,8 @@ export function Table() {
     lastRead,
     seatStats,
     recap,
-    talk,
+    talk: preset,
+    spoken,
     cashInvested,
     freeNotice,
     pauseFree,
@@ -78,6 +80,22 @@ export function Table() {
     watchItOut,
     leave,
   } = useGame()
+  const masterTalk = useProfile((s) => s.tableTalk)
+  const enabled = useSyncExternalStore(subscribeTalk, modelTalkEnabled, () => true)
+  const live = masterTalk && enabled && status === 'playing' ? spoken : null
+  const talk = masterTalk ? (live ?? preset) : null
+  useEffect(() => {
+    if (!spoken) return
+    const expire = () => {
+      if (useGame.getState().spoken === spoken) useGame.setState({ spoken: null })
+    }
+    if (!live) {
+      expire()
+      return
+    }
+    const timer = setTimeout(expire, 4200)
+    return () => clearTimeout(timer)
+  }, [live, spoken])
   const cardBack = cardBackById(useProfile((s) => s.cardBack))
   const roll = useProfile((s) => s.roll)
   const venueRecords = useProfile((s) => s.venueRecords)
@@ -383,15 +401,20 @@ export function Table() {
   // Table talk lives with the pot, just under it, in the middle of the cloth
   // where table chatter belongs.
   const talkLine = (
-    <AnimatePresence>
+    <AnimatePresence mode="wait">
       {talk && (
         <motion.span
           key={talk}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ delay: 0.6, duration: 0.4 }}
-          className="text-2xs italic leading-snug text-muted-foreground/80"
+          exit={{ opacity: 0, transition: { duration: 0.12 } }}
+          transition={live ? { duration: 0.18 } : { delay: 0.6, duration: 0.4 }}
+          data-model-talk={live ? 'true' : undefined}
+          className={
+            live
+              ? 'inline-block rounded-2xl bg-background/85 px-3 py-1.5 text-xs font-medium leading-snug text-foreground ring-1 ring-foreground/10'
+              : 'text-2xs italic leading-snug text-muted-foreground/80'
+          }
         >
           {talk}
         </motion.span>

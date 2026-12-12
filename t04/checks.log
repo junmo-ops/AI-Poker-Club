@@ -1,0 +1,40 @@
+T04 · pnpm build
+✓ Compiled successfully in 3.3s
+  Finished TypeScript in 6.4s ...
+✓ Generating static pages using 11 workers (198/198) in 3.5s
+stamp-sw: cache keyed to pip-ca44b47
+T04 · pnpm test:all · exit 0
+Found 6 warnings.
+Found 1 info.
+✅ Format check passed
+✅ Type check passed
+Found 6 warnings.
+Found 1 info.
+✅ Lint check passed
+  ✔ persona › the existing cast and actual seat parameters drive one template
+  ✔ persona › only a public moment opens a turn, with a whole quiet hand between lines
+  ✔ persona › only public event and action compatible Chinese phrases survive
+  ✔ persona › server rejects arbitrary persona and private context before provider access
+  ✔ persona › json_schema validates action independently from speech, uses one call and strips role metadata
+  ✔ persona › json_object validates action independently from speech, uses one call and strips role metadata
+  ✔ persona › client drops bad speech without dropping the legal move, and ignores stale and failed responses
+  ✔ persona › store gates speech at request and commit, saves cooldown, resets on new table (371ms)
+  2002 tests passed
+✅ AVA tests passed
+✅ Knip check passed
+14 vulnerabilities found
+Severity: 1 low | 13 moderate
+✅ Audit passed
+✅ Everything passes!
+Chrome · 390 / 320 / 320 final
+hands 1 requests 5
+hands 2 requests 10
+talk 玛吉：这么凶，我先撤了
+hands 3 requests 19
+talk 普丽娅：算我一个
+hands 1 requests 9
+hands 2 requests 18
+talk 弗兰克：都来了啊，再添点
+hands 1 requests 13
+hands 2 requests 18
+LAN /game HTTP 200, dynamic switch enabled, DeepSeek listed

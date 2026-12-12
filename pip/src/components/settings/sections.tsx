@@ -3,7 +3,8 @@
 // The settings themselves, as grouped rows. The page (/settings) and the sheet
 // that opens over a table both draw these, so there is one of each switch.
 
-import { useId, useState } from 'react'
+import { modelTalkEnabled, setModelTalk, subscribeTalk } from '@/lib/llm/talkPreference'
+import { useId, useState, useSyncExternalStore } from 'react'
 import { usePathname } from 'next/navigation'
 import { motion } from 'framer-motion'
 import {
@@ -55,6 +56,7 @@ export function TableGroup() {
   return (
     <SettingsGroup label="牌桌设置">
       <TableTalkRow />
+      <ModelTalkRow />
       <HandCoachingRow />
     </SettingsGroup>
   )
@@ -200,7 +202,24 @@ function HapticsRow() {
   )
 }
 
-/** The cast's rare one-liners at the table — on by default, easy to silence. */
+function ModelTalkRow() {
+  const master = useProfile((s) => s.tableTalk)
+  const enabled = useSyncExternalStore(subscribeTalk, modelTalkEnabled, () => true)
+  return (
+    <SwitchRow
+      icon={MessageCircle}
+      tint="green"
+      label="AI 动态对话"
+      hint={master ? '模型偶尔回应牌局，关闭后保留预设台词。' : '开启牌桌闲聊后可用。'}
+      checked={master && enabled}
+      disabled={!master}
+      onChange={() => {
+        sound.play('tap')
+        setModelTalk(!enabled)
+      }}
+    />
+  )
+}
 function TableTalkRow() {
   const tableTalk = useProfile((s) => s.tableTalk)
   const setTableTalk = useProfile((s) => s.setTableTalk)

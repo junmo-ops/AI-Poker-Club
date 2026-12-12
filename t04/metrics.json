@@ -1,0 +1,162 @@
+{
+  "profiles": {
+    "T03": {
+      "n": 9,
+      "mean": 552,
+      "median": 550,
+      "min": 254,
+      "max": 941,
+      "prompt": 277,
+      "completion": 5.4,
+      "fold": 5,
+      "call": 2,
+      "raise": 2
+    },
+    "marge": {
+      "n": 9,
+      "mean": 547.6,
+      "median": 562,
+      "min": 325,
+      "max": 748,
+      "prompt": 386.3,
+      "completion": 8,
+      "fold": 9,
+      "call": 0,
+      "raise": 0
+    },
+    "doris": {
+      "n": 9,
+      "mean": 452.9,
+      "median": 405,
+      "min": 328,
+      "max": 634,
+      "prompt": 385.3,
+      "completion": 7.1,
+      "fold": 0,
+      "call": 9,
+      "raise": 0
+    },
+    "frank": {
+      "n": 9,
+      "mean": 476.1,
+      "median": 384,
+      "min": 249,
+      "max": 788,
+      "prompt": 384.3,
+      "completion": 9.3,
+      "fold": 3,
+      "call": 2,
+      "raise": 4
+    }
+  },
+  "prompts": {
+    "T03": {
+      "n": 9,
+      "mean": 552,
+      "median": 550,
+      "min": 254,
+      "max": 941,
+      "prompt": 277,
+      "completion": 5.4
+    },
+    "silent": {
+      "n": 18,
+      "mean": 513.4,
+      "median": 518,
+      "min": 249,
+      "max": 788,
+      "prompt": 349.7,
+      "completion": 5.1
+    },
+    "invited": {
+      "n": 9,
+      "mean": 449.7,
+      "median": 405,
+      "min": 333,
+      "max": 655,
+      "prompt": 456.7,
+      "completion": 14.2
+    },
+    "T04": {
+      "n": 27,
+      "mean": 492.2,
+      "median": 471,
+      "min": 249,
+      "max": 788,
+      "prompt": 385.3,
+      "completion": 8.1
+    }
+  },
+  "live": {
+    "T03": {
+      "n": 33,
+      "mean": 471.5,
+      "median": 401,
+      "min": 233,
+      "max": 984,
+      "prompt": null,
+      "completion": null,
+      "hands": 4,
+      "adopted": 33,
+      "fallback": 0,
+      "cancelled": 0,
+      "spoken": 0
+    },
+    "play-390": {
+      "n": 19,
+      "mean": 470.1,
+      "median": 436,
+      "min": 269,
+      "max": 710,
+      "prompt": 410.2,
+      "completion": 5.9,
+      "hands": 3,
+      "adopted": 19,
+      "fallback": 0,
+      "cancelled": 0,
+      "spoken": 1
+    },
+    "play-320": {
+      "n": 18,
+      "mean": 446,
+      "median": 366,
+      "min": 252,
+      "max": 787,
+      "prompt": 438.4,
+      "completion": 5.6,
+      "hands": 2,
+      "adopted": 18,
+      "fallback": 0,
+      "cancelled": 0,
+      "spoken": 1
+    },
+    "final/play-320": {
+      "n": 18,
+      "mean": 388.1,
+      "median": 335.5,
+      "min": 206,
+      "max": 925,
+      "prompt": 455.2,
+      "completion": 5.9,
+      "hands": 2,
+      "adopted": 18,
+      "fallback": 0,
+      "cancelled": 0,
+      "spoken": 1
+    },
+    "T04": {
+      "n": 55,
+      "mean": 435.4,
+      "median": 362,
+      "min": 206,
+      "max": 925,
+      "prompt": 434.1,
+      "completion": 5.8,
+      "hands": 7,
+      "adopted": 55,
+      "fallback": 0,
+      "cancelled": 0,
+      "spoken": 3
+    }
+  }
+}

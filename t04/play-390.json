@@ -1,0 +1,636 @@
+{
+  "width": 390,
+  "count": 3,
+  "entries": [
+    {
+      "hand": 1,
+      "actor": 3,
+      "persona": {
+        "id": "marge",
+        "form": "usual",
+        "tight": 36,
+        "attack": 10,
+        "bluff": 4,
+        "speak": false
+      },
+      "street": "preflop",
+      "pot": 30,
+      "cost": 20,
+      "publicActions": [],
+      "choice": "fold",
+      "prompt": "333",
+      "completion": "5"
+    },
+    {
+      "hand": 1,
+      "actor": 4,
+      "persona": {
+        "id": "frank",
+        "form": "usual",
+        "tight": 16,
+        "attack": 30,
+        "bluff": 16,
+        "speak": false
+      },
+      "street": "preflop",
+      "pot": 30,
+      "cost": 20,
+      "publicActions": [
+        "fold"
+      ],
+      "choice": "fold",
+      "prompt": "349",
+      "completion": "5"
+    },
+    {
+      "hand": 1,
+      "actor": 5,
+      "persona": {
+        "id": "ted",
+        "form": "loud",
+        "tight": 16,
+        "attack": 0,
+        "bluff": 4,
+        "speak": false
+      },
+      "street": "preflop",
+      "pot": 30,
+      "cost": 20,
+      "publicActions": [
+        "fold",
+        "fold"
+      ],
+      "choice": "fold",
+      "prompt": "364",
+      "completion": "5"
+    },
+    {
+      "hand": 1,
+      "actor": 0,
+      "persona": {
+        "id": "sofia",
+        "form": "usual",
+        "tight": 16,
+        "attack": 25,
+        "bluff": 12,
+        "speak": false
+      },
+      "street": "preflop",
+      "pot": 30,
+      "cost": 20,
+      "publicActions": [
+        "fold",
+        "fold",
+        "fold"
+      ],
+      "choice": "fold",
+      "prompt": "388",
+      "completion": "5"
+    },
+    {
+      "hand": 1,
+      "actor": 1,
+      "persona": {
+        "id": "benny",
+        "form": "loud",
+        "tight": 16,
+        "attack": 52,
+        "bluff": 10,
+        "speak": false
+      },
+      "street": "preflop",
+      "pot": 30,
+      "cost": 10,
+      "publicActions": [
+        "fold",
+        "fold",
+        "fold",
+        "fold"
+      ],
+      "choice": "fold",
+      "prompt": "394",
+      "completion": "5"
+    },
+    {
+      "hand": 2,
+      "actor": 4,
+      "persona": {
+        "id": "frank",
+        "form": "usual",
+        "tight": 16,
+        "attack": 30,
+        "bluff": 16,
+        "speak": false
+      },
+      "street": "preflop",
+      "pot": 30,
+      "cost": 20,
+      "publicActions": [],
+      "choice": "fold",
+      "prompt": "330",
+      "completion": "5"
+    },
+    {
+      "hand": 2,
+      "actor": 5,
+      "persona": {
+        "id": "ted",
+        "form": "loud",
+        "tight": 16,
+        "attack": 0,
+        "bluff": 4,
+        "speak": false
+      },
+      "street": "preflop",
+      "pot": 30,
+      "cost": 20,
+      "publicActions": [
+        "fold"
+      ],
+      "choice": "fold",
+      "prompt": "345",
+      "completion": "5"
+    },
+    {
+      "hand": 2,
+      "actor": 0,
+      "persona": {
+        "id": "sofia",
+        "form": "usual",
+        "tight": 16,
+        "attack": 25,
+        "bluff": 12,
+        "speak": false
+      },
+      "street": "preflop",
+      "pot": 30,
+      "cost": 20,
+      "publicActions": [
+        "fold",
+        "fold"
+      ],
+      "choice": "fold",
+      "prompt": "369",
+      "completion": "5"
+    },
+    {
+      "hand": 2,
+      "actor": 1,
+      "persona": {
+        "id": "benny",
+        "form": "loud",
+        "tight": 16,
+        "attack": 52,
+        "bluff": 10,
+        "speak": false
+      },
+      "street": "preflop",
+      "pot": 30,
+      "cost": 20,
+      "publicActions": [
+        "fold",
+        "fold",
+        "fold"
+      ],
+      "choice": "fold",
+      "prompt": "379",
+      "completion": "5"
+    },
+    {
+      "hand": 2,
+      "actor": 3,
+      "persona": {
+        "id": "marge",
+        "form": "usual",
+        "tight": 36,
+        "attack": 10,
+        "bluff": 4,
+        "speak": true
+      },
+      "street": "preflop",
+      "pot": 60,
+      "cost": 20,
+      "publicActions": [
+        "fold",
+        "fold",
+        "fold",
+        "fold",
+        "raise"
+      ],
+      "choice": "fold",
+      "say": "这么凶，我先撤了",
+      "prompt": "533",
+      "completion": "14"
+    },
+    {
+      "hand": 3,
+      "actor": 5,
+      "persona": {
+        "id": "ted",
+        "form": "loud",
+        "tight": 16,
+        "attack": 0,
+        "bluff": 4,
+        "speak": false
+      },
+      "street": "preflop",
+      "pot": 30,
+      "cost": 20,
+      "publicActions": [],
+      "choice": "fold",
+      "prompt": "326",
+      "completion": "5"
+    },
+    {
+      "hand": 3,
+      "actor": 0,
+      "persona": {
+        "id": "sofia",
+        "form": "usual",
+        "tight": 16,
+        "attack": 25,
+        "bluff": 12,
+        "speak": false
+      },
+      "street": "preflop",
+      "pot": 30,
+      "cost": 20,
+      "publicActions": [
+        "fold"
+      ],
+      "choice": "call",
+      "prompt": "350",
+      "completion": "5"
+    },
+    {
+      "hand": 3,
+      "actor": 1,
+      "persona": {
+        "id": "benny",
+        "form": "loud",
+        "tight": 16,
+        "attack": 52,
+        "bluff": 10,
+        "speak": false
+      },
+      "street": "preflop",
+      "pot": 50,
+      "cost": 20,
+      "publicActions": [
+        "fold",
+        "call"
+      ],
+      "choice": "fold",
+      "prompt": "359",
+      "completion": "5"
+    },
+    {
+      "hand": 3,
+      "actor": 3,
+      "persona": {
+        "id": "marge",
+        "form": "usual",
+        "tight": 36,
+        "attack": 10,
+        "bluff": 4,
+        "speak": true
+      },
+      "street": "preflop",
+      "pot": 90,
+      "cost": 30,
+      "publicActions": [
+        "fold",
+        "call",
+        "fold",
+        "raise"
+      ],
+      "choice": "fold",
+      "say": "这么凶，我先撤了",
+      "prompt": "513",
+      "completion": "14"
+    },
+    {
+      "hand": 3,
+      "actor": 4,
+      "persona": {
+        "id": "frank",
+        "form": "usual",
+        "tight": 16,
+        "attack": 30,
+        "bluff": 16,
+        "speak": false
+      },
+      "street": "preflop",
+      "pot": 90,
+      "cost": 20,
+      "publicActions": [
+        "fold",
+        "call",
+        "fold",
+        "raise",
+        "fold"
+      ],
+      "choice": "fold",
+      "prompt": "423",
+      "completion": "5"
+    },
+    {
+      "hand": 3,
+      "actor": 0,
+      "persona": {
+        "id": "sofia",
+        "form": "usual",
+        "tight": 16,
+        "attack": 25,
+        "bluff": 12,
+        "speak": false
+      },
+      "street": "preflop",
+      "pot": 90,
+      "cost": 20,
+      "publicActions": [
+        "fold",
+        "call",
+        "fold",
+        "raise",
+        "fold",
+        "fold"
+      ],
+      "choice": "call",
+      "prompt": "443",
+      "completion": "5"
+    },
+    {
+      "hand": 3,
+      "actor": 0,
+      "persona": {
+        "id": "sofia",
+        "form": "usual",
+        "tight": 16,
+        "attack": 25,
+        "bluff": 12,
+        "speak": false
+      },
+      "street": "flop",
+      "pot": 110,
+      "cost": 0,
+      "publicActions": [],
+      "choice": "check",
+      "prompt": "489",
+      "completion": "5"
+    },
+    {
+      "hand": 3,
+      "actor": 0,
+      "persona": {
+        "id": "sofia",
+        "form": "usual",
+        "tight": 16,
+        "attack": 25,
+        "bluff": 12,
+        "speak": false
+      },
+      "street": "turn",
+      "pot": 110,
+      "cost": 0,
+      "publicActions": [],
+      "choice": "check",
+      "prompt": "532",
+      "completion": "5"
+    },
+    {
+      "hand": 3,
+      "actor": 0,
+      "persona": {
+        "id": "sofia",
+        "form": "usual",
+        "tight": 16,
+        "attack": 25,
+        "bluff": 12,
+        "speak": false
+      },
+      "street": "river",
+      "pot": 110,
+      "cost": 0,
+      "publicActions": [],
+      "choice": "check",
+      "prompt": "574",
+      "completion": "5"
+    }
+  ],
+  "rows": [
+    {
+      "seat": "ai2",
+      "hand": 1,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 436,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai3",
+      "hand": 1,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 294,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai4",
+      "hand": 1,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 666,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 1,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 682,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai1",
+      "hand": 1,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 269,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai3",
+      "hand": 2,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 687,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai4",
+      "hand": 2,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 339,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 2,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 514,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai1",
+      "hand": 2,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 284,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai2",
+      "hand": 2,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 710,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai4",
+      "hand": 3,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 496,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 3,
+      "street": "preflop",
+      "action": "call",
+      "source": "llm",
+      "profile": "A",
+      "ms": 320,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai1",
+      "hand": 3,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 656,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai2",
+      "hand": 3,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 683,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai3",
+      "hand": 3,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 604,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 3,
+      "street": "preflop",
+      "action": "call",
+      "source": "llm",
+      "profile": "A",
+      "ms": 366,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 3,
+      "street": "flop",
+      "action": "check",
+      "source": "llm",
+      "profile": "A",
+      "ms": 314,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 3,
+      "street": "turn",
+      "action": "check",
+      "source": "llm",
+      "profile": "A",
+      "ms": 302,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 3,
+      "street": "river",
+      "action": "check",
+      "source": "llm",
+      "profile": "A",
+      "ms": 309,
+      "reason": null,
+      "degraded": false
+    }
+  ],
+  "bubbles": [
+    "玛吉：这么凶，我先撤了"
+  ],
+  "errors": []
+}

@@ -76,6 +76,8 @@ export function Table() {
     cashInvested,
     freeNotice,
     pauseFree,
+    fastForward,
+    toggleFast,
     member,
     nextHand,
     rebuy,
@@ -84,7 +86,8 @@ export function Table() {
   } = useGame()
   const masterTalk = useProfile((s) => s.tableTalk)
   const enabled = useSyncExternalStore(subscribeTalk, modelTalkEnabled, () => true)
-  const live = masterTalk && enabled && status === 'playing' ? spoken : null
+  const live =
+    masterTalk && enabled && (status === 'playing' || status === 'handover') ? spoken : null
   const talk = masterTalk ? (live ?? preset) : null
   useEffect(() => {
     if (!spoken) return
@@ -95,7 +98,7 @@ export function Table() {
       expire()
       return
     }
-    const timer = setTimeout(expire, 4200)
+    const timer = setTimeout(expire, 3150)
     return () => clearTimeout(timer)
   }, [live, spoken])
   const cardBack = cardBackById(useProfile((s) => s.cardBack))
@@ -204,7 +207,9 @@ export function Table() {
   const buttonPlayerId = hand.players[hand.buttonIndex]?.id
   const activeId = hand.players[hand.toActIndex]?.id
   const hero = hand.players.find((p) => p.id === 'hero')
-  const speed = venue.free && hero?.status === 'folded' && foldedMode !== 'watch' ? 'quick' : rhythm
+  const watchingFold = venue.free && hero?.status === 'folded'
+  const fast = fastForward ?? foldedMode === 'fast'
+  const speed = watchingFold && (fast || foldedMode === 'classic') ? 'quick' : rhythm
   // Up or down on the session, the same sum the stand-up dialog shows. A
   // freeroll or the Daily has none: the stack is the house's.
   const sessionResult =
@@ -397,6 +402,17 @@ export function Table() {
       </button>
       <TableKeysDialog open={keysOpen} onOpenChange={setKeysOpen} />
     </motion.div>
+  ) : watchingFold && foldedMode !== 'classic' ? (
+    <div className="flex items-center justify-between gap-2 rounded-2xl bg-foreground/[0.04] px-3 py-1.5">
+      <span className="text-sm text-muted-foreground">{fast ? '正在快进' : '已弃牌 · 观战中'}</span>
+      <button
+        type="button"
+        onClick={toggleFast}
+        className="min-h-11 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground active:scale-95"
+      >
+        {fast ? '恢复原速' : '快进本手'}
+      </button>
+    </div>
   ) : (
     <ActionBar hand={hand} marked={marked} onDrawn={() => setMarked([])} />
   )

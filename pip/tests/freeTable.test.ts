@@ -1,4 +1,5 @@
 import test from 'ava'
+import { pace } from '@/lib/llm/talkPreference'
 import { onRequestGet } from '../functions/api/models'
 import { sizes, blinds, depths, freeVenue, defaultSpec, validSpec } from '@/config/freeTable'
 import { loadFree, saveFree } from '@/lib/freeSave'
@@ -16,6 +17,7 @@ Object.defineProperty(globalThis, 'localStorage', {
 process.env.NEXT_PUBLIC_LLM_SEATS = 'ai0=LEGACY'
 const { useGame, loadTableSnapshot } = await import('@/store/game')
 const { useProfile } = await import('@/store/profile')
+pace.pick(0)
 const game = useGame.getState
 const hero = { name: '测试', member: false, avatar: { seed: 'test', backgroundColor: 'b6e3f4' } }
 const six = defaultSpec([{ id: 'A', name: 'DeepSeek' }])
@@ -73,6 +75,7 @@ test.serial(
     const old = globalThis.fetch
     const requests: string[] = []
     globalThis.fetch = async (_, init) => {
+      if (JSON.parse(String(init?.body)).kind === 'chat') return Response.json({ say: '' })
       requests.push(new Headers(init?.headers).get('X-Pip-Profile')!)
       return Response.json({ choice: 'fold' })
     }
@@ -93,7 +96,7 @@ test.serial(
       game().leave()
       t.deepEqual(loadTableSnapshot(), normal)
       game().resumeTable(v, snap.snapshot!, false)
-      await new Promise((resolve) => setTimeout(resolve, 1250))
+      await new Promise((resolve) => setTimeout(resolve, 1900))
       t.deepEqual(requests, ['B'])
       t.is(game().hand!.actions.length, 1)
       game().act({ type: 'fold' })
@@ -107,7 +110,7 @@ test.serial(
       game().leave()
       const classic = freeVenue({ ...defaultSpec([]), seats: 3, profiles: [null, null] })
       game().sitDown(classic, hero)
-      await new Promise((resolve) => setTimeout(resolve, 1250))
+      await new Promise((resolve) => setTimeout(resolve, 1900))
       t.deepEqual(requests, ['B'])
       t.true(game().hand!.actions.length >= 1)
       game().leave()
@@ -182,7 +185,7 @@ test.serial(
       t.is(game().hand!.actions.length, 0)
       globalThis.fetch = async () => Response.json({ error: 'unconfigured' }, { status: 503 })
       game().pauseFree(false)
-      await new Promise((resolve) => setTimeout(resolve, 1250))
+      await new Promise((resolve) => setTimeout(resolve, 1900))
       t.is(game().hand!.actions.length, 1)
       t.is(game().seats[0].lastMove?.source, 'fallback')
       t.regex(game().freeNotice!, /传统 AI/)

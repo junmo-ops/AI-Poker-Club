@@ -56,17 +56,5 @@ function preference<const T extends readonly string[]>(
   return { read, pick, choices, server: (): T[number] => initial }
 }
 export const pace = preference('pace', ['quick', 'standard', 'immersive'], 'standard')
-export const afterFold = preference('afterFold', ['watch', 'fast', 'classic'], 'fast')
+export const afterFold = preference('afterFold', ['watch', 'fast', 'classic'], 'watch')
 export const talkRate = preference('talkRate', ['rare', 'normal', 'often'], 'normal')
-export function turnTiming(folded: boolean) {
-  const mode = folded ? afterFold.read() : 'watch'
-  return {
-    accelerated: mode === 'classic',
-    delay:
-      mode === 'classic'
-        ? 100
-        : mode === 'fast'
-          ? 160
-          : { quick: 420, standard: 1050, immersive: 1650 }[pace.read()],
-  }
-}

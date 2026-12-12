@@ -1,0 +1,624 @@
+{
+  "done": 3,
+  "rows": [
+    {
+      "seat": "ai2",
+      "hand": 1,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 353,
+      "reason": null,
+      "degraded": false,
+      "elapsed": 725,
+      "folded": false,
+      "fast": false
+    },
+    {
+      "seat": "ai3",
+      "hand": 1,
+      "street": "preflop",
+      "action": "call",
+      "source": "llm",
+      "profile": "A",
+      "ms": 286,
+      "reason": null,
+      "degraded": false,
+      "elapsed": 1579,
+      "folded": false,
+      "fast": false
+    },
+    {
+      "seat": "ai4",
+      "hand": 1,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 267,
+      "reason": null,
+      "degraded": false,
+      "elapsed": 921,
+      "folded": false,
+      "fast": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 1,
+      "street": "preflop",
+      "action": "raise",
+      "source": "llm",
+      "profile": "A",
+      "ms": 585,
+      "reason": null,
+      "degraded": false,
+      "elapsed": 1818,
+      "folded": false,
+      "fast": false
+    },
+    {
+      "seat": "ai1",
+      "hand": 1,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 532,
+      "reason": null,
+      "degraded": false,
+      "elapsed": 643,
+      "folded": false,
+      "fast": false
+    },
+    {
+      "seat": "ai3",
+      "hand": 1,
+      "street": "preflop",
+      "action": "call",
+      "source": "llm",
+      "profile": "A",
+      "ms": 337,
+      "reason": null,
+      "degraded": false,
+      "elapsed": 1357,
+      "folded": false,
+      "fast": false
+    },
+    {
+      "seat": "ai3",
+      "hand": 1,
+      "street": "flop",
+      "action": "check",
+      "source": "llm",
+      "profile": "A",
+      "ms": 685,
+      "reason": null,
+      "degraded": false,
+      "elapsed": 992,
+      "folded": false,
+      "fast": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 1,
+      "street": "flop",
+      "action": "bet",
+      "source": "llm",
+      "profile": "A",
+      "ms": 255,
+      "reason": null,
+      "degraded": false,
+      "elapsed": 2074,
+      "folded": false,
+      "fast": false
+    },
+    {
+      "seat": "ai3",
+      "hand": 1,
+      "street": "flop",
+      "action": "call",
+      "source": "llm",
+      "profile": "A",
+      "ms": 229,
+      "reason": null,
+      "degraded": false,
+      "elapsed": 1834,
+      "folded": false,
+      "fast": false
+    },
+    {
+      "seat": "ai3",
+      "hand": 1,
+      "street": "turn",
+      "action": "check",
+      "source": "llm",
+      "profile": "A",
+      "ms": 654,
+      "reason": null,
+      "degraded": false,
+      "elapsed": 1426,
+      "folded": false,
+      "fast": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 1,
+      "street": "turn",
+      "action": "bet",
+      "source": "llm",
+      "profile": "A",
+      "ms": 474,
+      "reason": null,
+      "degraded": false,
+      "elapsed": 2066,
+      "folded": false,
+      "fast": false
+    },
+    {
+      "seat": "ai3",
+      "hand": 1,
+      "street": "turn",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 203,
+      "reason": null,
+      "degraded": false,
+      "elapsed": 2076,
+      "folded": false,
+      "fast": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 1,
+      "street": "river",
+      "action": "bet",
+      "source": "llm",
+      "profile": "A",
+      "ms": 254,
+      "reason": null,
+      "degraded": false,
+      "elapsed": 1982,
+      "folded": false,
+      "fast": false
+    },
+    {
+      "seat": "ai3",
+      "hand": 2,
+      "street": "preflop",
+      "action": "call",
+      "source": "llm",
+      "profile": "A",
+      "ms": 379,
+      "reason": null,
+      "degraded": false,
+      "elapsed": 976,
+      "folded": false,
+      "fast": false
+    },
+    {
+      "seat": "ai4",
+      "hand": 2,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 311,
+      "reason": null,
+      "degraded": false,
+      "elapsed": 1122,
+      "folded": false,
+      "fast": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 2,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 270,
+      "reason": null,
+      "degraded": false,
+      "elapsed": 1109,
+      "folded": false,
+      "fast": false
+    },
+    {
+      "seat": "ai1",
+      "hand": 2,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 572,
+      "reason": null,
+      "degraded": false,
+      "elapsed": 1384,
+      "folded": false,
+      "fast": false
+    },
+    {
+      "seat": "ai2",
+      "hand": 2,
+      "street": "preflop",
+      "action": "check",
+      "source": "llm",
+      "profile": "A",
+      "ms": 382,
+      "reason": null,
+      "degraded": false,
+      "elapsed": 995,
+      "folded": false,
+      "fast": false
+    },
+    {
+      "seat": "ai2",
+      "hand": 2,
+      "street": "flop",
+      "action": "check",
+      "source": "llm",
+      "profile": "A",
+      "ms": 245,
+      "reason": null,
+      "degraded": false,
+      "elapsed": 1166,
+      "folded": false,
+      "fast": false
+    },
+    {
+      "seat": "ai3",
+      "hand": 2,
+      "street": "flop",
+      "action": "check",
+      "source": "llm",
+      "profile": "A",
+      "ms": 272,
+      "reason": null,
+      "degraded": false,
+      "elapsed": 911,
+      "folded": false,
+      "fast": false
+    },
+    {
+      "seat": "ai2",
+      "hand": 2,
+      "street": "turn",
+      "action": "check",
+      "source": "llm",
+      "profile": "A",
+      "ms": 226,
+      "reason": null,
+      "degraded": false,
+      "elapsed": 1485,
+      "folded": false,
+      "fast": false
+    },
+    {
+      "seat": "ai3",
+      "hand": 2,
+      "street": "turn",
+      "action": "check",
+      "source": "llm",
+      "profile": "A",
+      "ms": 340,
+      "reason": null,
+      "degraded": false,
+      "elapsed": 1181,
+      "folded": false,
+      "fast": false
+    },
+    {
+      "seat": "ai2",
+      "hand": 2,
+      "street": "river",
+      "action": "check",
+      "source": "llm",
+      "profile": "A",
+      "ms": 343,
+      "reason": null,
+      "degraded": false,
+      "elapsed": 927,
+      "folded": false,
+      "fast": false
+    },
+    {
+      "seat": "ai3",
+      "hand": 2,
+      "street": "river",
+      "action": "check",
+      "source": "llm",
+      "profile": "A",
+      "ms": 522,
+      "reason": null,
+      "degraded": false,
+      "elapsed": 721,
+      "folded": false,
+      "fast": false
+    },
+    {
+      "seat": "ai4",
+      "hand": 3,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 263,
+      "reason": null,
+      "degraded": false,
+      "elapsed": 589,
+      "folded": false,
+      "fast": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 3,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 461,
+      "reason": null,
+      "degraded": false,
+      "elapsed": 1448,
+      "folded": false,
+      "fast": false
+    },
+    {
+      "seat": "ai1",
+      "hand": 3,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 520,
+      "reason": null,
+      "degraded": false,
+      "elapsed": 1279,
+      "folded": false,
+      "fast": false
+    },
+    {
+      "seat": "ai2",
+      "hand": 3,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 358,
+      "reason": null,
+      "degraded": false,
+      "elapsed": 875,
+      "folded": true,
+      "fast": false
+    }
+  ],
+  "lines": [
+    {
+      "hand": 1,
+      "line": "索菲娅：这杆球我手气还行"
+    },
+    {
+      "hand": 1,
+      "line": "阿斯特丽德：手气好就多打两杆"
+    },
+    {
+      "hand": 1,
+      "line": "多丽丝：我过牌是想再看一张"
+    },
+    {
+      "hand": 1,
+      "line": "本尼：今晚这局打得挺松快"
+    },
+    {
+      "hand": 1,
+      "line": "阿斯特丽德：弃了正好歇会儿，咖啡续上"
+    },
+    {
+      "hand": 1,
+      "line": "玛吉：那正好，看他们热闹。"
+    },
+    {
+      "hand": 1,
+      "line": "多丽丝：饼干还剩两块，谁要？"
+    },
+    {
+      "hand": 2,
+      "line": "阿斯特丽德：这咖啡真能撑到天亮吗"
+    },
+    {
+      "hand": 2,
+      "line": "玛吉：两块都留下，我吃一块就行。"
+    },
+    {
+      "hand": 2,
+      "line": "本尼：咖啡是有点悬，饼干倒能顶一顶。"
+    },
+    {
+      "hand": 2,
+      "line": "索菲娅：过牌就当缓口气，饼干分我半块。"
+    },
+    {
+      "hand": 2,
+      "line": "多丽丝：饼干就剩这些，分完得换话题"
+    },
+    {
+      "hand": 2,
+      "line": "本尼：没赢就没赢吧，饼干还有我的份吗？"
+    },
+    {
+      "hand": 3,
+      "line": "索菲娅：饼干继续分，反正我手里还有牌。"
+    },
+    {
+      "hand": 3,
+      "line": "玛吉：没赢就没赢，饼干还有我一块。"
+    }
+  ],
+  "chats": [
+    {
+      "hand": 1,
+      "speaker": "sofia",
+      "context": 0,
+      "street": "preflop",
+      "result": "watching",
+      "status": 200,
+      "line": "这杆球我手气还行"
+    },
+    {
+      "hand": 1,
+      "speaker": "astrid",
+      "context": 1,
+      "street": "preflop",
+      "result": "watching",
+      "status": 200,
+      "line": ""
+    },
+    {
+      "hand": 1,
+      "speaker": "benny",
+      "context": 1,
+      "street": "preflop",
+      "result": "playing",
+      "status": 200,
+      "line": ""
+    },
+    {
+      "hand": 1,
+      "speaker": "astrid",
+      "context": 1,
+      "street": "preflop",
+      "result": "watching",
+      "status": 200,
+      "line": "手气好就多打两杆"
+    },
+    {
+      "hand": 1,
+      "speaker": "doris",
+      "context": 2,
+      "street": "flop",
+      "result": "playing",
+      "status": 200,
+      "line": "我过牌是想再看一张"
+    },
+    {
+      "hand": 1,
+      "speaker": "benny",
+      "context": 3,
+      "street": "flop",
+      "result": "playing",
+      "status": 200,
+      "line": "今晚这局打得挺松快"
+    },
+    {
+      "hand": 1,
+      "speaker": "astrid",
+      "context": 4,
+      "street": "turn",
+      "result": "watching",
+      "status": 200,
+      "line": "弃了正好歇会儿，咖啡续上"
+    },
+    {
+      "hand": 1,
+      "speaker": "marge",
+      "context": 5,
+      "street": "turn",
+      "result": "watching",
+      "status": 200,
+      "line": "那正好，看他们热闹。"
+    },
+    {
+      "hand": 1,
+      "speaker": "doris",
+      "context": 6,
+      "street": "turn",
+      "result": "watching",
+      "status": 200,
+      "line": "饼干还剩两块，谁要？"
+    },
+    {
+      "hand": 1,
+      "speaker": "benny",
+      "context": 7,
+      "street": "river",
+      "result": "playing",
+      "status": 200,
+      "line": ""
+    },
+    {
+      "hand": 2,
+      "speaker": "astrid",
+      "context": 7,
+      "street": "preflop",
+      "result": "playing",
+      "status": 200,
+      "line": "这咖啡真能撑到天亮吗"
+    },
+    {
+      "hand": 2,
+      "speaker": "marge",
+      "context": 8,
+      "street": "preflop",
+      "result": "watching",
+      "status": 200,
+      "line": "两块都留下，我吃一块就行。"
+    },
+    {
+      "hand": 2,
+      "speaker": "benny",
+      "context": 8,
+      "street": "flop",
+      "result": "watching",
+      "status": 200,
+      "line": "咖啡是有点悬，饼干倒能顶一顶。"
+    },
+    {
+      "hand": 2,
+      "speaker": "sofia",
+      "context": 8,
+      "street": "turn",
+      "result": "playing",
+      "status": 200,
+      "line": "过牌就当缓口气，饼干分我半块。"
+    },
+    {
+      "hand": 2,
+      "speaker": "doris",
+      "context": 8,
+      "street": "turn",
+      "result": "playing",
+      "status": 200,
+      "line": "饼干就剩这些，分完得换话题"
+    },
+    {
+      "hand": 2,
+      "speaker": "benny",
+      "context": 8,
+      "street": "river",
+      "result": "lost",
+      "status": 200,
+      "line": "没赢就没赢吧，饼干还有我的份吗？"
+    },
+    {
+      "hand": 3,
+      "speaker": "sofia",
+      "context": 8,
+      "street": "preflop",
+      "result": "playing",
+      "status": 200,
+      "line": "饼干继续分，反正我手里还有牌。"
+    },
+    {
+      "hand": 3,
+      "speaker": "marge",
+      "context": 8,
+      "street": "preflop",
+      "result": "lost",
+      "status": 200,
+      "line": "没赢就没赢，饼干还有我一块。"
+    }
+  ],
+  "errors": []
+}

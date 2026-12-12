@@ -28,7 +28,7 @@ test.serial(
     }
     const garage = VENUES[0]
     globalThis.setTimeout = ((fn: () => Promise<void>, ms: number) => {
-      if (ms !== 1050) return real(fn, ms)
+      if (ms !== 0) return real(fn, ms)
       timers.add(fn)
       return fn
     }) as unknown as typeof setTimeout
@@ -42,12 +42,14 @@ test.serial(
       return fn()
     }
     globalThis.fetch = (_, init) =>
-      new Promise((resolve) => {
-        requests.push({
-          signal: init!.signal!,
-          finish: () => resolve(Response.json({ choice: 'call' })),
-        })
-      })
+      JSON.parse(String(init?.body)).kind === 'chat'
+        ? Promise.resolve(Response.json({ say: '' }))
+        : new Promise((resolve) => {
+            requests.push({
+              signal: init!.signal!,
+              finish: () => resolve(Response.json({ choice: 'call' })),
+            })
+          })
     try {
       useGame.getState().sitDown(garage, human)
       const snap = loadTableSnapshot()!

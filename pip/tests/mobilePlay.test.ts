@@ -5,8 +5,7 @@ import { DatabaseSync } from 'node:sqlite'
 import { generateKeyPair, exportJWK, SignJWT } from 'jose'
 import { onRequest } from '../functions/_middleware'
 import { takeQuota } from '@/lib/llm/quota'
-import { pace, afterFold, talkRate, turnTiming } from '@/lib/llm/talkPreference'
-import { maySpeak } from '@/lib/llm/persona'
+import { pace, afterFold, talkRate } from '@/lib/llm/talkPreference'
 import type { Env } from '@/lib/llm/serverProfiles'
 
 test.serial(
@@ -81,7 +80,7 @@ test('D1 reservation enforces both UTC windows, including rollover and missing s
   db.close()
   t.is(await takeQuota(env), 'unconfigured')
 })
-test('pace and folded shortcuts are independent, speech still requires a public moment', (t) => {
+test('device preferences are independent and default to watching', (t) => {
   const memory = new Map<string, string>()
   Object.defineProperty(globalThis, 'localStorage', {
     configurable: true,
@@ -90,25 +89,14 @@ test('pace and folded shortcuts are independent, speech still requires a public 
       setItem: (k: string, v: string) => memory.set(k, v),
     },
   })
-  t.is(turnTiming(false).delay, 1050)
+  t.is(pace.read(), 'standard')
+  t.is(afterFold.read(), 'watch')
   pace.pick(0)
-  t.is(turnTiming(false).delay, 420)
-  pace.pick(2)
-  t.deepEqual(turnTiming(true), { delay: 160, accelerated: false })
-  afterFold.pick(0)
-  t.is(turnTiming(true).delay, 1650)
+  t.is(pace.read(), 'quick')
   afterFold.pick(2)
-  t.true(turnTiming(true).accelerated)
-  t.false(turnTiming(false).accelerated)
+  t.is(afterFold.read(), 'classic')
   memory.set('pip.afterFold', 'unknown')
-  t.is(afterFold.read(), 'fast')
+  t.is(afterFold.read(), 'watch')
   talkRate.pick(2)
   t.is(talkRate.read(), 'often')
-  const spot = { street: 'flop' as const, pot: 240, bigBlind: 20, callCost: 0, history: [] }
-  const m = { last: 1, offered: 1, recent: [] }
-  t.false(maySpeak(spot, 2, m))
-  t.true(maySpeak(spot, 2, m, 1))
-  t.false(maySpeak(spot, 4, m, 4))
-  t.false(maySpeak({ ...spot, pot: 0 }, 2, m, 1))
-  t.false(maySpeak(spot, 2, { ...m, offered: 2 }, 1))
 })

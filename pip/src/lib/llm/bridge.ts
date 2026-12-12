@@ -1,4 +1,4 @@
-import { safeSay, type Persona } from './persona'
+import type { Persona } from './persona'
 import { legalActions, potSize, presetRaiseTo, type HandState, type Action } from '../poker/engine'
 
 export function menu(h: HandState) {
@@ -47,7 +47,6 @@ export function view(h: HandState) {
 
 export type DecisionView = ReturnType<typeof view>
 type Decision = {
-  say?: string
   profile: string
   action: Action | null
   source: 'llm' | 'fallback' | 'cancelled'
@@ -113,8 +112,7 @@ export async function requestMove(
         ? menu(h).get(body.choice)
         : null
     if (!action) return failed('illegal_choice')
-    const say = safeSay(persona, context, body.choice, body.say)
-    return { profile, action, ms: elapsed(), source: 'llm', reason: null, ...(say ? { say } : {}) }
+    return { profile, action, ms: elapsed(), source: 'llm', reason: null }
   } catch (error) {
     if (stale()) return cancelled()
     return failed(

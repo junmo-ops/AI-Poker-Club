@@ -7,9 +7,11 @@
 
 import { saveFree } from '@/lib/freeSave'
 import { seatProfiles } from '@/lib/llm/seats'
-import { turnTiming, talkRate, modelTalkEnabled } from '@/lib/llm/talkPreference'
-import { maySpeak, personaFor, freshTalk, type TalkMemory } from '@/lib/llm/persona'
-import { requestMove, logMove, view } from '@/lib/llm/bridge'
+import { pace, afterFold, talkRate, modelTalkEnabled } from '@/lib/llm/talkPreference'
+import { personaFor, freshTalk, type TalkMemory } from '@/lib/llm/persona'
+import { thinkingMs } from '@/lib/llm/thinking'
+import { publicChat, requestChat, validLine } from '@/lib/llm/chat'
+import { requestMove, logMove } from '@/lib/llm/bridge'
 import { create } from 'zustand'
 import type { AvatarSpec } from '@/lib/avatar'
 import { sound } from '@/lib/sound'
@@ -216,6 +218,8 @@ interface GameState {
   sitDown: (venue: Venue, human: { name: string; avatar: AvatarSpec; member: boolean }) => void
   /** Rebuild an interrupted table from its snapshot (no buy-in taken). */
   resumeTable: (venue: Venue, snapshot: TableSnapshot, member: boolean) => void
+  fastForward: boolean | null
+  toggleFast: () => void
   freePaused: boolean
   freeNotice: string | null
   pauseFree: (paused: boolean) => void
@@ -247,6 +251,12 @@ interface GameState {
 }
 
 const models = seatProfiles(process.env.NEXT_PUBLIC_LLM_SEATS, process.env.NEXT_PUBLIC_LLM_SEAT)
+let wakeTurn: (() => void) | null = null
+let chatRequest: AbortController | null = null
+function cancelChat() {
+  chatRequest?.abort()
+  chatRequest = null
+}
 let pending: AbortController | null = null
 let turnTimer: ReturnType<typeof setTimeout> | null = null
 /** The pause between spectated hands, so leaving the table can cancel it. */
@@ -255,6 +265,7 @@ let watchTimer: ReturnType<typeof setTimeout> | null = null
 let watchOver = false
 
 function clearTimers() {
+  cancelChat()
   if (turnTimer) clearTimeout(turnTimer)
   turnTimer = null
   if (watchTimer) clearTimeout(watchTimer)
@@ -607,6 +618,101 @@ function recordStep(prev: HandState, action: Action, next: HandState) {
 export const useGame = create<GameState>((set, get) => {
   let dialogue = freshTalk()
   const speechOn = () => useProfile.getState().tableTalk && modelTalkEnabled()
+  let nextLine = 0
+  let lineCount = 0
+  const speakers = new Map<string, number>()
+  function offerChat(hand: HandState, actorId: string) {
+    const { venue, seats, handIndex, freePaused, status } = get()
+    if (
+      !venue ||
+      freePaused ||
+      !speechOn() ||
+      venue.daily ||
+      venue.scoreHands !== undefined ||
+      hand.variant !== 'holdem' ||
+      hand.mystery ||
+      !['playing', 'handover'].includes(status)
+    )
+      return
+    const now = Date.now()
+    const rate = talkRate.read()
+    const rare = rate === 'rare'
+    const often = rate === 'often'
+    if (hand.result && chatRequest) {
+      cancelChat()
+      // A pending, never displayed line should not suppress a result reaction.
+      nextLine = 0
+    }
+    if (chatRequest || now < nextLine || lineCount >= (rare ? 1 : often ? 8 : 4)) return
+    if (rare && (dialogue.last === handIndex || dialogue.offered === handIndex)) return
+    const last = hand.actions.at(-1)
+    if (!last) return
+    const interesting = hand.result || last.type === 'bet' || last.type === 'raise'
+    if (!interesting && Math.random() > (rare ? 0.2 : often ? 1 : 0.66)) return
+    const candidates = seats.flatMap((seat) => {
+      if (
+        seat.isHuman ||
+        !seat.characterId ||
+        !hand.players.some((p) => p.id === seat.id) ||
+        (speakers.get(seat.id) ?? 0) > now
+      )
+        return []
+      const profile = venue.free
+        ? venue.free.profiles[Number(seat.id.slice(2))]
+        : models.get(seat.id)
+      const persona = personaFor(seat, true)
+      return profile && persona ? [{ seat, persona, profile }] : []
+    })
+    if (!candidates.length) return
+    const lastSpeaker = dialogue.recent.at(-1)?.split('：')[0]
+    const others = candidates.filter((c) => c.persona.id !== lastSpeaker)
+    const pool = others.length ? others : candidates
+    const speaker =
+      pool.find((c) => c.seat.id === actorId) ?? pool[Math.floor(Math.random() * pool.length)]
+    const { seat, persona, profile } = speaker
+    const data = publicChat(hand, seat.id, persona, dialogue.recent)
+    if (!data) return
+    dialogue = { ...dialogue, offered: handIndex }
+    if (rare && dialogue.last === handIndex - 1 && Math.random() < 0.5) return
+    const job = new AbortController()
+    chatRequest = job
+    const timeout = setTimeout(() => job.abort(), 3500)
+    nextLine = now + 1300
+    void requestChat(data, profile, job.signal)
+      .then((line) => {
+        const state = get()
+        if (
+          !line ||
+          chatRequest !== job ||
+          job.signal.aborted ||
+          !speechOn() ||
+          state.freePaused ||
+          state.venue !== venue ||
+          state.handIndex !== handIndex ||
+          !state.hand ||
+          state.hand.street !== hand.street ||
+          state.hand.actions.length > hand.actions.length + 1 ||
+          !!hand.result !== !!state.hand.result
+        )
+          return
+        const time = Date.now()
+        nextLine = time + (often ? 2050 : rare ? 5200 : 3750)
+        speakers.set(seat.id, time + (often ? 6000 : 11500))
+        lineCount++
+        lastTalkHand = handIndex
+        dialogue = {
+          last: handIndex,
+          offered: handIndex,
+          recent: [...dialogue.recent, `${persona.id}：${line}`].slice(-8),
+        }
+        set({ spoken: `${characterById(persona.id)!.name}：${line}`, talk: null })
+      })
+      .catch(() => {})
+      .finally(() => {
+        clearTimeout(timeout)
+        if (chatRequest === job) chatRequest = null
+      })
+  }
   function persistHand(snapshot: TableSnapshot) {
     if (dialogue.offered) snapshot.dialogue = dialogue
     const spec = get().venue?.free
@@ -663,6 +769,8 @@ export const useGame = create<GameState>((set, get) => {
   }
 
   function dealHand(buttonSeatId: string) {
+    cancelChat()
+    lineCount = 0
     const configs = liveSeatConfigs()
     const buttonIndex = Math.max(
       0,
@@ -727,6 +835,7 @@ export const useGame = create<GameState>((set, get) => {
       bigBlind: blinds.bigBlind,
       blindLevel: blinds.level,
       handIndex: handIndex + 1,
+      fastForward: null,
       freeNotice: null,
     })
     // A refresh from here on resumes into this exact hand.
@@ -769,14 +878,20 @@ export const useGame = create<GameState>((set, get) => {
     const heroLive = hero?.status === 'active' || hero?.status === 'allin'
     const quick = get().venue?.scoreHands !== undefined
     const free = !!get().venue?.free
-    const timing = turnTiming(free && hero?.status === 'folded')
-    const delay = quick
-      ? heroLive
-        ? AI_DELAY_QUICK
-        : AI_DELAY_QUICK_FOLDED
-      : free || heroLive
-        ? timing.delay
-        : AI_DELAY_FOLDED
+    const folded = free && hero?.status === 'folded'
+    const accelerated = folded && afterFold.read() === 'classic'
+    const fast = () => folded && (get().fastForward ?? afterFold.read() === 'fast')
+    const natural = !quick && !get().venue?.daily && (free || heroLive)
+    const delay = natural
+      ? 0
+      : quick
+        ? heroLive
+          ? AI_DELAY_QUICK
+          : AI_DELAY_QUICK_FOLDED
+        : heroLive
+          ? 1050
+          : AI_DELAY_FOLDED
+    const started = performance.now()
 
     set({ aiThinkingId: toAct.id, heroEquity: null })
     pending?.abort()
@@ -805,7 +920,7 @@ export const useGame = create<GameState>((set, get) => {
         : models.get(toAct.id)
       const useModel =
         model &&
-        !timing.accelerated &&
+        !accelerated &&
         (heroLive || venue.free) &&
         !venue.daily &&
         !quick &&
@@ -813,18 +928,7 @@ export const useGame = create<GameState>((set, get) => {
         cur.variant === 'holdem' &&
         get().status === 'playing'
       const index = get().handIndex
-      const persona = useModel
-        ? personaFor(
-            actor,
-            speechOn() &&
-              maySpeak(
-                view(cur),
-                index,
-                dialogue,
-                { rare: 4, normal: 2, often: 1 }[talkRate.read()],
-              ),
-          )
-        : undefined
+      const persona = useModel ? personaFor(actor, false) : undefined
       const result = useModel
         ? await requestMove(cur, turn.signal, current, model, undefined, persona)
         : undefined
@@ -837,26 +941,47 @@ export const useGame = create<GameState>((set, get) => {
           })
         return
       }
-      pending = null
       const action: Action =
         result?.action ??
         (cur.street === 'draw'
           ? { type: 'draw', discard: decideDiscard(cur.players[cur.toActIndex].hole, rng) }
           : decideAction(cur, tableAi(seatAi ?? venue.ai, venue), rng, tableReads))
-      playActionSound(action, cur)
-      const next = applyAction(cur, action)
-      logMove(toAct.id, index, cur.street, action, result, timing.accelerated)
-      recordStep(cur, action, next)
-      // Only committed moves get a voice. Never schedule a second inference.
-      if (persona?.speak && speechOn()) {
-        dialogue = { ...dialogue, offered: index }
-        const line = result?.say
-        if (line && !isHandComplete(next) && !dialogue.recent.includes(line)) {
-          dialogue = { ...dialogue, last: index, recent: [line, ...dialogue.recent].slice(0, 3) }
-          lastTalkHand = index
-          set({ spoken: `${characterById(persona.id)!.name}：${line}`, talk: null })
+      if (natural) {
+        const duration = thinkingMs(cur, action, actor, pace.read())
+        const remaining = () =>
+          (accelerated ? 100 : fast() ? 150 : duration) - (performance.now() - started)
+        if (remaining() > 0)
+          await new Promise<void>((resolve) => {
+            const done = () => {
+              if (turnTimer) clearTimeout(turnTimer)
+              turnTimer = null
+              wakeTurn = null
+              turn.signal.removeEventListener('abort', done)
+              resolve()
+            }
+            const schedule = () => {
+              if (turnTimer) clearTimeout(turnTimer)
+              turnTimer = setTimeout(done, Math.max(0, remaining()))
+            }
+            wakeTurn = schedule
+            turn.signal.addEventListener('abort', done, { once: true })
+            schedule()
+          })
+        if (!current()) {
+          if (result)
+            logMove(toAct.id, index, cur.street, null, {
+              ...result,
+              source: 'cancelled',
+              reason: 'stale',
+            })
+          return
         }
       }
+      pending = null
+      playActionSound(action, cur)
+      const next = applyAction(cur, action)
+      logMove(toAct.id, index, cur.street, action, result, accelerated)
+      recordStep(cur, action, next)
       if (venue.free) {
         const source = result?.source ?? 'classic'
         set({
@@ -864,7 +989,7 @@ export const useGame = create<GameState>((set, get) => {
           seats: get().seats.map((s) =>
             s.id === toAct.id ? { ...s, lastMove: { source, ms: result?.ms ?? 0 } } : s,
           ),
-          freeNotice: timing.accelerated
+          freeNotice: accelerated
             ? '已弃牌 · 传统 AI 加速结算'
             : source === 'fallback'
               ? result?.reason === 'quota'
@@ -875,6 +1000,7 @@ export const useGame = create<GameState>((set, get) => {
       } else set({ hand: next })
       saveLiveHand()
       progress()
+      if (!accelerated && !fast() && result?.source === 'llm') offerChat(next, toAct.id)
     }, delay)
   }
 
@@ -1388,6 +1514,7 @@ export const useGame = create<GameState>((set, get) => {
   }
 
   return {
+    fastForward: null,
     freePaused: false,
     freeNotice: null,
     venue: null,
@@ -1426,6 +1553,9 @@ export const useGame = create<GameState>((set, get) => {
       tableReads = createTableMemory()
       heroTendencyFlushed = emptySeatStats()
       castFlushed = {}
+      nextLine = 0
+      lineCount = 0
+      speakers.clear()
       dialogue = freshTalk()
       lastTalkHand = -TALK_MIN_GAP_HANDS
       // The Daily deals from a date seed — and sitting down burns today's shot
@@ -1499,6 +1629,7 @@ export const useGame = create<GameState>((set, get) => {
       }
 
       set({
+        fastForward: null,
         freePaused: false,
         freeNotice: null,
         venue,
@@ -1558,18 +1689,22 @@ export const useGame = create<GameState>((set, get) => {
       castFlushed = live ? { ...live.castFlushed } : {}
       currentEvents = live ? live.events.slice() : []
       vpipThisHand = new Set(live?.vpip)
+      nextLine = 0
+      lineCount = 0
+      speakers.clear()
       const saved = snapshot.dialogue
       dialogue =
         saved &&
         Array.isArray(saved.recent) &&
         Number.isSafeInteger(saved.offered) &&
         Number.isSafeInteger(saved.last)
-          ? saved
+          ? { ...saved, recent: saved.recent.filter(validLine).slice(-8) }
           : freshTalk()
       lastTalkHand = dialogue.last >= 0 ? dialogue.last : -TALK_MIN_GAP_HANDS
       // Resume a Daily under its original day's seed, even across midnight.
       armDaily(venue.daily ? (snapshot.dailyDate ?? dailyDateKey()) : null)
       set({
+        fastForward: null,
         freePaused: false,
         freeNotice: null,
         venue,
@@ -1626,12 +1761,27 @@ export const useGame = create<GameState>((set, get) => {
       progress()
     },
 
+    toggleFast: () => {
+      const { hand, venue, status, fastForward } = get()
+      if (
+        !venue?.free ||
+        status !== 'playing' ||
+        afterFold.read() === 'classic' ||
+        hand?.players.find((p) => p.id === HUMAN_ID)?.status !== 'folded'
+      )
+        return
+      const fast = !(fastForward ?? afterFold.read() === 'fast')
+      if (fast) cancelChat()
+      set({ fastForward: fast })
+      wakeTurn?.()
+    },
     pauseFree: (paused) => {
       if (!get().venue?.free) return
       set({ freePaused: paused })
       get().pauseAI(paused)
     },
     pauseAI: (paused) => {
+      if (paused) cancelChat()
       if (get().freePaused && !paused) return
       if ((!models.size && !get().venue?.free) || get().status !== 'playing' || !get().aiThinkingId)
         return
@@ -1650,6 +1800,7 @@ export const useGame = create<GameState>((set, get) => {
       set({ hand: next, heroEquity: null })
       saveLiveHand()
       progress()
+      if (action.type !== 'fold' || afterFold.read() === 'watch') offerChat(next, HUMAN_ID)
     },
 
     nextHand: dealNextHand,
@@ -1735,6 +1886,7 @@ export const useGame = create<GameState>((set, get) => {
         queueGameUpload(true)
       }
       set({
+        fastForward: null,
         freePaused: false,
         freeNotice: null,
         venue: null,

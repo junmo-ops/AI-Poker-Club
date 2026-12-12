@@ -80,7 +80,7 @@ export function TableGroup() {
         title="动态对话频率"
         pref={talkRate}
         labels={['偶尔', '适中', '频繁']}
-        hint={['发言后间隔至少四手', '发言后间隔至少两手', '每手最多一次，仍可保持沉默']}
+        hint={['偶尔搭句话，约一两手一次', '完整一手约聊两到四句', '更爱接话，完整一手约四到八句']}
       />
       <HandCoachingRow />
     </SettingsGroup>
@@ -267,7 +267,9 @@ function ModelTalkRow() {
       icon={MessageCircle}
       tint="green"
       label="AI 动态对话"
-      hint={master ? '模型偶尔回应牌局，关闭后保留预设台词。' : '开启牌桌闲聊后可用。'}
+      hint={
+        master ? '牌友会聊几句，额外消耗模型额度。关闭后保留预设台词。' : '开启牌桌闲聊后可用。'
+      }
       checked={master && enabled}
       disabled={!master}
       onChange={() => {

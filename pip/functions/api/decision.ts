@@ -1,11 +1,6 @@
+import { type Chat, validChat, chatPrompt, cleanLine } from '../../src/lib/llm/chat'
 import { takeQuota } from '../../src/lib/llm/quota'
-import {
-  type Persona,
-  rolePrompt,
-  validPersona,
-  safeSay,
-  speechPrompt,
-} from '../../src/lib/llm/persona'
+import { type Persona, rolePrompt, validPersona } from '../../src/lib/llm/persona'
 import type { DecisionView } from '../../src/lib/llm/bridge'
 
 import {
@@ -77,7 +72,7 @@ function valid(v: DecisionView) {
   )
 }
 
-async function infer(v: DecisionView, env: Env, signal: AbortSignal, persona?: Persona) {
+async function infer(v: DecisionView | Chat, env: Env, signal: AbortSignal, persona?: Persona) {
   const {
     LLM_MODEL: model,
     LLM_API_KEY: key,
@@ -85,22 +80,21 @@ async function infer(v: DecisionView, env: Env, signal: AbortSignal, persona?: P
     LLM_FORMAT: format = 'json_schema',
   } = env
   if (!configured(env) || !key || !model || !url) return fail('unconfigured', 503)
-  const speech = persona ? speechPrompt(persona, v) : ''
-  const system =
-    prompt +
-    (persona ? rolePrompt(persona) : '') +
-    speech +
-    (speech
-      ? '只返回 JSON {"choice":"选项","say":"短句或空串"}。'
-      : '只返回 JSON 对象 {"choice":"选项"}。')
+  const chat = 'kind' in v
+  const { system, data } = chat
+    ? chatPrompt(v)
+    : {
+        system:
+          prompt + (persona ? rolePrompt(persona) : '') + '只返回 JSON 对象 {"choice":"选项"}。',
+        data: v,
+      }
   const schema = {
     type: 'object',
-    required: speech ? ['choice', 'say'] : ['choice'],
+    required: [chat ? 'say' : 'choice'],
     additionalProperties: false,
-    properties: {
-      choice: { type: 'string', enum: v.options },
-      ...(speech ? { say: { type: 'string' } } : {}),
-    },
+    properties: chat
+      ? { say: { type: 'string' } }
+      : { choice: { type: 'string', enum: v.options } },
   }
   const response = await fetch(url, {
     method: 'POST',
@@ -116,7 +110,7 @@ async function infer(v: DecisionView, env: Env, signal: AbortSignal, persona?: P
         : {}),
       messages: [
         { role: 'system', content: system },
-        { role: 'user', content: JSON.stringify(v) },
+        { role: 'user', content: JSON.stringify(data) },
       ],
       response_format:
         format === 'json_object'
@@ -125,17 +119,17 @@ async function infer(v: DecisionView, env: Env, signal: AbortSignal, persona?: P
     }),
   })
   if (!response.ok) return fail(`http_${response.status}`)
-  const data = await response.json()
-  const content = data?.choices?.[0]?.message?.content
-  if (data?.error || typeof content !== 'string') return fail('provider_error')
+  const provider = await response.json()
+  const content = provider?.choices?.[0]?.message?.content
+  if (provider?.error || typeof content !== 'string') return fail('provider_error')
   const reply = JSON.parse(content)
+  if (chat) return json({ say: exact(reply, 'say') ? (cleanLine(reply.say) ?? '') : '' })
   if ((!exact(reply, 'choice') && !exact(reply, 'choice say')) || !v.options.includes(reply.choice))
     return fail('illegal_choice')
-  const say = safeSay(persona, v, reply.choice, reply.say)
-  const result = json({ choice: reply.choice, ...(say ? { say } : {}) })
+  const result = json({ choice: reply.choice })
   // Only numeric billing counters, never the provider payload.
   for (const key of ['prompt', 'completion']) {
-    const count = data.usage?.[`${key}_tokens`]
+    const count = provider.usage?.[`${key}_tokens`]
     if (Number.isSafeInteger(count) && count >= 0)
       result.headers.set(`X-Pip-${key}-Tokens`, String(count))
   }
@@ -154,7 +148,7 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
     return fail('invalid_request', 400)
   const text = await request.text()
   if (text.length > 8192) return fail('invalid_request', 400)
-  let payload: DecisionView & { persona?: Persona }
+  let payload: (DecisionView & { persona?: Persona }) | Chat
   try {
     payload = JSON.parse(text)
   } catch {
@@ -162,15 +156,23 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
   }
   if (!payload || typeof payload !== 'object' || Array.isArray(payload))
     return fail('invalid_request', 400)
-  const { persona, ...v } = payload
-  if ((persona !== undefined && !validPersona(persona)) || !valid(v))
-    return fail('invalid_request', 400)
+  const { persona } = payload
+  let input: DecisionView | Chat
+  if ('kind' in payload) {
+    if (!validChat(payload)) return fail('invalid_request', 400)
+    input = payload
+  } else {
+    const { persona: role, ...v } = payload
+    if ((role !== undefined && !validPersona(role)) || !valid(v))
+      return fail('invalid_request', 400)
+    input = v
+  }
   const profile = resolveProfile(request.headers.get('X-Pip-Profile') ?? 'DEFAULT', env)
   if (!profile) return fail('invalid_request', 400)
   const deadline = Number(profile.LLM_TIMEOUT_MS ?? 5000)
   if (!Number.isInteger(deadline) || deadline < 100 || deadline > 5000)
     return fail('unconfigured', 503)
-  if (active >= 2) return fail('busy', 429)
+  if (active >= ('kind' in input ? 1 : 2)) return fail('busy', 429)
   const controller = new AbortController()
   const stop = () => controller.abort()
   request.signal.addEventListener('abort', stop, { once: true })
@@ -184,7 +186,7 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
       if (status !== 'ok') return fail(status, status === 'quota' ? 429 : 503)
       if (controller.signal.aborted) return fail('timeout')
     }
-    return await infer(v, profile, controller.signal, persona)
+    return await infer(input, profile, controller.signal, persona)
   } catch (e) {
     return fail(
       controller.signal.aborted ? 'timeout' : e instanceof SyntaxError ? 'invalid_json' : 'network',

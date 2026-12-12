@@ -16,10 +16,10 @@ interface MemberLine {
 
 export const MEMBER_LINES: readonly MemberLine[] = [
   // The report leads (2026-11-02): it is the locked thing tapped most.
-  { text: 'A report on your own play, and every session to review', ids: ['coaching', 'review'] },
-  { text: 'Host tables for friends with no limits', ids: ['multiplayer'] },
+  { text: '个人打法分析和每局复盘', ids: ['coaching', 'review'] },
+  { text: '不限次数创建好友桌', ids: ['multiplayer'] },
   {
-    text: 'Every drill, lesson and side table, Omaha included',
+    text: '全部训练、课程和特色牌桌，含奥马哈',
     ids: ['drills', 'lessons', 'side-tables', 'omaha'],
   },
 ]

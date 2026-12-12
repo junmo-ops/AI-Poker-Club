@@ -13,55 +13,55 @@ const FOOTER_GROUPS: {
   links: { label: string; href: string; external?: boolean }[]
 }[] = [
   {
-    title: 'Explore',
+    title: '探索',
     links: [
-      { label: 'Features', href: '/features' },
-      { label: 'Learn poker', href: '/learn' },
+      { label: '功能介绍', href: '/features' },
+      { label: '学习扑克', href: '/learn' },
       // The one internal link into the free-poker landing page. A page nothing
       // links to is a page a crawler reaches only through the sitemap, and this
       // is the label it would want to be found under anyway.
-      { label: 'Free poker, no signup', href: '/play-poker-free-no-signup' },
+      { label: '免费扑克，无需注册', href: '/play-poker-free-no-signup' },
       // Added 2026-09-03, and it is the same rule as the line above applied
       // late. The calculator shipped without a single internal link and took
       // 62 of the site's 202 Google impressions in August anyway, more than
       // every guide put together, from eleven separate calculator queries. It
       // was the best-performing page on the site and the only way to reach it
       // was to already know the URL.
-      { label: 'Poker odds calculator', href: '/poker-odds-calculator' },
+      { label: '扑克胜率计算器', href: '/poker-odds-calculator' },
       // The Daily's front door. The tournament itself is /play/daily, which is
       // app rather than content and is not in the sitemap, so the single most
       // linkable thing we own had no URL anybody could arrive on: the share
       // line the app copies named a deal number and pointed nowhere.
-      { label: 'The Daily Deal', href: '/daily' },
-      { label: 'Blog', href: '/blog' },
-      { label: 'Credits', href: '/credits' },
+      { label: '每日挑战', href: '/daily' },
+      { label: '博客', href: '/blog' },
+      { label: '制作人员', href: '/credits' },
       // A quiet text link rather than an icon: we have exactly one social
       // account, and a row built for one icon reads as a placeholder.
       { label: 'X', href: 'https://x.com/playpipio', external: true },
     ],
   },
   {
-    title: 'Open source',
+    title: '开源',
     links: [
       { label: 'GitHub', href: 'https://github.com/playpip/pip-web', external: true },
       {
-        label: 'Roadmap',
+        label: '开发路线',
         href: 'https://github.com/playpip/pip-web/blob/main/ROADMAP.md',
         external: true,
       },
       {
-        label: 'Contributing',
+        label: '参与贡献',
         href: 'https://github.com/playpip/pip-web/blob/main/CONTRIBUTING.md',
         external: true,
       },
     ],
   },
   {
-    title: 'The fine print',
+    title: '条款与支持',
     links: [
-      { label: 'Privacy', href: '/privacy' },
-      { label: 'Terms', href: '/terms' },
-      { label: 'Support', href: '/support' },
+      { label: '隐私政策', href: '/privacy' },
+      { label: '使用条款', href: '/terms' },
+      { label: '帮助', href: '/support' },
     ],
   },
 ]
@@ -75,8 +75,7 @@ export function Footer() {
         <div>
           <Wordmark />
           <p className="mt-2 max-w-xs text-sm text-muted-foreground">
-            Casual Texas Hold’em, redesigned. Free, open source, and play money — never real
-            gambling.
+            免费开源的休闲德州扑克。只用虚拟筹码，不涉及真钱赌博。
           </p>
           <AppStoreBadge className="mt-5" />
         </div>

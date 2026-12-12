@@ -7,7 +7,7 @@ import { MemberWelcome } from '@/components/membership/MemberWelcome'
 // Checkout, and a member who has just paid should not be sent to pay again.
 export const metadata: Metadata = {
   robots: { index: false, follow: true },
-  title: 'Welcome · Pip',
+  title: '欢迎加入 · Pip',
 }
 
 export default function MemberWelcomePage() {

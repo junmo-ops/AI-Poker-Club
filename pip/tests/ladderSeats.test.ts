@@ -217,7 +217,7 @@ test('the table page offers a size only where `seatChoices` has one', (t) => {
   t.regex(page, /const choices = seatChoices\(venue\)/)
   t.regex(page, /\{choices && \(/)
   // The prize row and the button read the table as it will be sat down at.
-  t.regex(page, /label="Winner takes" value=\{money\(table\.prize\)\}/)
+  t.regex(page, /label="冠军奖金" value=\{money\(table\.prize\)\}/)
   t.regex(page, /router\.push\(playPath\(table\)\)/)
 })
 

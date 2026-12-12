@@ -34,8 +34,8 @@ import type { Metadata } from 'next'
 // that someone reads it, and share links took 4 views in 30 days.
 export const metadata: Metadata = {
   robots: { index: false, follow: true },
-  title: 'Play · Pip',
-  description: 'The app itself: pick a table, sit down, play a hand. Play money, no ads.',
+  title: '游戏大厅 · Pip',
+  description: '选择牌桌，入座开局。虚拟筹码，无广告。',
 }
 
 export default function GameLayout({ children }: { children: React.ReactNode }) {

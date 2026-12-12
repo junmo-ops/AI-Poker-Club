@@ -26,10 +26,10 @@ export interface RollRange {
  * meaning on the first of every month.
  */
 export const ROLL_RANGES: readonly RollRange[] = [
-  { id: '7d', label: '7 days', days: 7 },
-  { id: '30d', label: '30 days', days: 30 },
-  { id: '90d', label: '90 days', days: 90 },
-  { id: 'all', label: 'All time', days: null },
+  { id: '7d', label: '近 7 天', days: 7 },
+  { id: '30d', label: '近 30 天', days: 30 },
+  { id: '90d', label: '近 90 天', days: 90 },
+  { id: 'all', label: '全部', days: null },
 ]
 
 const DAY_MS = 86_400_000

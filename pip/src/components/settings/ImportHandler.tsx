@@ -45,8 +45,8 @@ export function ImportHandler() {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="sm:max-w-sm">
         <DialogHeader>
-          <DialogTitle>Load this profile?</DialogTitle>
-          <DialogDescription>Scanned from another device.</DialogDescription>
+          <DialogTitle>载入此资料？</DialogTitle>
+          <DialogDescription>已从其他设备扫描。</DialogDescription>
         </DialogHeader>
         {parsed.ok ? (
           <RestoreConfirm

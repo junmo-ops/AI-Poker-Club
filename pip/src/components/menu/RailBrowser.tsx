@@ -26,10 +26,7 @@ export function RailBrowser() {
   if (!ready) return <Splash />
 
   return (
-    <SectionScreen
-      title="The Rail"
-      subtitle="Cash tables. Sit down, stand up when you like — the chips in front of you are yours."
-    >
+    <SectionScreen title="特别牌局" subtitle="常规桌可以随时入座和离开，离桌时带走桌上的筹码。">
       {/* Columns by the room in rem, so a bigger text size drops to one card
           a row rather than squeezing the names (see Home's tile row). */}
       <div className="@container">
@@ -50,9 +47,8 @@ export function RailBrowser() {
       </div>
 
       <p className="mt-5 max-w-2xl px-1 text-sm leading-relaxed text-muted-foreground">
-        The stake is the difficulty — Micro plays loose and forgiving, the nosebleeds bite. Every
-        room is 100 big blinds deep and the blinds never move: somewhere to kill ten minutes, not a
-        tournament to finish. Bust and you can rebuy or walk. The table doesn’t mind either way.
+        级别越高，对手越强。各桌起始筹码为 100
+        个大盲注，盲注固定，想玩多久都可以。输光后可重新买入或离桌。
       </p>
     </SectionScreen>
   )
@@ -84,7 +80,7 @@ function RailCard({
     >
       <button
         onClick={onOpen}
-        aria-label={`About ${room.name}`}
+        aria-label={`查看${room.name}的资料`}
         className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-foreground/10 bg-foreground/[0.02] text-left transition hover:border-foreground/25 hover:bg-foreground/[0.05] active:scale-[0.99]"
       >
         <div className="relative aspect-[16/10] w-full">
@@ -106,10 +102,10 @@ function RailCard({
         <div className="flex flex-1 flex-col p-3">
           <h3 className="font-semibold">{room.name}</h3>
           <p className="mt-0.5 text-sm tabular-nums text-muted-foreground">
-            {room.seats}-handed · 100bb deep
+            {room.seats} 人桌 · 100 大盲注
           </p>
           <p className="mt-2 text-base font-semibold tabular-nums">
-            {playable ? `Sit — ${money(room.buyIn)}` : `Need ${money(room.buyIn)}`}
+            {playable ? `入座 · ${money(room.buyIn)}` : `还需 ${money(room.buyIn)}`}
           </p>
         </div>
       </button>

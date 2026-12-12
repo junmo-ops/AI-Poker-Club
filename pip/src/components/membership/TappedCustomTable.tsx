@@ -21,12 +21,12 @@ import { useMoney } from '@/lib/useMoney'
 export function TappedCustomTable() {
   const money = useMoney()
   const choices: readonly (readonly [string, readonly string[]])[] = [
-    ['Buy-in', CUSTOM_BUY_INS.map((n) => money(n))],
+    ['买入', CUSTOM_BUY_INS.map((n) => money(n))],
     ['Seats, including you', CUSTOM_SEATS.map(String)],
-    ['Stacks', CUSTOM_DEPTHS.map((n) => `${n}×`)],
-    ['Speed', CUSTOM_SPEEDS.map((n) => CUSTOM_SPEED_WORDS[n] ?? `${n}`)],
-    ['Bounty', ['None', 'Up to a quarter of the buy-in']],
-    ['Who sits down', [`Any of ${invitableCast().length} regulars`, 'Or drawn as usual']],
+    ['起始筹码', CUSTOM_DEPTHS.map((n) => `${n}×`)],
+    ['速度', CUSTOM_SPEEDS.map((n) => CUSTOM_SPEED_WORDS[n] ?? `${n}`)],
+    ['赏金', ['无', 'Up to a quarter of the buy-in']],
+    ['同桌牌手', [`Any of ${invitableCast().length} regulars`, 'Or drawn as usual']],
   ]
 
   return (

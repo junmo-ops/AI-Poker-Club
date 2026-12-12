@@ -99,13 +99,11 @@ function Picker({
     <>
       <header className="relative flex shrink-0 items-center gap-3 border-b border-foreground/[0.07] px-4 py-3 pr-12">
         <div className="min-w-0 flex-1">
-          <DialogTitle className="text-base">Background</DialogTitle>
-          <DialogDescription className="truncate text-xs">
-            The painting behind your profile.
-          </DialogDescription>
+          <DialogTitle className="text-base">背景</DialogTitle>
+          <DialogDescription className="truncate text-xs">个人主页的背景画。</DialogDescription>
         </div>
         <DialogClose
-          aria-label="Close"
+          aria-label="关闭"
           className="absolute top-1/2 right-3 grid size-7 -translate-y-1/2 place-items-center rounded-full bg-foreground/[0.07] text-muted-foreground transition hover:bg-foreground/[0.14] hover:text-foreground focus-visible:ring-2 focus-visible:ring-foreground/40 focus-visible:outline-none"
         >
           <XIcon className="size-4" />
@@ -144,7 +142,7 @@ function Picker({
               {player.name}
             </p>
             <p className="-mt-1 hidden text-xs text-muted-foreground md:block">
-              {painting ? painting.name : 'Automatic'}
+              {painting ? painting.name : '自动'}
             </p>
           </div>
         </div>
@@ -152,7 +150,7 @@ function Picker({
         <div className="-mx-1.5 min-h-0 overflow-y-auto p-1.5 [grid-area:grid]">
           <div className="grid grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] gap-2.5 sm:grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))]">
             <Tile
-              name="Automatic"
+              name="自动"
               selected={picked === null}
               current={saved === null}
               onSelect={() => pick(null)}
@@ -195,19 +193,19 @@ function Picker({
               <Loader2 className="size-4 animate-spin" />
             ) : locked && painting?.price !== undefined ? (
               <>
-                <ShoppingBag className="size-4" /> At Pearl’s counter ·{' '}
+                <ShoppingBag className="size-4" /> 珀尔小铺 ·{' '}
                 {painting.price.toLocaleString('en-GB')}
               </>
             ) : locked ? (
               <>
-                <Flame className="size-4 text-streak" /> Keep a {painting?.streakDay}-day streak
+                <Flame className="size-4 text-streak" /> 连续玩 {painting?.streakDay} 天连玩
               </>
             ) : picked === saved ? (
               <>
-                <Check className="size-4" /> In use
+                <Check className="size-4" /> 使用中
               </>
             ) : (
-              'Save'
+              '保存'
             )}
           </button>
         </div>
@@ -264,8 +262,7 @@ function Tile({
         )}
         {streakDay !== undefined && (
           <span className="flex shrink-0 items-center gap-0.5 text-2xs text-streak tabular-nums">
-            <Flame className="size-2.5" />
-            Day {streakDay}
+            <Flame className="size-2.5" />第 {streakDay}
           </span>
         )}
       </span>

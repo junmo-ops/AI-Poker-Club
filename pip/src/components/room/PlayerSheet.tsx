@@ -21,10 +21,10 @@ import { useMedia } from '@/store/media'
 import { useRoom } from '@/store/room'
 
 const REASONS: { id: ReportReason; label: string }[] = [
-  { id: 'abuse', label: 'Abusive or harassing' },
-  { id: 'camera', label: 'Inappropriate on camera' },
-  { id: 'cheating', label: 'Cheating or spam' },
-  { id: 'other', label: 'Something else' },
+  { id: 'abuse', label: '辱骂或骚扰' },
+  { id: 'camera', label: '视频内容不当' },
+  { id: 'cheating', label: '作弊或垃圾信息' },
+  { id: 'other', label: '其他问题' },
 ]
 
 type Step = 'menu' | 'report' | 'reported' | 'block' | 'blocked'
@@ -105,7 +105,7 @@ function Body({
     return (
       <>
         <DialogHeader>
-          <DialogTitle>Report {seat.name}</DialogTitle>
+          <DialogTitle>举报 {seat.name}</DialogTitle>
         </DialogHeader>
         <div className="flex flex-col gap-2">
           {REASONS.map((r) => (
@@ -129,20 +129,20 @@ function Body({
     return (
       <>
         <DialogHeader>
-          <DialogTitle>{step === 'reported' ? 'Thanks for telling us' : 'Blocked'}</DialogTitle>
+          <DialogTitle>{step === 'reported' ? '感谢反馈' : '已屏蔽'}</DialogTitle>
         </DialogHeader>
         <p className="text-sm text-muted-foreground">
           {step === 'reported'
-            ? `We’ll look at it. You can also block ${seat.name}, so their camera and voice never reach you.`
-            : `${seat.name} can’t see or hear you, you can’t see or hear them, and they can’t join rooms you open.`}
+            ? `我们会核查。你也可以屏蔽${seat.name}，不再接收对方的视频和语音。`
+            : `你与${seat.name}无法再看到或听到彼此，对方也不能加入你的房间。`}
         </p>
         <div className="mt-2 flex flex-col gap-2">
           {step === 'reported' && !blocked && (
             <Action tone="danger" onClick={() => setStep('block')}>
-              <Ban className="size-4" /> Block {seat.name}
+              <Ban className="size-4" /> 屏蔽 {seat.name}
             </Action>
           )}
-          <Action onClick={onClose}>Done</Action>
+          <Action onClick={onClose}>完成</Action>
         </div>
       </>
     )
@@ -152,14 +152,13 @@ function Body({
     return (
       <>
         <DialogHeader>
-          <DialogTitle>Block {seat.name}?</DialogTitle>
+          <DialogTitle>屏蔽 {seat.name}?</DialogTitle>
         </DialogHeader>
         <p className="text-sm text-muted-foreground">
-          No camera or voice between you, here or at any table again, and they can’t join rooms you
-          open. They aren’t told.
+          此后任何牌桌都将关闭双方的语音和视频，对方也不能加入你的房间。系统不会通知对方。
         </p>
         <div className="mt-2 flex gap-2">
-          <Action onClick={() => setStep('menu')}>Cancel</Action>
+          <Action onClick={() => setStep('menu')}>取消</Action>
           <Action
             tone="danger"
             onClick={() => {
@@ -168,7 +167,7 @@ function Body({
               setStep('blocked')
             }}
           >
-            Block
+            屏蔽
           </Action>
         </div>
       </>
@@ -184,7 +183,7 @@ function Body({
         </DialogTitle>
         {seat.rating !== undefined && (
           <p className="text-sm text-muted-foreground">
-            Pip Rating{' '}
+            Pip 评分{' '}
             <span className="font-semibold text-foreground tabular-nums">
               {seat.rating.toLocaleString('en-GB')}
             </span>
@@ -201,7 +200,7 @@ function Body({
               onClose()
             }}
           >
-            <Video className="size-4" /> Show camera
+            <Video className="size-4" /> 显示摄像头
           </Action>
         )}
         {!blocked && (
@@ -214,7 +213,7 @@ function Body({
               disabled={!micOn && !muted}
             >
               {muted ? <Mic className="size-4" /> : <MicOff className="size-4" />}
-              {muted ? 'Unmute' : 'Mute'}
+              {muted ? '取消静音' : '静音'}
             </Action>
             <Action
               onClick={() => {
@@ -224,7 +223,7 @@ function Body({
               disabled={!cameraOn && !hidden}
             >
               {hidden ? <Eye className="size-4" /> : <EyeOff className="size-4" />}
-              {hidden ? 'Show their camera' : 'Hide their camera'}
+              {hidden ? '显示对方视频' : '隐藏对方视频'}
             </Action>
           </>
         )}
@@ -234,13 +233,13 @@ function Body({
             setStep('report')
           }}
         >
-          <Flag className="size-4" /> Report
+          <Flag className="size-4" /> 举报
         </Action>
         {blocked ? (
-          <p className="py-1 text-center text-sm text-muted-foreground">You’ve blocked them.</p>
+          <p className="py-1 text-center text-sm text-muted-foreground">已屏蔽对方。</p>
         ) : (
           <Action tone="danger" onClick={() => setStep('block')}>
-            <Ban className="size-4" /> Block
+            <Ban className="size-4" /> 屏蔽
           </Action>
         )}
         {isHost && (
@@ -253,7 +252,7 @@ function Body({
                 onClose()
               }}
             >
-              <UserX className="size-4" /> Remove from the table
+              <UserX className="size-4" /> 移出牌桌
             </Action>
             <p className="text-center text-2xs text-muted-foreground">{removeNote}</p>
           </>

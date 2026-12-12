@@ -151,7 +151,7 @@ test('a spot inside the noise floor is marked as unknowable, not as an error', (
   const d = gradeDecision(scored({ required: 0.4, equity: 0.4 + EDGE_FLOOR / 2 }), 50)
   t.is(d.grade, 'close')
   t.is(d.verdict, 'unknowable')
-  t.is(gradeLabel(d), 'Nothing in it')
+  t.is(gradeLabel(d), '差距很小')
   t.is(marginLine(d), null)
   t.false(isMistake(d.grade))
 })
@@ -189,12 +189,12 @@ test('the wrong call and the wrong fold are named as what they were', (t) => {
     scored({ folded: true, required: 0.1, equity: 0.8, margin: -600 }),
     50,
   )
-  t.is(gradeLabel(called), 'Paid too much')
-  t.is(gradeLabel(folded), 'Folded the best of it')
+  t.is(gradeLabel(called), '跟注过贵')
+  t.is(gradeLabel(folded), '错过好机会')
   // The unit is spelled out: "12.0bb" is a sentence in a language the reader
   // may not speak.
-  t.is(marginLine(called), 'Folding was 12.0 big blinds cheaper')
-  t.is(marginLine(folded), 'Calling was worth 12.0 big blinds')
+  t.is(marginLine(called), '弃牌可省 12.0 个大盲注')
+  t.is(marginLine(folded), '跟注价值 12.0 个大盲注')
 })
 
 // --- the session ------------------------------------------------------------
@@ -314,12 +314,12 @@ test("the membership page names the waiting session in the picker's own count", 
   const quiet = { record: { ...record, heroDelta: 10 }, decisions: [] }
   t.is(
     waitingSessionLine(session([quiet, small, big])),
-    "Your last session at Friends' Garage: 3 hands, 2 worth a second look.",
+    "上一局 · Friends' Garage：3 手，其中 2 手值得回顾。",
   )
-  t.is(waitingSessionLine(session([quiet])), "Your last session at Friends' Garage: 1 hand.")
+  t.is(waitingSessionLine(session([quiet])), "上一局 · Friends' Garage：1 手。")
   // Never more than the review's strip offers.
   const many = session(Array.from({ length: 9 }, () => big))
-  t.regex(waitingSessionLine(many)!, new RegExp(`9 hands, ${PICKED_HIGHLIGHTS} worth`))
+  t.regex(waitingSessionLine(many)!, new RegExp(`9 手，其中 ${PICKED_HIGHLIGHTS} 手值得回顾`))
 })
 
 test('no session, or an empty one, puts nothing on the membership page', (t) => {

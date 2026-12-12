@@ -14,10 +14,10 @@ export function periodFor(hour: number): DayPeriod {
 }
 
 const GREETINGS: Record<DayPeriod, string> = {
-  late: 'Late one',
-  morning: 'Morning',
-  afternoon: 'Afternoon',
-  evening: 'Evening',
+  late: '夜深了',
+  morning: '早上好',
+  afternoon: '下午好',
+  evening: '晚上好',
 }
 
 /** The quiet greeting above the Roll. Composed as `${greeting}, ${name}.` */
@@ -27,6 +27,6 @@ export function greetingFor(hour: number): string {
 
 /** The Ladder's broke-player hint — the Kitchen Table keeps odd hours too. */
 export function kitchenHintFor(hour: number): string {
-  if (hour < 5) return "Broke? The Kitchen Table's open all night."
-  return 'Broke? Win your way back at the Kitchen Table.'
+  if (hour < 5) return '筹码没了？厨房小桌彻夜开放。'
+  return '筹码没了？去厨房小桌赢回来。'
 }

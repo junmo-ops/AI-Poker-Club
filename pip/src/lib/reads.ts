@@ -51,8 +51,7 @@ export function deriveReads(stats: SeatStats | undefined): Read[] | null {
   // How many hands do they play?
   const vpip = stats.vpipHands / stats.handsDealt
   reads.push({
-    label:
-      vpip > 0.55 ? 'Plays most hands' : vpip >= 0.3 ? 'Picks their spots' : 'Waits for real hands',
+    label: vpip > 0.55 ? '多数手牌都入池' : vpip >= 0.3 ? '择机入池' : '耐心等好牌',
     strength: vpip,
   })
 
@@ -62,11 +61,7 @@ export function deriveReads(stats: SeatStats | undefined): Read[] | null {
     const aggression = stats.raises / actions
     reads.push({
       label:
-        aggression > 0.55
-          ? 'Raises more than calls'
-          : aggression >= 0.3
-            ? 'Mixes betting and calling'
-            : 'Calls more than raises',
+        aggression > 0.55 ? '加注多于跟注' : aggression >= 0.3 ? '下注跟注兼用' : '跟注多于加注',
       strength: aggression,
     })
   }
@@ -75,12 +70,7 @@ export function deriveReads(stats: SeatStats | undefined): Read[] | null {
   if (stats.betsFaced >= 4) {
     const foldRate = stats.foldsToBet / stats.betsFaced
     reads.push({
-      label:
-        foldRate > 0.55
-          ? 'Folds under pressure'
-          : foldRate >= 0.3
-            ? 'Gives up a fair share'
-            : 'Hard to push off a hand',
+      label: foldRate > 0.55 ? '遇压常弃牌' : foldRate >= 0.3 ? '有时会弃牌' : '很难被打退',
       strength: foldRate,
     })
   }

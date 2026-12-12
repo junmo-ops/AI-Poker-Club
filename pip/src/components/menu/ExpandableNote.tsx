@@ -60,7 +60,7 @@ export function ExpandableNote({ text, className }: { text: string; className?: 
         aria-expanded={open}
         className="mt-1 text-sm font-medium text-muted-foreground underline underline-offset-2 transition hover:text-foreground"
       >
-        {open ? 'Less' : 'More…'}
+        {open ? '收起' : '更多'}
       </button>
     </div>
   )

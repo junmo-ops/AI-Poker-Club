@@ -34,7 +34,7 @@ export function CanYouCheck() {
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <h3 className="text-base font-semibold tracking-tight">Can you check?</h3>
         <span className="text-xs text-muted-foreground">
-          {index + 1} of {CAN_YOU_CHECK.length}
+          {index + 1} / {CAN_YOU_CHECK.length}
         </span>
       </div>
 

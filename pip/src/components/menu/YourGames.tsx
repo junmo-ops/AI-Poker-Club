@@ -46,13 +46,13 @@ export function YourGames({ delay = 0, className }: { delay?: number; className?
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay, duration: 0.3, ease: 'easeOut' }}
       className={cn('flex flex-col gap-3', className)}
-      aria-label="Your games"
+      aria-label="我的牌局"
     >
       <div className="flex items-baseline justify-between">
-        <h2 className="text-lg font-semibold tracking-tight">Your games</h2>
+        <h2 className="text-lg font-semibold tracking-tight">我的牌局</h2>
         {waiting > 0 && (
           <span className="text-sm font-medium tabular-nums text-muted-foreground">
-            {waiting === 1 ? '1 move to make' : `${waiting} moves to make`}
+            {waiting === 1 ? '1 桌轮到你' : `${waiting} 桌轮到你`}
           </span>
         )}
       </div>
@@ -76,7 +76,7 @@ export function YourGames({ delay = 0, className }: { delay?: number; className?
               <button
                 type="button"
                 onClick={() => review(g.code)}
-                aria-label="Review this game so far"
+                aria-label="复盘本局"
                 className="absolute right-2.5 top-2.5 grid size-7 place-items-center rounded-full bg-table-shade/80 text-muted-foreground ring-1 ring-foreground/10 transition hover:text-foreground active:scale-90"
               >
                 <History className="size-3.5" />
@@ -89,7 +89,7 @@ export function YourGames({ delay = 0, className }: { delay?: number; className?
                   sound.play('tap')
                   dismiss(g.code)
                 }}
-                aria-label="Remove this game"
+                aria-label="移除本局"
                 className="absolute right-2.5 top-2.5 grid size-7 place-items-center rounded-full bg-table-shade/80 text-muted-foreground ring-1 ring-foreground/10 transition hover:text-foreground active:scale-90"
               >
                 <X className="size-3.5" />
@@ -101,7 +101,7 @@ export function YourGames({ delay = 0, className }: { delay?: number; className?
       <Dialog open={choosing !== null} onOpenChange={(o) => !o && setChoosing(null)}>
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
-            <DialogTitle>This game is over</DialogTitle>
+            <DialogTitle>本局已结束</DialogTitle>
           </DialogHeader>
           <div className="mt-2 flex flex-col gap-2">
             <button
@@ -114,7 +114,7 @@ export function YourGames({ delay = 0, className }: { delay?: number; className?
               className="flex items-center justify-center gap-2 rounded-2xl bg-primary py-3 font-semibold text-primary-foreground transition hover:bg-primary/90"
             >
               <History className="size-4" />
-              Session review
+              本局复盘
             </button>
             <button
               type="button"
@@ -125,7 +125,7 @@ export function YourGames({ delay = 0, className }: { delay?: number; className?
               }}
               className="rounded-2xl bg-foreground/[0.08] py-3 font-semibold transition hover:bg-foreground/[0.14]"
             >
-              Look at the table
+              查看牌桌
             </button>
           </div>
         </DialogContent>

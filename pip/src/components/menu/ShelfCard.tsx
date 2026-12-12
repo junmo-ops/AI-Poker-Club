@@ -52,15 +52,15 @@ export interface ShelfCardVM {
 }
 
 const PILL: Record<ShelfState['kind'], string> = {
-  play: 'Play',
-  free: 'Play free',
-  members: 'Members',
+  play: '开始游戏',
+  free: '免费玩',
+  members: '会员',
   need: '',
 }
 
 export function ShelfCard({ model }: { model: ShelfCardVM }) {
   const { art, accent, title, house, short, price, state, index, onOpen } = model
-  const label = state.kind === 'need' ? `Need ${state.amount}` : PILL[state.kind]
+  const label = state.kind === 'need' ? `还需 ${state.amount}` : PILL[state.kind]
   const open = state.kind === 'play' || state.kind === 'free'
 
   return (

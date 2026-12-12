@@ -66,8 +66,8 @@ export function PremiumStar({ accent }: { accent: string }) {
   return (
     <span
       role="img"
-      aria-label="Comes with the membership"
-      title="Comes with the membership"
+      aria-label="会员专享"
+      title="会员专享"
       className="grid size-7 place-items-center rounded-md bg-black/45 backdrop-blur-sm"
     >
       <Star className="size-3.5 fill-current" style={{ color: accent }} />
@@ -111,7 +111,7 @@ export function VenueTile({ model }: { model: TileVM }) {
     >
       <button
         onClick={onOpen}
-        aria-label={`About ${name}`}
+        aria-label={`查看${name}的资料`}
         className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-foreground/10 bg-foreground/[0.02] text-left transition hover:border-foreground/25 hover:bg-foreground/[0.05] active:scale-[0.99]"
       >
         <div className="relative aspect-[16/10] w-full">

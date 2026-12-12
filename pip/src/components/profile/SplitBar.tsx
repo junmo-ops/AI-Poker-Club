@@ -59,15 +59,13 @@ export function SplitBar({
       </motion.div>
       <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-2xs text-muted-foreground">
         <span className="flex items-center gap-1.5">
-          <span className="size-2 rounded-full bg-emerald-500" /> Right
+          <span className="size-2 rounded-full bg-emerald-500" /> 正确
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="size-2 rounded-full bg-suit-red" /> Wrong
+          <span className="size-2 rounded-full bg-suit-red" /> 失误
         </span>
         {unknown > 0 && (
-          <span className="tabular-nums">
-            {unknown.toLocaleString()} too close to call, counted as neither
-          </span>
+          <span className="tabular-nums">{unknown.toLocaleString()} 次难分优劣，不计入对错</span>
         )}
       </div>
     </div>

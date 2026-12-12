@@ -51,7 +51,7 @@ function Live({ value, className }: { value: number; className?: string }) {
         className,
       )}
     >
-      <span>Rating</span>
+      <span>评分</span>
       <CountUp
         value={value}
         format={(n) => Math.round(n).toLocaleString('en-GB')}

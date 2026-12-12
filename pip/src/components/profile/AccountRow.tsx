@@ -28,12 +28,12 @@ export function AccountRow({ name }: { name: string }) {
   const email = useSync((s) => s.email)
   const dirty = useSync((s) => s.dirty)
   const [dialog, setDialog] = useState<AccountMode | null>(null)
-  const where = useInApp() ? 'this app' : 'this browser'
+  const where = useInApp() ? '此应用' : '此浏览器'
 
   // No Supabase project configured — the account doesn't exist in this build.
   if (status === 'off') return null
   const signedIn = status === 'signed-in'
-  const who = name.trim() || 'This player'
+  const who = name.trim() || '这位牌手'
 
   const open = (mode: AccountMode) => {
     sound.play('tap')
@@ -45,14 +45,13 @@ export function AccountRow({ name }: { name: string }) {
       {signedIn ? (
         // The account's controls are on Settings, so here it only says so.
         <p className="min-w-0 text-xs leading-relaxed text-muted-foreground">
-          Signed in as <span className="break-all text-foreground">{email}</span>. Your progress
-          syncs on its own{dirty ? ', saving now' : ''}.
+          已登录 <span className="break-all text-foreground">{email}</span>。进度会自动同步
+          {dirty ? '，正在保存' : ''}.
         </p>
       ) : (
         <>
           <p className="text-xs leading-relaxed text-muted-foreground">
-            {who} lives in {where} and nowhere else. An account keeps a copy and puts them on your
-            other devices — free, and never required.
+            {who} 仅保存在 {where} 。免费注册后可备份并同步到其他设备，游玩无需注册。
           </p>
           {/* Outlined, not filled: Save is this dialog's primary action and must
               stay the loudest thing in it. This only has to outrank Sign in. */}
@@ -60,13 +59,13 @@ export function AccountRow({ name }: { name: string }) {
             onClick={() => open('signup')}
             className="mt-2.5 min-h-11 w-full rounded-xl border border-foreground/15 py-3 text-sm font-medium transition hover:bg-foreground/[0.06]"
           >
-            Create an account
+            注册账号
           </button>
           <button
             onClick={() => open('signin')}
             className="flex min-h-11 w-full items-center justify-center text-xs text-muted-foreground/70 underline-offset-2 transition hover:text-foreground hover:underline"
           >
-            Already have one? Sign in
+            已有账号？登录
           </button>
         </>
       )}

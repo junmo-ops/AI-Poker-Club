@@ -54,7 +54,7 @@ export function StreetCosts({ streets }: { streets: StreetCost[] }) {
             </motion.span>
           </div>
           <span className="w-20 shrink-0 text-right text-2xs tabular-nums text-muted-foreground/70">
-            {street.right} of {street.settled}
+            {street.right} / {street.settled}
           </span>
         </div>
       ))}

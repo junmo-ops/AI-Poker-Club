@@ -39,10 +39,10 @@ export function GettingStarted() {
   if (dismissed || !ready) return null
 
   const items: Item[] = [
-    { id: 'player', label: 'Make your player', done: true },
+    { id: 'player', label: '创建角色', done: true },
     {
       id: 'first',
-      label: 'Play your first game',
+      label: '开始第一局',
       done: playedWelcome(venueRecords),
       href: `/play/${WELCOME_TABLE.id}`,
     },
@@ -51,15 +51,15 @@ export function GettingStarted() {
       : [
           {
             id: 'save',
-            label: 'Save your player with a free account',
+            label: '免费注册，保存角色',
             done: status === 'signed-in',
             onClick: () => setAccountOpen(true),
           },
         ]),
-    { id: 'daily', label: 'Play today’s Daily', done: daily !== null, href: '/play/daily' },
+    { id: 'daily', label: '参加每日挑战', done: daily !== null, href: '/play/daily' },
     {
       id: 'garage',
-      label: 'Win Friends’ Garage, the ladder’s first rung',
+      label: '赢下第一关「好友车库」',
       done: (venueRecords.garage?.won ?? 0) > 0,
       href: '/play/garage',
     },
@@ -75,9 +75,9 @@ export function GettingStarted() {
     >
       <div className="flex items-center justify-between gap-3 px-1">
         <div>
-          <h2 className="text-sm font-semibold">Getting started</h2>
+          <h2 className="text-sm font-semibold">新手任务</h2>
           <p className="text-xs text-muted-foreground">
-            {doneCount} of {items.length} done
+            {doneCount} / {items.length} 已完成
           </p>
         </div>
         <button
@@ -86,7 +86,7 @@ export function GettingStarted() {
             sound.play('tap')
             dismiss()
           }}
-          aria-label="Hide getting started"
+          aria-label="隐藏新手任务"
           className="rounded-full p-2 text-muted-foreground transition hover:bg-foreground/5 hover:text-foreground"
         >
           <X className="size-4" />

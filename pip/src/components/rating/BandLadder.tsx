@@ -5,6 +5,7 @@
 // save step, the rating sheet, the leaderboard. A picture of what there is to
 // climb, so the number has somewhere to go.
 
+import { pokerTerm } from '@/lib/pokerText'
 import { motion } from 'framer-motion'
 import { bandProgress, RATING_BANDS } from '@/lib/rating'
 import { cn } from '@/lib/utils'
@@ -22,7 +23,7 @@ export function BandLadder({
   const { band, filled } = bandProgress(rating)
   const at = RATING_BANDS.findIndex((b) => b.name === band.name)
   return (
-    <ol className={cn('grid grid-cols-6 gap-1', className)} aria-label="Rating bands">
+    <ol className={cn('grid grid-cols-6 gap-1', className)} aria-label="评分等级">
       {RATING_BANDS.map((b, i) => {
         const done = !provisional && i < at
         const here = !provisional && i === at
@@ -44,7 +45,7 @@ export function BandLadder({
                 here ? 'font-semibold text-foreground' : 'text-muted-foreground',
               )}
             >
-              {b.name}
+              {pokerTerm(b.name)}
             </p>
             <p className="text-2xs text-muted-foreground/70 tabular-nums">
               {b.min === 0 ? '' : b.min.toLocaleString('en-GB')}

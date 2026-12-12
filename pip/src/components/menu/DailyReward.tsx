@@ -136,21 +136,20 @@ function RewardCard({ onOpen }: { onOpen: () => void }) {
           </span>
           <span className="relative min-w-0 flex-1">
             <span className="flex items-center gap-1 text-xs font-semibold text-streak">
-              <Flame className="size-3.5 fill-streak/30" aria-hidden />
-              Day {reward.streakDay} reward
+              <Flame className="size-3.5 fill-streak/30" aria-hidden />第 {reward.streakDay} 天奖励
             </span>
             <span className="mt-0.5 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
               <span className="flex items-baseline gap-1.5 whitespace-nowrap">
                 <span className="text-xl font-semibold tracking-tight tabular-nums">
                   {money(reward.chips)}
                 </span>
-                <span className="text-sm text-muted-foreground">chips</span>
+                <span className="text-sm text-muted-foreground">筹码</span>
               </span>
               {member && <DoubleBadge />}
             </span>
             {reward.choices.length > 0 ? (
               <span className="block truncate text-xs text-muted-foreground">
-                + your pick of {reward.choices.length}
+                另有 {reward.choices.length} 选 1
               </span>
             ) : reward.unlock ? (
               <span className="block truncate text-xs text-muted-foreground">
@@ -158,14 +157,14 @@ function RewardCard({ onOpen }: { onOpen: () => void }) {
               </span>
             ) : reward.bonus > 0 ? (
               <span className="block truncate text-xs text-muted-foreground">
-                Bonus day · {money(reward.bonus)} extra
+                奖励日 · {money(reward.bonus)} 额外奖励
               </span>
             ) : (
               <WeekDots day={reward.ladderDay} />
             )}
           </span>
           <span className="relative shrink-0 basis-full rounded-full bg-primary px-4 py-2 text-center text-sm @[20rem]:basis-auto font-semibold text-primary-foreground shadow-md shadow-black/25">
-            Claim
+            领取
           </span>
         </motion.button>
       </div>
@@ -176,7 +175,7 @@ function RewardCard({ onOpen }: { onOpen: () => void }) {
 /** The week so far as seven pips: done, today, still to come. */
 function WeekDots({ day }: { day: number }) {
   return (
-    <span className="mt-1.5 flex gap-1" role="img" aria-label={`Day ${day} of 7`}>
+    <span className="mt-1.5 flex gap-1" role="img" aria-label={`第 ${day} / 7 天`}>
       {Array.from({ length: 7 }, (_, i) => (
         <span
           key={i}
@@ -285,14 +284,14 @@ function Claim({ onDone }: { onDone: () => void }) {
           <Flame className="size-14 fill-streak/35 text-streak drop-shadow-[0_6px_18px_rgba(255,138,61,0.45)]" />
         </motion.span>
         <DialogTitle className="relative mt-2 text-3xl font-semibold tracking-tight tabular-nums">
-          {claimed ? (n === 1 ? '1-day streak' : `${n}-day streak`) : `Day ${n}`}
+          {claimed ? (n === 1 ? '连玩 1 天' : `连玩 ${n} 天`) : `第 ${n} 天`}
         </DialogTitle>
         <DialogDescription className="relative mt-1 text-sm">
           {claimed
-            ? 'Come back tomorrow to keep it going.'
+            ? '明天再来，延续连玩记录。'
             : n === 1
-              ? 'Claim each day and the rewards grow.'
-              : `Claim today to keep your ${n - 1}-day streak.`}
+              ? '每天领取，奖励逐日增加。'
+              : `今天领取，延续 ${n - 1} 天连玩记录。`}
         </DialogDescription>
 
         {/* --- the week ------------------------------------------------- */}
@@ -322,7 +321,7 @@ function Claim({ onDone }: { onDone: () => void }) {
                     now ? 'text-streak' : 'text-muted-foreground',
                   )}
                 >
-                  Day {day.streakDay}
+                  第 {day.streakDay}
                 </span>
                 <span
                   className={cn(
@@ -333,7 +332,7 @@ function Claim({ onDone }: { onDone: () => void }) {
                   {day.unlock ? (
                     <RewardArt unlock={day.unlock} box={40} />
                   ) : day.choices.length > 0 ? (
-                    <Gift className="size-6 text-streak" aria-label="Your pick" />
+                    <Gift className="size-6 text-streak" aria-label="自选奖励" />
                   ) : (
                     <Coin size={18 + day.rate * 3} />
                   )}
@@ -374,13 +373,11 @@ function Claim({ onDone }: { onDone: () => void }) {
               <Burst />
               <p className="flex items-baseline gap-1.5 text-4xl font-semibold tracking-tight tabular-nums">
                 <CountUp value={claimed.chips} format={(v) => `+${money(v)}`} duration={0.9} />
-                <span className="text-base font-medium text-muted-foreground">chips</span>
+                <span className="text-base font-medium text-muted-foreground">筹码</span>
               </p>
-              {member && <p className="mt-1 text-xs text-pip">Doubled for members</p>}
+              {member && <p className="mt-1 text-xs text-pip">会员双倍</p>}
               {claimed.bonus > 0 && (
-                <p className="mt-1 text-xs text-streak">
-                  Bonus day: {money(claimed.bonus)} of that is extra
-                </p>
+                <p className="mt-1 text-xs text-streak">奖励日 {money(claimed.bonus)} 为额外奖励</p>
               )}
               {claimed.unlock && <Unwrapped unlock={claimed.unlock} />}
             </motion.div>
@@ -411,7 +408,7 @@ function Claim({ onDone }: { onDone: () => void }) {
               }}
               className="h-12 w-full rounded-2xl bg-foreground/[0.08] font-semibold transition hover:bg-foreground/[0.13] active:scale-[0.98]"
             >
-              Done
+              完成
             </button>
           ) : (
             <motion.button
@@ -423,20 +420,18 @@ function Claim({ onDone }: { onDone: () => void }) {
             >
               {!(mustPick && pick === null) && <Sheen />}
               <span className="relative">
-                {mustPick && pick === null
-                  ? 'Pick one to claim'
-                  : `Claim ${money(reward.chips)} chips`}
+                {mustPick && pick === null ? '任选一项' : `领取 ${money(reward.chips)} 筹码`}
               </span>
             </motion.button>
           )}
           {!member && !claimed && (
             <p className="mt-3 text-xs text-muted-foreground">
-              Members get {money(reward.baseChips * 2)}.{' '}
+              会员可得 {money(reward.baseChips * 2)}.{' '}
               <Link
                 href={membershipFor('daily-reward')}
                 className="font-medium text-foreground underline-offset-2 hover:underline"
               >
-                Membership
+                会员
               </Link>
             </p>
           )}
@@ -458,7 +453,7 @@ function PickOne({
 }) {
   return (
     <div className="text-left">
-      <p className="mb-2 text-center text-sm font-semibold">Pick one</p>
+      <p className="mb-2 text-center text-sm font-semibold">任选一项</p>
       <div className="grid grid-cols-3 gap-2">
         {choices.map((choice) => (
           <button
@@ -486,7 +481,7 @@ function PickOne({
         ))}
       </div>
       <p className="mt-2 text-center text-xs text-muted-foreground">
-        The others come round again later in your streak.
+        其他奖励会在后续连玩中再次出现。
       </p>
     </div>
   )
@@ -515,14 +510,14 @@ function ComingUp({
           </span>
           <span className="min-w-0 flex-1">
             <span className="block truncate text-sm font-semibold">{today.unlock.name}</span>
-            <span className="block text-xs text-muted-foreground">Yours when you claim today</span>
+            <span className="block text-xs text-muted-foreground">今天领取后即可获得</span>
           </span>
         </div>
       )}
       {coming.length > 0 && (
         <div className="rounded-2xl bg-foreground/[0.04] p-2">
           <p className="px-1.5 pt-1 pb-1.5 text-2xs font-medium tracking-wider text-muted-foreground uppercase">
-            Coming up
+            即将解锁
           </p>
           <ul className="flex flex-col">
             {coming.map((c) => {
@@ -543,12 +538,12 @@ function ComingUp({
                       {c.unlock
                         ? c.unlock.name
                         : c.kind === 'pick'
-                          ? `Your pick of ${c.choices.length}`
-                          : `Bonus day · ${money(rewardFor(c.day, buyIn, member).bonus)} extra`}
+                          ? `自选${c.choices.length}`
+                          : `奖励日 · 额外 ${money(rewardFor(c.day, buyIn, member).bonus)}`}
                     </span>
                   </span>
                   <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
-                    {left === 1 ? 'Tomorrow' : `Day ${c.day} · ${left} days`}
+                    {left === 1 ? '明天' : `第 ${c.day} 天 · 共 ${left} 天`}
                   </span>
                 </li>
               )
@@ -590,13 +585,13 @@ function Unwrapped({ unlock }: { unlock: StreakUnlock }) {
         <RewardArt unlock={unlock} box={52} />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-xs font-semibold text-streak">New</span>
+        <span className="block text-xs font-semibold text-streak">新</span>
         <span className="block truncate font-semibold">{unlock.name}</span>
         <span className="block truncate text-xs text-muted-foreground">
           {unlock.backdrop
-            ? 'Choose it from Background on your profile.'
+            ? '可在个人资料的背景中选择。'
             : unlock.loanDays
-              ? `Yours for ${unlock.loanDays} days. It comes with the membership.`
+              ? `可用 ${unlock.loanDays} 天，会员可直接使用。`
               : unlock.blurb}
         </span>
       </span>
@@ -609,7 +604,7 @@ function Unwrapped({ unlock }: { unlock: StreakUnlock }) {
           }}
           className="shrink-0 rounded-full bg-primary px-3.5 py-1.5 text-sm font-semibold text-primary-foreground transition active:scale-95"
         >
-          Sit down
+          入座
         </button>
       )}
       {wearable && (
@@ -619,7 +614,7 @@ function Unwrapped({ unlock }: { unlock: StreakUnlock }) {
           disabled={worn}
           className="shrink-0 rounded-full bg-primary px-3.5 py-1.5 text-sm font-semibold text-primary-foreground transition active:scale-95 disabled:bg-foreground/10 disabled:text-muted-foreground"
         >
-          {worn ? 'In use' : 'Use'}
+          {worn ? '使用中' : '使用'}
         </button>
       )}
     </motion.div>

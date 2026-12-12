@@ -254,7 +254,7 @@ test('server render and touch render: no letters, no aria-keyshortcuts', (t) => 
     const html = renderToStaticMarkup(
       createElement(ActionBar, { hand, viewerId: hand.players[hand.toActIndex].id }),
     )
-    t.regex(html, /Fold/)
+    t.regex(html, /弃牌/)
     t.false(html.includes('aria-keyshortcuts'))
     t.false(/keyboard/i.test(html))
     for (const letter of Object.values(BUTTON_KEYS)) t.false(html.includes(`>${letter}<`), letter)
@@ -266,7 +266,7 @@ test('the list says what the keys do, and every key in it is one that answers', 
   for (const letter of Object.values(BUTTON_KEYS)) t.true(listed.includes(letter), letter)
   for (const digit of SIZER_PRESET_KEYS) t.true(listed.includes(digit), digit)
   for (const key of ['Space', 'X', 'Enter', 'Esc', '?']) t.true(listed.includes(key), key)
-  t.true(KEY_LIST.some((row) => row.keys.includes('Space') && row.does === 'Next hand'))
+  t.true(KEY_LIST.some((row) => row.keys.includes('Space') && row.does === '下一手'))
 
   // The letters on the buttons press what the buttons say.
   t.is(intentFor(press(BUTTON_KEYS.fold.toLowerCase()), facingBet()), 'fold')

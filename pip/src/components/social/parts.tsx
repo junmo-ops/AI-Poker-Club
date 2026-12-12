@@ -92,33 +92,33 @@ export function shownTiles(
   for (const key of shown) {
     if (key === 'rating' && rating) {
       tiles.push({
-        label: 'Pip Rating',
+        label: 'Pip 评分',
         value: rating.rating.toLocaleString('en-GB'),
-        detail: isProvisional(rating.decisions) ? 'Provisional' : bandFor(rating.rating),
+        detail: isProvisional(rating.decisions) ? '暂定' : bandFor(rating.rating),
       })
     }
-    if (key === 'rank' && card.rank) tiles.push({ label: 'Rank', value: card.rank })
+    if (key === 'rank' && card.rank) tiles.push({ label: '段位', value: card.rank })
     if (key === 'roll' && card.roll !== undefined) {
-      tiles.push({ label: 'Chips', value: formatChips(card.roll) })
+      tiles.push({ label: '筹码', value: formatChips(card.roll) })
     }
     if (key === 'style' && card.style) {
-      tiles.push({ label: 'Player type', value: styleNamed(card.style).name })
+      tiles.push({ label: '玩家类型', value: styleNamed(card.style).name })
     }
     if (key === 'hands' && card.hands !== undefined) {
-      tiles.push({ label: 'Hands played', value: card.hands.toLocaleString('en-GB') })
+      tiles.push({ label: '总手数', value: card.hands.toLocaleString('en-GB') })
     }
     if (key === 'wins' && card.wins !== undefined) {
-      tiles.push({ label: 'Tournaments won', value: card.wins.toLocaleString('en-GB') })
+      tiles.push({ label: '夺冠次数', value: card.wins.toLocaleString('en-GB') })
     }
     if (key === 'streak' && card.streak !== undefined) {
       tiles.push({
-        label: 'Best streak',
+        label: '最长连玩',
         value: card.streak.toLocaleString('en-GB'),
         detail: card.streak === 1 ? 'day' : 'days',
       })
     }
     if (key === 'awards' && card.awards !== undefined) {
-      tiles.push({ label: 'Awards', value: card.awards.toLocaleString('en-GB') })
+      tiles.push({ label: '徽章', value: card.awards.toLocaleString('en-GB') })
     }
   }
   return tiles

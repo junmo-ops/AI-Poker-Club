@@ -174,7 +174,7 @@ test('cosmetic ids are unique across every category', (t) => {
   t.is(new Set(ids).size, ids.length)
   // And they resolve. A typo'd id in the profile falls back rather than
   // throwing, so the failure this catches is silent by construction.
-  t.is(avatarRingById('ring-gilt')?.name, 'Gilt')
+  t.is(avatarRingById('ring-gilt')?.name, '鎏金')
   t.is(avatarRingById(null), undefined)
   t.is(avatarRingById('nonsense'), undefined)
   t.is(dealerButtonById('nonsense').id, 'button-house', 'an unknown button is not the free one')
@@ -330,12 +330,12 @@ test('the membership did not take a card back away from anybody', (t) => {
 })
 
 test('unknown card back ids still fall back to the default', (t) => {
-  t.is(cardBackById('back-goldleaf').name, 'Gold Leaf')
+  t.is(cardBackById('back-goldleaf').name, '金箔')
   t.is(cardBackById('nonsense').id, 'pip')
 })
 
 test('table finishes resolve by id', (t) => {
-  t.is(tableFinishById('finish-walnut')?.name, 'Walnut')
+  t.is(tableFinishById('finish-walnut')?.name, '胡桃木')
   t.is(tableFinishById(null), undefined)
   t.is(tableFinishById('nope'), undefined)
   t.true(TABLE_FINISHES.every((f) => f.swatch.startsWith('#')))

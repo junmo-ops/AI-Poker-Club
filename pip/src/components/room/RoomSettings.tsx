@@ -114,7 +114,7 @@ export function SettingsList({
   return (
     <div className="divide-y divide-foreground/[0.07] overflow-hidden rounded-2xl bg-foreground/[0.04]">
       {onPace && (
-        <Row label="Pace">
+        <Row label="节奏">
           <Choice<Pace>
             value={slow ? 'slow' : 'live'}
             options={PACE_CHOICES}
@@ -128,7 +128,7 @@ export function SettingsList({
       )}
       {slow && (
         <>
-          <Row label="Time per move">
+          <Row label="每步限时">
             <Choice
               value={settings.moveHours ?? DEFAULT_MOVE_HOURS}
               options={MOVE_CHOICES}
@@ -136,7 +136,7 @@ export function SettingsList({
               editable={editable}
             />
           </Row>
-          <Row label="Ends">
+          <Row label="结束条件">
             <Choice<EndingKind>
               value={ending.kind}
               options={ENDING_CHOICES}
@@ -161,7 +161,7 @@ export function SettingsList({
                     const at = new Date(e.target.value).getTime()
                     if (Number.isFinite(at)) onChange?.({ ending: { kind: 'date', at } })
                   }}
-                  aria-label="End date"
+                  aria-label="结束日期"
                   className="rounded-xl bg-foreground/[0.05] px-3 py-2 text-sm font-medium [color-scheme:dark]"
                 />
               ) : (
@@ -178,19 +178,19 @@ export function SettingsList({
           </Row>
         </>
       )}
-      <Row label="Chips">
+      <Row label="筹码">
         <Choice
           value={settings.forRoll}
           options={[
-            [true, `${money(buyIn)} from the Roll`],
-            [false, 'Just for fun'],
+            [true, `扣除 ${money(buyIn)} 筹码`],
+            [false, '休闲局'],
           ]}
           onPick={(forRoll) => set({ forRoll })}
           editable={editable}
         />
       </Row>
-      {stakes && <Row label="Stakes">{stakes}</Row>}
-      <Row label="Seats">
+      {stakes && <Row label="注额">{stakes}</Row>}
+      <Row label="座位">
         <Choice
           value={settings.seats}
           options={slow ? SLOW_SEAT_CHOICES : SEAT_CHOICES}
@@ -199,7 +199,7 @@ export function SettingsList({
           locked={editable && seatCap !== undefined ? (n) => n > seatCap : undefined}
         />
       </Row>
-      <Row label="Starting chips">
+      <Row label="起始筹码">
         <Choice
           value={settings.depth}
           options={DEPTH_CHOICES}
@@ -207,7 +207,7 @@ export function SettingsList({
           editable={editable}
         />
       </Row>
-      <Row label="Blinds">
+      <Row label="盲注">
         <Choice<BlindSpeed>
           value={settings.blinds}
           options={BLIND_CHOICES}
@@ -217,7 +217,7 @@ export function SettingsList({
       </Row>
       {!slow && (
         <>
-          <Row label="Turn time">
+          <Row label="行动时限">
             <Choice
               value={settings.turnSeconds}
               options={TURN_CHOICES}
@@ -225,7 +225,7 @@ export function SettingsList({
               editable={editable}
             />
           </Row>
-          <Row label="If someone leaves">
+          <Row label="有人离开时">
             <Choice<LeavingRule>
               value={settings.leaving}
               options={LEAVING_CHOICES}
@@ -274,7 +274,7 @@ function Choice<T extends string | number | boolean>({
               key={String(v)}
               href={membershipFor('multiplayer')}
               onClick={() => sound.play('tap')}
-              aria-label={`${label}, with the membership`}
+              aria-label={`${label}，会员专享`}
               className="relative flex flex-1 items-center justify-center gap-0.5 rounded-[10px] px-1 py-2 text-xs font-semibold text-muted-foreground/60 transition-colors hover:text-foreground sm:text-sm"
             >
               <Lock aria-hidden className="size-3 shrink-0" />

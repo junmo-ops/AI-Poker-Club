@@ -80,7 +80,7 @@ test('a bluff that takes it down is good, and better the worse the hand was', (t
   t.truthy(move)
   t.is(move?.verdict, 'brilliant', 'a bluff that works with nothing is the definition of it')
   t.true((move?.bb ?? 0) > 0)
-  t.regex(move?.line ?? '', /Everyone folded/)
+  t.regex(move?.line ?? '', /其他人都弃牌了/)
 })
 
 test('the same bluff, called, is a mistake sized by what went in', (t) => {
@@ -109,7 +109,7 @@ test('the same bluff, called, is a mistake sized by what went in', (t) => {
   const move = gradeMove(hand, 1)
   t.truthy(move)
   t.true((move?.bb ?? 0) < 0, 'betting into a better hand and getting called cannot be a gain')
-  t.regex(move?.line ?? '', /better hand/)
+  t.regex(move?.line ?? '', /更强的牌/)
 })
 
 test('a value bet that gets paid is good, and never brilliant', (t) => {
@@ -170,7 +170,7 @@ test('calling off with nothing is a blunder, and the number says how much', (t) 
   t.is(move?.playerId, 'hero')
   t.is(move?.verdict, 'blunder')
   t.true((move?.bb ?? 0) <= -4)
-  t.regex(move?.line ?? '', /calling here loses/)
+  t.regex(move?.line ?? '', /跟注不划算，平均会输/)
 })
 
 test('folding a hand that was never getting there saves money', (t) => {
@@ -197,7 +197,7 @@ test('folding a hand that was never getting there saves money', (t) => {
   )
   const move = gradeMove(hand, 2)
   t.true((move?.bb ?? 0) > 0, 'laying down a losing hand facing a real price is a gain')
-  t.regex(move?.line ?? '', /folding saved/)
+  t.regex(move?.line ?? '', /弃牌平均省下/)
 })
 
 test('a check commits nothing, so it is never a mistake', (t) => {
@@ -269,5 +269,5 @@ test('a short stack is priced at what it can call, for the pot it can win', (t) 
   const move = gradeMove(hand, 2, solve)
   t.truthy(move)
   t.is(Math.round((move?.bb ?? 0) * 20), -85, 'the fold gave up the 85 chips calling was worth')
-  t.regex(move?.line ?? '', /folding here gives up/)
+  t.regex(move?.line ?? '', /弃牌平均损失/)
 })

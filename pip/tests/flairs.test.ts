@@ -35,5 +35,5 @@ test('every flair is on the shop shelf, in the state its config says', (t) => {
 test('no flair, or one Pip no longer has, is no flair', (t) => {
   t.is(flairById(null), undefined)
   t.is(flairById('flair-long-gone'), undefined)
-  t.is(flairById('flair-crown')?.name, 'Crown')
+  t.is(flairById('flair-crown')?.name, '皇冠')
 })

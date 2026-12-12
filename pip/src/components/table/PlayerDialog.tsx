@@ -65,8 +65,8 @@ export function PlayerDialog({
         )}
 
         <div className="mt-1 grid grid-cols-2 gap-2">
-          <Stat label="At the table" value={money(stack)} />
-          <Stat label="Bankroll" value={money(seat.bankroll ?? 0)} />
+          <Stat label="桌上筹码" value={money(stack)} />
+          <Stat label="筹码总额" value={money(seat.bankroll ?? 0)} />
         </div>
 
         {/* The spectator's view: what they are holding and what it is worth
@@ -81,7 +81,7 @@ export function PlayerDialog({
             {equity !== null && equity !== undefined && (
               <p className="text-sm tabular-nums text-muted-foreground">
                 <span className="font-semibold text-foreground">{Math.round(equity * 100)}%</span>{' '}
-                to win it
+                胜率
               </p>
             )}
           </div>
@@ -91,7 +91,7 @@ export function PlayerDialog({
         {!seat.isHuman && (
           <div className="mt-1">
             <p className="mb-2 text-xs uppercase tracking-[0.15em] text-muted-foreground">
-              Your reads
+              对手观察
             </p>
             {reads ? (
               <div className="flex flex-col gap-2">
@@ -109,13 +109,13 @@ export function PlayerDialog({
               </div>
             ) : (
               <p className="text-sm text-muted-foreground">
-                Too early to tell — keep watching. Reads appear after {READS_MIN_HANDS} hands.
+                再多观察几手，至少需要 {READS_MIN_HANDS} 手。
               </p>
             )}
             {career && career.handsDealt > 0 && (
               <p className="mt-3 text-xs text-muted-foreground/70">
-                {career.handsDealt.toLocaleString()} hands together
-                {record && record.kos > 0 && <> · busted them {record.kos}×</>}
+                同桌 {career.handsDealt.toLocaleString()} 手
+                {record && record.kos > 0 && <> · 淘汰对方 {record.kos}×</>}
               </p>
             )}
           </div>

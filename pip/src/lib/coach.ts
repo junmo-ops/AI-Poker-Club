@@ -57,6 +57,7 @@
  * and this comment is the honest record of that.
  */
 
+import { pokerTerm } from '@/lib/pokerText'
 import type { HandRecord } from '@/lib/handRecord'
 import type { Card, Rng } from '@/lib/poker/cards'
 import { mulberry32 } from '@/lib/poker/cards'
@@ -289,7 +290,7 @@ export function streetOf(board: readonly Card[]): PricedStreet {
 /** "The turn call", "The preflop fold", "The flop bet". */
 function momentOf(board: readonly Card[], action: HeroAction): string {
   const street = streetOf(board)
-  return street === 'preflop' ? `The preflop ${action}` : `The ${street} ${action}`
+  return pokerTerm(street) + pokerTerm(action)
 }
 
 const pct = (fraction: number): string => `${Math.round(fraction * 100)}%`
@@ -526,16 +527,14 @@ function scoreAggressive(
 function phrase(s: Scored): string {
   const moment = momentOf(s.decision.board, s.action)
   if (s.action === 'bet' || s.action === 'raise') return phraseAggressive(s, moment)
-  const price = `You needed ${pct(s.required)} and had about ${pct(s.equity)}`
+  const price = `跟注需要 ${pct(s.required)} 的胜率，你约有 ${pct(s.equity)}`
   if (s.action === 'fold') {
-    return s.margin > 0
-      ? `${moment}. ${price}. Good laydown.`
-      : `${moment}. ${price}. That one was worth a call.`
+    return s.margin > 0 ? `${moment}很明智。${price}。` : `${moment}有点可惜。${price}，值得跟注。`
   }
-  const stake = `you put in ${formatChips(s.decision.toCall)} to win ${formatChips(s.decision.pot)}`
+  const stake = `投入 ${formatChips(s.decision.toCall)} 争夺 ${formatChips(s.decision.pot)}`
   return s.margin > 0
-    ? `${moment}. ${price}, so ${stake} on the right side of it. Good call.`
-    : `${moment}. ${price}, so ${stake} on the wrong side of it. Folding was the cheaper option.`
+    ? `${moment}很划算。${price}，值得${stake}。`
+    : `${moment}偏贵。${price}，${stake} 不如弃牌。`
 }
 
 /**
@@ -550,9 +549,9 @@ function phrase(s: Scored): string {
  * way not to have.
  */
 function phraseAggressive(s: Scored, moment: string): string {
-  const held = `You had about ${pct(s.equity)} and those chips needed ${pct(s.required)}`
+  const held = `你的胜率约为 ${pct(s.equity)}，回本需要 ${pct(s.required)}`
   if (s.needsFold === undefined) {
-    return `${moment}. ${held}, so it paid even if nobody folded. Good ${s.action}.`
+    return `${moment}很划算。${held}，即使没人弃牌也有利可图。`
   }
-  return `${moment}. ${held}, so it wanted them to fold about ${pct(s.needsFold)} of the time.`
+  return `${moment}。${held}，需要对手约有 ${pct(s.needsFold)} 的概率弃牌。`
 }

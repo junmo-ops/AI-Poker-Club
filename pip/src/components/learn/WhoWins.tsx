@@ -38,7 +38,7 @@ export function WhoWins() {
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <h3 className="text-base font-semibold tracking-tight">Who wins?</h3>
         <span className="text-xs text-muted-foreground">
-          {index + 1} of {WHO_WINS.length}
+          {index + 1} / {WHO_WINS.length}
         </span>
       </div>
 
@@ -48,7 +48,7 @@ export function WhoWins() {
 
       <div className="mt-5">
         <p className="text-xs font-medium tracking-[0.16em] text-muted-foreground uppercase">
-          The board
+          公共牌
         </p>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {toCards(example.board).map((card) => (
@@ -95,7 +95,7 @@ export function WhoWins() {
       {revealed && (
         <div className="mt-5 border-t border-foreground/10 pt-4">
           <p className="text-sm font-medium">
-            {correct ? 'That’s it.' : 'Not this time.'}{' '}
+            {correct ? '答对了。' : 'Not this time.'}{' '}
             <span className="font-normal text-muted-foreground">
               {example.answer === 'split'
                 ? 'The pot is split.'

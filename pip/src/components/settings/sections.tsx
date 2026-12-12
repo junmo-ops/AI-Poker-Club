@@ -33,7 +33,7 @@ const BUILD_ID = process.env.NEXT_PUBLIC_BUILD_ID
 /** Text size and the win odds: what is on the screen. */
 export function DisplayGroup() {
   return (
-    <SettingsGroup label="Display">
+    <SettingsGroup label="显示">
       <TextSizeRow />
       <OddsRow />
     </SettingsGroup>
@@ -43,7 +43,7 @@ export function DisplayGroup() {
 /** What you hear and feel. */
 export function SoundGroup() {
   return (
-    <SettingsGroup label="Sound and feel">
+    <SettingsGroup label="声音与振动">
       <SoundRow />
       <HapticsRow />
     </SettingsGroup>
@@ -53,7 +53,7 @@ export function SoundGroup() {
 /** The cast and the coach. */
 export function TableGroup() {
   return (
-    <SettingsGroup label="At the table">
+    <SettingsGroup label="牌桌设置">
       <TableTalkRow />
       <HandCoachingRow />
     </SettingsGroup>
@@ -90,11 +90,11 @@ function TextSizeRow() {
     <SettingsRow
       icon={Type}
       tint="pip"
-      label="Text size"
+      label="文字大小"
       hint={
         cappedHere
-          ? `You are at the table, so this screen is showing ${textScaleLabel(TABLE_MAX_TEXT_SCALE)}.`
-          : `The table stops at ${textScaleLabel(TABLE_MAX_TEXT_SCALE)}.`
+          ? `当前在牌桌上，实际显示为 ${textScaleLabel(TABLE_MAX_TEXT_SCALE)}。`
+          : `牌桌字号上限为 ${textScaleLabel(TABLE_MAX_TEXT_SCALE)}。`
       }
     >
       {/* Real radios, visually hidden. A segmented control built from buttons
@@ -104,7 +104,7 @@ function TextSizeRow() {
           card is narrow in rem, which is a phone at 200%: four across does
           not fit there. */}
       <fieldset className="mt-3 grid grid-cols-2 gap-1 rounded-xl bg-foreground/[0.06] p-1 @[14rem]:grid-cols-4">
-        <legend className="sr-only">Text size</legend>
+        <legend className="sr-only">文字大小</legend>
         {TEXT_SCALES.map((step) => {
           // Before hydration nothing is selected, for the same reason dark mode
           // waits: the stored value is not readable during the server render.
@@ -152,8 +152,8 @@ function SoundRow() {
     <SwitchRow
       icon={Volume2}
       tint="coral"
-      label="Sound"
-      hint="Card snaps, chip clinks and the little taps."
+      label="音效"
+      hint="发牌、筹码碰撞和点按音效。"
       checked={!muted}
       onChange={() => {
         const next = !muted
@@ -187,8 +187,8 @@ function HapticsRow() {
     <SwitchRow
       icon={Vibrate}
       tint="coral"
-      label="Vibration"
-      hint="A short tap with every sound, shaped like it."
+      label="振动"
+      hint="配合音效提供轻微振动反馈。"
       checked={enabled}
       onChange={() => {
         const next = !enabled
@@ -208,8 +208,8 @@ function TableTalkRow() {
     <SwitchRow
       icon={MessageCircle}
       tint="green"
-      label="Table talk"
-      hint="The occasional quiet line from the regulars."
+      label="牌桌闲聊"
+      hint="偶尔听听常客们的趣话。"
       checked={tableTalk}
       onChange={() => {
         sound.play('tap')
@@ -240,8 +240,8 @@ function HandCoachingRow() {
     <SwitchRow
       icon={Lightbulb}
       tint="green"
-      label="Second opinion"
-      hint="After a hand, one line on the call that mattered. Most hands do not get one."
+      label="牌后点评"
+      hint="偶尔点评关键决策。多数手牌没有点评。"
       checked={handCoaching}
       onChange={() => {
         sound.play('tap')
@@ -267,8 +267,8 @@ function OddsRow() {
     <SwitchRow
       icon={Percent}
       tint="pip"
-      label="Win odds"
-      hint="Your chance to win, beside your cards. Off to play on your own read."
+      label="显示胜率"
+      hint="在底牌旁显示预计胜率。"
       checked={showOdds}
       onChange={() => {
         sound.play('tap')
@@ -298,12 +298,8 @@ export function TransferRow() {
         <SettingsRow
           icon={ArrowLeftRight}
           tint="blue"
-          label="Move it by hand"
-          hint={
-            syncOff
-              ? 'Carry your progress across as a code, a QR or a file.'
-              : 'A code, a QR or a file.'
-          }
+          label="手动迁移"
+          hint={syncOff ? '通过迁移码、二维码或文件迁移进度。' : '迁移码、二维码或文件。'}
         />
       </button>
       <TransferDialog open={open} onOpenChange={setOpen} />
@@ -326,13 +322,13 @@ export function ResetButton() {
       type="button"
       onClick={() => {
         const message = signedIn
-          ? 'Reset your profile and Roll? This clears your account’s copy too, on every device.'
-          : 'Reset your profile and Roll?'
+          ? '重置资料和筹码？所有设备上的云端副本也会清除。'
+          : '重置个人资料和筹码？'
         if (confirm(message)) void resetEverywhere()
       }}
       className="flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border border-foreground/10 bg-foreground/[0.03] py-3 text-sm font-medium text-suit-red transition hover:bg-foreground/[0.07] active:scale-[0.99]"
     >
-      <RotateCcw className="size-4" /> Reset profile
+      <RotateCcw className="size-4" /> 重置资料
     </button>
   )
 }
@@ -345,7 +341,7 @@ export function AboutLine() {
         href="/credits"
         className="underline-offset-2 transition hover:text-foreground hover:underline"
       >
-        Credits
+        制作人员
       </a>
       {APP_VERSION && (
         <p className="text-center">

@@ -29,7 +29,7 @@ import { HomeNumber } from './HomeNumber'
 import { SIDE_SHELF, RING_TABLES, THE_DAILY, tablePagePath, venueById } from '@/config/venues'
 import { CUSTOM_VENUE_ID, customVenue } from '@/config/customTable'
 import { loadTableSnapshot } from '@/store/game'
-import { dailyDateKey, dailyNumber, dailyShareText, ordinal } from '@/lib/daily'
+import { dailyDateKey, dailyNumber, dailyShareText } from '@/lib/daily'
 import { liveStreak } from '@/lib/streak'
 import { roomsConfigured } from '@/lib/multiplayer/client'
 import { DailyRewardSlot } from './DailyReward'
@@ -113,7 +113,7 @@ export function Home() {
         {/* Three levels and no more (Will, 2026-11-05): the greeting, the big
             number with its day, then one quiet row of secondary stats. */}
         <p className="text-sm text-muted-foreground">
-          {hydrated ? `${greetingFor(hour)}, ${name}` : '\u00a0'}
+          {hydrated ? `${greetingFor(hour)}，${name}` : '\u00a0'}
         </p>
         <HomeNumber accent={accent} />
         {/* Last week's hands and days, for a player who played (lib/lastWeek). */}
@@ -141,10 +141,10 @@ export function Home() {
             className="mt-4 inline-flex min-h-11 items-center gap-2.5 rounded-full border border-foreground/10 bg-foreground/[0.03] py-1.5 pr-4 pl-1.5 text-sm transition hover:border-foreground/25 hover:bg-foreground/[0.06]"
           >
             {avatar && <PlayerAvatar spec={avatar} size={28} />}
-            <span className="text-muted-foreground">Playing as {name}.</span>
+            <span className="text-muted-foreground">当前玩家：{name}</span>
             <span className="inline-flex items-center gap-1 font-medium">
               <Pencil className="size-3.5" />
-              Choose a name
+              取个名字
             </span>
           </button>
         )}
@@ -243,7 +243,7 @@ export function Home() {
             the old breakpoints did at 100%. */}
         <div className="@container">
           <h2 className="mb-2 px-1 text-2xs font-medium uppercase tracking-wider text-muted-foreground">
-            Other ways to play
+            更多玩法
           </h2>
           <div className="grid grid-cols-1 gap-3 @[19rem]:grid-cols-2 @[43rem]:grid-cols-5 md:gap-4">
             {roomsConfigured() && (
@@ -251,9 +251,9 @@ export function Home() {
                 <CategoryCard
                   art="multiplayer"
                   accent="#F0B44C"
-                  title="Multiplayer"
+                  title="多人游戏"
                   badge="New"
-                  subtitle="Friends, or an open table"
+                  subtitle="约好友或加入公开桌"
                   onClick={() => go('/game/multiplayer')}
                   delay={0.1}
                 />
@@ -262,16 +262,16 @@ export function Home() {
             <CategoryCard
               art="rail"
               accent="#4FB477"
-              title="The Rail"
-              subtitle={`Cash · from ${money(RING_TABLES[0].buyIn)}`}
+              title="特别牌局"
+              subtitle={`常规桌 · ${money(RING_TABLES[0].buyIn)} 起`}
               onClick={() => go('/game/rail')}
               delay={0.15}
             />
             <CategoryCard
               art="side"
               accent="#E06D8C"
-              title="Side Tables"
-              subtitle={`${SIDE_SHELF.length} ways to play`}
+              title="特色牌桌"
+              subtitle={`${SIDE_SHELF.length} 种玩法`}
               onClick={() => go('/game/side')}
               delay={0.2}
             />
@@ -294,7 +294,7 @@ export function Home() {
         <div className="@container">
           <div className="grid grid-cols-1 gap-3 @[15rem]:grid-cols-3 md:gap-4">
             <RoomCard
-              title="Pearl’s counter"
+              title="珀尔小铺"
               blurb="Card backs, rings, sounds and souvenirs."
               verb="Browse"
               icon={Store}
@@ -307,7 +307,7 @@ export function Home() {
               delay={0.3}
             />
             <RoomCard
-              title="Learn with Webb"
+              title="跟韦伯学牌"
               blurb="Lessons at the table, a tour, and the guides."
               verb="Open"
               icon={BookOpen}
@@ -316,7 +316,7 @@ export function Home() {
               delay={0.34}
             />
             <RoomCard
-              title="Drills"
+              title="训练"
               blurb="Short spots with a right answer."
               verb="Play"
               icon={Play}
@@ -430,14 +430,14 @@ function DailyTile({ delay }: { delay: number }) {
   const run = streak ? liveStreak(streak, today) : 0
 
   const subtitle = copied
-    ? 'Copied'
+    ? '已复制'
     : playedToday
       ? daily?.place
         ? daily.place === 1
-          ? 'Won it today'
-          : `Finished ${ordinal(daily.place)} of ${THE_DAILY.seats}`
-        : 'Played today'
-      : 'Free · same cards for everyone'
+          ? '今日已获胜'
+          : `第 ${daily.place} 名，共 ${THE_DAILY.seats} 人`
+        : '今天已参加'
+      : '免费 · 所有人拿到相同的牌'
 
   // Played: tap copies the share line. Otherwise: open the Daily's own page
   // (the same kind every table has), where playing is a deliberate second tap.
@@ -460,7 +460,7 @@ function DailyTile({ delay }: { delay: number }) {
     <CategoryCard
       art="daily"
       accent={THE_DAILY.accent}
-      title="The Daily"
+      title="每日挑战"
       badge={`#${dayNo}`}
       subtitle={subtitle}
       onClick={onClick}

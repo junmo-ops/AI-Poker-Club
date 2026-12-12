@@ -30,22 +30,22 @@ const label = <T,>(options: readonly (readonly [T, string])[]) => options.map(([
 
 /** What a slow game picks instead of the turn timer and the live seat counts. */
 const SLOW_RULES: Rules = [
-  ['Seats', label(SLOW_SEAT_CHOICES)],
-  ['Time per move', label(MOVE_CHOICES)],
-  ['Ends', label(ENDING_CHOICES)],
+  ['座位', label(SLOW_SEAT_CHOICES)],
+  ['每步限时', label(MOVE_CHOICES)],
+  ['结束条件', label(ENDING_CHOICES)],
 ]
 
 export function TappedMultiplayer() {
   const money = useMoney()
   const rules: Rules = [
-    ['Pace', label(PACE_CHOICES)],
-    ['Chips', ['From the Roll', 'Just for fun']],
-    ['Stakes', [`${money(VENUES[0].buyIn)} to ${money(VENUES[VENUES.length - 1].buyIn)} buy-in`]],
-    ['Seats', label(SEAT_CHOICES)],
-    ['Starting chips', label(DEPTH_CHOICES)],
-    ['Blinds', label(BLIND_CHOICES)],
-    ['Turn time', label(TURN_CHOICES)],
-    ['If someone leaves', label(LEAVING_CHOICES)],
+    ['节奏', label(PACE_CHOICES)],
+    ['筹码', ['From the Roll', '休闲局']],
+    ['注额', [`${money(VENUES[0].buyIn)} to ${money(VENUES[VENUES.length - 1].buyIn)} buy-in`]],
+    ['座位', label(SEAT_CHOICES)],
+    ['起始筹码', label(DEPTH_CHOICES)],
+    ['盲注', label(BLIND_CHOICES)],
+    ['行动时限', label(TURN_CHOICES)],
+    ['有人离开时', label(LEAVING_CHOICES)],
   ]
 
   return (

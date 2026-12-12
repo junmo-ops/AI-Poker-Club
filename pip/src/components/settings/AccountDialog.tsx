@@ -47,14 +47,14 @@ const textLink =
   'flex min-h-11 items-center justify-center text-xs text-muted-foreground/70 underline-offset-2 transition hover:text-foreground hover:underline'
 
 const PROVIDERS: Record<OAuthProvider, { label: string; icon: React.ReactNode }> = {
-  google: { label: 'Continue with Google', icon: <FcGoogle aria-hidden className="size-5" /> },
-  apple: { label: 'Continue with Apple', icon: <FaApple aria-hidden className="size-5" /> },
+  google: { label: '使用 Google 继续', icon: <FcGoogle aria-hidden className="size-5" /> },
+  apple: { label: '使用 Apple 继续', icon: <FaApple aria-hidden className="size-5" /> },
 }
 
 const COPY: Record<AccountMode, { title: string; description: string }> = {
   signin: {
-    title: 'Sign in',
-    description: 'Your progress follows you to any device you sign in on.',
+    title: '登录',
+    description: '在其他设备登录即可同步进度。',
   },
   signup: {
     // "Nothing to confirm" is true because production runs with
@@ -62,13 +62,12 @@ const COPY: Record<AccountMode, { title: string; description: string }> = {
     // password reset when asked. If that ever changes, this line and the
     // landing page's trust card go with it. (The opt-in emails in docs/email.md
     // confirm nothing either; they are off unless the box below is ticked.)
-    title: 'Create a free account',
-    description:
-      'An email and a password, and nothing to confirm. Your Roll follows you to every device you sign in on.',
+    title: '免费注册',
+    description: '使用邮箱和密码，无需验证。登录后自动同步筹码。',
   },
   reset: {
-    title: 'Reset your password',
-    description: 'We’ll email you a link. Your progress on this device is untouched either way.',
+    title: '重置密码',
+    description: '我们会发送重置链接，不影响本机进度。',
   },
 }
 
@@ -104,7 +103,7 @@ export function AccountDialog({
   const names = providerNames()
   const description =
     current === 'signup' && names
-      ? `Use ${names} or an email and a password. Nothing to confirm. Your Roll follows you to every device you sign in on.`
+      ? `使用${names}或邮箱和密码，无需验证，登录后同步筹码。`
       : copy.description
 
   return (
@@ -190,7 +189,7 @@ function AuthForm({
         </button>
       ))}
       {providers.length > 0 && (
-        <p className="py-1 text-center text-xs text-muted-foreground/70">or with your email</p>
+        <p className="py-1 text-center text-xs text-muted-foreground/70">或使用邮箱</p>
       )}
 
       <input
@@ -198,9 +197,9 @@ function AuthForm({
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         onKeyDown={(e) => e.key === 'Enter' && void submit()}
-        placeholder="Email"
+        placeholder="邮箱"
         autoComplete="email"
-        aria-label="Email"
+        aria-label="邮箱"
         className={field}
       />
       {mode !== 'reset' && (
@@ -209,9 +208,9 @@ function AuthForm({
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && void submit()}
-          placeholder="Password"
+          placeholder="密码"
           autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
-          aria-label="Password"
+          aria-label="密码"
           className={field}
         />
       )}
@@ -224,10 +223,7 @@ function AuthForm({
             onChange={(e) => setOptIn(e.target.checked)}
             className="mt-0.5 size-4 shrink-0 accent-primary"
           />
-          <span>
-            Email me when my streak is about to end, and a summary on Mondays. You can turn either
-            off in Settings.
-          </span>
+          <span>连玩即将中断时提醒我，每周一发送周报。可在设置中分别关闭。</span>
         </label>
       )}
 
@@ -236,19 +232,18 @@ function AuthForm({
         disabled={busy || !email.trim() || (mode !== 'reset' && password.length < 8)}
         className={primaryButton}
       >
-        {mode === 'signin' ? 'Sign in' : mode === 'signup' ? 'Create account' : 'Send reset link'}
+        {mode === 'signin' ? '登录' : mode === 'signup' ? '注册' : '发送重置链接'}
       </button>
 
       {mode === 'signup' && (
         <p className="text-xs leading-relaxed text-muted-foreground/70">
-          At least 8 characters. We store your email and your profile, nothing else, no tracking,
-          and you can delete both from here whenever you like.
+          至少 8 个字符。我们只保存邮箱和个人资料，不跟踪你的活动，可随时删除。
         </p>
       )}
 
       {sent && (
         <p className="text-xs leading-relaxed text-muted-foreground">
-          Sent. Check your email for the link. It expires after an hour.
+          链接已发送，请查收邮件，一小时内有效。
         </p>
       )}
       {error && <p className="text-xs leading-relaxed text-suit-red">{error}</p>}
@@ -257,21 +252,21 @@ function AuthForm({
         {mode === 'signin' && (
           <>
             <button onClick={() => go('reset')} className={textLink}>
-              Forgotten your password?
+              忘记密码？
             </button>
             <button onClick={() => go('signup')} className={textLink}>
-              No account yet? Create one
+              没有账号？立即注册
             </button>
           </>
         )}
         {mode === 'signup' && (
           <button onClick={() => go('signin')} className={textLink}>
-            Already have one? Sign in
+            已有账号？登录
           </button>
         )}
         {mode === 'reset' && (
           <button onClick={() => go('signin')} className={textLink}>
-            Back to sign in
+            返回登录
           </button>
         )}
       </div>

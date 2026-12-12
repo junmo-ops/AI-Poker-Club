@@ -8,7 +8,7 @@ test('the free set stays a slim starter spread with unique ids', (t) => {
 
 test('unknown ids fall back to the default design', (t) => {
   t.is(cardBackById('nope'), DEFAULT_CARD_BACK)
-  t.is(cardBackById('midnight').name, 'Midnight')
+  t.is(cardBackById('midnight').name, '午夜蓝')
 })
 
 test('nearestCardBack maps the old free-form palette onto sensible designs', (t) => {

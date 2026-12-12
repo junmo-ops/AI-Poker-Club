@@ -77,19 +77,19 @@ export function TransferDialog({
 
   const restoring = pending?.ok === true
   const title = restoring
-    ? 'Bring this profile in?'
+    ? '导入这份资料？'
     : view === 'qr'
-      ? 'Scan to move over'
+      ? '扫码迁移'
       : view === 'paste'
-        ? 'Paste a code'
-        : 'Move it by hand'
+        ? '粘贴迁移码'
+        : '手动迁移'
   const description = restoring
-    ? 'Check it looks right before it replaces what’s on this device.'
+    ? '请先核对，确认后会覆盖本机资料。'
     : view === 'qr'
-      ? 'Point your phone camera here to bring over your chips, awards and looks.'
+      ? '用手机扫码，迁移筹码、徽章和外观。'
       : view === 'paste'
-        ? 'Paste the code you copied on your other device.'
-        : 'Carry your progress across yourself. No account needed for any of these.'
+        ? '粘贴从另一台设备复制的迁移码。'
+        : '手动迁移进度，无需注册。'
 
   return (
     <Dialog
@@ -121,13 +121,13 @@ export function TransferDialog({
             <>
               {/* Split by direction. Mixed together, "open a file" and "save a
                   file" are near-identical names doing opposite jobs. */}
-              <p className="text-xs text-muted-foreground/70">Take it with you</p>
+              <p className="text-xs text-muted-foreground/70">导出进度</p>
               <div className="flex gap-2">
                 <button onClick={copyCode} className={secondaryButton}>
-                  {copied ? 'Copied ✓' : 'Copy code'}
+                  {copied ? '已复制 ✓' : '复制迁移码'}
                 </button>
                 <button onClick={showQr} className={secondaryButton}>
-                  Show QR
+                  显示二维码
                 </button>
                 <button
                   onClick={() => {
@@ -136,11 +136,11 @@ export function TransferDialog({
                   }}
                   className={secondaryButton}
                 >
-                  Save file
+                  保存文件
                 </button>
               </div>
 
-              <p className="mt-2 text-xs text-muted-foreground/70">Bring one in</p>
+              <p className="mt-2 text-xs text-muted-foreground/70">导入进度</p>
               <div className="flex gap-2">
                 <button
                   onClick={() => {
@@ -149,7 +149,7 @@ export function TransferDialog({
                   }}
                   className={secondaryButton}
                 >
-                  Paste a code
+                  粘贴迁移码
                 </button>
                 <button
                   onClick={() => {
@@ -158,7 +158,7 @@ export function TransferDialog({
                   }}
                   className={secondaryButton}
                 >
-                  Open a file
+                  打开文件
                 </button>
               </div>
             </>
@@ -168,7 +168,7 @@ export function TransferDialog({
             <>
               {qrUrl ? <QrCode value={qrUrl} /> : null}
               <p className="text-center text-xs text-muted-foreground">
-                Detailed stats stay on this device. Use the code for everything.
+                详细统计只保留在本机。完整迁移请使用迁移码。
               </p>
             </>
           )}
@@ -178,9 +178,9 @@ export function TransferDialog({
               <textarea
                 value={pasteText}
                 onChange={(e) => setPasteText(e.target.value)}
-                placeholder="Paste your Pip code here"
+                placeholder="在此粘贴 Pip 迁移码"
                 rows={4}
-                aria-label="Pip transfer code"
+                aria-label="Pip 迁移码"
                 className="w-full resize-none rounded-xl bg-foreground/[0.04] p-3 text-base outline-none ring-primary/40 focus:ring-2"
               />
               <button
@@ -191,7 +191,7 @@ export function TransferDialog({
                 disabled={!pasteText.trim()}
                 className="min-h-11 rounded-xl bg-primary py-3 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90 disabled:opacity-40"
               >
-                Restore from code
+                用迁移码恢复
               </button>
             </>
           )}
@@ -202,7 +202,7 @@ export function TransferDialog({
 
           {!restoring && view !== 'menu' && (
             <button onClick={backToMenu} className={textLink}>
-              Back
+              返回
             </button>
           )}
 

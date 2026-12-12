@@ -33,9 +33,9 @@ import { cn } from '@/lib/utils'
 export type HandFilter = 'all' | 'mistakes' | 'showdowns'
 
 const FILTERS: { id: HandFilter; label: string }[] = [
-  { id: 'all', label: 'All' },
-  { id: 'mistakes', label: 'Mistakes' },
-  { id: 'showdowns', label: 'Showdowns' },
+  { id: 'all', label: '全部' },
+  { id: 'mistakes', label: '失误' },
+  { id: 'showdowns', label: '摊牌' },
 ]
 
 export function matchesFilter(hand: ReviewHand, filter: HandFilter): boolean {
@@ -80,7 +80,7 @@ export function HandPicker({
         <DialogHeader>
           <DialogTitle>{session.venueName}</DialogTitle>
           <DialogDescription>
-            {outcomeLine(session, money)} · {hands.length} hands
+            {outcomeLine(session, money)} · {hands.length} 手
           </DialogDescription>
         </DialogHeader>
 
@@ -89,29 +89,29 @@ export function HandPicker({
             first. */}
         {plain ? (
           <div className="flex flex-col gap-2">
-            <Tile label="Chips" value={`${tally.chips > 0 ? '+' : ''}${money(tally.chips)}`} />
+            <Tile label="筹码" value={`${tally.chips > 0 ? '+' : ''}${money(tally.chips)}`} />
             <p className="text-xs text-muted-foreground">
-              Odds, move ratings and the session's numbers come with the{' '}
+              胜率、行动评分和本局统计属于{' '}
               <Link
                 href={membershipFor('review')}
                 className="underline underline-offset-2 hover:text-foreground"
               >
-                membership
+                会员权益
               </Link>
               .
             </p>
           </div>
         ) : (
           <div className="grid grid-cols-3 gap-2">
-            <Tile label="Chips" value={`${tally.chips > 0 ? '+' : ''}${money(tally.chips)}`} />
+            <Tile label="筹码" value={`${tally.chips > 0 ? '+' : ''}${money(tally.chips)}`} />
             <Tile
-              label="Calls right"
+              label="正确跟注"
               value={tally.priced > 0 ? `${tally.right} of ${tally.right + tally.wrong}` : '—'}
             />
             <Tile
-              label="Given up"
+              label="损失"
               value={tally.bbGivenUp > 0 ? tally.bbGivenUp.toFixed(1) : '—'}
-              sub={tally.bbGivenUp > 0 ? 'big blinds' : undefined}
+              sub={tally.bbGivenUp > 0 ? '大盲注' : undefined}
             />
           </div>
         )}
@@ -204,9 +204,7 @@ export function HandPicker({
           })}
           {rows.length === 0 && (
             <p className="px-3 py-4 text-sm text-muted-foreground">
-              {filter === 'mistakes'
-                ? 'Nothing in this session went the wrong side of the price.'
-                : 'No hand here reached a showdown you saw.'}
+              {filter === 'mistakes' ? '本局没有不合算的跟注或弃牌。' : '本局没有看到摊牌。'}
             </p>
           )}
         </div>
@@ -230,20 +228,12 @@ function Tile({ label, value, sub }: { label: string; value: string; sub?: strin
 /** "Knocked out 4th of 6", "Stood up +1,240", "Still at the table". */
 function outcomeLine(session: ReviewSession, money: (n: number) => string): string {
   const outcome = session.outcome
-  if (!outcome) return 'Still at the table'
+  if (!outcome) return '牌局进行中'
   if (outcome.kind === 'won') {
-    return session.owner ? `${session.owner.name} took it down` : 'You took it down'
+    return session.owner ? `${session.owner.name}夺冠` : '你夺冠了'
   }
   if (outcome.kind === 'busted') {
-    return outcome.place
-      ? `Knocked out ${ordinal(outcome.place)} of ${outcome.seats}`
-      : 'Out of chips'
+    return outcome.place ? `第 ${outcome.place} 名，共 ${outcome.seats} 人` : '筹码用完了'
   }
-  return `Stood up ${outcome.rollDelta >= 0 ? '+' : ''}${money(outcome.rollDelta)}`
-}
-
-function ordinal(n: number): string {
-  const s = ['th', 'st', 'nd', 'rd']
-  const v = n % 100
-  return n + (s[(v - 20) % 10] || s[v] || s[0])
+  return `离桌 ${outcome.rollDelta >= 0 ? '+' : ''}${money(outcome.rollDelta)}`
 }

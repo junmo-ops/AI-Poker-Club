@@ -84,15 +84,14 @@ import { SettingsList, settingsForPace } from './RoomSettings'
 type Who = 'anyone' | 'friends'
 
 export const ROOM_ERRORS: Record<string, string> = {
-  auth: 'Sign in again to play.',
-  'members-only': 'This comes with the membership.',
-  'free-room-used': 'Your free room this week is used. Opening another comes with the membership.',
-  'free-slow-used':
-    'You’re already hosting your free slow game. Hosting another comes with the membership.',
-  'too-many': 'You’re in ten slow games already. Finish one first.',
-  offline: 'Couldn’t reach the tables. Check your connection and try again.',
-  busy: 'Couldn’t open a room just now. Try again in a moment.',
-  closed: 'Lost the connection. Try again.',
+  auth: '请重新登录后继续。',
+  'members-only': '此功能为会员专享。',
+  'free-room-used': '本周免费开桌次数已用完，会员可继续开桌。',
+  'free-slow-used': '你已创建一场免费慢速局，会员可创建更多。',
+  'too-many': '你已参加十场慢速局，请先结束一场。',
+  offline: '无法连接牌桌，请检查网络后重试。',
+  busy: '暂时无法开桌，请稍后重试。',
+  closed: '连接已断开，请重试。',
 }
 
 const SPRING = { type: 'spring', stiffness: 420, damping: 34 } as const
@@ -155,9 +154,7 @@ export function MultiplayerHub() {
   if (!roomsConfigured()) {
     return (
       <PageShell leading="back">
-        <p className="py-16 text-center text-muted-foreground">
-          Multiplayer isn’t switched on in this version.
-        </p>
+        <p className="py-16 text-center text-muted-foreground">当前版本未开启多人游戏。</p>
       </PageShell>
     )
   }
@@ -269,12 +266,12 @@ export function MultiplayerHub() {
       {opening && <Loader2 className="size-4 animate-spin" />}
       {signedIn && !host && <Lock className="size-4" />}
       {!signedIn
-        ? 'Sign in to play'
+        ? '登录后游玩'
         : rival && invited.includes(rival.handle)
-          ? `Challenge ${rival.name}`
+          ? `挑战${rival.name}`
           : slow
-            ? 'Open the game'
-            : 'Open the table'}
+            ? '进入牌局'
+            : '进入牌桌'}
     </motion.button>
   )
 
@@ -297,10 +294,10 @@ export function MultiplayerHub() {
         <header className="mb-6 px-1">
           <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
             {!creating
-              ? 'Multiplayer'
+              ? '多人游戏'
               : rival && invited.includes(rival.handle)
-                ? `Challenge ${rival.name}`
-                : 'Open a table'}
+                ? `挑战${rival.name}`
+                : '创建牌桌'}
           </h1>
         </header>
 
@@ -353,7 +350,7 @@ export function MultiplayerHub() {
                 <div className="min-w-0 py-3 pr-4 @4xl:p-5">
                   <p className="truncate text-lg font-semibold tracking-tight">{stake.name}</p>
                   <p className="text-sm text-muted-foreground tabular-nums">
-                    {free ? 'For fun' : `${money(stake.buyIn)} buy-in`}
+                    {free ? '休闲局' : `买入 ${money(stake.buyIn)}`}
                   </p>
                 </div>
               </div>
@@ -361,7 +358,7 @@ export function MultiplayerHub() {
             <div className="flex min-w-0 flex-col gap-5">
               <div className="divide-y divide-foreground/[0.07] overflow-hidden rounded-2xl bg-foreground/[0.04]">
                 <div className="flex flex-col gap-2 px-4 py-3">
-                  <span className="text-sm font-medium">Who can join</span>
+                  <span className="text-sm font-medium">谁可以加入</span>
                   <WhoChoice
                     value={who}
                     onChange={(w) => {
@@ -372,7 +369,7 @@ export function MultiplayerHub() {
                 </div>
                 {socialEnabled() && (
                   <div className="flex flex-col gap-2 px-4 py-3">
-                    <span className="text-sm font-medium">Invite friends</span>
+                    <span className="text-sm font-medium">邀请好友</span>
                     <div className="flex flex-wrap items-center gap-2">
                       {invitedFriends.map((f) => (
                         <span
@@ -389,7 +386,7 @@ export function MultiplayerHub() {
                               sound.play('tap')
                               setInvited((p) => p.filter((h) => h !== f.handle))
                             }}
-                            aria-label={`Don’t invite ${f.name}`}
+                            aria-label={`取消邀请${f.name}`}
                             className="grid size-8 place-items-center rounded-full text-muted-foreground transition hover:bg-foreground/[0.08] hover:text-foreground"
                           >
                             <X className="size-3.5" />
@@ -405,7 +402,7 @@ export function MultiplayerHub() {
                         className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-foreground/[0.06] px-4 text-sm font-medium transition hover:bg-foreground/[0.12]"
                       >
                         <Plus className="size-4" />
-                        {invited.length > 0 ? 'More' : 'Pick friends'}
+                        {invited.length > 0 ? '更多' : '选择好友'}
                       </button>
                     </div>
                   </div>
@@ -434,7 +431,7 @@ export function MultiplayerHub() {
                 }}
                 className="-mt-2 text-sm text-muted-foreground transition hover:text-foreground"
               >
-                Cancel
+                取消
               </button>
             </div>
           </motion.div>
@@ -451,7 +448,7 @@ export function MultiplayerHub() {
                   }}
                   className="flex w-full items-center justify-center gap-2 rounded-2xl bg-primary py-4 text-base font-semibold text-primary-foreground shadow-lg shadow-black/20 transition hover:bg-primary/90"
                 >
-                  Open a table
+                  创建牌桌
                 </motion.button>
                 {freeNote}
                 <div className="h-px bg-foreground/[0.07]" />
@@ -488,7 +485,7 @@ export function MultiplayerHub() {
 function JoinBox({ onComplete }: { onComplete: (code: string) => void }) {
   return (
     <div className="flex flex-col items-center gap-3 py-2">
-      <p className="text-sm font-medium">Join with a code</p>
+      <p className="text-sm font-medium">输入房间码加入</p>
       <CodeBoxes disabled={false} onComplete={onComplete} />
     </div>
   )
@@ -508,24 +505,23 @@ function GuestPanel({ onSignUp, onSignIn }: { onSignUp: () => void; onSignIn: ()
         <Users className="size-5" />
       </span>
       <h2 className="mt-4 hyphens-auto break-words text-2xl font-semibold tracking-tight text-balance">
-        Sign in to play multiplayer
+        登录后参加多人游戏
       </h2>
       <p className="mx-auto mt-2 max-w-sm text-sm text-muted-foreground">
-        Play with friends, or sit down at an open table. A free account joins any table and opens
-        one of your own a week. Camera and voice come with a member’s room.
+        与好友同桌，或加入公开桌。免费账号可加入任意牌桌，每周免费开桌一次。会员房间支持视频和语音。
       </p>
       <motion.button
         whileTap={{ scale: 0.98 }}
         onClick={onSignUp}
         className="mt-6 w-full rounded-2xl bg-primary py-4 text-base font-semibold text-primary-foreground shadow-lg shadow-black/20 transition hover:bg-primary/90"
       >
-        Create a free account
+        免费注册
       </motion.button>
       <button
         onClick={onSignIn}
         className="mt-3 text-sm text-muted-foreground transition hover:text-foreground"
       >
-        I already have an account
+        已有账号，去登录
       </button>
     </motion.div>
   )
@@ -534,15 +530,15 @@ function GuestPanel({ onSignUp, onSignIn }: { onSignUp: () => void; onSignIn: ()
 /** The line under the button for somebody without the membership: what is free, or that it is used. */
 function freeLine(kind: 'room' | 'slow', left: boolean): string {
   if (kind === 'slow') {
-    return left ? 'One free slow game at a time.' : 'You’re hosting your free slow game.'
+    return left ? '可同时免费创建一场慢速局。' : '你已创建一场免费慢速局。'
   }
-  return left ? 'One free room a week, up to 4 seats.' : 'Your free room this week is used.'
+  return left ? '每周免费开桌一次，最多四人。' : '本周免费开桌次数已用完。'
 }
 
 const HOSTING = [
-  { icon: Users, text: 'Open a room whenever you like' },
-  { icon: Video, text: 'Up to 8 seats, with camera and voice' },
-  { icon: Clock, text: 'Up to ten slow games at once' },
+  { icon: Users, text: '随时开桌' },
+  { icon: Video, text: '最多八人，支持视频和语音' },
+  { icon: Clock, text: '可同时进行十场慢速局' },
 ] as const
 
 /** Signed in, not a member: joining is free, one of each is free, the rest is the membership. */
@@ -557,9 +553,9 @@ function HostPanel() {
       <Glow />
       <span className="inline-flex items-center gap-1.5 text-2xs font-medium uppercase tracking-wider text-muted-foreground">
         <Star className="size-3 fill-pip text-pip" />
-        Pip Membership
+        Pip 会员
       </span>
-      <h2 className="mt-2 text-xl font-semibold tracking-tight">Host your own table</h2>
+      <h2 className="mt-2 text-xl font-semibold tracking-tight">创建自己的牌桌</h2>
       <ul className="mt-4 flex flex-col gap-3">
         {HOSTING.map(({ icon: Icon, text }) => (
           <li key={text} className="flex items-center gap-3 text-sm">
@@ -575,9 +571,9 @@ function HostPanel() {
         onClick={() => sound.play('tap')}
         className="mt-6 flex w-full items-center justify-center rounded-2xl bg-primary py-4 text-base font-semibold text-primary-foreground shadow-lg shadow-black/20 transition hover:bg-primary/90 active:scale-[0.98]"
       >
-        See the membership
+        查看会员权益
       </Link>
-      <p className="mt-3 text-center text-2xs text-muted-foreground">Your friends join free.</p>
+      <p className="mt-3 text-center text-2xs text-muted-foreground">好友免费加入。</p>
     </motion.div>
   )
 }
@@ -595,8 +591,8 @@ function Glow() {
 /** Who can join: two choices and a highlight that slides between them. */
 function WhoChoice({ value, onChange }: { value: Who; onChange: (who: Who) => void }) {
   const options: { id: Who; label: string; icon: React.ReactNode }[] = [
-    { id: 'anyone', label: 'Anyone', icon: <Globe className="size-4" /> },
-    { id: 'friends', label: 'With a code', icon: <Users className="size-4" /> },
+    { id: 'anyone', label: '所有人', icon: <Globe className="size-4" /> },
+    { id: 'friends', label: '凭房间码', icon: <Users className="size-4" /> },
   ]
   return (
     <div className="grid grid-cols-2 rounded-xl bg-foreground/[0.05] p-0.5">
@@ -667,7 +663,7 @@ function CodeBoxes({
         autoCapitalize="characters"
         autoComplete="one-time-code"
         spellCheck={false}
-        aria-label="Room code"
+        aria-label="房间码"
         className="absolute inset-0 z-10 w-full cursor-text opacity-0"
       />
       <div className="flex gap-2" aria-hidden>
@@ -704,7 +700,7 @@ function FriendsLink() {
       className="flex min-h-14 items-center gap-3 rounded-2xl border border-foreground/10 bg-foreground/[0.03] px-4 py-3 transition hover:bg-foreground/[0.06]"
     >
       <Users className="size-5 shrink-0 text-muted-foreground" />
-      <span className="min-w-0 flex-1 font-medium">Friends</span>
+      <span className="min-w-0 flex-1 font-medium">好友</span>
       {unread > 0 && (
         <span className="rounded-full bg-primary px-2 text-xs font-semibold leading-5 text-primary-foreground tabular-nums">
           {unread}

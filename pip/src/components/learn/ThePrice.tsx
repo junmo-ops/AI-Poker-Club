@@ -43,7 +43,7 @@ export function ThePrice() {
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <h3 className="text-base font-semibold tracking-tight">One card, or two?</h3>
         <span className="text-xs text-muted-foreground">
-          {index + 1} of {WORKED_SPOTS.length}
+          {index + 1} / {WORKED_SPOTS.length}
         </span>
       </div>
 
@@ -53,7 +53,7 @@ export function ThePrice() {
 
       <div className="mt-5 flex flex-wrap items-end gap-x-6 gap-y-4">
         <Hand label="You have" codes={spot.hero} />
-        <Hand label="The flop" codes={spot.flop} />
+        <Hand label="翻牌" codes={spot.flop} />
       </div>
 
       <p className="mt-4 text-sm text-muted-foreground">

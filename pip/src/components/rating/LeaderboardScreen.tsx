@@ -4,6 +4,7 @@
 // you, and this week's climbers. A face, a name and a rating, nothing else:
 // never the Roll. Live: it reloads when a row changes, and every minute anyway.
 
+import { pokerTerm } from '@/lib/pokerText'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -106,18 +107,18 @@ export function LeaderboardScreen() {
   }, [signedIn, load])
 
   return (
-    <PageShell leading="back" backLabel="Back" onBack={() => router.push('/game')}>
+    <PageShell leading="back" backLabel="返回" onBack={() => router.push('/game')}>
       {/* The page's own column, measured in rem (`@container`) so the sidebar
           and a bigger text size both count: the board on the left, where you
           stand on the right once there is room for both. */}
       <div className="@container flex w-full flex-col">
         <header className="mb-6 px-1">
-          <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">Leaderboard</h1>
-          <p className="mt-1.5 text-muted-foreground">By Pip Rating. Updated live.</p>
+          <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">排行榜</h1>
+          <p className="mt-1.5 text-muted-foreground">按 Pip 评分实时更新。</p>
         </header>
 
         {!ratingEnabled() ? (
-          <p className="text-sm text-muted-foreground">The leaderboard is not open yet.</p>
+          <p className="text-sm text-muted-foreground">排行榜暂未开放。</p>
         ) : (
           <div className="grid grid-cols-1 items-start gap-5 @4xl:grid-cols-[minmax(0,1fr)_22rem] @4xl:gap-8">
             {hydrated && ready && (
@@ -128,23 +129,20 @@ export function LeaderboardScreen() {
             <div className="flex min-w-0 flex-col gap-5">
               <Tabs tab={tab} onPick={setTab} />
               {failed && !board ? (
-                <p className="text-sm text-muted-foreground">
-                  The leaderboard could not be reached.
-                </p>
+                <p className="text-sm text-muted-foreground">无法连接排行榜。</p>
               ) : !board ? (
                 <Rows rows={null} />
               ) : tab === 'top' ? (
                 board.top.length === 0 ? (
                   <p className="text-sm text-muted-foreground">
-                    Nobody is on the board yet. Call or fold in a hand of Hold’em while signed in
-                    and you’ll be the first.
+                    暂无上榜玩家。登录后在德州扑克中跟注或弃牌，即可率先上榜。
                   </p>
                 ) : (
                   <Rows rows={board.top} people={people} />
                 )
               ) : tab === 'climbers' ? (
                 board.climbers.length === 0 ? (
-                  <p className="text-sm text-muted-foreground">Nobody has climbed yet this week.</p>
+                  <p className="text-sm text-muted-foreground">本周暂无排名上升的玩家。</p>
                 ) : (
                   <Rows rows={board.climbers} climb people={people} />
                 )
@@ -158,8 +156,8 @@ export function LeaderboardScreen() {
               ) : (
                 <p className="text-sm text-muted-foreground">
                   {signedIn
-                    ? 'You are not on the leaderboard yet. Play a few hands, or check you are not hidden in your rating.'
-                    : 'Make an account to join the leaderboard.'}
+                    ? '你尚未上榜。再玩几手，或检查是否隐藏了评分。'
+                    : '注册账号即可加入排行榜。'}
                 </p>
               )}
             </div>
@@ -171,9 +169,9 @@ export function LeaderboardScreen() {
 }
 
 const TABS: { value: Tab; label: string }[] = [
-  { value: 'top', label: 'Top 100' },
-  { value: 'around', label: 'Around you' },
-  { value: 'climbers', label: 'This week' },
+  { value: 'top', label: '前 100 名' },
+  { value: 'around', label: '附近排名' },
+  { value: 'climbers', label: '本周' },
 ]
 
 function Tabs({ tab, onPick }: { tab: Tab; onPick: (tab: Tab) => void }) {
@@ -219,14 +217,14 @@ function YouCard({ place }: { place?: number }) {
     <div className="flex flex-col gap-4 rounded-3xl border border-foreground/10 bg-foreground/[0.03] p-5">
       <div className="flex items-end justify-between gap-3">
         <div>
-          <p className="text-xs text-muted-foreground">Your Pip Rating</p>
+          <p className="text-xs text-muted-foreground">你的 Pip 评分</p>
           <p className="text-4xl font-semibold tracking-tight tabular-nums">
             {value.toLocaleString('en-GB')}
           </p>
         </div>
         {place !== undefined && (
           <div className="text-right">
-            <p className="text-xs text-muted-foreground">Place</p>
+            <p className="text-xs text-muted-foreground">排名</p>
             <p className="text-2xl font-semibold tracking-tight tabular-nums">
               {place.toLocaleString('en-GB')}
             </p>
@@ -235,10 +233,10 @@ function YouCard({ place }: { place?: number }) {
       </div>
       <div>
         <div className="flex items-baseline justify-between gap-3 text-sm">
-          <span className="font-medium">{provisional ? 'Provisional' : band.name}</span>
+          <span className="font-medium">{provisional ? '暂定' : pokerTerm(band.name)}</span>
           {next && !provisional && (
             <span className="text-muted-foreground tabular-nums">
-              {toNext.toLocaleString('en-GB')} to {next.name}
+              {toNext.toLocaleString('en-GB')} 至 {next.name}
             </span>
           )}
         </div>
@@ -246,7 +244,7 @@ function YouCard({ place }: { place?: number }) {
       </div>
       {!provisional && rating.peak !== null && rating.peak > value && (
         <p className="text-sm text-muted-foreground tabular-nums">
-          Peak {rating.peak.toLocaleString('en-GB')}
+          最高分 {rating.peak.toLocaleString('en-GB')}
         </p>
       )}
       <div className="flex flex-wrap gap-2">
@@ -259,7 +257,7 @@ function YouCard({ place }: { place?: number }) {
           }}
           className="flex min-w-[8rem] flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-3 py-2.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
         >
-          <Share2 className="size-4" /> Share
+          <Share2 className="size-4" /> 分享
         </button>
         <button
           type="button"
@@ -270,7 +268,7 @@ function YouCard({ place }: { place?: number }) {
           }}
           className="min-w-[8rem] flex-1 rounded-xl border border-foreground/15 px-3 py-2.5 text-center text-sm font-medium transition hover:bg-foreground/[0.06]"
         >
-          How it’s graded
+          评分规则
         </button>
       </div>
       <RatingSheet open={sheet} onOpenChange={setSheet} />
@@ -286,11 +284,11 @@ function GuestCard() {
   return (
     <div className="flex flex-col gap-3 rounded-2xl border border-foreground/10 bg-foreground/[0.03] p-4 @2xl:flex-row @2xl:items-center @2xl:justify-between @2xl:gap-4 @4xl:flex-col @4xl:items-stretch">
       <div>
-        <p className="text-xs text-muted-foreground">Your Pip Rating, on this device</p>
+        <p className="text-xs text-muted-foreground">本机 Pip 评分</p>
         <p className="text-2xl font-semibold tabular-nums">
           {value.toLocaleString('en-GB')}
           <span className="ml-2 text-sm font-normal text-muted-foreground">
-            {isProvisional(rating.core.decisions) ? 'Provisional' : bandFor(value)}
+            {isProvisional(rating.core.decisions) ? '暂定' : pokerTerm(bandFor(value))}
           </span>
         </p>
       </div>
@@ -298,7 +296,7 @@ function GuestCard() {
         href="/game?account=new"
         className="rounded-xl border border-foreground/15 px-3 py-2.5 text-center text-sm font-medium transition hover:bg-foreground/[0.06] @2xl:shrink-0"
       >
-        Make an account to join the leaderboard
+        注册账号加入排行榜
       </Link>
     </div>
   )
@@ -362,7 +360,7 @@ function Rows({
                 {/* Your own is the one on this device: live before the server has it. */}
                 <Flair id={mine ? ownFlair : who?.flair} size={14} className="ml-1.5" />
                 {who && <BadgeMarks badges={who.badges} />}
-                {mine && <span className="ml-1.5 text-xs text-muted-foreground">You</span>}
+                {mine && <span className="ml-1.5 text-xs text-muted-foreground">你</span>}
               </span>
               <span className="text-right tabular-nums">
                 <span className="block text-sm font-semibold">

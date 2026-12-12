@@ -19,7 +19,7 @@ export function PlayButton({ size = 'lg', className }: { size?: 'sm' | 'lg'; cla
   const money = useMoney()
 
   const returning = hydrated && created
-  const label = returning ? 'Continue' : 'Play free'
+  const label = returning ? '继续游戏' : '免费开局'
 
   if (size === 'sm') {
     return (
@@ -50,7 +50,7 @@ export function PlayButton({ size = 'lg', className }: { size?: 'sm' | 'lg'; cla
     >
       {label}
       {returning && (
-        <span className="tabular-nums text-primary-foreground/60">· {money(roll)} chips</span>
+        <span className="tabular-nums text-primary-foreground/60">· {money(roll)} 筹码</span>
       )}
       <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
     </Link>

@@ -20,64 +20,56 @@ const SCREENSHOTS: MetadataRoute.Manifest['screenshots'] = [
     sizes: '1080x1920',
     type: 'image/png',
     form_factor: 'narrow',
-    label:
-      "A hand in progress at The Pub: four community cards face up, the player's two hole cards at 92% to win, and Fold, Check and Bet buttons.",
+    label: '小酒馆牌局：桌上有四张公共牌，你的胜率为 92%，可弃牌、过牌或下注。',
   },
   {
     src: '/screenshots/phone-2-opponent.png',
     sizes: '1080x1920',
     type: 'image/png',
     form_factor: 'narrow',
-    label:
-      "An opponent's profile: Elaine, loose and aggressive, with her chips, her bankroll, three read bars and a note that you have played fourteen hands together.",
+    label: '伊莱恩的资料：松凶型牌手，显示筹码、牌风和同桌的 14 手记录。',
   },
   {
     src: '/screenshots/phone-3-venues.png',
     sizes: '1080x1920',
     type: 'image/png',
     form_factor: 'narrow',
-    label:
-      'The venue ladder: rooms as illustrated cards, each showing its buy-in and what it pays to win.',
+    label: '晋级赛列表：每张牌场卡片都列有买入额和冠军奖金。',
   },
   {
     src: '/screenshots/phone-4-home.png',
     sizes: '1080x1920',
     type: 'image/png',
     form_factor: 'narrow',
-    label:
-      'The home screen: a Roll of 18,420 chips, the next venue on the ladder, a cash table, and progress up the ladder.',
+    label: '大厅：显示 18,420 筹码、下一场晋级赛、常规桌和晋级进度。',
   },
   {
     src: '/screenshots/phone-5-cash.png',
     sizes: '1080x1920',
     type: 'image/png',
     form_factor: 'narrow',
-    label:
-      'The Rail: cash tables by stake, from 1/2 up, each showing table size, stack depth and the chips to sit down.',
+    label: '常规桌列表：从 1/2 盲注起，列出座位数、筹码深度和买入额。',
   },
   {
     src: '/screenshots/desktop-1-table.png',
     sizes: '1920x1080',
     type: 'image/png',
     form_factor: 'wide',
-    label:
-      'A hand in progress at The Card Room: four community cards face up, a pot of 4,781 chips, an opponent all in, and Fold, Call and Raise buttons.',
+    label: '棋牌室牌局：桌上有四张公共牌，底池 4,781，一名对手全下。可弃牌、跟注或加注。',
   },
   {
     src: '/screenshots/desktop-2-opponent.png',
     sizes: '1920x1080',
     type: 'image/png',
     form_factor: 'wide',
-    label:
-      "An opponent's profile: Rosa, loose and passive, with her chips, her bankroll, three read bars and a note that you have played fourteen hands together.",
+    label: '罗莎的资料：松弱型牌手，显示筹码、牌风和同桌的 14 手记录。',
   },
   {
     src: '/screenshots/desktop-3-venues.png',
     sizes: '1920x1080',
     type: 'image/png',
     form_factor: 'wide',
-    label:
-      "The venue ladder on a wide screen: eight of the ten rooms as illustrated cards, from Friends' Garage to Monte Carlo.",
+    label: '宽屏晋级赛列表：从好友车库到蒙特卡洛，显示十个牌场中的八个。',
   },
 ]
 
@@ -85,8 +77,8 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'pip',
     short_name: 'pip',
-    description:
-      'Casual poker, redesigned. Clean single-player Texas Hold’em — play money, no account needed.',
+    lang: 'zh-CN',
+    description: '单人德州扑克，使用虚拟筹码，无需注册。',
     // Installed app launches straight into the lobby, not the marketing page.
     id: '/game',
     start_url: '/game',

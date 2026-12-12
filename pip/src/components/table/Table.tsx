@@ -31,7 +31,7 @@ import { cn } from '@/lib/utils'
 import { useMoney } from '@/lib/useMoney'
 import { useIsMobile, useMediaQuery } from '@/lib/useMediaQuery'
 import { useFreerollOnOffer } from '@/lib/useSpendableRoll'
-import { ordinal } from '@/lib/recap'
+import { resultText } from '@/lib/pokerText'
 import {
   KITCHEN_TABLE,
   cashOutValue,
@@ -226,7 +226,7 @@ export function Table() {
       : null
   const endPrimary: { label: string; go: () => void } | null = venue.welcome
     ? {
-        label: signedOut ? 'Save your player' : 'Continue',
+        label: signedOut ? '保存角色' : '继续',
         go: () => {
           sound.play('call')
           leave()
@@ -235,7 +235,7 @@ export function Table() {
       }
     : next
       ? {
-          label: `Play ${next.venue.name}`,
+          label: `开始${next.venue.name}`,
           go: () => {
             sound.play('call')
             leave()
@@ -331,7 +331,7 @@ export function Table() {
         onClick={() => setPeekedAt(null)}
         className="shrink-0 text-sm font-medium underline underline-offset-4 transition hover:text-foreground"
       >
-        Back
+        返回
       </button>
     </div>
   ) : spectating ? (
@@ -339,20 +339,22 @@ export function Table() {
     // one line that says why the table is still dealing, and the way out.
     <div className="flex w-full items-center justify-between gap-3 self-stretch rounded-2xl bg-foreground/[0.03] px-4 py-2 ring-1 ring-foreground/10 ring-inset">
       <span className="text-sm text-muted-foreground">
-        {message ?? `Watching it out. You finished ${place ? ordinal(place) : 'out'}.`}
+        {message ? resultText(message) : place ? `你获得第 ${place} 名，正在观战。` : '正在观战。'}
       </span>
       <button
         onClick={goHome}
         className="shrink-0 text-sm font-medium underline underline-offset-4 transition hover:text-foreground"
       >
-        Leave
+        离开
       </button>
     </div>
   ) : status === 'scored' ? (
     // A score table is over: the page that seated the player shows the score
     // over the table in a moment. Until then, the last hand's line.
     <div className="flex w-full items-center justify-center self-stretch rounded-2xl bg-foreground/[0.03] px-4 py-3 ring-1 ring-foreground/10 ring-inset">
-      <span className="text-sm text-muted-foreground">{message ?? 'That was the last hand.'}</span>
+      <span className="text-sm text-muted-foreground">
+        {message ? resultText(message) : '这是最后一手。'}
+      </span>
     </div>
   ) : status === 'handover' ? (
     // Entrance transform lives on the wrapper; the button keeps its own CSS
@@ -364,7 +366,7 @@ export function Table() {
         aria-keyshortcuts={keyboard ? 'Space' : undefined}
         className="relative w-full whitespace-nowrap rounded-2xl bg-primary py-4 text-base font-semibold text-primary-foreground transition hover:bg-primary/90 active:scale-[0.98]"
       >
-        Next hand
+        下一手
         {keyboard && (
           <KeyBadge className="bg-primary-foreground/10 text-primary-foreground/60">Space</KeyBadge>
         )}
@@ -398,7 +400,7 @@ export function Table() {
   // they move down to just above the community cards (see below).
   const historyButton = hasHistory && (
     <AppBarAction
-      label="Last hand"
+      label="上一手"
       onClick={() => {
         sound.play('tap')
         setHistoryOpen(true)
@@ -409,7 +411,7 @@ export function Table() {
   )
   const helpButton = (
     <AppBarAction
-      label="Hand rankings"
+      label="牌型大小"
       onClick={() => {
         sound.play('tap')
         setHelpOpen(true)
@@ -439,7 +441,7 @@ export function Table() {
           <AppBar
             className="z-20"
             leading="back"
-            backLabel="Venues"
+            backLabel="牌场"
             showWordmark={false}
             // The first game: onboarding offers the account right after it,
             // so the bar doesn't as well.
@@ -450,8 +452,8 @@ export function Table() {
                 <span className="text-sm font-medium text-muted-foreground">{venue.name}</span>
                 <span className="text-2xs tabular-nums text-muted-foreground/60">
                   {venue.scoreHands !== undefined
-                    ? `Hand ${Math.min(handIndex, venue.scoreHands)} of ${venue.scoreHands}`
-                    : `Blinds ${smallBlind.toLocaleString()}/${bigBlind.toLocaleString()}`}
+                    ? `第 ${Math.min(handIndex, venue.scoreHands)} / ${venue.scoreHands} 手`
+                    : `盲注 ${smallBlind.toLocaleString()}/${bigBlind.toLocaleString()}`}
                   {blindLevel > 0 && ` · L${blindLevel + 1}`}
                 </span>
               </>
@@ -628,10 +630,10 @@ export function Table() {
                 block, loose between them. One flat gap ran all three together
                 into a single paragraph. */}
                 <span className="flex flex-col items-center gap-0.5">
-                  <span>{message}</span>
+                  <span>{resultText(message)}</span>
                   {lastBounty > 0 && (
                     <span className="text-xs font-medium opacity-95">
-                      Bounty +{money(lastBounty)}
+                      赏金 +{money(lastBounty)}
                     </span>
                   )}
                 </span>
@@ -651,7 +653,7 @@ export function Table() {
                         className="flex items-center gap-1.5 text-xs font-medium opacity-95"
                       >
                         <AwardChip award={a} earned size={18} />
-                        New chip — {a.name}
+                        获得徽章 · {a.name}
                       </span>
                     ))}
                   </span>
@@ -666,16 +668,16 @@ export function Table() {
                 // or just stand up. No "you finished Nth" — there's no tournament.
                 <EndOverlay
                   key="bust-cash"
-                  title="Out of chips"
-                  subtitle="The table’s still running — buy back in, or call it a session."
+                  title="筹码用完了"
+                  subtitle="牌局还在继续，可以重新买入，也可以结束本局。"
                   onPeek={peek}
                   onHome={goHome}
                   onReview={canReview ? goReview : undefined}
                   primaryLabel={
                     freerollOffered
-                      ? 'Play the freeroll'
+                      ? '参加免费赛'
                       : roll >= venue.buyIn
-                        ? `Rebuy — ${money(venue.buyIn)}`
+                        ? `重新买入 · ${money(venue.buyIn)}`
                         : undefined
                   }
                   onPrimary={
@@ -696,13 +698,13 @@ export function Table() {
               ) : (
                 <EndOverlay
                   key="bust"
-                  title="Knocked out"
+                  title="已淘汰"
                   subtitle={
                     place
                       ? prizeFor(venue, place) > 0
-                        ? `You finished ${ordinal(place)} — +${money(prizeFor(venue, place))} to your Roll`
-                        : `You finished ${ordinal(place)}`
-                      : 'Out of the tournament'
+                        ? `第 ${place} 名 · 筹码 +${money(prizeFor(venue, place))}`
+                        : `你获得第 ${place} 名`
+                      : '已被淘汰'
                   }
                   detail={
                     recap && (
@@ -712,7 +714,7 @@ export function Table() {
                   onPeek={peek}
                   onHome={venue.welcome ? undefined : goHome}
                   onReview={canReview ? goReview : undefined}
-                  secondaryLabel={canWatch ? 'Watch it out' : undefined}
+                  secondaryLabel={canWatch ? '观战到底' : undefined}
                   onSecondary={
                     canWatch
                       ? () => {
@@ -722,7 +724,7 @@ export function Table() {
                       : undefined
                   }
                   primaryLabel={
-                    freerollOffered && !venue.welcome ? 'Play the freeroll' : endPrimary?.label
+                    freerollOffered && !venue.welcome ? '参加免费赛' : endPrimary?.label
                   }
                   onPrimary={
                     freerollOffered && !venue.welcome
@@ -748,8 +750,8 @@ export function Table() {
             {status === 'won' && !peeking && (
               <EndOverlay
                 key="won"
-                title="Champion"
-                subtitle={`You took it down — +${money(venue.prize + lastBounty)} to your Roll`}
+                title="冠军"
+                subtitle={`你赢了！筹码 +${money(venue.prize + lastBounty)}`}
                 detail={
                   <>
                     {newAwards.length > 0 && (
@@ -760,7 +762,7 @@ export function Table() {
                             className="flex items-center gap-2 text-sm text-white/80"
                           >
                             <AwardChip award={a} earned size={22} />
-                            New chip — {a.name}
+                            获得徽章 · {a.name}
                           </span>
                         ))}
                       </div>
@@ -804,7 +806,7 @@ function Banner({ children }: { children: React.ReactNode }) {
           screen the banner is three separate statements and it has to look like
           it. Callers keep related lines in a nested span with their own tight
           gap. A one-line banner (most hands) is unaffected. */}
-      <span className="flex flex-col items-center gap-3 rounded-3xl bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-2xl">
+      <span className="flex flex-col items-center max-w-full gap-3 rounded-3xl bg-primary px-4 py-3 text-center text-sm break-words sm:px-6 font-semibold text-primary-foreground shadow-2xl">
         {children}
       </span>
     </motion.div>
@@ -890,7 +892,7 @@ function EndOverlay({
               onClick={onPeek}
               className="mx-auto mt-2 block text-sm text-white/60 underline underline-offset-4 transition hover:text-white"
             >
-              See the last hand
+              回看最后一手
             </button>
           )}
           {detail}
@@ -900,7 +902,7 @@ function EndOverlay({
               className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm font-medium text-white/85 transition hover:bg-white/10 active:scale-[0.98]"
             >
               <History className="size-4" />
-              Review the session
+              复盘本局
             </button>
           )}
         </motion.div>
@@ -934,7 +936,7 @@ function EndOverlay({
                   : 'rounded-2xl bg-white px-8 py-3.5 font-semibold text-black transition hover:bg-white/90 active:scale-[0.98]',
               )}
             >
-              Back to venues
+              返回牌场
             </button>
           )}
         </div>

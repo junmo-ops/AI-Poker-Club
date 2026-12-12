@@ -45,9 +45,9 @@ test('a call with far too little equity reads as the cheaper fold', (t) => {
   )
   t.truthy(read)
   t.is(read!.verdict, 'costly')
-  t.regex(read!.text, /^The flop call\./)
-  t.regex(read!.text, /You needed 25% and had about \d+%/)
-  t.regex(read!.text, /Folding was the cheaper option\./)
+  t.regex(read!.text, /^翻牌圈跟注/)
+  t.regex(read!.text, /跟注需要 25% 的胜率，你约有 \d+%/)
+  t.regex(read!.text, /不如弃牌。/)
 })
 
 test('folding the best of it says so without scolding', (t) => {
@@ -60,9 +60,9 @@ test('folding the best of it says so without scolding', (t) => {
   )
   t.truthy(read)
   t.is(read!.verdict, 'costly')
-  t.regex(read!.text, /^The river fold\./)
-  t.regex(read!.text, /worth a call/)
-  t.notRegex(read!.text, /mistake|wrong of you|should have/i)
+  t.regex(read!.text, /^河牌圈弃牌/)
+  t.regex(read!.text, /值得跟注/)
+  t.notRegex(read!.text, /错误|失误|应该|mistake|wrong of you|should have/i)
 })
 
 test('a good laydown is worth as much airtime as a bad call', (t) => {
@@ -71,8 +71,8 @@ test('a good laydown is worth as much airtime as a bad call', (t) => {
   )
   t.truthy(read)
   t.is(read!.verdict, 'good')
-  t.regex(read!.text, /^The turn fold\./)
-  t.regex(read!.text, /Good laydown\./)
+  t.regex(read!.text, /^转牌圈弃牌/)
+  t.regex(read!.text, /弃牌很明智。/)
 })
 
 test('calling with the best of it names the price it paid', (t) => {
@@ -83,8 +83,8 @@ test('calling with the best of it names the price it paid', (t) => {
   )
   t.truthy(read)
   t.is(read!.verdict, 'good')
-  t.regex(read!.text, /Good call\./)
-  t.regex(read!.text, /you put in 100 to win 1,000/)
+  t.regex(read!.text, /跟注很划算。/)
+  t.regex(read!.text, /投入 100 争夺 1,000/)
 })
 
 // --- when it says nothing, which is most hands ------------------------------
@@ -102,7 +102,8 @@ test('a close spot is inside the noise and gets no read', (t) => {
       community: cards('Ah', 'Kd', '9s', '4c', '2h'),
     }),
   )
-  if (read) t.regex(read.text, /Good call\./, 'if it speaks at all it must not call this a mistake')
+  if (read)
+    t.regex(read.text, /跟注很划算。/, 'if it speaks at all it must not call this a mistake')
   t.pass()
 })
 
@@ -159,7 +160,7 @@ test('the price quoted is the price the pot laid', (t) => {
     hand('call', decision({ board: cards('Ah', 'Kh', '9s'), pot: 450, toCall: 150 })),
   )
   t.truthy(read)
-  t.regex(read!.text, /You needed 25%/)
+  t.regex(read!.text, /跟注需要 25%/)
 })
 
 // --- a short stack's call -------------------------------------------------
@@ -199,7 +200,7 @@ test('a short stack calling an over-bet plays for what it can match', (t) => {
 
   const read = readHand(hand('call', { ...d, board: cards('Ah', 'Kh', 'Qs') }))
   t.truthy(read)
-  t.regex(read!.text, /You needed 27%/)
+  t.regex(read!.text, /跟注需要 27%/)
 })
 
 test('a covered call still plays for the whole pot', (t) => {
@@ -246,14 +247,14 @@ test('the largest swing is the one that gets talked about', (t) => {
   }
   const read = readHand(record)
   t.truthy(read)
-  t.regex(read!.text, /^The river fold\./)
+  t.regex(read!.text, /^河牌圈弃牌/)
 })
 
 // ---------------------------------------------------------------------------
 // The label, pinned. Not arithmetic, but a settled claim, and technology#44's
 // convention is that a settled claim ships with a check.
 
-test('the setting is labelled "Second opinion" and says it is usually quiet', (t) => {
+test('the setting is labelled "牌后点评" and says it is usually quiet', (t) => {
   // technology#46 (CMO). "Coaching" was the wrong register: a coach is someone
   // whose job is to correct you, and this is a peer looking over your shoulder.
   // It also has to survive being silent most hands, which a coach label cannot.
@@ -271,8 +272,8 @@ test('the setting is labelled "Second opinion" and says it is usually quiet', (t
   // deliberately, so the whole function body would fail this on its own name.
   const row = body.split('<SwitchRow')[1]?.split('checked=')[0] ?? ''
   t.true(row.includes('label='), 'the section stopped rendering a labelled toggle')
-  t.true(row.includes('label="Second opinion"'), 'the label moved')
-  t.true(row.includes('Most hands do not get one.'), 'the hint lost its second sentence')
+  t.true(row.includes('label="牌后点评"'), 'the label moved')
+  t.true(row.includes('多数手牌没有点评。'), 'the hint lost its second sentence')
   t.false(/coach/i.test(row), 'the word the CMO ruled out is back in the label or hint')
 })
 
@@ -317,9 +318,9 @@ test('a bet with the best of it is good whether or not anybody folded', (t) => {
   t.truthy(read)
   t.is(read!.verdict, 'good')
   t.is(read!.needsFold, undefined)
-  t.regex(read!.text, /^The flop bet\./)
-  t.regex(read!.text, /paid even if nobody folded/)
-  t.regex(read!.text, /Good bet\./)
+  t.regex(read!.text, /^翻牌圈下注/)
+  t.regex(read!.text, /即使没人弃牌也有利可图/)
+  t.regex(read!.text, /下注很划算。/)
 })
 
 test('a bet without it is priced, not scolded', (t) => {
@@ -332,8 +333,8 @@ test('a bet without it is priced, not scolded', (t) => {
   t.truthy(read)
   t.is(read!.verdict, 'priced')
   t.true(read!.needsFold! > 0 && read!.needsFold! < 1)
-  t.regex(read!.text, /wanted them to fold about \d+% of the time/)
-  t.notRegex(read!.text, /mistake|wrong|should have|bad|worse/i)
+  t.regex(read!.text, /需要对手约有 \d+% 的概率弃牌/)
+  t.notRegex(read!.text, /错误|失误|应该|mistake|wrong|should have|bad|worse/i)
 })
 
 test('the fold frequency quoted is the one that makes betting break even', (t) => {

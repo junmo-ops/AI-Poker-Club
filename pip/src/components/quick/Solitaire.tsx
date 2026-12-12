@@ -90,14 +90,14 @@ export function Solitaire() {
       puzzle: { target: puzzle.target, picked: null, swaps: 0 },
     })
   }
-  const play: StartOption = { label: 'Play', start: () => start(dealSolitaire(cryptoRng)) }
+  const play: StartOption = { label: '开始游戏', start: () => start(dealSolitaire(cryptoRng)) }
   const puzzle: StartOption = {
-    label: 'Puzzle',
+    label: '牌题',
     secondary: true,
     start: () => startPuzzle(dealPuzzle(cryptoRng)),
   }
   const daily: StartOption = {
-    label: 'Daily puzzle',
+    label: '每日牌题',
     secondary: true,
     start: () => startPuzzle(dailyPuzzle(dailyDateKey())),
   }
@@ -213,12 +213,12 @@ export function Solitaire() {
             className="mx-auto inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground transition hover:text-foreground"
           >
             <Info className="size-4" />
-            How it scores
+            计分规则
           </button>
         </div>
       )}
       <Sheet open={rulesOpen} onOpenChange={setRulesOpen}>
-        <SheetContent title="How it scores" onClose={() => setRulesOpen(false)}>
+        <SheetContent title="计分规则" onClose={() => setRulesOpen(false)}>
           <ScoreTable />
         </SheetContent>
       </Sheet>
@@ -255,14 +255,14 @@ function Board({
       >
         <div className="flex items-center justify-between px-0.5 text-sm">
           {puzzle ? (
-            <span className="tabular-nums text-muted-foreground">Target {puzzle.target}</span>
+            <span className="tabular-nums text-muted-foreground">目标 {puzzle.target}</span>
           ) : (
             <span className="tabular-nums text-muted-foreground">
-              Card {Math.min(placed + 1, CELLS)} of {CELLS}
+              牌 {Math.min(placed + 1, CELLS)} / {CELLS}
             </span>
           )}
           <span className="font-semibold tabular-nums">
-            Score <motion.span key={total}>{total}</motion.span>
+            得分 <motion.span key={total}>{total}</motion.span>
           </span>
           <button
             type="button"
@@ -270,7 +270,7 @@ function Board({
               sound.play('tap')
               onRules()
             }}
-            aria-label="How it scores"
+            aria-label="计分规则"
             className="-mr-1.5 grid size-8 place-items-center rounded-full text-muted-foreground transition hover:bg-foreground/5 hover:text-foreground"
           >
             <Info className="size-4" />
@@ -323,9 +323,9 @@ function Board({
               )}
             </div>
             <div className="flex flex-col items-start gap-0.5">
-              <span className="text-sm font-medium">{next ? 'Tap a space' : 'Done'}</span>
+              <span className="text-sm font-medium">{next ? '点选空位' : '完成'}</span>
               <span className="text-sm tabular-nums text-muted-foreground">
-                {CELLS - placed - (next ? 1 : 0)} more after this
+                {CELLS - placed - (next ? 1 : 0)} 张待放
               </span>
             </div>
           </div>
@@ -359,7 +359,7 @@ function Cell({
         type="button"
         onClick={onPlace}
         disabled={!canPlace}
-        aria-label="Place the card here"
+        aria-label="把牌放在这里"
         className="aspect-[5/7] w-full rounded-[14%] border border-dashed border-foreground/15 bg-foreground/[0.03] transition hover:border-foreground/30 hover:bg-foreground/[0.07] active:scale-95"
       />
     )
@@ -375,7 +375,7 @@ function Cell({
         <button
           type="button"
           onClick={onTap}
-          aria-label={picked ? 'Put the card back' : 'Pick up or swap this card'}
+          aria-label={picked ? '收回这张牌' : '选择或交换这张牌'}
           aria-pressed={picked}
           className="block w-full transition active:scale-95"
         >
@@ -418,14 +418,14 @@ function PuzzleFooter({
     <div className="flex items-center justify-between gap-3 pt-1">
       <div className="flex flex-col gap-1">
         <Stars score={score} target={target} />
-        <span className="text-sm text-muted-foreground">Tap two cards to swap them</span>
+        <span className="text-sm text-muted-foreground">点两张牌交换位置</span>
       </div>
       <button
         type="button"
         onClick={onFinish}
         className="rounded-2xl bg-foreground/[0.06] px-4 py-2.5 text-sm font-semibold ring-1 ring-foreground/10 transition hover:bg-foreground/[0.09] active:scale-[0.98]"
       >
-        Finish
+        完成
       </button>
     </div>
   )
@@ -470,9 +470,7 @@ function Stars({ score, target, big }: { score: number; target: number; big?: bo
 function PuzzleResult({ score, target }: { score: number; target: number }) {
   return (
     <div className="mt-1 flex flex-col items-center gap-2">
-      <span className="text-sm font-semibold">
-        {score >= target ? 'Solved' : `Target ${target}`}
-      </span>
+      <span className="text-sm font-semibold">{score >= target ? '已完成' : `目标 ${target}`}</span>
       <Stars score={score} target={target} big />
     </div>
   )
@@ -537,8 +535,8 @@ function ink(suit: Suit, deckFace: string): string {
 /** Every line, as the end card reads them: rows, then columns. */
 function Breakdown({ lines }: { lines: LineScore[] }) {
   const groups = [
-    { name: 'Rows', lines: lines.filter((l) => l.line.kind === 'row') },
-    { name: 'Columns', lines: lines.filter((l) => l.line.kind === 'column') },
+    { name: '横排', lines: lines.filter((l) => l.line.kind === 'row') },
+    { name: '竖列', lines: lines.filter((l) => l.line.kind === 'column') },
   ]
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -573,9 +571,7 @@ function Breakdown({ lines }: { lines: LineScore[] }) {
 function ScoreTable() {
   return (
     <div className="flex flex-col gap-3 pb-2">
-      <p className="text-muted-foreground">
-        Each row and each column is a poker hand. A high card scores nothing.
-      </p>
+      <p className="text-muted-foreground">每行每列各算一手，高牌不计分。</p>
       <ul className="divide-y divide-foreground/[0.06] rounded-2xl bg-foreground/[0.03] ring-1 ring-foreground/10">
         {SOLITAIRE_POINTS.map((row) => (
           <li key={row.hand} className="flex items-center justify-between px-4 py-2.5">

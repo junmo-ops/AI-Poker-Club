@@ -279,7 +279,7 @@ function Hero({ multiplayer, children }: { multiplayer: boolean; children: React
         >
           <span className="inline-flex items-center gap-1.5 rounded-full border border-foreground/10 bg-foreground/[0.04] px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur">
             <Star className="size-3 fill-pip text-pip" />
-            Pip Membership
+            Pip 会员
           </span>
           <h1 className="mt-4 text-balance text-[2.1rem] font-semibold leading-tight tracking-tight md:text-6xl">
             Get better at poker.{' '}
@@ -453,14 +453,14 @@ function Compare({ price }: { price: ShownPrice }) {
       <div className="@container overflow-hidden rounded-3xl border border-foreground/10 bg-foreground/[0.03]">
         <div className={cn(cols, 'border-b border-foreground/[0.07] px-4 py-4 md:px-6')}>
           <span className="hidden @[36rem]:block" />
-          <span className="text-sm font-semibold">Free</span>
+          <span className="text-sm font-semibold">免费</span>
           <span className="flex flex-col text-sm font-semibold">
             <span className="flex items-center gap-1.5">
               <Star className="size-3.5 fill-pip text-pip" />
-              Member
+              会员
             </span>
             <span className="text-xs font-normal tabular-nums text-muted-foreground">
-              {price.monthly} a month
+              {price.monthly} / 月
             </span>
           </span>
         </div>
@@ -656,7 +656,7 @@ function Questions({ coming }: { coming: MembershipFeature[] }) {
             {app
               ? 'Refunds for a membership bought in the app are handled by Apple.'
               : 'If you change your mind within 14 days of joining, email hello@playpip.io and we refund the payment in full.'}{' '}
-            See the{' '}
+            查看{' '}
             <Link
               href="/terms"
               className="font-medium text-foreground underline decoration-foreground/25 underline-offset-2 hover:decoration-foreground"

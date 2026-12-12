@@ -215,8 +215,8 @@ export function lifetimeOnSale(): boolean {
  * terms say lifetime is not forever.
  */
 export const LIFETIME_PITCH = {
-  badge: 'Back Pip',
-  line: 'Pip is early and self-funded, with over 250,000 hands played. One payment helps us grow.',
+  badge: '支持 Pip',
+  line: 'Pip 由团队自筹资金开发，已累计超过 25 万手。一次付费也能帮助项目成长。',
 } as const
 
 /**
@@ -281,12 +281,12 @@ export const MEMBERSHIP_FEATURES: readonly MembershipFeature[] = [
     // run on a separate Worker (rooms/, docs/multiplayer.md), so it is only for
     // sale in a build that points at one: see `needs`.
     id: 'multiplayer',
-    title: 'Multiplayer',
+    title: '多人游戏',
     blurb:
-      'Open a room whenever you like, up to eight seats, send your friends the code, and deal. Turn your camera on and your face takes your seat at the table; turn your mic on and talk while you play. Or make it a slow game, with an hour to a day for each move and the clock stopped in your quiet hours. Friends join free with a Pip account. Or open your table to anyone, and players sit down from the open tables list. Nobody at the table ever sees your Roll or your rank.',
+      '随时创建最多八人的牌桌，用房间码邀请好友。可以开摄像头和语音，也能慢慢玩，每步限时一小时至一天，休息时段暂停计时。好友可凭免费账号入座，公开桌也欢迎其他玩家。筹码余额和段位仅自己可见。',
     shipped: true,
     needs: 'rooms',
-    place: { href: '/game/multiplayer', name: 'multiplayer' },
+    place: { href: '/game/multiplayer', name: '多人游戏' },
   },
   {
     // Lessons with Webb (2026-09-23). The whole course is built as of
@@ -294,30 +294,27 @@ export const MEMBERSHIP_FEATURES: readonly MembershipFeature[] = [
     // pack, and Level 1 (the tour) free. The blurb counts what exists, so a
     // lesson added later changes the number here in the same commit.
     id: 'lessons',
-    title: 'Lessons with Webb',
-    blurb:
-      'Webb sits you down at the felt, deals a real hand, and stops to ask you what you would do before he tells you why. Eight lessons across four levels — starting hands and position, outs and pot odds, stack sizes, then ranges, bluffing and the regulars — each ending in ten hands of practice. Level 1, the first hands, is free for everyone.',
+    title: '跟韦伯学牌',
+    blurb: '韦伯在实战牌桌上发牌讲解，每个决定都由你来做。',
     shipped: true,
-    place: { href: '/learn', name: 'the lessons' },
+    place: { href: '/learn', name: '课程' },
   },
   {
     id: 'drills',
-    title: 'Every drill',
-    blurb:
-      'Open or fold, which five play, count your outs, pot odds, who gets there, calling the river, bet or check, shove or fold, and the play-it-out mode — graded by the engine, never metered, and pitched at the level you are actually reading at. "What have you got?" and "Which hand wins?" stay free for everyone, forever.',
+    title: '全部训练',
+    blurb: '练习开池、选出最佳五张牌、计算补牌和底池赔率，随时检查答案。',
     shipped: true,
-    place: { href: '/game/drills', name: 'the drills' },
+    place: { href: '/game/drills', name: '训练' },
   },
   {
     // The first practice pack (2026-09-23). A drill kind in the registry, but
     // listed on its own because it is the first one that teaches before it
     // asks, and the one the report's leak cards send you to.
     id: 'river',
-    title: 'Calling the river',
-    blurb:
-      'A bet in front of you on the last card, and nothing left to come. A short lesson, then ten spots on the felt: fold or call, and see exactly what they were betting with — the value hands you beat, the misses, the hands that beat you. Only ever asked where the answer holds whether they bluff a little or a lot.',
+    title: '河牌跟注',
+    blurb: '面对河牌下注，判断对手的范围和跟注成本，再决定是否跟注。',
     shipped: true,
-    place: { href: '/game/drills/calling-the-river', name: 'Calling the river' },
+    place: { href: '/game/drills/calling-the-river', name: '河牌跟注' },
   },
   {
     id: 'rooms',
@@ -326,43 +323,38 @@ export const MEMBERSHIP_FEATURES: readonly MembershipFeature[] = [
     // Deep Stack (2026-09-19). A sales page naming four rooms a buyer cannot
     // find is the exact failure this list's `shipped` flag exists to prevent,
     // arriving by a different door: the feature was real, the names went stale.
-    title: 'Deep Stack, at five prices',
-    blurb:
-      'Three times the usual chips and a slow clock, from 750 up to 40,000. Post-flop poker where the stacks are deep enough to actually play it. Ordinary tables in every other way: they count towards your rank like any other.',
+    title: '深筹码，五档买入',
+    blurb: '三倍起始筹码，涨盲更慢，为翻牌后的对决留出空间。',
     shipped: true,
-    place: { href: '/game/side', name: 'the side tables' },
+    place: { href: '/game/side', name: '特色牌桌' },
   },
   {
     id: 'custom-tables',
-    title: 'Build your own table',
-    blurb:
-      'Pick the seats, the stakes, how deep you sit, how fast the blinds climb, whether heads are worth chips, and which of the regulars sit down with you. Invite anybody you like: a high roller at a cheap table brings their own game with them, so you can play the hardest company in the cast for a price you can afford to lose. The prize is the same either way, and nobody you invite can ever make a table softer than its price.',
+    title: '自建牌桌',
+    blurb: '自选人数、买入、筹码深度、涨盲速度和对手。',
     shipped: true,
-    place: { href: '/game/custom', name: 'the table builder' },
+    place: { href: '/game/custom', name: '自建牌桌' },
   },
   {
     id: 'omaha',
-    title: 'Pot-Limit Omaha',
-    blurb:
-      'Four cards each, and you must use exactly two of them with exactly three from the board. Pot-limit betting, deep stacks, and the same cast you already know. A genuinely different game, at The Big Pot.',
+    title: '底池限注奥马哈',
+    blurb: '每人四张底牌，必须用其中两张配合三张公共牌。下注上限为底池大小。',
     shipped: true,
-    place: { href: '/game/side', name: 'the side tables' },
+    place: { href: '/game/side', name: '特色牌桌' },
   },
   {
     id: 'shortdeck',
-    title: 'Short Deck',
-    blurb:
-      'Thirty-six cards — the deuces through fives are thrown away — and two rules come with them: a flush beats a full house, and the ace plays low under the six, so A-6-7-8-9 is a straight. Far more of it connects. Three stakes.',
+    title: '短牌',
+    blurb: '去掉 2 到 5，只剩 36 张牌。同花大于葫芦，A 可接在 6 前。',
     shipped: true,
-    place: { href: '/game/side', name: 'the side tables' },
+    place: { href: '/game/side', name: '特色牌桌' },
   },
   {
     id: 'hilo',
-    title: 'Omaha Hi-Lo',
-    blurb:
-      'Every pot cut in half: one half to the best hand, the other to the best low — five different ranks, all eight or lower, ace counting as one. You still use exactly two from your hand for each half, and they are rarely the same two.',
+    title: '奥马哈高低分池',
+    blurb: '高牌与合格低牌各赢一半。没有合格低牌时，高牌赢得全部底池。',
     shipped: true,
-    place: { href: '/game/side', name: 'the side tables' },
+    place: { href: '/game/side', name: '特色牌桌' },
   },
   {
     // Shipped behind the check on the day The Parlour did and went unlisted
@@ -370,19 +362,17 @@ export const MEMBERSHIP_FEATURES: readonly MembershipFeature[] = [
     // does not exist, and nothing catches the reverse. A buyer reading this
     // list should find every game they are paying for in it.
     id: 'draw',
-    title: 'Five-Card Draw',
-    blurb:
-      'Five cards each, face down, and no board at all — nothing on the table to read and nothing to share. Bet, throw away as many as you like and take replacements, bet again, show. The only thing anybody learns all hand is how many cards you asked for. Two stakes, at The Parlour.',
+    title: '五张换牌',
+    blurb: '每人五张底牌，没有公共牌。可以换牌一次，再下注摊牌。',
     shipped: true,
-    place: { href: '/game/side', name: 'the side tables' },
+    place: { href: '/game/side', name: '特色牌桌' },
   },
   {
     id: 'side-tables',
-    title: 'Every side table',
-    blurb:
-      'Fast, Heads-Up, Bounty and Deep — the game you know with one screw turned, at twelve stakes between them. None of them gate your climb up the free ladder.',
+    title: '全部特色牌桌',
+    blurb: '快速赛、单挑、赏金赛和深筹码，更换节奏和挑战方式。',
     shipped: true,
-    place: { href: '/game/side', name: 'the side tables' },
+    place: { href: '/game/side', name: '特色牌桌' },
   },
   {
     // Quick games (2026-11-04): short single-player rounds with a score, in
@@ -390,60 +380,54 @@ export const MEMBERSHIP_FEATURES: readonly MembershipFeature[] = [
     // free round of each a day for everybody else (lib/quick/rounds). The
     // blurb names every game in QUICK_GAMES; add one, name it here.
     id: 'quick-games',
-    title: 'Quick games',
+    title: '快速游戏',
     blurb:
-      'Short games for a spare minute, each a round with a score at the end. Poker Solitaire: 25 cards dealt one at a time onto a five by five grid, and every row and column scores as a poker hand; or a Puzzle, all 25 face up to swap until you make a target that can always be made, with a Daily puzzle that is the same for everyone. Ten Hands: ten fast hands of Hold’em against the regulars from 1,000 chips, and what you finish with is the score. Mystery Card: Hold’em where one of your two cards stays face down, to you too, until the river. Play as many rounds as you like; without the membership it is one free round of each a day. Your best is yours alone: no leaderboard, and nothing touches your Roll.',
+      '扑克接龙：在 5×5 的格子里摆放 25 张牌，按每行每列的牌型计分，也可在拼图中交换明牌达成目标，每日谜题人人相同。十手挑战：带 1,000 筹码与常客打十手。神秘底牌：一张底牌到河牌圈才揭晓。每天每种玩法免费一次，会员不限次数。成绩仅自己可见，不影响筹码余额。',
     shipped: true,
-    place: { href: '/game/side', name: 'the side tables' },
+    place: { href: '/game/side', name: '特色牌桌' },
   },
   {
     id: 'blackjack',
-    title: 'Blackjack',
-    blurb:
-      'It is not poker and we are not going to pretend otherwise: there are no opponents, no position and nothing to out-play, because the dealer draws to seventeen whatever you do. Three houses, and each one tells you its edge before you sit down. A curiosity, priced honestly.',
+    title: '二十一点',
+    blurb: '与庄家比谁更接近 21 点。每桌都会标明庄家优势。',
     shipped: true,
-    place: { href: '/game/side', name: 'the side tables' },
+    place: { href: '/game/side', name: '特色牌桌' },
   },
   {
     id: 'coaching',
-    title: 'Coaching that reads you, not just the hand',
-    blurb:
-      'A report drawn from every hand you have played: what it is costing you in big blinds, which street the money leaves by, and the hands it happened in. Every line is a ratio of two things that were counted, shown against where a sound player sits. The per-hand read stays free.',
+    title: '个人打法分析',
+    blurb: '根据历次手牌统计，发现哪些决策会让你损失筹码，并结合实际牌局练习。',
     shipped: true,
-    place: { href: '/game/report', name: 'your report' },
+    place: { href: '/game/report', name: '个人报告' },
   },
   {
     // The Pip Rating (Will, 2026-11-04): the number is free for everyone and
     // public on the leaderboard; members get the breakdown. Only for sale in
     // a build that has the rating switched on: see `needs`.
     id: 'rating',
-    title: 'Your Pip Rating, in full',
-    blurb:
-      'Everyone gets a Pip Rating, from how close each call, fold and opening move is to the best play, and a place on the leaderboard. Members also see it drawn day by day, and which kinds of decision are moving it, so you know what to work on.',
+    title: '完整 Pip 评分',
+    blurb: '每个人都能按实际决策获得评分。会员还能查看每日变化和影响评分的因素。',
     shipped: true,
     needs: 'rating',
   },
   {
     id: 'progress',
-    title: 'A rating on every drill that prices a hand',
-    blurb:
-      'The eight membership drills each keep a rating that moves both ways, and your stats draw it spot by spot, next to how often you are right and your best run, the same way they already do for the two free drills. No streaks and no clock: it is exactly where you left it whenever you come back.',
+    title: '训练独立评分',
+    blurb: '八种会员训练分别计分，方便你找到最需要练习的环节。',
     shipped: true,
-    place: { href: '/stats', name: 'your stats' },
+    place: { href: '/stats', name: '我的战绩' },
   },
   {
     id: 'review',
-    title: 'Session review',
-    blurb:
-      'Take any game you have played back to the felt, hand by hand, with every call and fold graded and what the pot was charging each time. The hands worth a second look are picked out for you. Ladder, Rail, the Daily, and your multiplayer games, fast or slow, with only the cards you saw at the table. Their folded hands stay theirs.',
+    title: '本局复盘',
+    blurb: '逐手复盘你玩过的牌局，查看胜率、行动评分和盈亏。',
     shipped: true,
-    place: { href: '/game/games', name: 'your games' },
+    place: { href: '/game/games', name: '牌局记录' },
   },
   {
     id: 'god-view',
-    title: 'Watch it out after you bust',
-    blurb:
-      'Stay at the table when you are knocked out and see it played down to one, every hand face up. Tap anyone still in for their cards and their chance of taking it. Only ever once you are out, so there is nothing to act on.',
+    title: '出局后继续观战',
+    blurb: '被淘汰后留在牌桌，看对手如何决出胜负。',
     shipped: true,
   },
   {
@@ -451,9 +435,8 @@ export const MEMBERSHIP_FEATURES: readonly MembershipFeature[] = [
     // a clause in the shelf's blurb, so the page can show it and a locked
     // Customise tap lands on it. No `place`: it lives in Edit player, a dialog.
     id: 'avatar',
-    title: 'Build your own face',
-    blurb:
-      'Shuffle gives everybody a face. Members choose theirs one feature at a time — hair or a hat, eyes, brows, mouth, nose, glasses, beard, top and what your hands are doing — with the face drawn big while you pick. It sits with you at every table, in rooms with friends and on every hand you share.',
+    title: '自定义头像',
+    blurb: '所有人都能随机生成头像，会员可自由搭配五官、发型和配饰。',
     shipped: true,
   },
   {
@@ -462,18 +445,16 @@ export const MEMBERSHIP_FEATURES: readonly MembershipFeature[] = [
     // collapsed into Deep Stack, the same way the `rooms` entry above did. The
     // backs outlived the rooms, and there are five categories now.
     id: 'cosmetics',
-    title: 'The members’ shelf',
-    blurb:
-      'Card backs that wear a real foil, a gilt ring round your avatar, a brass dealer button, a deep sound for the table and two more table finishes. Some come with the membership; the rest the membership lets you buy with chips you won — and anything you spend chips on stays yours for good, membership or not. Nothing in the Chip Shop is ever payable in money.',
+    title: '会员专柜',
+    blurb: '专属牌背、头像框、桌布和音效。部分直接使用，部分可用赢得的筹码购买。',
     shipped: true,
   },
   {
     // The daily reward (Will, 2026-10-25): members get double the chips on
     // every claim. The streak items are the same for everybody.
     id: 'daily-reward',
-    title: 'Double daily rewards',
-    blurb:
-      'Come back each day and claim chips counted in buy-ins at your table: one on day 1, three by day 7, and three every day after that while the streak lasts. Members get double, so six buy-ins a day once the week is done. The streak items and the Regulars’ Table are the same for everybody.',
+    title: '每日双倍奖励',
+    blurb: '每天领取筹码，连续游玩可提高奖励，会员领取双倍。',
     shipped: true,
   },
 ]
@@ -497,14 +478,14 @@ export function sellableFeatures(): readonly MembershipFeature[] {
 export const MEMBERSHIP_PILLARS = [
   {
     id: 'better',
-    title: 'Get better',
-    lede: 'A report on your own play, every session back on the felt, and the drills and lessons to fix what it finds.',
+    title: '提升牌技',
+    lede: '个人报告、逐手复盘、训练和课程，帮你发现改进空间。',
     ids: ['coaching', 'review', 'drills', 'lessons'],
   },
   {
     id: 'multiplayer',
-    title: 'Play with friends, no limits',
-    lede: 'Host a room or a slow game whenever you like, for friends or open to anyone. Your friends join free.',
+    title: '和朋友尽情玩',
+    lede: '随时创建实时桌或慢速局，最多八人，好友免费加入。',
     ids: ['multiplayer'],
   },
 ] as const
@@ -517,8 +498,8 @@ export const MEMBERSHIP_PILLARS = [
  * which is the whole mechanism this product's positioning runs on.
  */
 export const MEMBERSHIP_PROMISES = [
-  'The core game is free forever: the ten-venue ladder, the Rail, the Daily and the freeroll. The membership adds to it and never takes from it.',
-  'Nothing you can buy changes a hand — not the cards, the odds, what you are shown, or a rebuy.',
+  '十场晋级赛、常规桌、每日挑战和免费赛永久免费，会员只增加额外内容。',
+  '付费不会改变牌局。发牌、胜率、可见信息和重新买入规则都一样。',
 ] as const
 
 /**
@@ -530,7 +511,7 @@ export const MEMBERSHIP_PROMISES = [
  * you sit down to and finish.
  */
 export const DAILY_FREE_GAME =
-  'One member game a day is free without joining: any one poker table on the side tables shelf, Omaha and Short Deck included. It comes back at midnight UTC.'
+  '每天可免费体验一场会员牌局，任选一张特色扑克桌，包括奥马哈和短牌。每天 UTC 零点刷新。'
 
 /**
  * Where the cancel button is, said plainly.
@@ -541,7 +522,7 @@ export const DAILY_FREE_GAME =
  * "cancel any time" claim, sitting on the page that makes it.
  */
 export const HOW_TO_CANCEL =
-  'Settings → Membership → Manage. One click to the portal, one to cancel. It runs to the end of the period you have paid for, and we do not ask you why.'
+  '前往「设置 → 会员 → 管理」，在付款平台取消订阅。权益保留至当前付费周期结束，无需说明原因。'
 
 /**
  * The version of `/terms` a player agrees to when they join.

@@ -26,7 +26,7 @@ import { sound } from '@/lib/sound'
 import { useInApp } from '@/lib/useInApp'
 
 /** The strongest fact we have about signing up, and nothing else said it. */
-export const SIGNUP_FACT = 'An email and a password. No confirmation email.'
+export const SIGNUP_FACT = '使用邮箱和密码，无需邮件验证。'
 
 /**
  * The same fact once Google or Apple are on offer. The signup dialog stopped
@@ -35,7 +35,7 @@ export const SIGNUP_FACT = 'An email and a password. No confirmation email.'
  */
 export const signupFact = () => {
   const names = providerNames()
-  return names ? `${names}, or an email and a password. No confirmation email.` : SIGNUP_FACT
+  return names ? `使用${names}或邮箱和密码，无需邮件验证。` : SIGNUP_FACT
 }
 
 export function AccountOffer({ variant = 'lobby' }: { variant?: 'lobby' | 'overlay' }) {
@@ -44,7 +44,7 @@ export function AccountOffer({ variant = 'lobby' }: { variant?: 'lobby' | 'overl
   const hydrated = useHydrated()
   const [dialog, setDialog] = useState<AccountMode | null>(null)
   const [inviteSpent, setInviteSpent] = useState(false)
-  const where = useInApp() ? 'this app' : 'this browser'
+  const where = useInApp() ? '此应用' : '此浏览器'
 
   // Wait for the stored session before offering anything (see sync's `ready`),
   // and render nothing at all in a build with no project behind it.
@@ -94,8 +94,8 @@ export function AccountOffer({ variant = 'lobby' }: { variant?: 'lobby' | 'overl
     >
       <p className={dark ? 'text-xs leading-relaxed text-white/70' : 'text-sm leading-relaxed'}>
         {dark
-          ? `This run is saved in ${where} only. A free account keeps it on every device.`
-          : `Your Roll is saved in ${where} only. A free account keeps it on every device.`}
+          ? `本局仅保存在${where}。免费注册可跨设备同步。`
+          : `筹码仅保存在${where}。免费注册可跨设备同步。`}
       </p>
       <p
         className={
@@ -117,7 +117,7 @@ export function AccountOffer({ variant = 'lobby' }: { variant?: 'lobby' | 'overl
             : 'mt-3 min-h-11 w-full rounded-xl border border-foreground/15 py-3 text-sm font-medium transition hover:bg-foreground/[0.06]'
         }
       >
-        Create a free account
+        免费注册
       </button>
       <button
         onClick={() => open('signin')}
@@ -127,7 +127,7 @@ export function AccountOffer({ variant = 'lobby' }: { variant?: 'lobby' | 'overl
             : 'flex min-h-11 w-full items-center justify-center text-xs text-muted-foreground/70 underline-offset-2 transition hover:text-foreground hover:underline'
         }
       >
-        Already have one? Sign in
+        已有账号？登录
       </button>
 
       <AccountDialog
@@ -160,7 +160,7 @@ export function AccountBarButton() {
           setOpen(true)
         }}
         className="rounded-full p-1.5 text-muted-foreground transition hover:bg-foreground/5 hover:text-foreground @[20rem]:p-2"
-        aria-label="Create a free account"
+        aria-label="免费注册"
       >
         <UserPlus className="size-4" />
       </button>

@@ -4,8 +4,8 @@ import type { Metadata } from 'next'
 // token, and it was indexable under the home page's title.
 export const metadata: Metadata = {
   robots: { index: false, follow: true },
-  title: 'Reset your password · Pip',
-  description: 'Set a new password for your Pip account.',
+  title: '重置密码 · Pip',
+  description: '设置 Pip 账号的新密码。',
 }
 
 export default function ResetPasswordLayout({ children }: { children: React.ReactNode }) {

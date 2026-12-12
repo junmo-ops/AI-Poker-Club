@@ -62,9 +62,8 @@ export interface Lesson extends MembersOnly {
  */
 const POSITION: Lesson = {
   id: 'position',
-  title: 'Position',
-  blurb:
-    'Why the last seat to act is worth money, and why the same two cards are a fold in one seat and a raise in another.',
+  title: '位置',
+  blurb: '为什么后行动有优势？同一手牌换个座位，弃牌就可能变成加注。',
   practice: OPEN_PACK_ID,
   seed: 20_260_923,
   membersOnly: true,
@@ -72,14 +71,14 @@ const POSITION: Lesson = {
     {
       id: 'the-chair',
       voice: 'webb',
-      say: 'Sit down. This chapter is about the chair, not the cards.',
+      say: '坐吧。这一课先讲座位。',
       scene: { heroSeat: 'btn', hero: ['Kc', 'Td'] },
       webb: 'bb',
     },
     {
       id: 'the-seats',
       voice: 'plain',
-      say: 'Six seats. The D is the button, the dealer this hand. The next two round post the blinds before anybody has seen a card. After them: under the gun, the middle, the cutoff, and the button again. It moves one seat every hand.',
+      say: '六人桌上，D 代表庄位。顺时针接下来的两人先下小盲注和大盲注，接着是枪口位、中间位、关煞位，再回到庄位。每手顺移一位。',
       scene: { heroSeat: 'btn', hero: ['Kc', 'Td'] },
       webb: 'bb',
       labels: true,
@@ -87,25 +86,25 @@ const POSITION: Lesson = {
     {
       id: 'last-after-the-flop',
       voice: 'plain',
-      say: 'The order is not the same all hand. From the flop on, the first seat still in after the button speaks first, on every street.',
+      say: '翻牌后，从庄位左边仍在局中的第一位开始行动。',
       scene: { heroSeat: 'btn', hero: ['Kc', 'Td'] },
       webb: 'bb',
       labels: true,
-      ask: { kind: 'acts-last', street: 'postflop', prompt: 'So who acts last after the flop?' },
+      ask: { kind: 'acts-last', street: 'postflop', prompt: '翻牌后谁最后行动？' },
     },
     {
       id: 'last-before-the-flop',
       voice: 'plain',
-      say: 'Before the flop it runs differently. The blinds have already put chips in, and that buys them something.',
+      say: '翻牌前不同。盲注已经投入了筹码，所以从大盲位左手边开始行动。',
       scene: { heroSeat: 'btn', hero: ['Kc', 'Td'] },
       webb: 'bb',
       labels: true,
-      ask: { kind: 'acts-last', street: 'preflop', prompt: 'Who acts last before the flop?' },
+      ask: { kind: 'acts-last', street: 'preflop', prompt: '翻牌前谁最后行动？' },
     },
     {
       id: 'why-it-pays',
       voice: 'plain',
-      say: 'Why the last seat is worth money. You raised on the button, I called in the big blind, and the flop is out.',
+      say: '看看后行动的好处。你在庄位加注，我在大盲位跟注，现在发翻牌。',
       scene: {
         heroSeat: 'btn',
         hero: ['Kc', 'Td'],
@@ -118,48 +117,47 @@ const POSITION: Lesson = {
         ],
       },
       webb: 'bb',
-      ask: { kind: 'acts-first', prompt: 'Whose turn is it?' },
+      ask: { kind: 'acts-first', prompt: '轮到谁了？' },
       playOn: [{ seat: 'bb', type: 'check' }],
       aside:
-        'So I check, and now you know something about my hand and I know nothing about yours. You can bet, or take a free card. I have to guess first again on the turn, and on the river.',
+        '我过牌了。你已经多知道了一点我的牌力，我却还不知道你会怎么打。你可以下注，也可以免费看转牌。',
     },
     {
       id: 'early-with-j9',
       voice: 'plain',
-      say: 'Now the cards. You are under the gun with J♥9♥: first to act, and five players still to come after you.',
+      say: '你在枪口位拿着 J♥9♥，身后还有五人没行动。',
       scene: { heroSeat: 'utg', hero: ['Jh', '9h'] },
       webb: 'bb',
-      ask: { kind: 'open-or-fold', prompt: 'Raise or fold?' },
+      ask: { kind: 'open-or-fold', prompt: '加注还是弃牌？' },
       playOn: [{ seat: 'utg', type: 'fold' }],
     },
     {
       id: 'late-with-j9',
       voice: 'plain',
-      say: 'The same two cards. The button has come round to you and everybody has folded: only the blinds are left.',
+      say: '还是这两张牌。现在你坐庄，前面都弃牌了，只剩两个盲位。',
       scene: { heroSeat: 'btn', hero: ['Jh', '9h'], actions: foldsTo('btn') },
       webb: 'bb',
-      ask: { kind: 'open-or-fold', prompt: 'Raise or fold?' },
+      ask: { kind: 'open-or-fold', prompt: '加注还是弃牌？' },
       playOn: [
         { seat: 'btn', type: 'raise', to: OPEN_TO },
         { seat: 'sb', type: 'fold' },
         { seat: 'bb', type: 'fold' },
       ],
-      aside:
-        'We both fold, and the blinds are yours. That is stealing the blinds: nobody had to hold worse, they only had to not hold anything good, and with two players left that is most of the time.',
+      aside: '我们都弃牌了，盲注归你。这就是偷盲，不用亮牌就能赢。',
     },
     {
       id: 'not-any-two',
       voice: 'plain',
-      say: 'Folded to you on the button again, this time with Q♠8♦. The seat makes more hands playable. It does not make every hand playable.',
+      say: '又轮到你在庄位开池，这次是 Q♠8♦。有位置就什么牌都能玩吗？',
       scene: { heroSeat: 'btn', hero: ['Qs', '8d'], actions: foldsTo('btn') },
       webb: 'bb',
-      ask: { kind: 'open-or-fold', prompt: 'Raise or fold?' },
+      ask: { kind: 'open-or-fold', prompt: '加注还是弃牌？' },
       playOn: [{ seat: 'btn', type: 'fold' }],
     },
     {
       id: 'homework',
       voice: 'webb',
-      say: 'End of the chapter. The exam is ten hands, and you can resit it as often as you like.',
+      say: '本章结束。十手小测，想练几次都行。',
       scene: { heroSeat: 'co', hero: ['As', 'Jd'], actions: foldsTo('co') },
       webb: 'bb',
     },
@@ -198,9 +196,8 @@ const CHECKED_TO_THE_TURN: SceneAction[] = [
  */
 const STARTING_HANDS: Lesson = {
   id: 'starting-hands',
-  title: 'Starting hands',
-  blurb:
-    'What makes two cards worth playing, why most of them are a fold, and the chart that sorts them.',
+  title: '起手牌',
+  blurb: '什么底牌值得玩？为什么多数时候应该弃牌？学会看起手牌表。',
   practice: OPEN_PACK_ID,
   seed: 20_260_924,
   membersOnly: true,
@@ -208,72 +205,69 @@ const STARTING_HANDS: Lesson = {
     {
       id: 'most-are-a-fold',
       voice: 'webb',
-      say: 'There are 1,326 ways to be dealt two cards. This chapter is about throwing most of them away, which is less dull than it sounds.',
+      say: '两张底牌有 1,326 种组合。这一章教你舍弃其中的大多数。',
       scene: { heroSeat: 'utg', hero: ['7c', '2d'] },
       webb: 'bb',
     },
     {
       id: 'high-cards',
       voice: 'plain',
-      say: 'First thing that matters: high cards. Most hands never get past one pair, so the pair you make wants to be a big one. You are under the gun with A♠K♦.',
+      say: '先看大牌。很多时候只能凑成一对，所以对子的点数很重要。',
       scene: { heroSeat: 'utg', hero: ['As', 'Kd'] },
       webb: 'bb',
-      ask: { kind: 'open-or-fold', prompt: 'Raise or fold?' },
+      ask: { kind: 'open-or-fold', prompt: '加注还是弃牌？' },
       playOn: [{ seat: 'utg', type: 'raise', to: OPEN_TO }],
     },
     {
       id: 'a-pair-already',
       voice: 'plain',
-      say: `Second: being a pair already. 4♣4♦ is a small hand, and it plays for what it becomes: it flops a set or better once in every ${(1 / SET_OR_BETTER_ON_THE_FLOP).toFixed(1)} flops.`,
+      say: `再看口袋对子。4♣4♦ 本身不大，但平均每 ${(1 / SET_OR_BETTER_ON_THE_FLOP).toFixed(1)} 次翻牌就有一次能中三条或更强的牌。`,
       scene: { heroSeat: 'utg', hero: ['4c', '4d'] },
       webb: 'bb',
-      ask: { kind: 'open-or-fold', prompt: 'Raise or fold?' },
+      ask: { kind: 'open-or-fold', prompt: '加注还是弃牌？' },
       playOn: [{ seat: 'utg', type: 'raise', to: OPEN_TO }],
     },
     {
       id: 'connected-and-suited',
       voice: 'plain',
-      say: 'Third and fourth: cards that work together, and suits. 7♥6♥ can make straights and flushes, and on its own it is seven high.',
+      say: '还要看能否连成顺子、是否同花色。7♥6♥ 既能听顺，也能听花。',
       scene: { heroSeat: 'utg', hero: ['7h', '6h'] },
       webb: 'bb',
-      ask: { kind: 'first-seat', prompt: 'Where does the chart start raising it?' },
-      aside:
-        'Hands that need help want fewer players behind them, which is why they wait for a later seat.',
+      ask: { kind: 'first-seat', prompt: '按牌表，最早能在哪个位置加注？' },
+      aside: '需要公共牌帮忙的起手牌，更适合身后对手较少的后位。',
     },
     {
       id: 'the-suits-are-small',
       voice: 'plain',
-      say: 'The suits are worth something, and less than people think. A♦10♣ is A♦10♦ without the matching suit.',
+      say: '同花色有价值，但没你想的那么大。把 A♦10♦ 换成 A♦10♣，就少了同花的潜力。',
       scene: { heroSeat: 'utg', hero: ['Ad', 'Tc'] },
       webb: 'bb',
-      ask: { kind: 'first-seat', prompt: 'Where does the chart start raising A♦10♣?' },
-      aside:
-        'Suited, it opens from every seat. Offsuit it waits for the middle. That is about the size of what a suit does: one band on the chart.',
+      ask: { kind: 'first-seat', prompt: 'A♦10♣ 从哪个位置开始加注？' },
+      aside: '同花时各位置都能开池，不同花时要等到中间位。这就是差距。',
     },
     {
       id: 'any-ace',
       voice: 'plain',
-      say: 'A trap: any ace. You are in the middle seat with A♣5♦, and four players still to come.',
+      say: '别见到 A 就玩。你在中间位拿到 A♣5♦，身后还有四人。',
       scene: { heroSeat: 'mp', hero: ['Ac', '5d'], actions: foldsTo('mp') },
       webb: 'bb',
-      ask: { kind: 'open-or-fold', prompt: 'Raise or fold?' },
+      ask: { kind: 'open-or-fold', prompt: '加注还是弃牌？' },
       playOn: [{ seat: 'mp', type: 'fold' }],
-      aside:
-        'When the ace pairs, the five is your kicker, and the hands that call a raise tend to have a better one.',
+      aside: '即使配到 A，踢脚也只有 5，而愿意跟注的对手常有更大的踢脚。',
     },
     {
       id: 'the-hammer',
       voice: 'plain',
-      say: 'And back to where we started. 7♣2♦: the two lowest cards that cannot make a straight together, and no flush either.',
+      say: '回到最初，7♣2♦ 是无法一起组成顺子的最小两张牌，还是不同花色。',
       scene: { heroSeat: 'btn', hero: ['7c', '2d'], actions: foldsTo('btn') },
       webb: 'bb',
-      ask: { kind: 'first-seat', prompt: 'Where does the chart start raising it?' },
+      ask: { kind: 'first-seat', prompt: '按牌表，最早能在哪个位置加注？' },
       playOn: [{ seat: 'btn', type: 'fold' }],
     },
     {
       id: 'the-chart',
       voice: 'webb',
-      say: 'That is the chart: high cards, pairs, cards that work together, suits, in that order. Ten hands of it next. I will be in the big blind, not saying anything.',
+      say: '看牌表时，依次考虑高牌、对子、连牌、同花色。下面来练几手。',
       scene: { heroSeat: 'co', hero: ['Kh', 'Qh'], actions: foldsTo('co') },
       webb: 'bb',
     },
@@ -290,9 +284,8 @@ const STARTING_HANDS: Lesson = {
  */
 const OUTS: Lesson = {
   id: 'outs',
-  title: 'Outs',
-  blurb:
-    'Counting the cards that win it for you, and spotting the ones that look like help and are not.',
+  title: '补牌',
+  blurb: '数清能让你反超的牌，排除看起来有用的陷阱。',
   practice: 'count-your-outs',
   seed: 20_260_925,
   membersOnly: true,
@@ -300,7 +293,7 @@ const OUTS: Lesson = {
     {
       id: 'face-up',
       voice: 'webb',
-      say: 'I am going to play this hand face up. It is bad for my reputation and good for your arithmetic.',
+      say: '这手我亮牌打。虽然有损形象，但能让你练练算术。',
       scene: {
         heroSeat: 'btn',
         hero: ['6h', '5h'],
@@ -314,7 +307,7 @@ const OUTS: Lesson = {
     {
       id: 'the-flush-draw',
       voice: 'plain',
-      say: 'The turn is out. I have a pair of kings. You have four hearts and nothing else. An out is a card that makes your hand the winner, not just a better hand.',
+      say: '转牌已发。我有一对 K，你有四张红桃。能让你反超的未知牌叫补牌。',
       scene: {
         heroSeat: 'btn',
         hero: ['6h', '5h'],
@@ -324,14 +317,13 @@ const OUTS: Lesson = {
       },
       webb: 'bb',
       reveal: ['bb'],
-      ask: { kind: 'count-outs', against: 'bb', prompt: 'How many outs have you got?' },
-      aside:
-        'Thirteen hearts in the deck, two in your hand and two on the board. Every one of the other nine makes your flush, and nothing else you can hit beats a pair of kings.',
+      ask: { kind: 'count-outs', against: 'bb', prompt: '你有几张补牌？' },
+      aside: '共 13 张红桃，你手中和桌上各两张。剩下的九张都能让你赢。',
     },
     {
       id: 'outs-that-are-not',
       voice: 'plain',
-      say: 'Same cards for you. This time I have a pair of twos in my hand, so with the one on the board I have three of them.',
+      say: '你的牌不变。这次我拿着一对 2，加上桌上的 2，已经是三条。',
       scene: {
         heroSeat: 'btn',
         hero: ['6h', '5h'],
@@ -341,14 +333,13 @@ const OUTS: Lesson = {
       },
       webb: 'bb',
       reveal: ['bb'],
-      ask: { kind: 'count-outs', against: 'bb', prompt: 'How many outs now?' },
-      aside:
-        'The jack gives me a full house and the two gives me four of a kind. Count the cards that win, not the ones that look nice.',
+      ask: { kind: 'count-outs', against: 'bb', prompt: '现在有几张补牌？' },
+      aside: '红桃 J 让我成葫芦，红桃 2 让我成四条。只数真正能赢的牌。',
     },
     {
       id: 'the-straight-draw',
       voice: 'plain',
-      say: 'A straight draw. You have 10♣9♦ on 8♥7♠2♦K♣, and I have the pair of kings again.',
+      say: '这次听顺子。公共牌是 8♥7♠2♦K♣，你拿着 10♣9♦，我又有一对 K。',
       scene: {
         heroSeat: 'btn',
         hero: ['Tc', '9d'],
@@ -358,14 +349,13 @@ const OUTS: Lesson = {
       },
       webb: 'bb',
       reveal: ['bb'],
-      ask: { kind: 'count-outs', against: 'bb', prompt: 'How many outs?' },
-      aside:
-        'Open at both ends: any jack or any six makes the straight. Four of each, and none of them helps me.',
+      ask: { kind: 'count-outs', against: 'bb', prompt: '有几张补牌？' },
+      aside: '两头听顺，来 J 或 6 都行。各四张，共八张。',
     },
     {
       id: 'what-it-is-for',
       voice: 'plain',
-      say: 'Why count at all: outs are the start of every price. Nine outs with one card to come is nine of the forty-four you cannot see, which is about one river in five. The next lesson turns that into call or fold.',
+      say: '补牌是计算赔率的起点。只剩一张牌时，九张补牌大约有两成机会。',
       scene: {
         heroSeat: 'btn',
         hero: ['6h', '5h'],
@@ -379,7 +369,7 @@ const OUTS: Lesson = {
     {
       id: 'count-them',
       voice: 'webb',
-      say: 'That is outs. The practice deals two hands face up and asks you to count, and some of them are traps. I left those in on purpose.',
+      say: '下面双方亮牌，数一数补牌。小心有些牌也会帮到对手。',
       scene: {
         heroSeat: 'btn',
         hero: ['Tc', '9d'],
@@ -403,9 +393,8 @@ const OUTS: Lesson = {
  */
 const POT_ODDS: Lesson = {
   id: 'pot-odds',
-  title: 'Pot odds',
-  blurb:
-    'The price of a call as a share of the pot, your chance as a share of the deck, and calling when the chance is bigger.',
+  title: '底池赔率',
+  blurb: '比较跟注成本与获胜概率，判断是否值得跟注。',
   practice: 'pot-odds',
   seed: 20_260_926,
   membersOnly: true,
@@ -413,7 +402,7 @@ const POT_ODDS: Lesson = {
     {
       id: 'a-price',
       voice: 'webb',
-      say: 'Every call has a price, and the pot prints it for you. Most players never read it. I bet.',
+      say: '每次跟注都有成本，底池里就写着答案。',
       scene: {
         heroSeat: 'btn',
         hero: ['6h', '5h'],
@@ -427,7 +416,7 @@ const POT_ODDS: Lesson = {
     {
       id: 'the-price',
       voice: 'plain',
-      say: 'There were 110 in the pot and I bet 55, so it holds 165. You have to put 55 in to carry on.',
+      say: '底池原有 110，我下注 55，现在有 165。你还要投入 55 才能继续。',
       scene: {
         heroSeat: 'btn',
         hero: ['6h', '5h'],
@@ -437,12 +426,12 @@ const POT_ODDS: Lesson = {
       },
       webb: 'bb',
       reveal: ['bb'],
-      ask: { kind: 'price', prompt: 'How often do you need to win to break even?' },
+      ask: { kind: 'price', prompt: '胜率至少多少才能回本？' },
     },
     {
       id: 'the-chance',
       voice: 'plain',
-      say: 'Now your side of it. Nine hearts make your flush, out of forty-four cards you cannot see. The rule of two is the quick way: two per out, so about eighteen per cent. It runs a little low, and it is close enough to decide with.',
+      say: '你有九张红桃补牌，未知牌共 44 张。',
       scene: {
         heroSeat: 'btn',
         hero: ['6h', '5h'],
@@ -452,15 +441,14 @@ const POT_ODDS: Lesson = {
       },
       webb: 'bb',
       reveal: ['bb'],
-      ask: { kind: 'call-or-fold', against: 'bb', prompt: 'Call or fold?' },
+      ask: { kind: 'call-or-fold', against: 'bb', prompt: '跟注还是弃牌？' },
       playOn: [{ seat: 'btn', type: 'fold' }],
-      aside:
-        'Not by much. But a call that is short every time is short every time, and it adds up.',
+      aside: '只差一点，可每次都差一点，累积起来就不少了。',
     },
     {
       id: 'a-smaller-bet',
       voice: 'plain',
-      say: 'The same hands. This time I bet 20 into the 110.',
+      say: '同样的牌，这次我向 110 的底池下注 20。',
       scene: {
         heroSeat: 'btn',
         hero: ['6h', '5h'],
@@ -470,15 +458,14 @@ const POT_ODDS: Lesson = {
       },
       webb: 'bb',
       reveal: ['bb'],
-      ask: { kind: 'call-or-fold', against: 'bb', prompt: 'Call or fold?' },
+      ask: { kind: 'call-or-fold', against: 'bb', prompt: '跟注还是弃牌？' },
       playOn: [{ seat: 'btn', type: 'call' }],
-      aside:
-        'Same draw, same chance. The only thing that changed is the price, and the price decides.',
+      aside: '听牌和胜率都没变，改变决定的是跟注成本。',
     },
     {
       id: 'the-straight-draw-priced',
       voice: 'plain',
-      say: 'Your straight draw from the outs lesson, eight outs. I bet 60 into the 110.',
+      say: '还记得那手八张补牌的顺子听牌吗？这次我向 110 的底池下注 60。',
       scene: {
         heroSeat: 'btn',
         hero: ['Tc', '9d'],
@@ -488,15 +475,14 @@ const POT_ODDS: Lesson = {
       },
       webb: 'bb',
       reveal: ['bb'],
-      ask: { kind: 'call-or-fold', against: 'bb', prompt: 'Call or fold?' },
+      ask: { kind: 'call-or-fold', against: 'bb', prompt: '跟注还是弃牌？' },
       playOn: [{ seat: 'btn', type: 'fold' }],
-      aside:
-        'A bet of more than half the pot is more than any single draw can pay with one card to come. That is not an accident: it is what the bet is for.',
+      aside: '只剩一张牌时，面对超过半池的下注，仅靠单一听牌很难回本。',
     },
     {
       id: 'two-cards-to-come',
       voice: 'plain',
-      say: 'On the flop, with two cards to come, the quick rule is four per out instead of two. Only if you are sure to see both cards, which you are not when there is another bet coming on the turn. Price one card at a time.',
+      say: '翻牌后还要发两张牌时，可用补牌数乘 4 粗估胜率。只剩一张时乘 2。',
       scene: {
         heroSeat: 'btn',
         hero: ['6h', '5h'],
@@ -510,7 +496,7 @@ const POT_ODDS: Lesson = {
     {
       id: 'read-the-price',
       voice: 'webb',
-      say: 'That is pot odds: what it costs against how often you win. The practice has both hands face up and a bet to price, and I have made some of them close.',
+      say: '底池赔率就是拿成本和胜算作比较。练习时双方都会亮牌。',
       scene: {
         heroSeat: 'btn',
         hero: ['Tc', '9d'],
@@ -534,9 +520,8 @@ const POT_ODDS: Lesson = {
  */
 const STACK_SIZES: Lesson = {
   id: 'stack-sizes',
-  title: 'Stack sizes',
-  blurb:
-    'Counting a stack in big blinds, why a short one has fewer moves, and what rising blinds do to the same chips.',
+  title: '筹码深度',
+  blurb: '把筹码换算成大盲注，看看涨盲和短筹码如何限制选择。',
   // The shove-or-fold pack: the lesson counts the stack, the pack grades the shove.
   practice: SHOVE_PACK_ID,
   seed: 20_260_927,
@@ -545,24 +530,23 @@ const STACK_SIZES: Lesson = {
     {
       id: 'chips-are-not-the-number',
       voice: 'webb',
-      say: 'How many chips you have is the second most interesting number about your stack. The first is how many big blinds.',
+      say: '知道自己有多少筹码还不够，先算它值多少个大盲注。',
       scene: { heroSeat: 'btn', hero: ['Ks', 'Jh'], actions: foldsTo('btn') },
       webb: 'bb',
     },
     {
       id: 'deep',
       voice: 'plain',
-      say: 'Two thousand chips, blinds of 10 and 20. This is the depth every other lesson has been dealt at.',
+      say: '你有 2,000 筹码，盲注 10/20。这就是前面课程使用的深度。',
       scene: { heroSeat: 'btn', hero: ['Ks', 'Jh'], actions: foldsTo('btn') },
       webb: 'bb',
-      ask: { kind: 'big-blinds', prompt: 'How many big blinds have you got?' },
-      aside:
-        'At a hundred big blinds there is room for everything: raise, get raised, call, see three streets and still fold.',
+      ask: { kind: 'big-blinds', prompt: '你有多少个大盲注？' },
+      aside: '100 个大盲注给你很多选择。可以加注、面对再加注、跟注，再看翻牌。',
     },
     {
       id: 'the-blinds-go-up',
       voice: 'plain',
-      say: 'A tournament puts the blinds up every few hands and your stack does not follow. The same two thousand chips, a few levels later: blinds of 100 and 200.',
+      say: '锦标赛每隔几手就涨盲，筹码却不会自动增加。仍是 2,000，盲注升至 100/200。',
       scene: {
         heroSeat: 'btn',
         hero: ['Ks', 'Jh'],
@@ -570,13 +554,13 @@ const STACK_SIZES: Lesson = {
         actions: foldsTo('btn'),
       },
       webb: 'bb',
-      ask: { kind: 'big-blinds', prompt: 'How many big blinds now?' },
-      aside: 'Nothing happened to your chips. They are worth a tenth of the poker they were.',
+      ask: { kind: 'big-blinds', prompt: '现在有多少个大盲注？' },
+      aside: '筹码没变，可操作空间只剩原来的十分之一。',
     },
     {
       id: 'what-a-raise-costs',
       voice: 'plain',
-      say: 'A standard raise is two and a half big blinds. At a hundred big blinds that is small change. Here it is not.',
+      say: '常见的开池加注为 2.5 个大盲注。深筹码时不算多，现在呢？',
       scene: {
         heroSeat: 'btn',
         hero: ['Ks', 'Jh'],
@@ -584,14 +568,13 @@ const STACK_SIZES: Lesson = {
         actions: foldsTo('btn'),
       },
       webb: 'bb',
-      ask: { kind: 'raise-share', prompt: 'How much of your stack is a raise to 500?' },
-      aside:
-        'And if I raise you back, you are calling most of what is left or giving up a quarter of it. So a short stack stops raising small. It moves all in, or it folds.',
+      ask: { kind: 'raise-share', prompt: '加注到 500 占筹码的多少？' },
+      aside: '要是我再加注，你要么放弃已投入的四分之一，要么再投入大半。',
     },
     {
       id: 'shove-or-fold',
       voice: 'plain',
-      say: 'This is what that looks like. Ten big blinds on the button, folded to you with K♠J♥: all in, and the blinds have to decide with their whole stacks.',
+      say: '你在庄位有 10 个大盲注，前面都弃牌了，手持 K♠J♥。考虑直接全下。',
       scene: {
         heroSeat: 'btn',
         hero: ['Ks', 'Jh'],
@@ -608,7 +591,7 @@ const STACK_SIZES: Lesson = {
     {
       id: 'effective',
       voice: 'plain',
-      say: 'One more number. You have 3,000 and I have 1,200, blinds of 50 and 100, and it is folded to you.',
+      say: '你有 3,000，我有 1,200，盲注 50/100。只剩我们两人。',
       scene: {
         heroSeat: 'btn',
         hero: ['Ks', 'Jh'],
@@ -620,15 +603,14 @@ const STACK_SIZES: Lesson = {
       ask: {
         kind: 'big-blinds',
         against: 'bb',
-        prompt: 'How deep is this pot between us, in big blinds?',
+        prompt: '这手的有效筹码是多少个大盲注？',
       },
-      aside:
-        'That is the effective stack, and it is the one to count. You play this hand as if you had twelve big blinds, because against me you do.',
+      aside: '这叫有效筹码。两人对决只能赢到较短那一方的筹码。',
     },
     {
       id: 'count-in-blinds',
       voice: 'webb',
-      say: 'That is stack sizes. Count in big blinds, and count the smaller stack. Short stacks get one decision, and it is worth getting right.',
+      say: '用大盲注衡量深度，以较小的一方为准。接下来练习短筹码决策。',
       scene: {
         heroSeat: 'btn',
         hero: ['Ks', 'Jh'],
@@ -656,9 +638,8 @@ const RANGE_SCENE = {
 
 const RANGES: Lesson = {
   id: 'ranges',
-  title: 'Ranges',
-  blurb:
-    'Thinking about every hand somebody could have instead of guessing one, and crossing hands off as they play.',
+  title: '范围',
+  blurb: '与其猜一手牌，不如列出所有可能，再逐步排除。',
   practice: RIVER_PACK_ID,
   seed: 20_260_928,
   membersOnly: true,
@@ -666,14 +647,14 @@ const RANGES: Lesson = {
     {
       id: 'not-one-hand',
       voice: 'webb',
-      say: 'You will never know my two cards. You can know a great deal about which ones I have not got, which is nearly as good and much more polite.',
+      say: '你不知道我的底牌，却能推断出很多我不可能拿的牌。',
       scene: { ...RANGE_SCENE, actions: foldsTo('btn') },
       webb: 'bb',
     },
     {
       id: 'he-called',
       voice: 'plain',
-      say: 'You raised with K♣Q♦ and I called. A range is every hand I could hold, and calling already says something: I do not call a raise with anything.',
+      say: '你用 K♣Q♦ 加注，我跟注。范围就是我可能拿到的所有牌。这个跟注已经排除了一部分。',
       scene: { ...RANGE_SCENE, actions: RAISED_AND_CALLED },
       webb: 'bb',
       ask: {
@@ -684,13 +665,13 @@ const RANGES: Lesson = {
           ['Ks', 'Js'],
           ['9d', '3h'],
         ],
-        prompt: 'Which of these could I have?',
+        prompt: '我可能有哪一手？',
       },
     },
     {
       id: 'he-bet-the-flop',
       voice: 'plain',
-      say: 'I bet the flop. A bet says I have something here: a pair of my own, or a draw to one.',
+      say: '翻牌圈我下注了。我可能中了对子，也可能在听牌。',
       scene: {
         ...RANGE_SCENE,
         actions: [...RAISED_AND_CALLED, { seat: 'bb', type: 'bet', to: 60 }],
@@ -704,14 +685,14 @@ const RANGES: Lesson = {
           ['Qc', 'Jc'],
           ['7s', '2s'],
         ],
-        prompt: 'Which of these could I still have?',
+        prompt: '我还有可能拿哪手牌？',
       },
       playOn: [{ seat: 'btn', type: 'call' }],
     },
     {
       id: 'he-bet-the-turn',
       voice: 'plain',
-      say: 'You called. The turn is the 5♠ and I bet again.',
+      say: '你跟注，转牌 5♠，我再次下注。',
       scene: {
         ...RANGE_SCENE,
         actions: [
@@ -730,16 +711,15 @@ const RANGES: Lesson = {
           ['Qs', 'Ts'],
           ['6c', '4c'],
         ],
-        prompt: 'And now?',
+        prompt: '现在呢？',
       },
       playOn: [{ seat: 'btn', type: 'call' }],
-      aside:
-        'Two bets have taken out most of the hands with nothing. What is left is pairs, and the draws that were live on the flop.',
+      aside: '连续两次下注后，大多数没中的牌都能排除。剩下的是对子和有潜力的听牌。',
     },
     {
       id: 'the-river-bet',
       voice: 'plain',
-      say: 'The river is the 2♥ and I bet 330. The hands still in my range are the ones that bet twice. Some of them are better than your pair of queens and some are draws that missed.',
+      say: '河牌 2♥，我下注 330。现在只考虑会这样下注的牌。',
       scene: {
         ...RANGE_SCENE,
         actions: [
@@ -752,12 +732,12 @@ const RANGES: Lesson = {
         ],
       },
       webb: 'bb',
-      ask: { kind: 'river-call', seat: 'bb', prompt: 'Call or fold?' },
+      ask: { kind: 'river-call', seat: 'bb', prompt: '跟注还是弃牌？' },
     },
     {
       id: 'the-habit',
       voice: 'webb',
-      say: 'That is ranges. Start wide and cross hands off every time somebody does something. The practice is ten river bets to call or fold, against exactly this.',
+      say: '先从宽范围开始，每次有人行动就排除一部分可能。',
       scene: { ...RANGE_SCENE, actions: RAISED_AND_CALLED },
       webb: 'bb',
     },
@@ -788,9 +768,8 @@ const CHECKED_TO_THE_RIVER: SceneAction[] = [
 
 const BLUFFING: Lesson = {
   id: 'bluffing',
-  title: 'Bluffing',
-  blurb:
-    'Why a bet with the worst hand can win, how often it has to, and which hands to do it with.',
+  title: '诈唬',
+  blurb: '弱牌怎样靠下注获胜？对手多久得弃一次？用什么牌最好？',
   practice: RIVER_PACK_ID,
   seed: 20_260_929,
   membersOnly: true,
@@ -798,38 +777,36 @@ const BLUFFING: Lesson = {
     {
       id: 'nobody-is-fooled',
       voice: 'webb',
-      say: 'A bluff is a bet with the worse hand that wins because the better one folds. Nobody has to be fooled. They only have to fold.',
+      say: '用弱牌下注，让更好的牌弃牌，这就是诈唬。',
       scene: { ...BLUFF_SCENE, actions: CHECKED_TO_THE_RIVER },
       webb: 'bb',
     },
     {
       id: 'the-missed-draw',
       voice: 'plain',
-      say: 'Your hearts never came. Six high will not win a showdown against anything I called with, and I have checked to you. The only way to win this pot is a bet I fold to.',
+      say: '红桃没来。你只有 6 高，摊牌几乎赢不了。',
       scene: { ...BLUFF_SCENE, actions: CHECKED_TO_THE_RIVER },
       webb: 'bb',
-      ask: { kind: 'bluff-price', bet: 55, prompt: 'You bet 55 into 110. How often must I fold?' },
+      ask: { kind: 'bluff-price', bet: 55, prompt: '向 110 的底池下注 55，我至少要多常弃牌？' },
       playOn: [
         { seat: 'btn', type: 'bet', to: 55 },
         { seat: 'bb', type: 'fold' },
       ],
-      aside:
-        'I fold. The chance that I fold is called fold equity, and it is the whole of a bluff’s value: your cards never had any.',
+      aside: '我弃牌了。诈唬的价值来自对手弃牌的可能性，也就是弃牌率带来的收益。',
     },
     {
       id: 'bigger-bets',
       voice: 'plain',
-      say: 'A bigger bet makes a fold more likely, and costs more when it does not come.',
+      say: '下注越大，对手越可能弃牌，但失败也更贵。',
       scene: { ...BLUFF_SCENE, actions: CHECKED_TO_THE_RIVER },
       webb: 'bb',
-      ask: { kind: 'bluff-price', bet: 110, prompt: 'Bet the pot, 110. How often must I fold?' },
-      aside:
-        'Half the time, for the same pot. So the size is a trade: every extra chip has to buy enough extra folds to pay for itself.',
+      ask: { kind: 'bluff-price', bet: 110, prompt: '满池下注 110，我的弃牌率至少要多少？' },
+      aside: '一半。同样的底池，每多投一枚筹码，都要能换来更高的弃牌率。',
     },
     {
       id: 'which-hand',
       voice: 'plain',
-      say: 'Which hands to bluff with. Suppose you had one of these two here instead.',
+      say: '换成下面两手牌，哪手更适合诈唬？',
       scene: { ...BLUFF_SCENE, actions: CHECKED_TO_THE_RIVER },
       webb: 'bb',
       ask: {
@@ -839,15 +816,14 @@ const BLUFFING: Lesson = {
           ['6h', '5h'],
           ['8s', '8d'],
         ],
-        prompt: 'Which is the better bluff?',
+        prompt: '用哪手牌诈唬更好？',
       },
-      aside:
-        'A bet with the eights makes the worse hands fold and gets called by the better ones, which is the wrong way round for a bet.',
+      aside: '拿一对 8 下注，弱牌会弃，强牌会跟。过牌还有机会赢，别浪费摊牌价值。',
     },
     {
       id: 'the-caller',
       voice: 'webb',
-      say: 'That is bluffing. The other side of it is calling one, and the practice is ten river bets where you have to decide whether I mean it.',
+      say: '诈唬的另一面是抓诈唬。接下来面对十次河牌下注，试试你的判断。',
       scene: { ...BLUFF_SCENE, actions: CHECKED_TO_THE_RIVER },
       webb: 'bb',
     },
@@ -873,9 +849,8 @@ const REGULARS_ROOM = 'pub'
 
 const THE_REGULARS: Lesson = {
   id: 'the-regulars',
-  title: 'The regulars',
-  blurb:
-    'What the faces at the low tables really do differently, read off the settings that make them play.',
+  title: '牌桌常客',
+  blurb: '看看低额桌的熟面孔在打法上有哪些不同。',
   practice: RIVER_PACK_ID,
   seed: 20_260_930,
   membersOnly: true,
@@ -883,7 +858,7 @@ const THE_REGULARS: Lesson = {
     {
       id: 'written-down',
       voice: 'webb',
-      say: 'Everybody at these tables has habits. Theirs happen to be written down, which is more than you can say for most people.',
+      say: '人人都有习惯，常客的习惯恰好都写在了代码里。',
       scene: { heroSeat: 'btn', hero: ['Qs', 'Jd'] },
       webb: 'bb',
       cast: REGULARS_TABLE,
@@ -891,7 +866,7 @@ const THE_REGULARS: Lesson = {
     {
       id: 'the-dials',
       voice: 'plain',
-      say: 'Pip is open source, so this is not gossip. Each regular plays the room’s game with a small nudge on three dials: how tight, how aggressive, how often they bluff. Doris, Frank, Marge and Priya are at the Pub tonight.',
+      say: 'Pip 是开源的。每位常客在牌桌基础策略上都有自己的偏好。',
       scene: { heroSeat: 'btn', hero: ['Qs', 'Jd'] },
       webb: 'bb',
       cast: REGULARS_TABLE,
@@ -900,7 +875,7 @@ const THE_REGULARS: Lesson = {
     {
       id: 'loosest',
       voice: 'plain',
-      say: 'Start before the flop. Some players put chips in with almost anything, and some wait.',
+      say: '从翻牌前开始。有人什么牌都爱玩，有人只等好牌。',
       scene: { heroSeat: 'btn', hero: ['Qs', 'Jd'] },
       webb: 'bb',
       cast: REGULARS_TABLE,
@@ -909,15 +884,14 @@ const THE_REGULARS: Lesson = {
         trait: 'loose',
         among: ['doris', 'marge', 'priya'],
         room: REGULARS_ROOM,
-        prompt: 'Who plays the most hands?',
+        prompt: '谁入池最频繁？',
       },
-      aside:
-        'So when Doris is in a pot she can have almost anything, and your good hands beat more of it.',
+      aside: '多丽丝的范围很宽。她一入池，你的强牌就能领先更多组合。',
     },
     {
       id: 'tightest',
       voice: 'plain',
-      say: 'And the other end of the same dial.',
+      say: '再看另一个极端。',
       scene: { heroSeat: 'btn', hero: ['Qs', 'Jd'] },
       webb: 'bb',
       cast: REGULARS_TABLE,
@@ -926,15 +900,14 @@ const THE_REGULARS: Lesson = {
         trait: 'tight',
         among: ['doris', 'frank', 'marge'],
         room: REGULARS_ROOM,
-        prompt: 'Who folds the most hands before the flop?',
+        prompt: '谁在翻牌前弃牌最多？',
       },
-      aside:
-        'When Marge is in a pot at all, her hand has cleared a higher bar than anybody else’s. A hand you would happily play against Doris is worth less against her.',
+      aside: '玛吉入池的门槛比别人高，她愿意玩就值得警惕。',
     },
     {
       id: 'the-bluffer',
       voice: 'plain',
-      say: 'Now the bets with nothing. The pot is checked round to somebody holding air.',
+      say: '再看空气牌。前面都过牌了，轮到一个什么也没中的人。',
       scene: { heroSeat: 'btn', hero: ['Qs', 'Jd'] },
       webb: 'bb',
       cast: REGULARS_TABLE,
@@ -943,15 +916,14 @@ const THE_REGULARS: Lesson = {
         trait: 'bluffs',
         among: ['frank', 'marge', 'priya'],
         room: REGULARS_ROOM,
-        prompt: 'Who bets it the most?',
+        prompt: '谁最常在这里下注？',
       },
-      aside:
-        'Frank bets air more often than anybody else here, most nights by a distance. He still checks it most of the time. More bluffs is not all bluffs.',
+      aside: '弗兰克最爱诈唬，可他拿空气牌时多数时候也会过牌。爱诈唬不代表总在诈唬。',
     },
     {
       id: 'what-it-is-not',
       voice: 'plain',
-      say: 'What the dials are not: a promise. They move how often, never what. Doris still folds most of her hands, Frank still checks most of his air, and the cards decide every hand.',
+      say: '这些只是倾向。多丽丝多数时候照样弃牌，弗兰克没中也常过牌。',
       scene: { heroSeat: 'btn', hero: ['Qs', 'Jd'] },
       webb: 'bb',
       cast: REGULARS_TABLE,
@@ -959,7 +931,7 @@ const THE_REGULARS: Lesson = {
     {
       id: 'read-the-table',
       voice: 'webb',
-      say: 'That is the regulars. Next time one of them bets into you on the river, it is worth remembering who. The practice is ten of those bets.',
+      say: '下次遇到河牌下注，记得看对手是谁。接下来练十手。',
       scene: { heroSeat: 'btn', hero: ['Qs', 'Jd'] },
       webb: 'bb',
       cast: REGULARS_TABLE,
@@ -1061,8 +1033,8 @@ export interface CourseLevel {
 export const COURSE: readonly CourseLevel[] = [
   {
     level: 1,
-    title: 'First hands',
-    blurb: 'The order of play, what beats what, and reading the board.',
+    title: '初识扑克',
+    blurb: '行动顺序、牌型大小与公共牌。',
     items: [
       { kind: 'tour' },
       { kind: 'guide', slug: 'hand-rankings' },
@@ -1074,8 +1046,8 @@ export const COURSE: readonly CourseLevel[] = [
   },
   {
     level: 2,
-    title: 'Choosing hands',
-    blurb: 'Which two cards to play, and why the seat matters as much as the cards.',
+    title: '选择起手牌',
+    blurb: '哪些底牌能玩，为什么位置和牌力同样重要。',
     items: [
       { kind: 'guide', slug: 'starting-hands' },
       { kind: 'guide', slug: 'position' },
@@ -1086,8 +1058,8 @@ export const COURSE: readonly CourseLevel[] = [
   },
   {
     level: 3,
-    title: 'Pricing hands',
-    blurb: 'Outs, pot odds, calling the river, and when to bet rather than check.',
+    title: '计算赔率',
+    blurb: '补牌、底池赔率、河牌跟注和价值下注。',
     items: [
       { kind: 'guide', slug: 'pot-odds' },
       { kind: 'guide', slug: 'bet-sizing' },
@@ -1104,8 +1076,8 @@ export const COURSE: readonly CourseLevel[] = [
   },
   {
     level: 4,
-    title: 'Tournaments',
-    blurb: 'Playing a stack that shrinks: how deep you are, and when it is shove or fold.',
+    title: '锦标赛',
+    blurb: '计算筹码深度，判断何时该全下或弃牌。',
     items: [
       { kind: 'lesson', id: 'stack-sizes' },
       { kind: 'drill', id: SHOVE_PACK_ID },
@@ -1113,8 +1085,8 @@ export const COURSE: readonly CourseLevel[] = [
   },
   {
     level: 5,
-    title: 'Reading players',
-    blurb: 'Ranges instead of hands, bluffing on purpose, and what the regulars give away.',
+    title: '读懂对手',
+    blurb: '推断范围、选择诈唬时机、识别常客的习惯。',
     items: [
       { kind: 'lesson', id: 'ranges' },
       { kind: 'lesson', id: 'bluffing' },

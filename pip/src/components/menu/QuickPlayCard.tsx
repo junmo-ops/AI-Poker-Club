@@ -29,11 +29,11 @@ export function QuickPlayCard({ room, delay = 0 }: { room: Venue; delay?: number
 
   return (
     <WideTableCard
-      eyebrow="Short on time?"
+      eyebrow="时间不多？"
       title={room.name}
       // The blinds rather than the prize, because there is no prize: what
       // matters about a ring table is the stake and that the chips are yours.
-      line={`Cash · sit down for ${money(room.buyIn)} · stand up whenever`}
+      line={`常规桌 · 买入 ${money(room.buyIn)} · 随时离桌`}
       cover={
         <CategoryArt id={room.id} accent={room.accent} className="absolute inset-0 size-full" />
       }

@@ -125,15 +125,15 @@ export function gradeDecision(scored: Scored, bigBlind: number): GradedDecision 
 export function gradeLabel(d: Pick<GradedDecision, 'grade' | 'folded'>): string {
   switch (d.grade) {
     case 'sharp':
-      return d.folded ? 'Sharp laydown' : 'Sharp call'
+      return d.folded ? '果断弃牌' : '精准跟注'
     case 'sound':
-      return d.folded ? 'Good fold' : 'Good call'
+      return d.folded ? '合理弃牌' : '合理跟注'
     case 'close':
-      return 'Nothing in it'
+      return '差距很小'
     case 'slip':
-      return d.folded ? 'A touch tight' : 'A touch loose'
+      return d.folded ? '稍紧' : '稍松'
     case 'costly':
-      return d.folded ? 'Folded the best of it' : 'Paid too much'
+      return d.folded ? '错过好机会' : '跟注过贵'
   }
 }
 
@@ -146,7 +146,7 @@ export function gradeLabel(d: Pick<GradedDecision, 'grade' | 'folded'>): string 
  */
 export function priceLine(d: GradedDecision): string {
   const pct = (n: number) => `${Math.round(n * 100)}%`
-  return `To call, you needed a ${pct(d.required)} chance to win. From the cards you could see, you had about ${pct(d.equity)}`
+  return `跟注需要 ${pct(d.required)} 的胜率。根据当时可见的牌，你约有 ${pct(d.equity)}`
 }
 
 /**
@@ -156,9 +156,9 @@ export function priceLine(d: GradedDecision): string {
  */
 export function marginLine(d: GradedDecision): string | null {
   if (d.grade === 'close' || Math.abs(d.bb) < 0.1) return null
-  const size = `${Math.abs(d.bb).toFixed(1)} big blinds`
-  if (d.verdict === 'right') return `Worth ${size}`
-  return d.folded ? `Calling was worth ${size}` : `Folding was ${size} cheaper`
+  const size = `${Math.abs(d.bb).toFixed(1)} 个大盲注`
+  if (d.verdict === 'right') return `价值 ${size}`
+  return d.folded ? `跟注价值 ${size}` : `弃牌可省 ${size}`
 }
 
 /** Which grades are worth a player's attention when they filter the list. */

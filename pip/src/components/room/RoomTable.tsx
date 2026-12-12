@@ -9,6 +9,7 @@
 // is wherever the server put you. The seats are turned so you are always at
 // the near rail, the way you would sit at a real table.
 
+import { pokerTerm } from '@/lib/pokerText'
 import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { HelpCircle, History, LogOut, WifiOff } from 'lucide-react'
@@ -28,7 +29,6 @@ import { tableFinishById } from '@/config/shop'
 import { venueById } from '@/config/venues'
 import { heroEquity } from '@/lib/poker/heroEquity'
 import type { RoomView } from '@/lib/multiplayer/view'
-import { ordinal } from '@/lib/recap'
 import { sound } from '@/lib/sound'
 import { aroundFrom, feltFor, feltSeatPositions, TALL_PHONE, towards } from '@/lib/tableSeats'
 import { useCopied } from '@/lib/useCopied'
@@ -222,7 +222,7 @@ export function RoomTable({
           tag={seat.bot && !seat.characterId ? 'AI' : undefined}
           rating={seat.rating}
           flair={seat.flair}
-          status={away ? (seat.left ? 'Left' : asleep ? 'Asleep' : 'Away') : undefined}
+          status={away ? (seat.left ? '已离开' : asleep ? '休息中' : '暂离') : undefined}
           face={face(p.id, isMobile ? (crowded ? 40 : 46) : 64, dim)}
         />
       </div>
@@ -248,7 +248,7 @@ export function RoomTable({
   // A slow move's time left, in words, under the code: "11h 20m left".
   const moveLeft =
     slow && myTurn && view.dueAt !== null && view.dueKind === 'turn'
-      ? `${timeLeft(view.dueAt - clockOffset - now)} left`
+      ? `还剩 ${timeLeft(view.dueAt - clockOffset - now)}`
       : null
   // Whose move it is, in words, over the buttons. The early-move row under it
   // has a Check in it, and to somebody new to poker that reads as their turn.
@@ -262,21 +262,21 @@ export function RoomTable({
       myTurn ? (
         <span className="inline-flex items-center gap-1.5 whitespace-nowrap font-semibold text-foreground">
           <span aria-hidden className="size-1.5 rounded-full bg-primary" />
-          {view.lastChance ? 'Your move. Miss it and you’re out' : 'Your move'}
+          {view.lastChance ? '轮到你了，这次超时将出局' : '轮到你了'}
         </span>
       ) : (
         // One line on the narrowest phone: a long name shortens, the time left does not.
         <span className="flex min-w-0 text-muted-foreground">
-          <span className="truncate">Waiting for {actor.name}</span>
+          <span className="truncate">等待 {actor.name}</span>
           {theirLeft && (
-            <span className="shrink-0 whitespace-pre">{` · ${theirLeft} to move`}</span>
+            <span className="shrink-0 whitespace-pre">{` · 轮到${theirLeft}行动`}</span>
           )}
         </span>
       )
     ) : null
   const helpButton = (
     <AppBarAction
-      label="Hand rankings"
+      label="牌型大小"
       onClick={() => {
         sound.play('tap')
         setHelpOpen(true)
@@ -301,7 +301,7 @@ export function RoomTable({
             account={false}
             // A phone's bar is short of room; Style is in the sidebar.
             style={!isMobile}
-            backLabel={slow ? 'Back' : 'Leave'}
+            backLabel={slow ? '返回' : '离开'}
             onBack={() => (slow || finished || out ? onLeave() : setLeaveOpen(true))}
             title={
               <>
@@ -316,14 +316,14 @@ export function RoomTable({
                         // No clipboard: the code is there to read out.
                       }
                     }}
-                    aria-label={`Copy room code ${view.code}`}
+                    aria-label={`复制房间码 ${view.code}`}
                     className="text-sm font-medium text-muted-foreground transition hover:text-foreground"
                   >
-                    {codeCopied ? 'Copied' : isMobile ? view.code : `Room ${view.code}`}
+                    {codeCopied ? '已复制' : isMobile ? view.code : `房间 ${view.code}`}
                   </button>
                 ) : (
                   <span className="text-sm font-medium text-muted-foreground">
-                    {venue?.name ?? 'Quick match'}
+                    {venue?.name ?? '快速匹配'}
                   </span>
                 )}
                 {/* On your move at a slow table, the time you have; a phone's bar has room for one line. */}
@@ -331,7 +331,7 @@ export function RoomTable({
                   <span className="text-2xs tabular-nums text-foreground/80">{moveLeft}</span>
                 ) : (
                   <span className="text-2xs tabular-nums text-muted-foreground/60">
-                    Blinds {view.smallBlind.toLocaleString()}/{view.bigBlind.toLocaleString()}
+                    盲注 {view.smallBlind.toLocaleString()}/{view.bigBlind.toLocaleString()}
                     {view.blindLevel > 0 && ` · L${view.blindLevel + 1}`}
                     {moveLeft && <span className="text-foreground/80"> · {moveLeft}</span>}
                   </span>
@@ -345,7 +345,7 @@ export function RoomTable({
                 {live && !isMobile && <MediaControls bar />}
                 {slow && canLeaveGame && (
                   <AppBarAction
-                    label="Leave this game"
+                    label="退出本局"
                     onClick={() => {
                       sound.play('tap')
                       setLeaveOpen(true)
@@ -361,7 +361,7 @@ export function RoomTable({
 
           {connection === 'reconnecting' && (
             <div className="relative z-30 mx-auto mt-1 flex items-center gap-2 rounded-full bg-table-shade/85 px-3 py-1 text-2xs text-muted-foreground">
-              <WifiOff className="size-3" /> Reconnecting. Your seat is kept.
+              <WifiOff className="size-3" /> 正在重连，座位已保留。
             </div>
           )}
 
@@ -452,13 +452,13 @@ export function RoomTable({
               // What you missed, playing: the way back to the live table.
               <div className="flex w-full items-center justify-between gap-3 self-stretch rounded-2xl bg-foreground/[0.04] px-4 py-2 ring-1 ring-foreground/10">
                 <span className="text-sm text-muted-foreground tabular-nums">
-                  Catching up · hand {handIndex}
+                  正在同步 · 手牌 {handIndex}
                 </span>
                 <button
                   onClick={catchUp.skip}
                   className="shrink-0 whitespace-nowrap rounded-full bg-foreground/[0.08] px-4 py-2 text-sm font-semibold transition hover:bg-foreground/[0.14] active:scale-[0.97]"
                 >
-                  Skip
+                  跳过
                 </button>
               </div>
             ) : hero && pending ? null : hero && !myTurn && !settled && view.you ? (
@@ -480,13 +480,13 @@ export function RoomTable({
             ) : (
               <div className="flex w-full items-center justify-between gap-3 self-stretch rounded-2xl bg-foreground/[0.03] px-4 py-2 ring-1 ring-foreground/10 ring-inset">
                 <span className="text-sm text-muted-foreground">
-                  {me?.place ? `You finished ${ordinal(me.place)}. Watching it out.` : 'Watching.'}
+                  {me?.place ? `你获得第 ${me.place} 名，正在观战。` : '正在观战。'}
                 </span>
                 <button
                   onClick={onLeave}
                   className="shrink-0 text-sm font-medium underline underline-offset-4 transition hover:text-foreground"
                 >
-                  Leave
+                  离开
                 </button>
               </div>
             )}
@@ -518,7 +518,7 @@ export function RoomTable({
                       )
                     : 0
                 }
-                leaveLabel={slow ? 'Done' : 'Back to multiplayer'}
+                leaveLabel={slow ? '完成' : '返回多人游戏'}
                 onLeave={onLeave}
                 onWatch={finished ? undefined : () => setWatching(true)}
                 onReview={onReview}
@@ -533,7 +533,7 @@ export function RoomTable({
                 key={big}
                 video={bigVideo}
                 voice={voiceOf(big)}
-                name={big === view.you ? 'You' : (meta.get(big)?.name ?? '')}
+                name={big === view.you ? '你' : (meta.get(big)?.name ?? '')}
                 mirrored={big === view.you}
                 onClose={() => setBig(null)}
               />
@@ -553,19 +553,19 @@ export function RoomTable({
           <Dialog open={leaveOpen} onOpenChange={setLeaveOpen}>
             <DialogContent className="sm:max-w-sm">
               <DialogHeader>
-                <DialogTitle>{slow ? 'Leave this game?' : 'Leave the table?'}</DialogTitle>
+                <DialogTitle>{slow ? '退出本局？' : '离开牌桌？'}</DialogTitle>
               </DialogHeader>
               <p className="text-sm text-muted-foreground">
                 {slow
-                  ? 'You’re out of this game and your chips stay at the table. You can’t come back to it.'
-                  : 'Your chips stay in the game and your hands are folded for you until you are out. Come back with the same code before then and you can carry on.'}
+                  ? '退出后，筹码留在桌上，无法重新加入。'
+                  : '筹码将留在桌上，系统会自动弃牌直到你出局。出局前可用相同房间码返回。'}
               </p>
               <div className="mt-2 flex gap-2">
                 <button
                   onClick={() => setLeaveOpen(false)}
                   className="flex-1 rounded-2xl bg-foreground/[0.08] py-3 font-semibold transition hover:bg-foreground/[0.14]"
                 >
-                  Stay
+                  留下
                 </button>
                 <button
                   onClick={() => {
@@ -575,7 +575,7 @@ export function RoomTable({
                   }}
                   className="flex-1 rounded-2xl bg-primary py-3 font-semibold text-primary-foreground transition hover:bg-primary/90"
                 >
-                  Leave
+                  离开
                 </button>
               </div>
             </DialogContent>
@@ -602,11 +602,11 @@ function describe(hand: RoomView['hand'], view: RoomView): string | null {
   const win = hand?.result?.potsAwarded[0]
   if (!hand?.result || !win) return null
   const names = win.winners
-    .map((id) => (id === view.you ? 'You' : (view.players.find((p) => p.id === id)?.name ?? '')))
-    .join(' & ')
-  const verb = win.winners.length === 1 && win.winners[0] === view.you ? 'win' : 'wins'
+    .map((id) => (id === view.you ? '你' : (view.players.find((p) => p.id === id)?.name ?? '')))
+    .join('、')
+  const verb = win.winners.length > 1 ? '平分底池' : '赢得'
   const handName = hand.result.showdown ? hand.result.evaluations?.[win.winners[0]]?.name : null
-  return `${names} ${verb} ${win.amount.toLocaleString()}${handName ? ` with ${handName.toLowerCase()}` : ''}`
+  return `${names}${handName ? `以${pokerTerm(handName)}` : ''}${verb} ${win.amount.toLocaleString()}`
 }
 
 function EndCard({
@@ -649,16 +649,16 @@ function EndCard({
               won ? 'text-pip' : 'text-white',
             )}
           >
-            {won ? 'Champion' : 'Knocked out'}
+            {won ? '冠军' : '已淘汰'}
           </h2>
           <p className="mt-3 text-white/60">
             {won
               ? prize > 0
-                ? `You took it down. +${money(prize)} to your Roll`
-                : 'You took it down.'
+                ? `你夺冠了，筹码 +${money(prize)}`
+                : '你夺冠了。'
               : place
-                ? `You finished ${ordinal(place)}`
-                : 'Out of the game'}
+                ? `你获得第 ${place} 名`
+                : '已出局'}
           </p>
           {/* The same button the single-player end screen has. */}
           {onReview && (
@@ -667,7 +667,7 @@ function EndCard({
               className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm font-medium text-white/85 transition hover:bg-white/10 active:scale-[0.98]"
             >
               <History className="size-4" />
-              Review the session
+              复盘本局
             </button>
           )}
         </motion.div>
@@ -683,7 +683,7 @@ function EndCard({
               onClick={onWatch}
               className="text-sm text-white/75 underline underline-offset-4 transition hover:text-white"
             >
-              Watch it out
+              观战到底
             </button>
           )}
         </div>

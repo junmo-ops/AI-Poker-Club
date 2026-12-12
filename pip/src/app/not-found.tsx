@@ -16,19 +16,19 @@ export default function NotFound() {
       />
       <div className="flex max-w-sm flex-col items-center text-center">
         <Wordmark />
-        <h1 className="mt-8 text-2xl font-semibold tracking-tight">Page not found</h1>
+        <h1 className="mt-8 text-2xl font-semibold tracking-tight">找不到这个页面</h1>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link
             href="/game"
             className="inline-flex min-h-11 items-center rounded-2xl bg-primary px-6 py-3 text-base font-semibold text-primary-foreground transition active:scale-[0.98]"
           >
-            Back to the table
+            返回大厅
           </Link>
           <Link
             href="/"
             className="inline-flex min-h-11 items-center rounded-2xl bg-foreground/[0.06] px-6 py-3 text-base font-semibold transition hover:bg-foreground/10 active:scale-[0.98]"
           >
-            Home page
+            回到首页
           </Link>
         </div>
       </div>

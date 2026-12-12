@@ -62,32 +62,30 @@ export function LeaveDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-xs">
         <DialogHeader>
-          <DialogTitle>
-            {score ? 'Leave the round?' : cash ? 'Stand up?' : 'Leave the table?'}
-          </DialogTitle>
+          <DialogTitle>{score ? '退出本轮？' : cash ? '离桌？' : '离开牌桌？'}</DialogTitle>
           <DialogDescription>
             {score
-              ? 'These chips are the house’s, so none of them come back with you. Your score is the stack after the last hand. Leave now and the round ends without one.'
+              ? '本轮使用的是临时筹码。打完最后一手才会记录成绩，现在离开不计分。'
               : daily
-                ? 'The Daily is free to enter, so the chips stay at the table. Leaving now still uses up today’s Daily.'
+                ? '每日挑战免费参加，离桌时不带走筹码，今天的机会仍会用掉。'
                 : freeroll
-                  ? 'It’s a freeroll — the chips stay at the table. Leave now and you walk away with nothing; only winning pays.'
+                  ? '免费赛只有夺冠才有奖励，现在离开将无法带走筹码。'
                   : cash
-                    ? 'Cash out and stand up — every chip in front of you is yours to keep.'
+                    ? '结算离桌，桌上的筹码全部归你。'
                     : converted
-                      ? 'You’ll cash out your chips at the rate you bought in, and forfeit a shot at the prize.'
-                      : 'You’ll cash out your chips and forfeit a shot at the prize.'}
+                      ? '按买入比例结算筹码，并放弃本局奖金。'
+                      : '结算筹码，放弃本局奖金。'}
           </DialogDescription>
         </DialogHeader>
 
         {!free && (
           <div className="pt-1">
-            <Row label={cash ? 'Bought in' : 'Bought in for'} value={money(buyIn)} />
-            <Row label={cash ? 'Standing up with' : 'Your stack'} value={money(stack)} />
-            {converted && <Row label="Cashing out" value={money(cashOut)} />}
+            <Row label={cash ? '已买入' : '买入金额'} value={money(buyIn)} />
+            <Row label={cash ? '离桌筹码' : '你的筹码'} value={money(stack)} />
+            {converted && <Row label="结算筹码" value={money(cashOut)} />}
             <div className="my-3 h-px bg-foreground/10" />
             <div className="flex items-center justify-between">
-              <span className="text-sm text-muted-foreground">Profit / loss</span>
+              <span className="text-sm text-muted-foreground">盈亏</span>
               <span
                 className={cn(
                   'text-lg font-semibold tabular-nums',
@@ -106,13 +104,13 @@ export function LeaveDialog({
             onClick={() => onOpenChange(false)}
             className="flex-1 rounded-2xl bg-foreground/[0.06] py-3 font-medium transition hover:bg-foreground/[0.12]"
           >
-            Keep playing
+            继续游戏
           </button>
           <button
             onClick={onConfirm}
             className="flex-1 rounded-2xl bg-primary py-3 font-semibold text-primary-foreground transition hover:bg-primary/90 active:scale-[0.98]"
           >
-            {free ? 'Leave' : cash ? 'Stand up' : 'Cash out'}
+            {free ? '离开' : cash ? '离桌' : '结算离桌'}
           </button>
         </div>
 
@@ -127,11 +125,7 @@ export function LeaveDialog({
             onClick={onReview}
             className="mt-1 self-center text-sm text-muted-foreground underline underline-offset-4 transition hover:text-foreground"
           >
-            {cash
-              ? 'Stand up and review the session'
-              : free
-                ? 'Leave and review the session'
-                : 'Cash out and review the session'}
+            {cash ? '离桌并复盘' : free ? '退出并复盘' : '结算并复盘'}
           </button>
         )}
       </DialogContent>

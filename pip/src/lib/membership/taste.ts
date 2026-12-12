@@ -90,11 +90,11 @@ export function isTasteRecord(value: unknown): value is TasteRecord {
 /** What a gated card says, in each state. One place so the cards agree. */
 export const TASTE_COPY = {
   /** The tile line while today's game is unspent. */
-  tile: 'Free today',
+  tile: '今日免费',
   /** The button that spends it, where a tap spends it. */
-  action: 'Try it free today',
+  action: '今天免费试玩',
   /** Beside the play button: what the tap is about to do. */
-  note: 'One member game a day is free. This is today’s.',
+  note: '每天可免费体验一场会员牌局，本局将使用今日机会。',
   /** Once spent on something else. */
-  used: 'Your free game today is used. Join for every table.',
+  used: '今日免费次数已用完，会员可畅玩所有牌桌。',
 } as const

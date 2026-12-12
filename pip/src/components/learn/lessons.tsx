@@ -149,7 +149,7 @@ function GoalVisual() {
         animate={{ opacity: 1, x: 0 }}
         transition={{ ...spring, delay: 0.5 }}
       >
-        <PotPill>the pot · 240 chips</PotPill>
+        <PotPill>底池 · 240 筹码</PotPill>
       </motion.div>
     </div>
   )
@@ -177,7 +177,7 @@ function HoleCardsVisual() {
             </motion.div>
           ))}
         </div>
-        <span className="text-2xs text-muted-foreground/70">everyone else</span>
+        <span className="text-2xs text-muted-foreground/70">其他玩家</span>
       </div>
 
       <div className="flex flex-col items-center gap-1.5">
@@ -199,7 +199,7 @@ function HoleCardsVisual() {
             <PlayingCard card={FAN_HOLE[1]} size="md" />
           </motion.div>
         </div>
-        <span className="text-2xs text-muted-foreground/70">you</span>
+        <span className="text-2xs text-muted-foreground/70">你</span>
       </div>
     </div>
   )
@@ -209,7 +209,7 @@ function HoleCardsVisual() {
 
 const BOARD = cards('As', 'Td', '7c', '2h', 'Jd')
 const BOARD_BEATS = [400, 1600, 2800] as const
-const STREETS = ['The flop', 'The turn', 'The river'] as const
+const STREETS = ['翻牌', '转牌', '河牌'] as const
 
 function BoardVisual() {
   const beat = useBeats(BOARD_BEATS)
@@ -251,12 +251,12 @@ function BoardVisual() {
 // Seven cards (two yours + the board); `keep` marks the best five by index.
 const FIVE_EXAMPLES: { label: string; cards: Card[]; keep: number[] }[] = [
   {
-    label: 'A pair of aces',
+    label: '一对 A',
     cards: cards('Ah', 'Ac', '4d', 'Jd', '7s', '9h', '2c'),
     keep: [0, 1, 3, 4, 5],
   },
   {
-    label: 'A flush — five hearts',
+    label: '同花 · 五张红桃',
     cards: cards('Ah', '9h', 'Kh', 'Jc', '6h', '2h', '8s'),
     keep: [0, 1, 2, 4, 5],
   },
@@ -315,10 +315,10 @@ function BestFiveVisual() {
 // Four key rungs, weakest at the bottom — the in-game help dialog owns the
 // full list of ten; the tour only teaches the shape of the idea.
 const RUNGS = [
-  { name: 'High card', cards: cards('Ah', 'Qd', '9s', '6c', '2d') },
-  { name: 'One pair', cards: cards('Th', 'Td', 'Ks', '6c', '3d') },
-  { name: 'A straight', cards: cards('9c', '8d', '7h', '6s', '5c') },
-  { name: 'A flush', cards: cards('Kd', 'Td', '8d', '5d', '2d') },
+  { name: '高牌', cards: cards('Ah', 'Qd', '9s', '6c', '2d') },
+  { name: '一对', cards: cards('Th', 'Td', 'Ks', '6c', '3d') },
+  { name: '顺子', cards: cards('9c', '8d', '7h', '6s', '5c') },
+  { name: '同花', cards: cards('Kd', 'Td', '8d', '5d', '2d') },
 ] as const
 
 function LadderVisual() {
@@ -356,8 +356,7 @@ function LadderBody() {
   const [open, setOpen] = useState(false)
   return (
     <>
-      Some hands outrank others: a pair beats a high card, a flush beats a straight. You’ll learn
-      the rest by losing with them —{' '}
+      一对大于高牌，同花大于顺子。其他牌型边玩边记，牌桌上也可以查看{' '}
       <button
         onClick={() => {
           sound.play('tap')
@@ -365,9 +364,9 @@ function LadderBody() {
         }}
         className="underline underline-offset-2 transition hover:text-foreground"
       >
-        the full list
+        完整牌型表
       </button>{' '}
-      lives at the table too.
+      。
       <HandsHelpDialog open={open} onOpenChange={setOpen} />
     </>
   )
@@ -377,11 +376,11 @@ function LadderBody() {
 
 // The five words, in the order a hand meets them, each pointing at its pill.
 const WORDS = [
-  { word: 'Check', gloss: 'nothing to match — pass, and stay in for free.', slot: 1 },
-  { word: 'Bet', gloss: 'put chips in. Now everyone else has a decision.', slot: 2 },
-  { word: 'Call', gloss: 'match their bet and stay in the hand.', slot: 1 },
-  { word: 'Raise', gloss: 'match it, then bet more on top.', slot: 2 },
-  { word: 'Fold', gloss: 'let the hand go. It costs nothing more.', slot: 0 },
+  { word: '过牌', gloss: '没人下注时，不花筹码就能继续。', slot: 1 },
+  { word: '下注', gloss: '投入筹码，轮到对手做决定。 ', slot: 2 },
+  { word: '跟注', gloss: '补齐对方的下注，继续这手牌。', slot: 1 },
+  { word: '加注', gloss: '跟上后再增加下注额。', slot: 2 },
+  { word: '弃牌', gloss: '放弃这手牌，不再投入筹码。', slot: 0 },
 ] as const
 
 function BettingVisual() {
@@ -389,9 +388,9 @@ function BettingVisual() {
   const w = WORDS[active]
   // The middle and right pills read like the real ActionBar in each moment.
   const labels = [
-    'Fold',
-    w.word === 'Call' ? 'Call 50' : 'Check',
-    w.word === 'Raise' ? 'Raise' : 'Bet',
+    '弃牌',
+    w.word === '跟注' ? '跟注 50' : '过牌',
+    w.word === '加注' ? '加注' : '下注',
   ]
   const tones = [
     'bg-foreground/[0.03] text-muted-foreground',
@@ -450,13 +449,13 @@ function ShowdownVisual() {
     if (!bluff && step === 1) playDeal()
   }, [bluff, step])
 
-  const theirLabel = step >= 1 ? (bluff ? 'fold' : 'a pair of nines') : ''
+  const theirLabel = step >= 1 ? (bluff ? 'fold' : '一对 9') : ''
   const yourLabel = bluff
     ? step >= 1
-      ? 'still your secret'
-      : 'you bet 400'
+      ? '只有你知道'
+      : '你下注 400'
     : step >= 1
-      ? 'a pair of kings — yours'
+      ? '你有一对 K'
       : ''
 
   return (
@@ -479,7 +478,7 @@ function ShowdownVisual() {
       </div>
 
       <motion.div animate={{ y: step >= 2 ? 26 : 0 }} transition={spring}>
-        <PotPill>the pot · 900</PotPill>
+        <PotPill>底池 · 900</PotPill>
       </motion.div>
 
       <div className="flex flex-col items-center gap-1.5 pt-4">
@@ -525,10 +524,10 @@ function RollVisual() {
             duration={1.1}
             className="text-3xl font-semibold tracking-tight tabular-nums"
           />
-          <span className="text-sm font-medium text-muted-foreground">chips</span>
+          <span className="text-sm font-medium text-muted-foreground">筹码</span>
         </div>
         <p className="mt-1 text-2xs text-muted-foreground/70 tabular-nums">
-          buy in 100 · take the table down · win 400
+          买入 100 · 淘汰所有对手 · 赢得 400
         </p>
       </div>
     </div>
@@ -540,83 +539,60 @@ function RollVisual() {
 export const LESSONS: Lesson[] = [
   {
     id: 'goal',
-    title: 'The goal',
-    body: (
-      <>
-        Poker is a contest for the pot — the chips everyone has bet. Win it by holding the best hand
-        at the end, or by being the last one still in.
-      </>
-    ),
+    title: '如何获胜',
+    body: <>所有人投入的筹码汇成底池。摊牌时牌最大，或者让其他人都弃牌，你就能赢下底池。</>,
     Visual: GoalVisual,
   },
   {
     id: 'hole',
-    title: 'Your two cards',
-    body: (
-      <>
-        You’re dealt two cards, face down. Only you can see them. Everyone else is guessing — that’s
-        the game.
-      </>
-    ),
+    title: '两张底牌',
+    body: <>每人拿到两张牌，牌面朝下。只有你知道自己的底牌，对手只能猜。</>,
     Visual: HoleCardsVisual,
   },
   {
     id: 'board',
-    title: 'The board',
-    body: (
-      <>
-        Five shared cards land in the middle, in three beats: the flop, the turn, the river. They
-        belong to everyone.
-      </>
-    ),
+    title: '公共牌',
+    body: <>桌面分三次发出五张公共牌，先发三张翻牌，再发一张转牌，最后发一张河牌。每个人都能用。</>,
     Visual: BoardVisual,
   },
   {
     id: 'bestfive',
-    title: 'Making a hand',
-    body: (
-      <>
-        Your two cards plus the board make seven. Your hand is the best five of them — the spare two
-        don’t count.
-      </>
-    ),
+    title: '如何组牌',
+    body: <>两张底牌加五张公共牌，共七张。从中选出最强的五张，另外两张不参与比较。</>,
     Visual: BestFiveVisual,
   },
   {
     id: 'ladder',
-    title: 'The ladder of hands',
+    title: '牌型大小',
     body: <LadderBody />,
     Visual: LadderVisual,
   },
   {
     id: 'betting',
-    title: 'The betting',
+    title: '下注操作',
     body: (
       <>
-        Poker’s whole vocabulary is five words: check, bet, call, raise, fold. Two players start
-        each hand with small forced bets — the blinds — so there’s always something to win.
+        记住五个动作就能玩：过牌、下注、跟注、加注、弃牌。每手开始时，两名玩家必须先下盲注，这样底池里总有筹码可赢。
       </>
     ),
     Visual: BettingVisual,
   },
   {
     id: 'showdown',
-    title: 'The showdown',
+    title: '摊牌',
     body: (
       <>
-        Reach the end together and it’s a showdown — cards up, best hand takes the pot. Or bet
-        everyone out, and no one ever sees yours. (You had nothing.)
+        最后还有多人留在牌局中，就亮出底牌比大小。如果你的下注让所有人都弃牌，就算什么也没中，也能直接赢下底池，无需亮牌。
       </>
     ),
     Visual: ShowdownVisual,
   },
   {
     id: 'roll',
-    title: 'Your Roll',
+    title: '我的筹码',
     body: (
       <>
-        Your chips are your Roll. Venues are tournaments: the buy-in is your stack, bust and you’re
-        out, outlast the table and the prize is yours. Start at the Garage — everyone does.
+        你的筹码可用来买入锦标赛。买入后拿到起始筹码，输光就出局，坚持到最后就能拿走奖金。从好友车库开始吧！
       </>
     ),
     Visual: RollVisual,

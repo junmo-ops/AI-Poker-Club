@@ -15,6 +15,7 @@
 // open on the odds rather than on the profile. Neither changes what a live
 // table draws.
 
+import { pokerTerm } from '@/lib/pokerText'
 import { createContext, useContext, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { PlayerAvatar } from '@/components/PlayerAvatar'
@@ -95,7 +96,7 @@ export function Seat({
       <div className="relative">
         <motion.button
           onClick={onSelect}
-          aria-label={`About ${name}`}
+          aria-label={`查看${name}的资料`}
           animate={isActive ? { scale: 1.08 } : { scale: 1 }}
           className={cn(
             'rounded-full transition hover:brightness-110',
@@ -341,7 +342,7 @@ export function HeroCards({
               type="button"
               onClick={() => onToggle?.(i)}
               aria-pressed={Boolean(isMarked)}
-              aria-label={`${isMarked ? 'Keep' : 'Throw away'} the ${card.rank}${card.suit}`}
+              aria-label={`${isMarked ? '保留' : '换掉'}${card.rank}${card.suit}`}
               className="rounded-xl transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/50"
             >
               {dealt}
@@ -358,7 +359,7 @@ export function HeroCards({
             />,
             'mystery',
           )}
-        <span className="sr-only">{hand.street}</span>
+        <span className="sr-only">{pokerTerm(hand.street)}</span>
       </div>
       {/* The nickname's line is always there, empty for a hand without one.
           Only some hands have a name, and a line that came and went moved the
@@ -382,14 +383,14 @@ export function HeroCards({
 function useHandLabel(hero: Player, hand: HandState) {
   return useMemo(() => {
     if (hero.hole.length < 2) return null
-    if (hero.hole.length + hand.community.length < 5) return nicknameFor(hero.hole) ?? 'Hole cards'
+    if (hero.hole.length + hand.community.length < 5) return nicknameFor(hero.hole) ?? '底牌'
     try {
       // **The variant is not optional here.** Without it an Omaha hand is read
       // free-form, so four hearts in your hand and one on the board would put
       // "Flush" under your cards — a wrong claim, at the table, that the player
       // would act on. `nicknameFor` needs no such care: it returns null for
       // anything that is not exactly two cards.
-      return evaluateHand(hero.hole, hand.community, hand.variant).name
+      return pokerTerm(evaluateHand(hero.hole, hand.community, hand.variant).name)
     } catch {
       return null
     }
@@ -405,7 +406,7 @@ export function HeroPanel({
   isButton,
   isActive,
   defaultPage = 0,
-  oddsLabel = 'to win',
+  oddsLabel = '胜率',
   hideOdds = false,
   result = null,
   corners,
@@ -502,7 +503,7 @@ export function HeroPanel({
                   a swipe. */}
               {equity !== null && !hideOdds && (
                 <span className="whitespace-nowrap text-3xs tabular-nums text-muted-foreground">
-                  {formatWinPct(equity)} {oddsLabel}
+                  {oddsLabel} {formatWinPct(equity)}
                 </span>
               )}
               {rating && <TableRating />}
@@ -564,7 +565,7 @@ export function HeroPanel({
           <button
             key={i}
             onClick={() => setPage(i)}
-            aria-label={i === 0 ? 'Show profile' : 'Show odds'}
+            aria-label={i === 0 ? '显示资料' : '显示胜率'}
             className={cn(
               'size-1.5 rounded-full transition',
               page === i ? 'bg-foreground/70' : 'bg-foreground/25',

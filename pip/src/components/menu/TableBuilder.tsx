@@ -105,22 +105,19 @@ export function TableBuilder() {
   }
 
   return (
-    <SectionScreen
-      title="Build a table"
-      subtitle="Pick the shape, then pick the company. Deal it whenever you like."
-    >
+    <SectionScreen title="自建牌桌" subtitle="先设置牌桌，再挑选对手，随时开局。">
       {!member && (
         <div className="mb-6 rounded-2xl border border-foreground/10 bg-foreground/[0.03] p-4">
           <p className="flex items-center gap-2 text-sm font-medium">
-            <Lock className="size-4" /> Building a table comes with the membership.
+            <Lock className="size-4" /> 自建牌桌是会员功能。
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
-            You can set one up and see what it would pay. Dealing it needs a membership.{' '}
+            你可以先配置牌桌并查看奖金，开局需要会员。{' '}
             <Link
               href={membershipFor('custom-tables')}
               className="underline underline-offset-2 hover:text-foreground"
             >
-              What that is
+              了解详情
             </Link>
             .
           </p>
@@ -147,7 +144,7 @@ export function TableBuilder() {
                 like. The word under the number is the difficulty, and every
                 other difficulty on the screen is written in the same five
                 words. */}
-            <Field label="Buy-in" hint="Your stake, and how hard the table plays by default.">
+            <Field label="买入" hint="买入金额决定默认难度。">
               {/* `-my-1 py-1` is not spacing, it is headroom: a horizontal
                   scroller clips vertically too, so the selected chip's ring
                   loses its top edge against the container unless the padding
@@ -186,7 +183,7 @@ export function TableBuilder() {
               </div>
             </Field>
 
-            <Field label="Seats" hint="Including you.">
+            <Field label="座位" hint="含你在内。">
               <Segmented
                 options={CUSTOM_SEATS.map((n) => ({ value: n, label: String(n) }))}
                 value={spec.seats}
@@ -194,7 +191,7 @@ export function TableBuilder() {
               />
             </Field>
 
-            <Field label="Stacks" hint="How deep everybody sits, as a multiple of the buy-in.">
+            <Field label="起始筹码" hint="每人起始筹码为买入额的相应倍数。">
               <Segmented
                 options={CUSTOM_DEPTHS.map((n) => ({
                   value: n,
@@ -206,22 +203,19 @@ export function TableBuilder() {
               />
             </Field>
 
-            <Field label="Speed" hint="How long a blind level lasts.">
+            <Field label="速度" hint="每个盲注级别持续的手数。">
               <Segmented
                 options={CUSTOM_SPEEDS.map((n) => ({
                   value: n,
                   label: CUSTOM_SPEED_WORDS[n] ?? `${n}`,
-                  sub: `${n} hands`,
+                  sub: `${n} 手`,
                 }))}
                 value={spec.handsPerLevel}
                 onPick={(handsPerLevel) => set({ handsPerLevel })}
               />
             </Field>
 
-            <Field
-              label="Bounty"
-              hint="Paid the moment you knock somebody out. It comes out of the prize, never on top of it."
-            >
+            <Field label="赏金" hint="淘汰对手立即获得赏金，赏金从奖金中扣除。">
               <Segmented
                 // Deduped: at the lowest buy-in a quarter and an eighth round to
                 // the same number, and two identical chips is a broken-looking
@@ -232,8 +226,8 @@ export function TableBuilder() {
                   .filter((n) => n >= 0)
                   .map((n) => ({
                     value: n,
-                    label: n === 0 ? 'None' : money(n),
-                    sub: n === 0 ? 'Winner takes it all' : 'A head',
+                    label: n === 0 ? '无' : money(n),
+                    sub: n === 0 ? '冠军独得' : '每人',
                   }))}
                 value={spec.bounty}
                 onPick={(bounty) => set({ bounty })}
@@ -244,8 +238,8 @@ export function TableBuilder() {
           {/* Who sits down. The half of this screen that is worth a redesign. */}
           <section>
             <SectionHead
-              title="Who sits down"
-              hint="Invite anybody, at any price. A guest who plays harder than your stake brings that with them — never the other way round."
+              title="同桌牌手"
+              hint="可邀请任意对手。高水平对手会提升难度，不会降低原有难度。"
               aside={
                 <span
                   className={cn(
@@ -255,17 +249,17 @@ export function TableBuilder() {
                       : 'bg-foreground/[0.06] text-muted-foreground',
                   )}
                 >
-                  {spec.castIds.length} of {spec.seats - 1}
+                  {spec.castIds.length} / {spec.seats - 1}
                 </span>
               }
             />
 
             <p className="mb-3 text-sm text-muted-foreground">
               {spec.castIds.length === 0
-                ? 'Nobody invited, so the regulars are drawn as usual.'
+                ? '未邀请对手，系统将随机安排常客。'
                 : seatsLeft === 0
-                  ? 'Every chair is spoken for.'
-                  : `${seatsLeft} ${seatsLeft === 1 ? 'chair goes' : 'chairs go'} to the regulars.`}
+                  ? '座位已满。'
+                  : `剩余 ${seatsLeft} 个座位由常客补位。`}
             </p>
 
             <div className="flex flex-col gap-6">
@@ -304,21 +298,19 @@ export function TableBuilder() {
           {/* A container, so the facts go one to a row once the receipt is under
               16rem inside (a phone at 150% text and up). */}
           <div className="@container rounded-3xl border border-foreground/10 bg-foreground/[0.03] p-5">
-            <h2 className="text-sm font-semibold">Your table</h2>
+            <h2 className="text-sm font-semibold">自建牌桌</h2>
             <SeatStrip spec={spec} />
 
             <dl className="mt-4 grid grid-cols-1 gap-x-3 gap-y-3 @[16rem]:grid-cols-2">
-              <Fact label="Buy-in" value={money(spec.buyIn)} />
-              <Fact label="You sit with" value={money(spec.buyIn * spec.depth)} />
-              <Fact label="Winner takes" value={money(customPrize(spec))} />
-              <Fact label="Blinds" value={`${money(rung.smallBlind)} / ${money(rung.bigBlind)}`} />
+              <Fact label="买入" value={money(spec.buyIn)} />
+              <Fact label="起始筹码" value={money(spec.buyIn * spec.depth)} />
+              <Fact label="冠军奖金" value={money(customPrize(spec))} />
+              <Fact label="盲注" value={`${money(rung.smallBlind)} / ${money(rung.bigBlind)}`} />
             </dl>
 
             <div className="mt-4 border-t border-foreground/10 pt-4">
               <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                <p className="text-xs uppercase tracking-[0.12em] text-muted-foreground">
-                  Difficulty
-                </p>
+                <p className="text-xs uppercase tracking-[0.12em] text-muted-foreground">难度</p>
                 <div className="flex items-center gap-2">
                   <Bars level={difficultyRank(standard.ai)} />
                   <p className="text-sm font-semibold">{difficultyOf(standard.ai)}</p>
@@ -326,8 +318,8 @@ export function TableBuilder() {
               </div>
               <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
                 {raised
-                  ? `Harder than you are paying for: somebody you invited plays ${difficultyOf(standard.ai).toLowerCase()}, and they play it here. The prize is the same ${money(customPrize(spec))}.`
-                  : `${difficultyOf(rung.ai)}, because that is what ${money(spec.buyIn)} buys. Invite somebody who plays harder and they will bring it with them.`}
+                  ? `受邀对手的水平为${difficultyOf(standard.ai).toLowerCase()}，本桌难度随之提高，奖金仍为 ${money(customPrize(spec))}。`
+                  : `${difficultyOf(rung.ai)}，对应买入 ${money(spec.buyIn)}。邀请高手可以提高难度。`}
               </p>
             </div>
 
@@ -336,13 +328,13 @@ export function TableBuilder() {
               disabled={!canDeal}
               className="mt-5 w-full rounded-2xl bg-primary px-8 py-3.5 font-semibold text-primary-foreground transition hover:bg-primary/90 active:scale-[0.98] disabled:opacity-40 disabled:active:scale-100"
             >
-              Deal it
+              开局
             </button>
             {refusal ? (
               <p className="mt-2 text-sm text-muted-foreground">{refusal}</p>
             ) : !affordable ? (
               <p className="mt-2 text-sm text-muted-foreground">
-                You need {money(spec.buyIn)} to sit at this one.
+                需要 {money(spec.buyIn)} 才能入座。
               </p>
             ) : null}
           </div>
@@ -362,12 +354,12 @@ export function TableBuilder() {
  * screen — not the rooms they play it in.
  */
 const BANDS: readonly { band: CastBand; title: string; hint: string }[] = [
-  { band: 'low', title: 'Easy company', hint: 'Friendly, whatever you are paying' },
-  { band: 'mid', title: 'Harder company', hint: 'They know what they are doing' },
+  { band: 'low', title: '轻松对手', hint: '无论级别如何，都很友好' },
+  { band: 'mid', title: '进阶对手', hint: '这些玩家经验丰富' },
   {
     band: 'high',
-    title: 'The hardest company',
-    hint: 'Invite them anywhere and they play like this',
+    title: '顶尖对手',
+    hint: '无论在哪张桌，都全力以赴',
   },
 ]
 
@@ -387,12 +379,12 @@ function topBand(ch: Character): CastBand {
  */
 function traitOf(ch: Character): string {
   const { tightness = 0, aggression = 0, bluff = 0 } = ch.delta ?? {}
-  if (bluff >= 0.06) return 'Bluffs'
-  if (tightness <= -0.06) return 'Plays anything'
-  if (tightness >= 0.08) return 'Waits for it'
-  if (aggression >= 0.08) return 'Comes at you'
-  if (aggression <= -0.06) return 'Quiet'
-  return 'Steady'
+  if (bluff >= 0.06) return '爱诈唬'
+  if (tightness <= -0.06) return '入池宽'
+  if (tightness >= 0.08) return '耐心等牌'
+  if (aggression >= 0.08) return '主动进攻'
+  if (aggression <= -0.06) return '偏保守'
+  return '稳健'
 }
 
 /**
@@ -469,7 +461,7 @@ function GuestCard({
             {/* Not "raises it to very hard" — the line above already says very
                 hard, and saying it twice on a card this size reads as two
                 facts when it is one. */}
-            Raises this table
+            提高本桌难度
           </span>
         )}
       </span>
@@ -504,7 +496,7 @@ function SeatStrip({ spec }: { spec: CustomTableSpec }) {
         <span
           key={`drawn-${i}`}
           className="size-7 rounded-full border border-dashed border-foreground/20"
-          title="Drawn from the regulars"
+          title="随机常客"
         />
       ))}
     </div>

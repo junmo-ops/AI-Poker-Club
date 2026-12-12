@@ -13,45 +13,45 @@ import { cardFromString } from '@/lib/poker/cards'
 // Poker hands, best → worst, each with a five-card example.
 const HANDS: { name: string; made: string; cards: string[] }[] = [
   {
-    name: 'Royal Flush',
-    made: 'A-K-Q-J-10, all the same suit.',
+    name: '皇家同花顺',
+    made: '同花色的 A、K、Q、J、10。',
     cards: ['Ah', 'Kh', 'Qh', 'Jh', 'Th'],
   },
   {
-    name: 'Straight Flush',
-    made: 'Five in sequence, all one suit.',
+    name: '同花顺',
+    made: '同花色的五张连续牌。',
     cards: ['9s', '8s', '7s', '6s', '5s'],
   },
   {
-    name: 'Four of a Kind',
-    made: 'Four cards of the same rank.',
+    name: '四条',
+    made: '四张点数相同的牌。',
     cards: ['Qc', 'Qd', 'Qh', 'Qs', '4h'],
   },
   {
-    name: 'Full House',
-    made: 'Three of a kind plus a pair.',
+    name: '葫芦',
+    made: '三条加一对。',
     cards: ['Jh', 'Jd', 'Js', '8c', '8h'],
   },
   {
-    name: 'Flush',
-    made: 'Five of the same suit, any order.',
+    name: '同花',
+    made: '五张花色相同的牌。',
     cards: ['Kd', 'Td', '8d', '5d', '2d'],
   },
   {
-    name: 'Straight',
-    made: 'Five in sequence, mixed suits.',
+    name: '顺子',
+    made: '五张点数连续的牌。',
     cards: ['9c', '8d', '7h', '6s', '5c'],
   },
   {
-    name: 'Three of a Kind',
-    made: 'Three cards of the same rank.',
+    name: '三条',
+    made: '三张点数相同的牌。',
     cards: ['7h', '7d', '7s', 'Kc', '2d'],
   },
-  { name: 'Two Pair', made: 'Two different pairs.', cards: ['Ah', 'Ad', '9s', '9c', '4h'] },
-  { name: 'One Pair', made: 'Two cards of the same rank.', cards: ['Th', 'Td', 'Ks', '6c', '3d'] },
+  { name: '两对', made: '两组点数不同的对子。', cards: ['Ah', 'Ad', '9s', '9c', '4h'] },
+  { name: '一对', made: '两张点数相同的牌。', cards: ['Th', 'Td', 'Ks', '6c', '3d'] },
   {
-    name: 'High Card',
-    made: 'None of the above — highest card plays.',
+    name: '高牌',
+    made: '以上都没有，比最大的一张牌。',
     cards: ['Ah', 'Qd', '9s', '6c', '2d'],
   },
 ]
@@ -67,8 +67,8 @@ export function HandsHelpDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Hand rankings</DialogTitle>
-          <DialogDescription>Strongest to weakest.</DialogDescription>
+          <DialogTitle>牌型大小</DialogTitle>
+          <DialogDescription>从大到小排列。</DialogDescription>
         </DialogHeader>
 
         <div className="-mx-1 flex max-h-[65vh] min-h-0 flex-col gap-2 overflow-y-auto px-1 pt-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">

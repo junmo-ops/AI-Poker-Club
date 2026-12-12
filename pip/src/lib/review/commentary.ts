@@ -1,3 +1,4 @@
+import { actionText, pokerTerm, resultText } from '../pokerText'
 /**
  * What to say at each step of a replayed hand.
  *
@@ -30,10 +31,10 @@ export interface Commentary {
 
 /** "Flop" → "The flop lands." */
 const BOARD_LINE: Record<string, string> = {
-  Flop: 'The flop.',
-  Turn: 'The turn.',
-  River: 'The river.',
-  Runout: 'All in — the rest of the board runs out.',
+  Flop: '翻牌圈。',
+  Turn: '转牌圈。',
+  River: '河牌圈。',
+  Runout: '全下，发完剩余公共牌。',
 }
 
 export function commentaryAt(
@@ -53,33 +54,20 @@ export function commentaryAt(
 
   // Before the first step, and after the last: bookends, rather than an empty
   // line that reads as something failing to load.
-  if (!event) return { said: 'Cards in the air.', verdict: null, tone: 'flat', move: null }
+  if (!event) return { said: '开始发牌。', verdict: null, tone: 'flat', move: null }
 
   if (event.kind === 'board') {
     return {
-      said: BOARD_LINE[event.label] ?? `The ${event.label.toLowerCase()}.`,
+      said: BOARD_LINE[event.label] ?? `${pokerTerm(event.label)}。`,
       verdict: null,
       tone: 'flat',
       move: null,
     }
   }
 
-  const verb =
-    event.type === 'fold'
-      ? ['folds', 'fold']
-      : event.type === 'check'
-        ? ['checks', 'check']
-        : event.type === 'call'
-          ? [`calls ${money(event.amount ?? 0)}`, `call ${money(event.amount ?? 0)}`]
-          : event.type === 'bet'
-            ? [`bets ${money(event.amount ?? 0)}`, `bet ${money(event.amount ?? 0)}`]
-            : event.type === 'draw'
-              ? ['draws', 'draw']
-              : [`raises to ${money(event.amount ?? 0)}`, `raise to ${money(event.amount ?? 0)}`]
-
   const mine = !watching && event.playerId === HERO_ID
-  const said = mine ? `You ${verb[1]}.` : `${event.playerName} ${verb[0]}.`
-  const tail = frame.done && record.summary ? record.summary : null
+  const said = `${mine ? '你' : event.playerName}${actionText(event, money)}。`
+  const tail = frame.done && record.summary ? resultText(record.summary) : null
 
   // **Everybody's move is graded, not only yours** — seeing where the table
   // went wrong is most of what makes a replay worth stepping through, and the
@@ -89,7 +77,7 @@ export function commentaryAt(
     // A hand from before the review kept what a rating needs shows nothing at
     // all otherwise, which reads as the feature being broken rather than as the
     // hand being old.
-    const why = gradeable(record) ? tail : 'Played before ratings — this hand is not graded.'
+    const why = gradeable(record) ? tail : '本手早于评分功能上线，暂无评分。'
     return { said, verdict: why, tone: 'flat', move: null }
   }
 
@@ -123,13 +111,13 @@ function priceNote(hand: ReviewHand, eventIndex: number, gained: number): string
   if (!priced || priced.verdict === 'unknowable') return ''
   if (priced.verdict === 'right' && gained < 0) {
     return priced.folded
-      ? ` ${priceLine(priced)}, so folding was right. Calling would have won this time.`
-      : ` ${priceLine(priced)}, so calling was right. They had a better hand this time.`
+      ? ` ${priceLine(priced)}，弃牌是对的，尽管这次跟注能赢。`
+      : ` ${priceLine(priced)}，跟注是对的，只是这次对手的牌更好。`
   }
   if (priced.verdict === 'wrong' && gained > 0) {
     return priced.folded
-      ? ` ${priceLine(priced)}, so you should have called. Folding happened to save chips this time.`
-      : ` ${priceLine(priced)}, so you should have folded. It worked out this time.`
+      ? ` ${priceLine(priced)}，当时值得跟注，弃牌只是碰巧少输了。`
+      : ` ${priceLine(priced)}，当时应该弃牌，这次只是运气好。`
   }
   return ''
 }

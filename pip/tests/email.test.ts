@@ -422,8 +422,34 @@ test('the email names the same streak items on the same days as the app', (t) =>
     STREAK_ITEMS.map((i) => i.day),
     MILESTONES.map((m) => m.day),
   )
+  // The upstream email service is English. Check the same rewards across locales.
+  const emailNames: Record<string, string> = {
+    余烬头像框: 'the Ember ring',
+    营火背景: 'The Campfire background',
+    灯塔背景: 'The Lighthouse background',
+    '鎏金头像框（体验 3 天）': 'the Gilt ring, for 3 days',
+    火种牌背: 'the Kindling card back',
+    海港背景: 'The Harbour background',
+    常客桌: 'the Regulars’ Table',
+    炉火庄家按钮: 'the Hearth dealer button',
+    '打烊后牌背（体验 3 天）': 'the Lock-In card back, for 3 days',
+    夜班列车背景: 'The Night Train background',
+    余烬标识: 'the Ember flair',
+    炭火桌布: 'the Embers table finish',
+    '烟雾桌布（体验 5 天）': 'the Smoke table finish, for 5 days',
+    天文台背景: 'The Observatory background',
+    北极光背景: 'Northern Lights background',
+    百日纪念: 'The Hundred',
+    跨海大桥背景: 'The Bridge background',
+    柴火音效包: 'the Crackle sound pack',
+    凤凰牌背: 'the Phoenix card back',
+    彗星标识: 'the Comet flair',
+    热气球背景: 'The Balloons background',
+    电影院背景: 'The Picture House background',
+    周年纪念: 'The Year',
+  }
   for (const [i, m] of MILESTONES.entries()) {
-    t.true(STREAK_ITEMS[i].name.toLowerCase().includes(m.name.toLowerCase()), m.id)
+    t.true(STREAK_ITEMS[i].name.includes(emailNames[m.name]), m.id)
   }
 })
 

@@ -53,14 +53,13 @@ export default function ResetPasswordPage() {
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center gap-4 px-6">
-      <h1 className="text-xl font-semibold">Set a new password</h1>
+      <h1 className="text-xl font-semibold">设置新密码</h1>
 
-      {ready === 'checking' && <p className="text-sm text-muted-foreground">One moment…</p>}
+      {ready === 'checking' && <p className="text-sm text-muted-foreground">请稍候…</p>}
 
       {ready === 'no-session' && (
         <p className="text-sm leading-relaxed text-muted-foreground">
-          This link has expired or was already used. Ask for a new one from Settings, under Account.
-          Your progress on this device is untouched either way.
+          链接已过期或已使用。请在设置的账号选项中重新申请。本机进度不会丢失。
         </p>
       )}
 
@@ -70,9 +69,9 @@ export default function ResetPasswordPage() {
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="New password"
+            placeholder="新密码"
             autoComplete="new-password"
-            aria-label="New password"
+            aria-label="新密码"
             className="w-full rounded-xl bg-foreground/[0.04] px-3 py-2.5 text-sm outline-none ring-primary/40 focus:ring-2"
           />
           <button
@@ -80,21 +79,21 @@ export default function ResetPasswordPage() {
             disabled={busy || password.length < 8}
             className="rounded-xl bg-primary py-2.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90 disabled:opacity-40"
           >
-            Save it
+            保存
           </button>
-          <p className="text-xs text-muted-foreground">At least 8 characters.</p>
+          <p className="text-xs text-muted-foreground">至少 8 个字符。</p>
           {error && <p className="text-xs text-suit-red">{error}</p>}
         </>
       )}
 
       {done && (
         <>
-          <p className="text-sm text-muted-foreground">Done. You’re signed in.</p>
+          <p className="text-sm text-muted-foreground">密码已更新，你已登录。</p>
           <button
             onClick={() => router.push('/game')}
             className="rounded-xl bg-primary py-2.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
           >
-            Back to the lobby
+            返回大厅
           </button>
         </>
       )}

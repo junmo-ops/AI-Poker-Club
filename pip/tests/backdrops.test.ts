@@ -18,7 +18,7 @@ test('every background is a painting that is in the build', (t) => {
 })
 
 test('an id Pip does not know, or none, is no background', (t) => {
-  t.is(backdropById('pub')?.name, 'The Pub')
+  t.is(backdropById('pub')?.name, '小酒馆')
   t.is(backdropById(null), undefined)
   t.is(backdropById('long-gone'), undefined)
 })

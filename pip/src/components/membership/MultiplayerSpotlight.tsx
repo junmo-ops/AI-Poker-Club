@@ -52,7 +52,7 @@ const POINTS = [
   },
   {
     icon: Globe,
-    title: 'Open tables',
+    title: '公开桌',
     body: 'Open your table to anyone, or sit down at somebody else’s from the list.',
   },
 ] as const
@@ -70,7 +70,7 @@ export function MultiplayerSpotlight({ feature }: { feature: MembershipFeature }
         <div className="absolute inset-[12%_10%] rounded-[50%] bg-[color-mix(in_oklab,var(--color-pip)_22%,var(--color-table-cloth))] shadow-[inset_0_2px_30px_var(--color-table-shade),0_20px_60px_-20px_var(--color-table-shade)] ring-[6px] ring-[color-mix(in_oklab,var(--color-table-shade)_80%,transparent)]" />
         <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1">
           <span className="text-3xs uppercase tracking-[0.25em] text-muted-foreground md:text-2xs">
-            Room code
+            房间码
           </span>
           <span className="font-mono text-xl font-semibold tracking-[0.3em] md:text-3xl">
             4YDW82

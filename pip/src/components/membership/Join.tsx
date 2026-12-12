@@ -129,7 +129,7 @@ export function plansIn(
     monthly: {
       name: 'Monthly',
       price: price.monthly,
-      per: 'a month',
+      per: '/ 月',
       note: 'Pay as you go. Stop whenever you like and it runs to the end of the month.',
     },
     lifetime: {
@@ -458,7 +458,7 @@ export function Join({
           {forLife
             ? 'For life. Nothing renews. Thank you for backing Pip.'
             : leaving
-              ? `Cancelled. You stay a member until ${endsOn(periodEnd)}, and nothing more is charged.`
+              ? `已取消续订，会员有效至 ${endsOn(periodEnd)}，之后不会再扣费。`
               : `Renews on ${endsOn(periodEnd)}. Cancel, change card or get an invoice from the portal.`}
         </p>
         <button
@@ -478,7 +478,7 @@ export function Join({
           membership is paused until it does. Nothing else about your profile has changed.
         </p>
         <button disabled={busy} onClick={() => void run(openPortal)} className={joinButton}>
-          Update payment details
+          更新付款信息
         </button>
       </>
     )
@@ -526,7 +526,7 @@ export function Join({
           }}
           className={joinButton}
         >
-          Create a free account to join
+          免费注册并加入
           <ChevronRight className="size-4" />
         </button>
         <p className="mt-3 text-center text-sm text-muted-foreground">
@@ -539,7 +539,7 @@ export function Join({
             }}
             className="font-medium text-foreground underline decoration-foreground/25 underline-offset-2 hover:decoration-foreground"
           >
-            Sign in
+            登录
           </button>
           .
         </p>

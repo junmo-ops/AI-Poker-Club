@@ -50,10 +50,10 @@ export function BlackjackCard({ member, index }: { member: boolean; index: numbe
   const model: ShelfCardVM = {
     art: <VenueArt id={ART} accent={ACCENT} className="size-full" />,
     accent: ACCENT,
-    title: 'Blackjack',
-    house: 'Not poker',
-    short: 'Beat the dealer to 21 without going over.',
-    price: `From ${money(cheapest)}`,
+    title: '二十一点',
+    house: '休闲玩法',
+    short: '比庄家更接近 21 点，别爆牌。',
+    price: `${money(cheapest)} 起`,
     // Not part of the free table a day: that is one poker table
     // (lib/membership/taste), so a non-member sees the plain lock here.
     state: !member
@@ -127,7 +127,7 @@ function BlackjackDialog({
           <VenueArt id={ART} accent={ACCENT} className="h-40 w-full scale-110 blur-[3px]" />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/15" />
           <DialogClose
-            aria-label="Close"
+            aria-label="关闭"
             className="absolute top-2.5 right-2.5 grid size-7 place-items-center rounded-full bg-black/35 text-white/90 backdrop-blur-sm transition-colors hover:bg-black/55 hover:text-white focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:outline-none"
           >
             <XIcon className="size-4" />
@@ -135,7 +135,7 @@ function BlackjackDialog({
           {picking && (
             <button
               type="button"
-              aria-label="Back"
+              aria-label="返回"
               onClick={() => setPicking(false)}
               className="absolute top-2.5 left-2.5 grid size-7 place-items-center rounded-full bg-black/35 text-white/90 backdrop-blur-sm transition-colors hover:bg-black/55 hover:text-white focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:outline-none"
             >
@@ -144,20 +144,20 @@ function BlackjackDialog({
           )}
           <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1.5 p-4">
             <DialogTitle className="flex items-center gap-2 text-lg text-white">
-              {picking ? 'Choose your table' : 'Blackjack'}
+              {picking ? '选择牌桌' : '二十一点'}
               {!picking && (
                 <span
                   className="rounded bg-white/15 px-1.5 py-0.5 text-2xs font-semibold"
                   style={{ color: ACCENT }}
                 >
-                  Not poker
+                  休闲玩法
                 </span>
               )}
             </DialogTitle>
             <DialogDescription className="leading-snug text-white/75">
               {picking
-                ? 'What you sit down with, and which house you sit down against. The second one is the only thing that changes the odds.'
-                : 'No opponents, no position, no reads. Just you and a dealer who cannot be bluffed.'}
+                ? '选好带入的筹码和庄家。只有庄家会影响胜率。'
+                : '没有其他对手，不讲位置，也没法诈唬庄家。'}
             </DialogDescription>
           </div>
         </header>
@@ -167,7 +167,7 @@ function BlackjackDialog({
             <>
               <section>
                 <p className="mb-2 text-xs uppercase tracking-[0.15em] text-muted-foreground">
-                  Sit down with
+                  带入筹码
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {BLACKJACK_STACKS.map((amount) => (
@@ -187,14 +187,13 @@ function BlackjackDialog({
                   ))}
                 </div>
                 <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                  It comes out of your Roll and goes back in when you stand up, chip for chip. The
-                  table minimum is a hundredth of it.
+                  入桌时扣除，离桌时按原值带回。最低下注额为带入的百分之一。
                 </p>
               </section>
 
               <section>
                 <p className="mb-2 text-xs uppercase tracking-[0.15em] text-muted-foreground">
-                  Against
+                  选择庄家
                 </p>
                 <div className="flex flex-col gap-2">
                   {HOUSE_RULES.map((option) => (
@@ -211,7 +210,7 @@ function BlackjackDialog({
                       <span className="flex items-baseline justify-between gap-3">
                         <span className="font-semibold">{option.name}</span>
                         <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
-                          {option.edgePercent}% to the house
+                          {option.edgePercent}% 庄家优势
                         </span>
                       </span>
                       <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
@@ -230,11 +229,11 @@ function BlackjackDialog({
                   }}
                   className="w-full rounded-2xl bg-primary px-6 py-3 font-semibold text-primary-foreground transition hover:bg-primary/90 active:scale-[0.98]"
                 >
-                  Sit down — {money(stack)}
+                  入座 — {money(stack)}
                 </button>
               ) : (
                 <div className="flex items-center justify-center gap-2 rounded-2xl border border-foreground/10 py-3 text-sm text-muted-foreground">
-                  <Lock className="size-4" /> Need {money(stack)} to sit down
+                  <Lock className="size-4" /> 还需 {money(stack)} 才能入座
                 </div>
               )}
             </>
@@ -242,26 +241,26 @@ function BlackjackDialog({
             <>
               <section>
                 <p className="mb-1.5 text-xs uppercase tracking-[0.15em] text-muted-foreground">
-                  How it plays
+                  玩法
                 </p>
                 <ExpandableNote text={WHAT_IT_IS} />
               </section>
 
               <section>
                 <p className="mb-1.5 text-xs uppercase tracking-[0.15em] text-muted-foreground">
-                  The table
+                  牌桌
                 </p>
                 <div className="flex flex-col">
                   <Row
-                    label="Sit down with"
+                    label="带入筹码"
                     value={`${money(cheapest)} – ${money(BLACKJACK_STACKS[BLACKJACK_STACKS.length - 1])}`}
                   />
-                  <Row label="Houses" value={`${HOUSE_RULES.length}, each stating its edge`} />
+                  <Row label="庄家" value={`共 ${HOUSE_RULES.length} 家，列明各自优势`} />
                   <Row
-                    label="House keeps"
+                    label="庄家优势"
                     value={`${HOUSE_RULES[0].edgePercent}% – ${HOUSE_RULES[HOUSE_RULES.length - 1].edgePercent}%`}
                   />
-                  <Row label="Cash out" value="Whenever. Chip for chip." />
+                  <Row label="兑现离桌" value="Whenever. Chip for chip." />
                 </div>
               </section>
 
@@ -269,12 +268,12 @@ function BlackjackDialog({
                 <div className="flex items-center justify-center gap-2 rounded-2xl border border-foreground/10 py-3 text-sm text-muted-foreground">
                   <Lock className="size-4" />
                   <span>
-                    Comes with the membership.{' '}
+                    会员专享。{' '}
                     <Link
                       href={membershipFor('blackjack')}
                       className="underline underline-offset-2 hover:text-foreground"
                     >
-                      What that is
+                      了解详情
                     </Link>
                   </span>
                 </div>
@@ -286,11 +285,11 @@ function BlackjackDialog({
                   }}
                   className="w-full rounded-2xl bg-primary px-6 py-3 font-semibold text-primary-foreground transition hover:bg-primary/90 active:scale-[0.98]"
                 >
-                  Play
+                  开始游戏
                 </button>
               ) : (
                 <div className="flex items-center justify-center gap-2 rounded-2xl border border-foreground/10 py-3 text-sm text-muted-foreground">
-                  <Lock className="size-4" /> Need {money(cheapest)} to sit down
+                  <Lock className="size-4" /> 还需 {money(cheapest)} 才能入座
                 </div>
               )}
             </>
@@ -310,7 +309,7 @@ function BlackjackDialog({
  * one fact that decides whether to play at all.
  */
 const WHAT_IT_IS =
-  'Get closer to twenty-one than the dealer without going over. Two buttons — another card, or no more — and that is genuinely the whole game. There is no skill edge to find: the dealer draws to seventeen whatever you hold, has no decisions for you to read and cannot be bluffed, so the only thing separating a good session from a bad one is the cards. There is no doubling and no splitting here either, which keeps it to the one decision worth having and does make the odds worse than a real table’s — the figures below already account for that. It is in a poker app as a curiosity, and the only honest way to put it here is to tell you what it costs: every table states the percentage the house keeps of everything staked at it, over time, played perfectly. Poker does not have one of those.'
+  '在不超过 21 点的前提下，尽量比庄家更接近 21 点。选择要牌或停牌，庄家未满 17 点必须要牌。不能加倍或分牌，因此庄家优势比常规规则更高。下方列出了按最佳策略长期游玩时，庄家平均能留住的下注比例。'
 
 function Row({ label, value }: { label: string; value: string }) {
   return (

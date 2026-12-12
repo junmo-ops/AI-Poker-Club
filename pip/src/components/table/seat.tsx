@@ -9,6 +9,7 @@
 // behind them, what they last did, and a ring that travels round whoever is to
 // act. Like everything in ./parts it reads no store: what it shows is handed in.
 
+import { pokerTerm } from '@/lib/pokerText'
 import { Flair } from '@/components/Flair'
 import { useContext } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -157,7 +158,7 @@ export function FeltSeat({
       <motion.button
         type="button"
         onClick={onSelect}
-        aria-label={`About ${name}`}
+        aria-label={`查看${name}的资料`}
         whileTap={{ scale: 0.94 }}
         transition={{ type: 'spring', stiffness: 500, damping: 30 }}
         className={cn(
@@ -229,7 +230,7 @@ export function FeltSeat({
                   : 'bg-table-shade/80 text-foreground/85',
               )}
             >
-              {action}
+              {pokerTerm(action)}
             </motion.span>
           )}
         </AnimatePresence>
@@ -305,9 +306,9 @@ export function FeltSeat({
           )}
         >
           {out
-            ? 'Out'
+            ? '已出局'
             : player.stack === 0 && player.status === 'allin'
-              ? 'All in'
+              ? '全下'
               : money(player.stack)}
         </span>
         {status && (

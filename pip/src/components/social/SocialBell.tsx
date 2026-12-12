@@ -24,7 +24,7 @@ export function SocialBell({ quiet = false }: { quiet?: boolean }) {
         router.push(unread > 0 ? '/game/friends?tab=inbox' : '/game/friends')
       }}
       className="relative rounded-full p-1.5 text-muted-foreground transition @[20rem]:p-2 hover:bg-foreground/5 hover:text-foreground"
-      aria-label={unread > 0 ? `Friends, ${unread} new` : 'Friends'}
+      aria-label={unread > 0 ? `好友，${unread} 条新消息` : '好友'}
     >
       <Users className="size-4" />
       {unread > 0 && (

@@ -43,14 +43,13 @@ export function FriendPickerDialog({
       <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-md">
         <div className="flex flex-col gap-4">
           <DialogHeader>
-            <DialogTitle>Invite friends</DialogTitle>
+            <DialogTitle>邀请好友</DialogTitle>
           </DialogHeader>
           {!friends ? (
             <div className="h-40 animate-pulse rounded-2xl bg-foreground/[0.04]" aria-busy />
           ) : friends.length === 0 ? (
             <p className="text-sm text-muted-foreground">
-              No friends to invite yet. Add them in Friends, or share the link once the table is
-              open.
+              暂无可邀请的好友。先添加好友，或开桌后分享链接。
             </p>
           ) : (
             <ul className="flex flex-col divide-y divide-foreground/[0.06] overflow-hidden rounded-2xl border border-foreground/10">
@@ -98,7 +97,7 @@ export function FriendPickerDialog({
             }}
             className="flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 font-medium text-primary-foreground transition hover:bg-primary/85 active:scale-[0.98]"
           >
-            Done
+            完成
           </button>
         </div>
       </DialogContent>

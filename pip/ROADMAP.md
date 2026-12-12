@@ -105,7 +105,7 @@ a report that reads your play across every hand you have ever played; watching a
 tournament out after you bust; the session review; the breakdown of your Pip Rating (the
 number and the leaderboard are free); building your avatar feature by feature; the members'
 shelf in the Chip Shop; double daily rewards; the quick
-games (Poker Solitaire, Ten Hands and Mystery Card), with one free round of each a day for everybody; and
+games (Poker Solitaire, Ten Hands and Mystery Card / 扑克接龙、十手挑战、神秘底牌), with one free round of each a day for everybody; and
 multiplayer — opening a room for your friends or to anyone, as often as you like, with
 camera and voice and up to eight seats. Joining a room needs only a free account, and any
 account can host one room a week of up to four seats.
@@ -178,3 +178,7 @@ and there is not one here to have. The reasoning is in `docs/brand.md`.
 
 Multiplayer is here, and the server that deals it runs the same open engine. Whatever lands
 next, the open codebase is what keeps the anti-scam promise honest.
+
+### 中文版会员训练名称
+
+哪五张牌？、开池还是弃牌、数补牌、底池赔率、谁更有胜算？、全下还是弃牌、下注还是过牌、河牌跟注。

@@ -200,7 +200,7 @@ export function TalkLine({
     >
       {tone !== 'asking' && (
         <span className={cn('font-medium', tone === 'right' ? 'text-emerald-500' : 'text-primary')}>
-          {tone === 'right' ? 'That’s it. ' : 'Not this time. '}
+          {tone === 'right' ? '答对了。' : '这次没猜中。'}
         </span>
       )}
       <span className={tone === 'asking' ? undefined : 'text-muted-foreground'}>{children}</span>
@@ -220,15 +220,15 @@ export function Pot({ stakes }: { stakes: DrillStakes }) {
   const toCall = formatChips(stakes.toCall)
   return (
     <div className="flex items-baseline justify-center gap-2 px-2">
-      <span className="sr-only">{`Pot ${pot} chips, ${toCall} to call.`}</span>
+      <span className="sr-only">{`底池 ${pot}，跟注需 ${toCall}。`}</span>
       <span aria-hidden className="text-2xs uppercase tracking-[0.2em] text-muted-foreground">
-        Pot
+        底池
       </span>
       <span aria-hidden className="text-xl font-semibold tabular-nums">
         {pot}
       </span>
       <span aria-hidden className="text-sm tabular-nums text-muted-foreground">
-        · {toCall} to call
+        · {toCall} 待跟注
       </span>
     </div>
   )
@@ -467,9 +467,9 @@ export function factsLine({
   correct: number
 }): string | null {
   const facts = [
-    run > 1 ? `${run} in a row` : null,
-    bestRun > 1 ? `best ${bestRun}` : null,
-    answered > 0 ? `${Math.round((correct / answered) * 100)}% of ${answered}` : null,
+    run > 1 ? `连对 ${run} 题` : null,
+    bestRun > 1 ? `最佳 ${bestRun}` : null,
+    answered > 0 ? `共 ${answered} 题 · 正确率 ${Math.round((correct / answered) * 100)}%` : null,
   ].filter(Boolean)
   return facts.length > 0 ? facts.join(' · ') : null
 }
@@ -521,7 +521,7 @@ export function Dealing({ slots }: { slots: number }) {
 export function LockedAnswers({
   blurb,
   onJoin,
-  title = 'Comes with the membership',
+  title = '会员专享',
 }: {
   blurb: string
   onJoin: () => void
@@ -539,7 +539,7 @@ export function LockedAnswers({
         <span className="block text-sm font-medium">{title}</span>
         <span className="block truncate text-xs text-muted-foreground">{blurb}</span>
       </span>
-      <span className="shrink-0 text-xs font-medium text-muted-foreground">What that is →</span>
+      <span className="shrink-0 text-xs font-medium text-muted-foreground">了解详情 →</span>
     </button>
   )
 }

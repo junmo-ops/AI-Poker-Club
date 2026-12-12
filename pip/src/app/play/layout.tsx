@@ -22,8 +22,8 @@ import type { Metadata } from 'next'
 // bookmark or a shared table link still reads whatever the tab said.
 export const metadata: Metadata = {
   robots: { index: false, follow: true },
-  title: 'At the table · Pip',
-  description: 'A table in the app: sit down, play a hand. Play money, no ads.',
+  title: '牌桌 · Pip',
+  description: '入座开局，虚拟筹码，无广告。',
 }
 
 export default function PlayLayout({ children }: { children: React.ReactNode }) {

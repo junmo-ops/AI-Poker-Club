@@ -114,7 +114,7 @@ function OpenSpot({ drill }: { drill: Drill }) {
       speaking={seat}
       talk={
         <TalkLine>
-          {OPEN_WHERE[seat]} <span className="font-medium text-foreground">Raise or fold?</span>
+          {OPEN_WHERE[seat]} <span className="font-medium text-foreground">加注还是弃牌？</span>
         </TalkLine>
       }
     />
@@ -137,9 +137,9 @@ function ShoveSpot({ drill }: { drill: Drill }) {
       speaking={seat}
       talk={
         <TalkLine>
-          {seat === 'utg' ? 'You are first to act' : 'It folds to you'} {SHOVE_WHERE[seat]} with{' '}
-          <span className="font-medium tabular-nums text-foreground">{stack} big blinds</span>.{' '}
-          <span className="whitespace-nowrap font-medium text-foreground">All in, or fold?</span>
+          {seat === 'utg' ? '你最先行动' : '前面都弃牌了'} {SHOVE_WHERE[seat]} 牌型：{' '}
+          <span className="font-medium tabular-nums text-foreground">{stack} 大盲注</span>.{' '}
+          <span className="whitespace-nowrap font-medium text-foreground">全下还是弃牌？</span>
         </TalkLine>
       }
     />
@@ -161,22 +161,22 @@ function BetSpot({ drill }: { drill: Drill }) {
         <>
           <Board cards={drill.board} slots={5} />
           <div className="flex items-baseline justify-center gap-2 px-2">
-            <span className="sr-only">{`Pot ${formatChips(pot)} chips.`}</span>
+            <span className="sr-only">{`底池 ${formatChips(pot)} 筹码。`}</span>
             <span aria-hidden className="text-2xs uppercase tracking-[0.2em] text-muted-foreground">
-              Pot
+              底池
             </span>
             <span aria-hidden className="text-xl font-semibold tabular-nums">
               {formatChips(pot)}
             </span>
           </div>
           <TalkLine>
-            {`${opponent.name} checks to you. Bet ${formatChips(drill.calling?.bet ?? 0)}, or check it back?`}
+            {`${opponent.name}过牌。下注 ${formatChips(drill.calling?.bet ?? 0)}，还是随后过牌？`}
           </TalkLine>
         </>
       }
       hero={
         hero && (
-          <Holding label="You" detail={hero.detail} cards={hero.cards} size="hero" layout="below" />
+          <Holding label="你" detail={hero.detail} cards={hero.cards} size="hero" layout="below" />
         )
       }
     />

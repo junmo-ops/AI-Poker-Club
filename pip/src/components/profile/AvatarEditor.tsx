@@ -76,7 +76,7 @@ export function AvatarEditor({
             compact ? 'py-1.5' : 'py-2',
           )}
         >
-          <Shuffle className="size-4" /> Shuffle
+          <Shuffle className="size-4" /> 随机
         </button>
         {customise && (
           <button
@@ -92,7 +92,7 @@ export function AvatarEditor({
             )}
           >
             {member ? <SlidersHorizontal className="size-4" /> : <Lock className="size-4" />}
-            Customise
+            自定义
           </button>
         )}
       </div>
@@ -103,13 +103,13 @@ export function AvatarEditor({
 
       {customise && !member && lockShown && (
         <p className="text-center text-sm text-muted-foreground">
-          Picking each feature comes with the membership.{' '}
+          会员可自由搭配头像。{' '}
           <Link
             href={membershipFor('avatar')}
             onClick={() => sound.play('tap')}
             className="font-medium text-foreground underline underline-offset-2"
           >
-            Membership
+            会员
           </Link>
         </p>
       )}
@@ -141,7 +141,7 @@ export function AvatarEditor({
       <input
         value={name}
         onChange={(e) => onNameChange(e.target.value.slice(0, 16))}
-        placeholder="Your name"
+        placeholder="你的昵称"
         className={cn(
           'w-full rounded-2xl border border-foreground/10 bg-foreground/5 px-4 text-center outline-none transition focus:border-foreground/30',
           compact ? 'py-2.5 text-base' : 'py-3 text-lg',

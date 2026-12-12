@@ -5,6 +5,7 @@
 // in: "Hide me from the leaderboard". Members: the graph and what is moving it.
 // Free players: one quiet line to the membership.
 
+import { pokerTerm } from '@/lib/pokerText'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { ChevronRight, Share2, Trophy } from 'lucide-react'
@@ -33,19 +34,19 @@ import { RatingHistory } from './RatingHistory'
 import { ShareRating } from './ShareRating'
 
 const KIND_LABELS: Record<RatingKind, string> = {
-  'preflop-call': 'Calls before the flop',
-  'preflop-fold': 'Folds before the flop',
-  'flop-call': 'Calls on the flop',
-  'flop-fold': 'Folds on the flop',
-  'turn-call': 'Calls on the turn',
-  'turn-fold': 'Folds on the turn',
-  'river-call': 'Calls on the river',
-  'river-fold': 'Folds on the river',
-  'preflop-open': 'Opening when it folds to you',
-  'preflop-shove': 'Short-stack shoves and folds',
-  'flop-value': 'Betting your good hands on the flop',
-  'turn-value': 'Betting your good hands on the turn',
-  'river-value': 'Betting your good hands on the river',
+  'preflop-call': '翻牌前跟注',
+  'preflop-fold': '翻牌前弃牌',
+  'flop-call': '翻牌圈跟注',
+  'flop-fold': '翻牌圈弃牌',
+  'turn-call': '转牌圈跟注',
+  'turn-fold': '转牌圈弃牌',
+  'river-call': '河牌圈跟注',
+  'river-fold': '河牌圈弃牌',
+  'preflop-open': '前面都弃牌时开池',
+  'preflop-shove': '短筹码全下与弃牌',
+  'flop-value': '翻牌圈强牌下注',
+  'turn-value': '转牌圈强牌下注',
+  'river-value': '河牌圈强牌下注',
 }
 
 export function RatingSheet({
@@ -57,7 +58,7 @@ export function RatingSheet({
 }) {
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent onClose={() => onOpenChange(false)} title="Pip Rating">
+      <SheetContent onClose={() => onOpenChange(false)} title="Pip 评分">
         <Body />
       </SheetContent>
     </Sheet>
@@ -99,15 +100,15 @@ function Body() {
         <p className="relative text-6xl font-semibold tracking-tight tabular-nums">
           {value.toLocaleString('en-GB')}
         </p>
-        <p className="relative mt-1 text-sm font-medium">{bandFor(value)}</p>
+        <p className="relative mt-1 text-sm font-medium">{pokerTerm(bandFor(value))}</p>
         <p className="relative mt-1 text-sm text-muted-foreground">
           {provisional
-            ? `Provisional. Rated after ${left} more ${left === 1 ? 'hand' : 'hands'}.`
+            ? `暂定评分，再玩 ${left} 手即可正式评级。`
             : nextCap
-              ? `Your play is past ${bandFor(value)}. ${bandFor(nextCap.cap + 1)} opens after ${(nextCap.before - decisions).toLocaleString('en-GB')} more decisions.`
+              ? `你的表现已超过${pokerTerm(bandFor(value))}。再做 ${(nextCap.before - decisions).toLocaleString('en-GB')} 次决策可解锁${pokerTerm(bandFor(nextCap.cap + 1))}。`
               : rating.peak
-                ? `Peak ${rating.peak.toLocaleString('en-GB')} · ${decisions.toLocaleString('en-GB')} decisions`
-                : `${decisions.toLocaleString('en-GB')} decisions`}
+                ? `最高 ${rating.peak.toLocaleString('en-GB')} · ${decisions.toLocaleString('en-GB')} 次决策`
+                : `${decisions.toLocaleString('en-GB')} 次决策`}
         </p>
       </div>
 
@@ -125,26 +126,23 @@ function Body() {
           }}
           className="flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90 active:scale-[0.98]"
         >
-          <Share2 className="size-4" /> Share your rating
+          <Share2 className="size-4" /> 分享评分
         </button>
       )}
       <ShareRating open={sharing} onOpenChange={setSharing} />
 
       <div className="rounded-2xl bg-foreground/[0.03] p-4 text-sm leading-relaxed text-muted-foreground">
-        Your rating comes from your decisions at a Hold’em table: every call and fold facing a bet,
-        and your first move when it folds to you, checked against the opening and short-stack
-        charts. Each is marked by how much it gave away against the best choice, from the cards you
-        could see. Winning or losing the hand does not change it. Recent hands count most, and the
-        top bands open only after enough decisions.
+        Pip
+        评分根据你在德州牌桌的决定计算，包括面对下注时的跟注和弃牌，以及前面都弃牌时的首次行动。系统只参考当时可见的牌，衡量你的选择与最佳选择的差距。单手输赢不会影响评分。近期表现权重更高，积累足够的决策后才能解锁高等级。
       </div>
 
       {member ? (
         <section className="flex flex-col gap-3">
-          <h3 className="text-sm font-semibold">Your rating by day</h3>
+          <h3 className="text-sm font-semibold">每日评分</h3>
           <RatingHistory points={rating.history} />
-          <h3 className="mt-1 text-sm font-semibold">What is moving it</h3>
+          <h3 className="mt-1 text-sm font-semibold">影响评分的因素</h3>
           {costs.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Nothing is costing you points yet.</p>
+            <p className="text-sm text-muted-foreground">目前没有造成扣分的决策。</p>
           ) : (
             <ul className="flex flex-col divide-y divide-foreground/[0.06] rounded-2xl bg-foreground/[0.03]">
               {costs.map((c) => (
@@ -157,7 +155,7 @@ function Body() {
           )}
           {costs.length > 0 && (
             <p className="text-xs text-muted-foreground">
-              Points you would gain if those decisions gave nothing away.
+              如果这些决策没有损失，预计可以增加的分数。
             </p>
           )}
         </section>
@@ -167,15 +165,15 @@ function Body() {
           onClick={() => sound.play('tap')}
           className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
         >
-          Members see their rating by day and what is moving it.
+          会员可查看每日评分及影响因素。
         </Link>
       )}
 
       {ready && signedIn && (
         <div className="rounded-2xl bg-foreground/[0.03] p-4">
           <ToggleRow
-            label="Hide me from the leaderboard"
-            hint="Your rating still counts. Nobody else sees it."
+            label="在排行榜中隐藏我"
+            hint="评分照常计算，仅自己可见。"
             checked={rating.hidden}
             onChange={() => {
               sound.play('tap')
@@ -192,13 +190,13 @@ function Body() {
         className="flex min-h-12 items-center gap-3 rounded-2xl border border-foreground/10 px-4 text-sm font-medium transition hover:bg-foreground/[0.05] active:scale-[0.99]"
       >
         <Trophy className="size-4 text-muted-foreground" aria-hidden />
-        <span className="flex-1">Leaderboard</span>
+        <span className="flex-1">排行榜</span>
         <ChevronRight className="size-4 text-muted-foreground/70" aria-hidden />
       </Link>
       {ready && !signedIn && (
         <p className="-mt-2 text-center text-xs text-muted-foreground">
           <Link href="/game?account=new" className="underline underline-offset-4">
-            Make an account to join the leaderboard
+            注册账号加入排行榜
           </Link>
         </p>
       )}

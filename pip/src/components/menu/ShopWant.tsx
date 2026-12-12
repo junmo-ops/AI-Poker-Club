@@ -75,7 +75,7 @@ export function ShopWant({ onOpen }: { onOpen: (itemId: string) => void }) {
         <span className="min-w-0 flex-1">
           <span className="flex items-center gap-1 text-2xs font-medium uppercase tracking-wider text-muted-foreground">
             <Bookmark className="size-3 fill-primary text-primary" />
-            {ready ? 'You can buy it now' : 'Saving for'}
+            {ready ? '可以购买了' : '当前目标'}
           </span>
           <span className="mt-0.5 block truncate font-medium">{item.name}</span>
           <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-foreground/10">
@@ -86,13 +86,13 @@ export function ShopWant({ onOpen }: { onOpen: (itemId: string) => void }) {
           </span>
           <span className="mt-1 block text-xs tabular-nums text-muted-foreground">
             {ready
-              ? `${money(item.price)} chips`
-              : `${money(roll)} of ${money(item.price)} · ${money(want.toGo)} to go`}
+              ? `${money(item.price)} 筹码`
+              : `${money(roll)}/${money(item.price)} · 还差 ${money(want.toGo)}`}
           </span>
         </span>
         {ready ? (
           <span className="shrink-0 rounded-full bg-primary px-3.5 py-1.5 text-sm font-semibold text-primary-foreground">
-            Buy
+            购买
           </span>
         ) : (
           <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
@@ -108,11 +108,11 @@ export function ShopWant({ onOpen }: { onOpen: (itemId: string) => void }) {
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-1.5 text-2xs font-medium uppercase tracking-wider text-muted-foreground">
           {pearl && <PlayerAvatar spec={pearl.avatar} size={16} />}
-          Pearl’s counter
+          珀尔小铺
         </span>
-        <span className="mt-0.5 block truncate font-medium">You can afford {item.name}</span>
+        <span className="mt-0.5 block truncate font-medium">可购买 {item.name}</span>
         <span className="block text-xs tabular-nums text-muted-foreground">
-          {SHOP_KIND_LABELS[item.kind]} · {money(item.price)} chips
+          {SHOP_KIND_LABELS[item.kind]} · {money(item.price)} 筹码
         </span>
       </span>
       <ChevronRight className="size-4 shrink-0 text-muted-foreground" />

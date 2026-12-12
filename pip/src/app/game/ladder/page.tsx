@@ -5,8 +5,8 @@ import { VenueBrowser } from '@/components/menu/VenueBrowser'
 export default function Page() {
   return (
     <VenueBrowser
-      title="Venues"
-      subtitle="Ten rooms on one ladder. The Garage forgives; the Main Event won't."
+      title="牌场"
+      subtitle="十场晋级赛，从轻松的好友车库到严苛的主赛事。"
       venues={VENUES}
       tiered
     />

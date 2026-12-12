@@ -156,8 +156,8 @@ test('this kind is rated below every other kind in the app', (t) => {
 // only what the hand was called.
 test('the sentence names the five that play, every time', (t) => {
   for (const drill of accepted(1, 200)) {
-    t.regex(drill.explanation, /The five that play: /, `seed ${drill.seed}`)
-    const said = drill.explanation.split('The five that play: ')[1].replace('.', '').split(' ')
+    t.regex(drill.explanation, /最佳五张： /, `seed ${drill.seed}`)
+    const said = drill.explanation.split('最佳五张： ')[1].replace('。', '').split(' ')
     t.is(said.length, 5, `seed ${drill.seed}: ${drill.explanation}`)
     const made = evaluateHand(hero(drill), drill.board)
     const five = new Set(made.best.map((c) => `${c.rank === 'T' ? '10' : c.rank}`))
@@ -169,8 +169,8 @@ test('a board that plays on its own says so in words', (t) => {
   const boards = accepted(1, 600).filter((d) => d.settledBy === 'plays-the-board')
   t.true(boards.length > 0, 'no board-plays spot in 600 seeds, so this proved nothing')
   for (const drill of boards) {
-    t.regex(drill.explanation, /all on the board/, `seed ${drill.seed}`)
-    t.regex(drill.explanation, /everybody at this table has the same hand/)
+    t.regex(drill.explanation, /全是公共牌/, `seed ${drill.seed}`)
+    t.regex(drill.explanation, /两张底牌都没能提升牌力/)
   }
 })
 

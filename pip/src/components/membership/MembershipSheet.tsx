@@ -50,7 +50,7 @@ export function MembershipSheet({
         title={
           <>
             <Sparkles className="size-5 text-pip" />
-            Pip membership
+            Pip 会员
           </>
         }
       >

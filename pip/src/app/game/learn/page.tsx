@@ -45,15 +45,15 @@ export default function Page() {
   const router = useRouter()
   const webb = characterById('webb')
   return (
-    <PageShell leading="back" backLabel="Back" onBack={() => router.push('/game')}>
+    <PageShell leading="back" backLabel="返回" onBack={() => router.push('/game')}>
       {/* The shelf on the left; the two things to do beside it once the
           column has room (measured in rem, so the sidebar counts). */}
       <div className="@container flex w-full flex-col gap-8">
         <header className="flex items-center gap-4 px-1">
           {webb && <PlayerAvatar spec={webb.avatar} size={56} />}
           <div className="min-w-0">
-            <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">Learn with Webb</h1>
-            <p className="mt-1 text-muted-foreground">Wrote the book. This is the shelf.</p>
+            <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">跟韦伯学牌</h1>
+            <p className="mt-1 text-muted-foreground">韦伯的扑克课，从这里开始。</p>
           </div>
         </header>
         <div className="grid grid-cols-1 items-start gap-8 @5xl:grid-cols-[minmax(0,1fr)_19rem]">
@@ -61,15 +61,15 @@ export default function Page() {
             <CourseShelf />
           </InApp>
           <section className="grid gap-4 @2xl:grid-cols-2 @5xl:sticky @5xl:top-6 @5xl:grid-cols-1">
-            <DoCard href="/game/drills" icon={Target} title="Drills">
-              One question at a time, dealt fresh and marked by the engine.
+            <DoCard href="/game/drills" icon={Target} title="训练">
+              每次一道新题，由游戏引擎判定。
             </DoCard>
             <DoCard
               href="/game/learn/poker-odds-calculator"
               icon={Calculator}
-              title="Poker odds calculator"
+              title="扑克胜率计算器"
             >
-              Your two cards, the board if there is one, and how many people you are against.
+              输入两张底牌、已知公共牌和对手人数。
             </DoCard>
           </section>
         </div>

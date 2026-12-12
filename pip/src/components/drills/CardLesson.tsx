@@ -92,12 +92,12 @@ export function CardLesson({
               dragElastic={0.18}
               onDragEnd={onDragEnd}
               aria-roledescription="slide"
-              aria-label={`${page + 1} of ${cards.length}: ${cards[page].title}`}
+              aria-label={`${page + 1} / ${cards.length}：${cards[page].title}`}
               className="flex cursor-grab touch-pan-y flex-col gap-5 rounded-3xl border border-foreground/10 bg-foreground/[0.03] p-5 shadow-sm active:cursor-grabbing sm:p-7"
             >
               <header className="space-y-1">
                 <p className="text-2xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
-                  {name} · {page + 1} of {cards.length}
+                  {name} · {page + 1} / {cards.length}
                 </p>
                 <h2 className="text-2xl font-semibold tracking-tight">{cards[page].title}</h2>
               </header>
@@ -126,13 +126,13 @@ export function CardLesson({
               onClick={() => go(cards.length)}
               className="rounded-2xl px-4 py-4 text-sm font-medium text-muted-foreground transition hover:text-foreground"
             >
-              Skip
+              跳过
             </button>
           ) : (
             <button
               type="button"
               onClick={() => go(page - 1)}
-              aria-label="Back"
+              aria-label="返回"
               className="grid size-[3.25rem] shrink-0 place-items-center rounded-2xl border border-foreground/15 bg-foreground/[0.03] transition hover:bg-foreground/[0.06] active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
             >
               <ChevronLeft className="size-5" />
@@ -143,7 +143,7 @@ export function CardLesson({
             onClick={() => go(page + 1)}
             className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-primary py-4 text-base font-semibold text-primary-foreground transition hover:bg-primary/90 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
           >
-            {last ? 'Deal the spots' : 'Next'}
+            {last ? '开始答题' : '下一步'}
             {!last && <ChevronRight className="size-4" />}
           </button>
         </div>

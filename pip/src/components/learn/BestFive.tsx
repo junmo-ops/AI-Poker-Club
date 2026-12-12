@@ -46,7 +46,7 @@ export function BestFive() {
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <h3 className="text-base font-semibold tracking-tight">Which five cards play?</h3>
         <span className="text-xs text-muted-foreground">
-          {index + 1} of {BEST_FIVE.length}
+          {index + 1} / {BEST_FIVE.length}
         </span>
       </div>
 
@@ -64,7 +64,7 @@ export function BestFive() {
           onPick={toggle}
         />
         <CardRow
-          label="The board"
+          label="公共牌"
           codes={spot.board}
           picked={picked}
           best={spot.best}
@@ -76,7 +76,7 @@ export function BestFive() {
       {!revealed && (
         <p className="mt-4 text-xs text-muted-foreground tabular-nums">
           {picked.length} of 5 picked
-          {picked.length > 0 ? ' · tap one again to change your mind' : ''}
+          {picked.length > 0 ? ' · 再点一次可取消' : ''}
         </p>
       )}
 
@@ -87,7 +87,7 @@ export function BestFive() {
             The ringed cards are the five that play.
           </p>
           <p className="mt-3 text-sm font-medium">
-            {correct ? 'That’s it.' : 'Not those five.'}{' '}
+            {correct ? '答对了。' : '不是这五张。'}{' '}
             <span className="font-normal text-muted-foreground">{spot.hand}.</span>
           </p>
           <p className="mt-2 text-md leading-relaxed text-muted-foreground">{spot.why}</p>

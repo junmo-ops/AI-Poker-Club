@@ -22,11 +22,11 @@ const SOUVENIR_CHIPS = SOUVENIRS.map(souvenirAward)
 const PREVIEW_ALL_CHIPS = false
 
 const SECTIONS: { kind: AwardKind; title: string }[] = [
-  { kind: 'venue', title: 'Venues' },
-  { kind: 'hand', title: 'Hands' },
-  { kind: 'moment', title: 'Moments' },
-  { kind: 'nickname', title: 'Nicknames' },
-  { kind: 'journey', title: 'The Journey' },
+  { kind: 'venue', title: '牌场' },
+  { kind: 'hand', title: '手牌' },
+  { kind: 'moment', title: '精彩时刻' },
+  { kind: 'nickname', title: '起手牌别称' },
+  { kind: 'journey', title: '成长历程' },
 ]
 
 /** One chip on the shelf: the disc, its name, and the tap that tells its story. */
@@ -91,10 +91,9 @@ export function ChipsDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Chips</DialogTitle>
+          <DialogTitle>筹码</DialogTitle>
           <DialogDescription>
-            Special chips for the moments worth remembering — {earnedCount} of {AWARDS.length}{' '}
-            collected.
+            值得纪念的时刻会获得专属徽章，已收集 {earnedCount} / {AWARDS.length} 枚。
           </DialogDescription>
         </DialogHeader>
 
@@ -126,11 +125,11 @@ export function ChipsDialog({
           */}
           <section>
             <p className="mb-2.5 text-xs uppercase tracking-[0.15em] text-muted-foreground">
-              Scalps · {scalpsEarned.length} of {SCALPS.length}
+              挑战战果 · {scalpsEarned.length} / {SCALPS.length}
             </p>
             {scalpsEarned.length === 0 ? (
               <p className="text-xs text-muted-foreground/70">
-                One chip for every challenger you beat. Nothing here yet.
+                每击败一名挑战者即可获得一枚徽章。暂未获得。
               </p>
             ) : (
               <div className="grid grid-cols-5 gap-x-2 gap-y-3">
@@ -150,7 +149,7 @@ export function ChipsDialog({
           {/* souvenirs — the bought chips, same shelf language as the earned */}
           <section>
             <p className="mb-2.5 text-xs uppercase tracking-[0.15em] text-muted-foreground">
-              Souvenirs · from the Chip Shop
+              纪念品 · 来自筹码商店
             </p>
             <div className="grid grid-cols-5 gap-x-2 gap-y-3">
               {SOUVENIR_CHIPS.map((chip) => (
@@ -167,9 +166,7 @@ export function ChipsDialog({
         </div>
 
         <p className="min-h-4 shrink-0 border-t border-foreground/10 pt-3 text-center text-xs text-muted-foreground">
-          {selected
-            ? `${selected.name} — ${selected.how.toLowerCase()}`
-            : 'Tap a chip for its story.'}
+          {selected ? `${selected.name} — ${selected.how.toLowerCase()}` : '点按徽章查看来历。'}
         </p>
       </DialogContent>
     </Dialog>

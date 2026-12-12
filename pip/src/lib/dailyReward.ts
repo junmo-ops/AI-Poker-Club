@@ -95,15 +95,15 @@ export const TASTERS: readonly { day: number; itemId: string; days: number }[] =
 ]
 
 const NOUNS: Record<ShopItem['kind'], string> = {
-  ring: 'ring',
-  back: 'card back',
-  button: 'dealer button',
-  finish: 'table finish',
+  ring: '头像框',
+  back: '牌背',
+  button: '庄家按钮',
+  finish: '桌布',
   souvenir: '',
-  face: 'deck',
-  sound: 'sound pack',
-  backdrop: 'background',
-  flair: 'flair',
+  face: '牌面',
+  sound: '音效包',
+  backdrop: '背景',
+  flair: '标识',
 }
 
 /** Everything the streak hands over, in the order it is earned. */
@@ -113,7 +113,7 @@ export const MILESTONES: readonly StreakUnlock[] = [
     (item) => ({
       day: item.streakDay as number,
       id: item.id,
-      name: NOUNS[item.kind] ? `${item.name} ${NOUNS[item.kind]}` : item.name,
+      name: NOUNS[item.kind] ? `${item.name}${NOUNS[item.kind]}` : item.name,
       blurb: item.blurb,
       item,
       venue: null,
@@ -123,7 +123,7 @@ export const MILESTONES: readonly StreakUnlock[] = [
   ...BACKDROPS.filter((b) => b.streakDay !== undefined).map((b) => ({
     day: b.streakDay as number,
     id: backdropOwnedId(b.id),
-    name: `${b.name} background`,
+    name: `${b.name}背景`,
     blurb: b.blurb ?? '',
     item: null,
     venue: null,
@@ -138,8 +138,8 @@ export const MILESTONES: readonly StreakUnlock[] = [
       {
         day: taster.day,
         id: tasterId(item.id),
-        name: `${item.name}${noun ? ` ${noun}` : ''}, for ${taster.days} days`,
-        blurb: 'A taster. It comes with the membership.',
+        name: `${item.name}${noun}（体验 ${taster.days} 天）`,
+        blurb: '限时体验，会员专享。',
         item,
         venue: null,
         backdrop: null,
@@ -151,7 +151,7 @@ export const MILESTONES: readonly StreakUnlock[] = [
     day: STREAK_TABLE_DAY,
     id: venue.streakUnlock as string,
     name: venue.name,
-    blurb: 'A new table, and Maud, who only plays there.',
+    blurb: '解锁新牌桌，莫德只在这里出现。',
     item: null,
     venue,
     backdrop: null,

@@ -37,9 +37,7 @@ export function RatingGraph({
   return (
     <LineGraph
       points={toPoints(history)}
-      caption={(i) =>
-        history[i][0] === 0 ? 'where everybody starts' : `after ${spots(history[i][0])}`
-      }
+      caption={(i) => (history[i][0] === 0 ? '起始段位' : `达到 ${spots(history[i][0])} 后`)}
       minSpan={MIN_SPAN}
       accent={accent}
       className={className}

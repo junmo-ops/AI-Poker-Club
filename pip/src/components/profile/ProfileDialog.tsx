@@ -25,7 +25,7 @@ export function ProfileDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Your profile</DialogTitle>
+          <DialogTitle>个人资料</DialogTitle>
         </DialogHeader>
         {/* Mounted only while open, so the form seeds from the store each time. */}
         {open && <ProfileForm onDone={() => onOpenChange(false)} />}
@@ -112,7 +112,7 @@ function ProfileForm({ onDone }: { onDone: () => void }) {
           }}
           className="mt-4 w-full rounded-2xl bg-foreground/[0.06] py-3 font-medium transition hover:bg-foreground/[0.12]"
         >
-          Chips · {earnedCount}/{AWARDS.length}
+          徽章 · {earnedCount}/{AWARDS.length}
         </button>
       )}
       {problem && <p className="mt-3 text-sm text-destructive">{problem}</p>}
@@ -122,7 +122,7 @@ function ProfileForm({ onDone }: { onDone: () => void }) {
         disabled={!name.trim() || saving || (social && draft.blocked)}
         className="mt-4 w-full rounded-2xl bg-primary py-3 font-semibold text-primary-foreground transition enabled:hover:bg-primary/90 enabled:active:scale-[0.98] disabled:opacity-30"
       >
-        {saving ? 'Saving…' : 'Save'}
+        {saving ? '保存中…' : '保存'}
       </button>
       <AccountRow name={name} />
       <ChipsDialog open={chipsOpen} onOpenChange={setChipsOpen} />

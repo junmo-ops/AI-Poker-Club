@@ -58,15 +58,15 @@ const stat = (s: RunSummary, label: string) =>
 
 test('the result reads as a finish, a hand count and a signed Roll change', (t) => {
   const s = summary({ place: 3, seats: 6, hands: 30, rollDelta: -200 })
-  t.is(stat(s, 'Finish'), '3rd of 6')
-  t.is(stat(s, 'Hands'), '30')
-  t.is(stat(s, 'Roll'), '-200')
-  t.is(stat(summary({ rollDelta: 1200 }), 'Roll'), '+1,200')
-  t.is(stat(summary({ rollDelta: 0 }), 'Roll'), '0')
+  t.is(stat(s, '名次'), '第 3 名（共 6 人）')
+  t.is(stat(s, '手数'), '30')
+  t.is(stat(s, '筹码变动'), '-200')
+  t.is(stat(summary({ rollDelta: 1200 }), '筹码变动'), '+1,200')
+  t.is(stat(summary({ rollDelta: 0 }), '筹码变动'), '0')
 })
 
 test('winning it says so rather than "1st of 6"', (t) => {
-  t.is(stat(summary({ place: 1 }), 'Finish'), 'Won it')
+  t.is(stat(summary({ place: 1 }), '名次'), '冠军')
 })
 
 // --- noise floors ----------------------------------------------------------
@@ -84,7 +84,7 @@ test('a short run gets no style read at all', (t) => {
 
 test('with no history to compare against, the run reports its own number only', (t) => {
   const s = summary({ lifetimeBefore: stats({ handsDealt: 4, vpipHands: 2 }) })
-  t.is(line(s, 'style')?.text, 'You played 40% of your hands this run.')
+  t.is(line(s, 'style')?.text, '本局入池率为 40%。')
 })
 
 test('a difference inside the noise is not called a difference', (t) => {
@@ -92,7 +92,7 @@ test('a difference inside the noise is not called a difference', (t) => {
   const s = summary({
     runStats: stats({ handsDealt: 25, vpipHands: 11, raises: 10, calls: 10, betsFaced: 20 }),
   })
-  t.is(line(s, 'style')?.text, 'You played 44% of your hands this run.')
+  t.is(line(s, 'style')?.text, '本局入池率为 44%。')
 })
 
 test('the aggression axis needs actions, not just hands', (t) => {
@@ -101,7 +101,7 @@ test('the aggression axis needs actions, not just hands', (t) => {
   const s = summary({
     runStats: stats({ handsDealt: 30, vpipHands: 12, raises: 2, calls: 0, betsFaced: 25 }),
   })
-  t.is(line(s, 'style')?.text, 'You played 40% of your hands this run.')
+  t.is(line(s, 'style')?.text, '本局入池率为 40%。')
 })
 
 // --- the read itself -------------------------------------------------------
@@ -110,17 +110,14 @@ test('a looser run is called looser, against the lifetime before it', (t) => {
   const s = summary({
     runStats: stats({ handsDealt: 30, vpipHands: 21, raises: 10, calls: 10, betsFaced: 20 }),
   })
-  t.is(line(s, 'style')?.text, 'You played 70% of your hands this run, looser than your usual 40%.')
+  t.is(line(s, 'style')?.text, '本局入池率为 70%，高于平时的 40%。')
 })
 
 test('a tighter run is called tighter', (t) => {
   const s = summary({
     runStats: stats({ handsDealt: 40, vpipHands: 4, raises: 10, calls: 10, betsFaced: 20 }),
   })
-  t.is(
-    line(s, 'style')?.text,
-    'You played 10% of your hands this run, tighter than your usual 40%.',
-  )
+  t.is(line(s, 'style')?.text, '本局入池率为 10%，低于平时的 40%。')
 })
 
 test('whichever axis moved further is the one reported', (t) => {
@@ -128,10 +125,7 @@ test('whichever axis moved further is the one reported', (t) => {
   const s = summary({
     runStats: stats({ handsDealt: 30, vpipHands: 12, raises: 16, calls: 4, betsFaced: 20 }),
   })
-  t.is(
-    line(s, 'style')?.text,
-    'You raised rather than called 80% of the time this run, more aggressive than your usual 50%.',
-  )
+  t.is(line(s, 'style')?.text, '本局加注占比为 80%，高于平时的 50%。')
 })
 
 // --- the highlight ---------------------------------------------------------
@@ -146,23 +140,17 @@ test('the highlight is one moment: the pot, what you showed, who it busted', (t)
     bigPotHand: { name: 'Full House', description: 'Full House, A’s over 9’s' },
     bigPotKos: ['Frank'],
   })
-  t.is(
-    line(s, 'highlight')?.text,
-    'Your biggest pot was 1,240 chips, won with a full house. It took Frank out.',
-  )
+  t.is(line(s, 'highlight')?.text, '你赢下的最大底池为 1,240 筹码（葫芦）。这手淘汰了Frank。')
 })
 
 test('a pot won without a showdown names no hand', (t) => {
   const s = summary({ biggestPot: 800, bigPotHand: null, bigPotKos: [] })
-  t.is(line(s, 'highlight')?.text, 'Your biggest pot was 800 chips.')
+  t.is(line(s, 'highlight')?.text, '你赢下的最大底池为 800 筹码。')
 })
 
 test('two players busted in one pot read as a list', (t) => {
   const s = summary({ biggestPot: 900, bigPotKos: ['Frank', 'Vivienne'] })
-  t.is(
-    line(s, 'highlight')?.text,
-    'Your biggest pot was 900 chips. It took Frank and Vivienne out.',
-  )
+  t.is(line(s, 'highlight')?.text, '你赢下的最大底池为 900 筹码。这手淘汰了Frank和Vivienne。')
 })
 
 test('a royal is a royal, not the straight flush the evaluator calls it', (t) => {
@@ -170,7 +158,7 @@ test('a royal is a royal, not the straight flush the evaluator calls it', (t) =>
     biggestPot: 600,
     bigPotHand: { name: 'Straight Flush', description: 'Royal Flush' },
   })
-  t.is(line(s, 'highlight')?.text, 'Your biggest pot was 600 chips, won with a royal flush.')
+  t.is(line(s, 'highlight')?.text, '你赢下的最大底池为 600 筹码（皇家同花顺）。')
 })
 
 test('an evaluator name we do not recognise drops the clause instead of guessing', (t) => {
@@ -178,7 +166,7 @@ test('an evaluator name we do not recognise drops the clause instead of guessing
     biggestPot: 600,
     bigPotHand: { name: 'Five of a Kind', description: 'Five of a Kind, A’s' },
   })
-  t.is(line(s, 'highlight')?.text, 'Your biggest pot was 600 chips.')
+  t.is(line(s, 'highlight')?.text, '你赢下的最大底池为 600 筹码。')
 })
 
 // --- career context, only where it moved ------------------------------------
@@ -189,10 +177,7 @@ test('career lines are absent unless the run actually moved them', (t) => {
 })
 
 test('a new peak Roll is reported once, with the number', (t) => {
-  t.is(
-    line(summary({ newPeak: true, peakRoll: 12400 }), 'peak')?.text,
-    'A new best Roll: 12,400 chips.',
-  )
+  t.is(line(summary({ newPeak: true, peakRoll: 12400 }), 'peak')?.text, '筹码新高：12,400。')
 })
 
 test('a venue best needs a previous best to beat', (t) => {
@@ -201,7 +186,7 @@ test('a venue best needs a previous best to beat', (t) => {
   t.is(line(summary({ place: 2, bestFinishBefore: 2 }), 'venue'), undefined)
   t.is(
     line(summary({ place: 2, bestFinishBefore: 4 }), 'venue')?.text,
-    'Your best finish at The Basement yet.',
+    '刷新了你在The Basement的最佳名次。',
   )
 })
 
@@ -210,7 +195,7 @@ test('an archetype change needs both sides of it to clear the floor', (t) => {
   const loose = stats({ handsDealt: 330, vpipHands: 200, raises: 110, calls: 110, betsFaced: 220 })
   t.is(
     line(summary({ lifetimeBefore: tight, lifetimeAfter: loose }), 'archetype')?.text,
-    'Across everything you’ve played, you now read as The Maniac.',
+    '综合历次表现，你目前的牌风是「狂人」。',
   )
   // A brand-new player has no "before" to have changed from.
   const green = stats({ handsDealt: 5, vpipHands: 1 })

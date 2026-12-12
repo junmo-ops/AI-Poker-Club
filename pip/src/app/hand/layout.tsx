@@ -9,8 +9,8 @@ import type { Metadata } from 'next'
 // meta, so links still preview.
 export const metadata: Metadata = {
   robots: { index: false, follow: true },
-  title: 'A shared hand · Pip',
-  description: 'A hand of Texas Hold’em, replayed from the link. No account, no server.',
+  title: '分享手牌 · Pip',
+  description: '直接从链接回放德州扑克手牌，不需要账号或服务器。',
 }
 
 export default function HandLayout({ children }: { children: React.ReactNode }) {

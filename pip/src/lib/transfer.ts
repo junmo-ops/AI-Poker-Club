@@ -79,11 +79,11 @@ export async function decodeCode(code: string): Promise<ParsedBackup> {
     } else if (trimmed.startsWith(RAW_PREFIX)) {
       jsonBytes = fromBase64Url(trimmed.slice(RAW_PREFIX.length))
     } else {
-      return { ok: false, error: 'That doesn’t look like a Pip code.' }
+      return { ok: false, error: '这不是有效的 Pip 迁移码。' }
     }
     return validateEnvelope(JSON.parse(new TextDecoder().decode(jsonBytes)))
   } catch {
-    return { ok: false, error: 'That code is incomplete or damaged.' }
+    return { ok: false, error: '迁移码不完整或已损坏。' }
   }
 }
 

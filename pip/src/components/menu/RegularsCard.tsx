@@ -42,7 +42,7 @@ export function RegularsCard({ delay = 0 }: { delay?: number }) {
       }
       title={REGULARS_TABLE.name}
       badge="Streak"
-      subtitle={`With Maud · ${money(REGULARS_TABLE.buyIn)}`}
+      subtitle={`对阵莫德 · ${money(REGULARS_TABLE.buyIn)}`}
       onClick={() => {
         sound.play('tap')
         router.push(tablePagePath(REGULARS_TABLE, 'home'))

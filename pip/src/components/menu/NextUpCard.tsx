@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation'
 import { ChallengerFace } from './ChallengerFace'
 import { VenueArt } from './VenueArt'
 import { WideTableCard } from './wideTableCard'
-import { VENUES, tablePagePath } from '@/config/venues'
+import { tablePagePath } from '@/config/venues'
 import type { NextUp } from '@/lib/nextUp'
 import { useMoney } from '@/lib/useMoney'
 import { sound } from '@/lib/sound'
@@ -39,19 +39,19 @@ export function NextUpCard({ pick, delay = 0 }: { pick: NextUp; delay?: number }
 
   const line =
     pick.kind === 'freeroll'
-      ? `You're out of chips — win ${money(venue.prize)} and you're back in.`
+      ? `筹码用完了，赢下 ${money(venue.prize)} 就能重返牌桌。`
       : challenge
-        ? `Heads-up · buy-in ${money(venue.buyIn)} · ${money(venue.prize)} to win`
-        : `Rung ${pick.rung} of ${VENUES.length} · buy-in ${money(venue.buyIn)} · ${money(venue.prize)} to win`
+        ? `单挑 · 买入 ${money(venue.buyIn)} · 奖金 ${money(venue.prize)}`
+        : `第 ${pick.rung} 关 · 买入 ${money(venue.buyIn)} · 奖金 ${money(venue.prize)}`
 
   return (
     <WideTableCard
-      eyebrow="Next up"
+      eyebrow="下一场"
       title={challenge ? challenge.character.name : venue.name}
-      badge={challenge?.rematch ? 'Rematch' : pick.repeat ? 'Won before' : undefined}
+      badge={challenge?.rematch ? '再来一局' : pick.repeat ? '曾经获胜' : undefined}
       line={line}
       cover={<Cover pick={pick} />}
-      cta="Sit down"
+      cta="入座"
       onOpen={() => {
         sound.play('tap')
         router.push(tablePagePath(venue, 'home'))

@@ -14,6 +14,7 @@
 // "no nagging. Ever." is on the landing page in public — so nothing here may
 // grow into something that appears uninvited or comes back after a dismissal.
 
+import { pokerTerm } from '@/lib/pokerText'
 import { useState } from 'react'
 import { ChevronRight } from 'lucide-react'
 import { AccountDialog, type AccountMode } from '@/components/settings/AccountDialog'
@@ -54,7 +55,7 @@ export function AccountGroup() {
   const hydrated = useHydrated()
   const [dialog, setDialog] = useState<AccountMode | null>(null)
   const [profileOpen, setProfileOpen] = useState(false)
-  const where = useInApp() ? 'this app' : 'this browser'
+  const where = useInApp() ? '此应用' : '此浏览器'
 
   const signedIn = status === 'signed-in'
   const open = (mode: AccountMode) => {
@@ -63,7 +64,7 @@ export function AccountGroup() {
   }
 
   return (
-    <SettingsGroup label="Account">
+    <SettingsGroup label="账号">
       {/* You, as the lobby shows you. Tap to edit, as the lobby does. */}
       <button
         type="button"
@@ -84,7 +85,7 @@ export function AccountGroup() {
                 ? ''
                 : signedIn
                   ? `${email}${dirty ? ' · saving' : ''}`
-                  : rankFor(peakRoll).name}
+                  : pokerTerm(rankFor(peakRoll).name)}
             </p>
           </div>
           <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
@@ -101,15 +102,14 @@ export function AccountGroup() {
         ) : (
           <div className="px-4 py-4">
             <p className="text-xs leading-relaxed text-muted-foreground">
-              Your profile lives in {where}. An account keeps a copy and puts it on your other
-              devices. It is never needed to play.
+              个人资料保存在 {where}。注册后可备份并跨设备同步，无需注册也能玩。
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               <button type="button" onClick={() => open('signup')} className={primaryButton}>
-                Create an account
+                注册账号
               </button>
               <button type="button" onClick={() => open('signin')} className={secondaryButton}>
-                Sign in
+                登录
               </button>
             </div>
           </div>

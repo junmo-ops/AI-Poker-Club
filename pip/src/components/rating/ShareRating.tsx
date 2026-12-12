@@ -41,8 +41,8 @@ export function ShareRating({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Share your rating</DialogTitle>
-          <DialogDescription>A picture to send. It is made on this device.</DialogDescription>
+          <DialogTitle>分享评分</DialogTitle>
+          <DialogDescription>图片在本机生成，可保存分享。</DialogDescription>
         </DialogHeader>
         {/* Mounted only while open, so the picture is drawn from today's number. */}
         {open && <Card place={place} />}
@@ -165,16 +165,16 @@ function Card({ place }: { place?: number }) {
       <div className="flex gap-2">
         {canShareFile ? (
           <button type="button" onClick={() => void share()} className={main}>
-            <Share2 className="size-4" /> Share
+            <Share2 className="size-4" /> 分享
           </button>
         ) : (
           <button type="button" onClick={() => void download()} className={main}>
-            <Download className="size-4" /> Save picture
+            <Download className="size-4" /> 保存图片
           </button>
         )}
         <button type="button" onClick={() => void copy()} className={quiet}>
           {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
-          {copied ? 'Copied' : 'Copy text'}
+          {copied ? '已复制' : '复制文字'}
         </button>
       </div>
       {canShareFile && (
@@ -183,7 +183,7 @@ function Card({ place }: { place?: number }) {
           onClick={() => void download()}
           className="text-center text-sm text-muted-foreground underline-offset-4 transition hover:text-foreground hover:underline"
         >
-          Save the picture instead
+          改为保存图片
         </button>
       )}
     </div>

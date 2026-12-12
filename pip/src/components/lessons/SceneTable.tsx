@@ -170,7 +170,7 @@ export function SceneTable({
 
   const potLine = (
     <div className="flex shrink-0 items-baseline gap-2">
-      <span className="text-2xs uppercase tracking-[0.2em] text-muted-foreground">Pot</span>
+      <span className="text-2xs uppercase tracking-[0.2em] text-muted-foreground">底池</span>
       <CountUp
         value={pot}
         format={money}
@@ -328,7 +328,7 @@ function HeroPlate({
       type="button"
       onClick={onPick}
       disabled={!pickable}
-      aria-label="Your seat"
+      aria-label="你的位置"
       className={cn(
         // The live table's HeroPanel sizing: it fills whatever the row gives it.
         'relative flex min-h-[90px] min-w-0 flex-1 basis-0 flex-col items-center justify-center gap-0.5 rounded-2xl bg-foreground/[0.04] px-4 py-2.5 transition',
@@ -354,7 +354,7 @@ function HeroPlate({
         )}
         {badge && <span className="absolute -bottom-1 left-1/2 -translate-x-1/2">{badge}</span>}
       </span>
-      <span className="mt-1 text-2xs text-muted-foreground">You</span>
+      <span className="mt-1 text-2xs text-muted-foreground">你</span>
       <span className="text-xs font-semibold tabular-nums">{stack}</span>
       <span className="flex h-[18px] items-center">
         {chips && (

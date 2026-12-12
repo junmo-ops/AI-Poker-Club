@@ -121,7 +121,7 @@ export function ActionBar({
               onDrawn?.()
             }}
           >
-            {count === 0 ? 'Stand pat' : `Draw ${count}`}
+            {count === 0 ? '不换牌' : `换 ${count} 张牌`}
           </Pill>
         </motion.div>
         {keysList}
@@ -141,21 +141,21 @@ export function ActionBar({
           tone="ghost"
           shortcut={keyboard ? BUTTON_KEYS.fold : undefined}
         >
-          Fold
+          弃牌
         </Pill>
         {legal.canCheck ? (
           <Pill
             onClick={() => act({ type: 'check' })}
             shortcut={keyboard ? BUTTON_KEYS.middle : undefined}
           >
-            Check
+            过牌
           </Pill>
         ) : (
           <Pill
             onClick={() => act({ type: 'call' })}
             shortcut={keyboard ? BUTTON_KEYS.middle : undefined}
           >
-            Call {money(legal.callAmount)}
+            <span className="max-[360px]:text-sm">跟注 {money(legal.callAmount)}</span>
           </Pill>
         )}
         {(legal.canBet || legal.canRaise) && (
@@ -164,7 +164,7 @@ export function ActionBar({
             tone="primary"
             shortcut={keyboard ? BUTTON_KEYS.raise : undefined}
           >
-            {legal.canBet ? 'Bet' : 'Raise'}
+            {legal.canBet ? '下注' : '加注'}
           </Pill>
         )}
       </motion.div>
@@ -178,12 +178,12 @@ export function ActionBar({
           onKeyDown={keyboard ? sizerKeys : undefined}
         >
           <DialogHeader>
-            <DialogTitle>{legal.canBet ? 'Bet' : 'Raise'}</DialogTitle>
+            <DialogTitle>{legal.canBet ? '下注' : '加注'}</DialogTitle>
           </DialogHeader>
 
           <div className="flex flex-col gap-4 pt-1">
             <div className="text-center text-4xl font-semibold tabular-nums">
-              {isAllIn ? 'All in' : money(raiseTo)}
+              {isAllIn ? '全下' : money(raiseTo)}
             </div>
 
             <input
@@ -193,10 +193,10 @@ export function ActionBar({
               max={legal.maxRaiseTo}
               value={raiseTo}
               onChange={(e) => setRaiseTo(Number(e.target.value))}
-              aria-label={legal.canBet ? 'Bet size' : 'Raise size'}
+              aria-label={legal.canBet ? '下注额' : '加注额'}
               // Without this the slider reads out a bare chip count. Say what
               // the big number above it says.
-              aria-valuetext={isAllIn ? 'All in' : money(raiseTo)}
+              aria-valuetext={isAllIn ? '全下' : money(raiseTo)}
               className="w-full accent-foreground"
             />
 
@@ -217,7 +217,7 @@ export function ActionBar({
                 aria-keyshortcuts={keyboard ? SIZER_PRESET_KEYS[PRESETS.length] : undefined}
                 className="relative flex-1 rounded-xl bg-foreground/5 py-2 text-sm font-medium transition hover:bg-foreground/10"
               >
-                Max
+                最大
                 {keyboard && (
                   <KeyBadge className={ON_PRESET}>{SIZER_PRESET_KEYS[PRESETS.length]}</KeyBadge>
                 )}
@@ -230,7 +230,7 @@ export function ActionBar({
               aria-keyshortcuts={keyboard ? 'Enter' : undefined}
               className="relative w-full rounded-2xl bg-primary py-3.5 font-semibold text-primary-foreground transition hover:bg-primary/90 active:scale-[0.98]"
             >
-              {legal.canBet ? 'Bet' : 'Raise'} {isAllIn ? 'all in' : money(raiseTo)}
+              {isAllIn ? '全下' : legal.canBet ? '下注' : '加注至'} {money(raiseTo)}
               {keyboard && <KeyBadge className={ON_PRIMARY}>Enter</KeyBadge>}
             </button>
           </div>
@@ -244,7 +244,7 @@ export function ActionBar({
 const PRESETS = [
   { label: '½', fraction: 0.5 },
   { label: '¾', fraction: 0.75 },
-  { label: 'Pot', fraction: 1 },
+  { label: '底池', fraction: 1 },
 ] as const
 
 /** The badge on the white primary button. */

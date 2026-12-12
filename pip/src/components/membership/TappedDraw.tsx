@@ -63,7 +63,7 @@ export function TappedDraw() {
           }
           hero={
             <Holding
-              label="You"
+              label="你"
               detail={hero.phrase}
               cards={hero.cards}
               layout="below"

@@ -86,15 +86,15 @@ function Body({ code, slow, venue }: { code: string; slow: boolean; venue: strin
   return (
     <div className="flex flex-col gap-4">
       <DialogHeader>
-        <DialogTitle>Invite friends</DialogTitle>
+        <DialogTitle>邀请好友</DialogTitle>
       </DialogHeader>
       {failed && !friends ? (
-        <p className="text-sm text-muted-foreground">Couldn’t reach Pip. Try again later.</p>
+        <p className="text-sm text-muted-foreground">无法连接 Pip，请稍后重试。</p>
       ) : !friends ? (
         <div className="h-40 animate-pulse rounded-2xl bg-foreground/[0.04]" aria-busy />
       ) : friends.length === 0 ? (
         <p className="text-sm text-muted-foreground">
-          No friends to invite yet. Add them in Friends, or share the link.
+          暂无可邀请的好友。先添加好友，或直接分享链接。
         </p>
       ) : (
         <ul className="flex flex-col divide-y divide-foreground/[0.06] overflow-hidden rounded-2xl border border-foreground/10">
@@ -121,7 +121,7 @@ function Body({ code, slow, venue }: { code: string; slow: boolean; venue: strin
                     </span>
                   </span>
                   {done ? (
-                    <span className="text-sm text-muted-foreground">Invited</span>
+                    <span className="text-sm text-muted-foreground">已邀请</span>
                   ) : (
                     <span
                       className={cn(
@@ -149,7 +149,7 @@ function Body({ code, slow, venue }: { code: string; slow: boolean; venue: strin
           className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 font-medium text-primary-foreground transition hover:bg-primary/85 active:scale-[0.98] disabled:opacity-50"
         >
           {sending && <Loader2 className="size-4 animate-spin" />}
-          {picked.length > 1 ? `Invite ${picked.length}` : 'Invite'}
+          {picked.length > 1 ? `邀请${picked.length}` : '邀请'}
         </button>
       )}
     </div>

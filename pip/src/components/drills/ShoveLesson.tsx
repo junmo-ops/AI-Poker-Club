@@ -37,21 +37,15 @@ function OneMoveCard() {
   return (
     <>
       <div className="flex items-end justify-center gap-5 tabular-nums">
-        <Figure label="Your stack" value={`${EXAMPLE.spot.stack}`} unit="big blinds" />
-        <span className="pb-6 text-muted-foreground">for</span>
-        <Figure label="In the middle" value={bb(BLINDS)} unit="big blinds" />
+        <Figure label="你的筹码" value={`${EXAMPLE.spot.stack}`} unit="大盲注" />
+        <span className="pb-6 text-muted-foreground">所需</span>
+        <Figure label="当前底池" value={bb(BLINDS)} unit="大盲注" />
       </div>
       <Prose>
+        <p>指南中的起手牌表以 100 个大盲注为基准，开池通常只要 2.5 个大盲注。</p>
         <p>
-          The starting-hand chart in the guides is for a hundred big blinds, where a raise is two
-          and a half and folding to a re-raise costs you little. Short-stacked in a tournament, the
-          question changes.
-        </p>
-        <p>
-          With fifteen big blinds or fewer, a raise that is not all-in already commits most of your
-          stack. So there are two moves worth making: <strong>all in, or fold</strong>. All in means
-          nobody can push you off your hand, and anybody who wants to see it has to risk as much as
-          you do.
+          只剩 15 个大盲注或更少时，小额加注也要投入很大一部分筹码，因此可以简化为{' '}
+          <strong>全下或弃牌</strong>。全下后不会再被迫弃牌，想看牌的对手必须跟注。
         </p>
       </Prose>
     </>
@@ -82,7 +76,7 @@ function TwoWaysCard() {
             animate={{ width: `${value.foldAll * 100}%` }}
             transition={{ type: 'spring', stiffness: 120, damping: 20 }}
           >
-            All fold {pct(value.foldAll)}%
+            全部弃牌 {pct(value.foldAll)}%
           </motion.div>
           <motion.div
             className="flex items-center justify-center border-l-2 border-background bg-foreground/15 text-xs font-medium"
@@ -90,25 +84,24 @@ function TwoWaysCard() {
             animate={{ width: `${called * 100}%` }}
             transition={{ type: 'spring', stiffness: 120, damping: 20, delay: 0.1 }}
           >
-            Called {pct(called)}%
+            被跟注 {pct(called)}%
           </motion.div>
         </div>
         <div className="flex justify-between text-2xs text-muted-foreground">
-          <span>+{bb(BLINDS)} big blinds, every time</span>
-          <span>You win {pct(value.equityCalled)}% of these</span>
+          <span>+{bb(BLINDS)} 个大盲注，每次都能拿到</span>
+          <span>你的胜率 {pct(value.equityCalled)}% 的底池份额</span>
         </div>
       </div>
       <Prose>
         <p>
-          A shove wins two ways. <strong>Everybody folds</strong>, and the blinds are yours. Or{' '}
-          <strong>somebody calls</strong>, the cards run out, and you win your share of both stacks.
+          全下有两种赢法。 <strong>其他人都弃牌</strong>，盲注归你。或者 <strong>有人跟注</strong>
+          ，发完公共牌，按摊牌结果分配底池。
         </p>
         <p>
-          {EXAMPLE.hand} on the button with {EXAMPLE.spot.stack} big blinds: the two behind fold{' '}
-          {pct(value.foldAll)}% of the time, and when one calls you still win{' '}
-          {pct(value.equityCalled)}%. Add them up and shoving is worth{' '}
-          <strong>{bb(value.ev)} big blinds</strong> more than folding. Folding is worth nothing
-          from here, so anything above zero is a shove.
+          {EXAMPLE.hand} ，你坐庄，手里有 {EXAMPLE.spot.stack} 个大盲注。身后两人都弃牌的概率为{' '}
+          {pct(value.foldAll)}%，有人跟注时你的胜率还有 {pct(value.equityCalled)}
+          %。综合起来，全下比弃牌多赚 <strong>{bb(value.ev)} 大盲注</strong>{' '}
+          。此处弃牌收益为零，只要全下收益为正就值得。
         </p>
       </Prose>
     </>
@@ -126,7 +119,7 @@ function WhoCallsCard() {
     <>
       <div className="space-y-1.5">
         <p className="text-2xs uppercase tracking-[0.18em] text-muted-foreground">
-          Hands to shove at {stack} big blinds
+          适合全下的牌 {stack} 大盲注
         </p>
         {seats.map(({ seat, share }, i) => (
           <div key={seat} className="flex items-center gap-3">
@@ -147,31 +140,25 @@ function WhoCallsCard() {
       </div>
       <Prose>
         <p>
-          The players behind call with the hands that do well enough against yours, and you shove
-          the hands that make money against those calls. Where the two settle is the{' '}
-          <strong>Nash equilibrium</strong>, the standard answer for short-stack all-ins, and it is
-          what grades the pack.
+          对手用足以对抗你范围的牌跟注，你也要按对手的跟注范围选择全下的牌。这就是{' '}
+          <strong>纳什均衡</strong>，短筹码全下的常见参考，也是本组训练的判定依据。
         </p>
-        <p>
-          Fewer players behind means fewer chances somebody wakes up with a hand, so the later you
-          sit, the more you shove. Real players call a little wider or tighter than Nash, so a spot
-          is only asked when the answer holds either way.
-        </p>
+        <p>身后的对手越少，遇到强牌的概率越低，因此位置越靠后，全下范围越宽。</p>
       </Prose>
     </>
   )
 }
 
 const CARDS: readonly LessonCard[] = [
-  { title: 'Short means one move', body: OneMoveCard },
-  { title: 'Two ways to win', body: TwoWaysCard },
-  { title: 'Who calls', body: WhoCallsCard },
+  { title: '短筹码的选择', body: OneMoveCard },
+  { title: '两种赢法', body: TwoWaysCard },
+  { title: '谁会跟注', body: WhoCallsCard },
 ]
 
 export function ShoveLesson({ onDone }: { onDone: () => void }) {
   return (
     <MotionConfig reducedMotion="user">
-      <CardLesson name="Shove or fold" cards={CARDS} onDone={onDone} />
+      <CardLesson name="全下还是弃牌" cards={CARDS} onDone={onDone} />
     </MotionConfig>
   )
 }

@@ -60,7 +60,7 @@ export function TappedOmaha() {
           }
           hero={
             <Holding
-              label="You"
+              label="你"
               detail={hero.phrase}
               cards={hero.cards}
               layout="below"

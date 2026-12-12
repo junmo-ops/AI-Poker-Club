@@ -94,7 +94,7 @@ const READ_POT = 400
 export const READ_SAMPLE = {
   hole: READ_HOLE,
   board: READ_BOARD,
-  villain: 'Priya',
+  villain: '普丽娅',
   bet: READ_BET,
   pot: READ_POT,
   record: {
@@ -103,7 +103,7 @@ export const READ_SAMPLE = {
     bigBlind: 20,
     events: [
       { kind: 'board', label: 'River', cards: cards('2s') },
-      { kind: 'action', playerId: 'ai0', playerName: 'Priya', type: 'bet', amount: READ_BET },
+      { kind: 'action', playerId: 'ai0', playerName: '普丽娅', type: 'bet', amount: READ_BET },
       {
         kind: 'action',
         playerId: 'hero',
@@ -123,9 +123,9 @@ export const READ_SAMPLE = {
     community: cards(...READ_BOARD),
     reveals: [
       { playerId: 'hero', playerName: 'You', cards: cards(...READ_HOLE) },
-      { playerId: 'ai0', playerName: 'Priya', cards: cards('Kd', 'Qc') },
+      { playerId: 'ai0', playerName: '普丽娅', cards: cards('Kd', 'Qc') },
     ],
     summary: 'Priya wins with a pair of kings',
   } satisfies HandRecord,
-  text: 'The river call. You needed 33% and had about 16%, so you put in 400 to win 800 on the wrong side of it. Folding was the cheaper option.',
+  text: '河牌圈跟注偏贵。跟注需要 33% 的胜率，你约有 16%，投入 400 争夺 800 不如弃牌。',
 }

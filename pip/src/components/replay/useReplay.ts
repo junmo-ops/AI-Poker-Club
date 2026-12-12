@@ -10,6 +10,7 @@
 // working surface with the arithmetic beside it — so what is shared is the
 // state machine and the narration, not the page.
 
+import { actionText, pokerTerm } from '@/lib/pokerText'
 import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import type { Card } from '@/lib/poker/cards'
@@ -123,22 +124,9 @@ export function cueFor(ev: HandEvent) {
 
 /** One line of commentary for the current beat. */
 export function narrate(ev: HandEvent | undefined, money: (n: number) => string): string {
-  if (!ev) return 'Watch it back, move by move.'
-  if (ev.kind === 'board') return `The ${ev.label}`
-  switch (ev.type) {
-    case 'fold':
-      return `${ev.playerName} folds`
-    case 'check':
-      return `${ev.playerName} checks`
-    case 'call':
-      return `${ev.playerName} calls ${money(ev.amount ?? 0)}`
-    case 'bet':
-      return `${ev.playerName} bets ${money(ev.amount ?? 0)}`
-    case 'draw':
-      return `${ev.playerName} draws`
-    default:
-      return `${ev.playerName} raises to ${money(ev.amount ?? 0)}`
-  }
+  if (!ev) return '逐步回看这手牌。'
+  if (ev.kind === 'board') return pokerTerm(ev.label)
+  return `${ev.playerName}${actionText(ev, money)}`
 }
 
 export type Outcome =

@@ -40,10 +40,10 @@ import { PackProgress, PackSummary } from './pack'
 
 /** What the end of a pack says, from every one right down to not many. */
 const OPEN_LINES = [
-  'Every one. You played the seat as well as the cards.',
-  'Most of them. The ones you missed are worth a second look.',
-  'Some of them. The chart takes a few hundred hands to become a habit.',
-  'Not many this time. The lesson is one tap away, and so is another ten.',
+  '全部答对！你既看懂了底牌，也看懂了位置。',
+  '大部分答对了，错题值得再看一遍。',
+  '答对了一部分。多练几百手，牌表就会成为习惯。',
+  '这次答对的不多，可以先看课程，再练十题。',
 ] as const
 
 /** Round the table: low-table regulars, so the seats read as a friendly game. */
@@ -51,10 +51,10 @@ const REGULARS = CAST.filter((ch) => !ch.only && ch.bands.includes('low'))
 
 /** How the table puts it to you, seat by seat. */
 export const OPEN_WHERE: Partial<Record<SeatId, string>> = {
-  utg: 'You are first to act, under the gun.',
-  mp: 'It folds to you in the middle seat.',
-  co: 'It folds to you in the cutoff.',
-  btn: 'It folds to you on the button.',
+  utg: '你在枪口位，最先行动。',
+  mp: '前面都弃牌了，你在中间位。',
+  co: '前面都弃牌了，你在关煞位。',
+  btn: '前面都弃牌了，你在庄位。',
 }
 
 const openPlan = () => planPack<'raise' | 'fold'>('raise', 'fold', Math.random)
@@ -273,7 +273,7 @@ function Spot({
                 {allowed ? (
                   <>
                     {OPEN_WHERE[seat]}{' '}
-                    <span className="font-medium text-foreground">Raise or fold?</span>
+                    <span className="font-medium text-foreground">加注还是弃牌？</span>
                   </>
                 ) : (
                   kind.question
@@ -292,15 +292,15 @@ function Spot({
           />
         ) : grade ? (
           <NextButton
-            label={last ? 'See how you did' : `Next hand · ${answered + 1} of ${PACK_SIZE}`}
+            label={last ? '查看成绩' : `下一手 · ${answered + 1} / ${PACK_SIZE}`}
             onClick={onward}
           />
         ) : (
           <div className="grid grid-cols-2 gap-2">
-            <Answer label="Fold" shortcut="1" state="open" onPick={() => pick('fold')} />
+            <Answer label="弃牌" shortcut="1" state="open" onPick={() => pick('fold')} />
             <Answer
-              label={`Raise to ${OPEN_TO}`}
-              spoken={`Raise to ${OPEN_TO} chips`}
+              label={`加注至 ${OPEN_TO}`}
+              spoken={`加注至 ${OPEN_TO} 筹码`}
               shortcut="2"
               state="open"
               onPick={() => pick('raise')}

@@ -104,7 +104,7 @@ function Backdrop({
           className="absolute top-3 right-3 flex min-h-9 items-center gap-1.5 rounded-full bg-black/55 px-3 text-sm font-medium text-white backdrop-blur transition hover:bg-black/70 active:scale-95"
         >
           <ImageIcon className="size-4" />
-          Background
+          背景
         </button>
       )}
     </div>
@@ -131,15 +131,11 @@ export function PlayerView({ handle, onGone }: { handle: string; onGone?: () => 
   }, [load])
 
   if (player === null) {
-    return (
-      <p className="py-10 text-center text-sm text-muted-foreground">That player isn’t here.</p>
-    )
+    return <p className="py-10 text-center text-sm text-muted-foreground">未找到该玩家。</p>
   }
   if (failed && !player) {
     return (
-      <p className="py-10 text-center text-sm text-muted-foreground">
-        Couldn’t reach Pip. Try again later.
-      </p>
+      <p className="py-10 text-center text-sm text-muted-foreground">无法连接 Pip，请稍后重试。</p>
     )
   }
   if (!player) {
@@ -183,15 +179,15 @@ function Card({
 
   const primary = (() => {
     if (self) {
-      return { label: 'Edit profile', run: () => setEditing(true), quiet: true }
+      return { label: '编辑主页', run: () => setEditing(true), quiet: true }
     }
     if (needsProfile) {
-      return { label: 'Make your profile to add friends', run: () => setEditing(true) }
+      return { label: '创建主页后即可添加好友', run: () => setEditing(true) }
     }
     switch (player.relation) {
       case 'friends':
         return {
-          label: 'Challenge',
+          label: '挑战',
           run: () => {
             track('friend-challenge-tapped')
             router.push(challengeHref(player.handle))
@@ -199,14 +195,14 @@ function Card({
         }
       case 'received':
         return {
-          label: 'Accept friend request',
+          label: '接受好友申请',
           run: () => void act(() => answerFriend(player.handle, true), 'win'),
         }
       case 'sent':
-        return { label: 'Requested', run: null }
+        return { label: '已申请', run: null }
       default:
         return {
-          label: 'Add friend',
+          label: '添加好友',
           run: () => void act(() => requestFriend(player.handle), 'tap'),
         }
     }
@@ -252,7 +248,7 @@ function Card({
               @{player.handle}
               {player.relation === 'friends' && player.friendsSince && (
                 <>
-                  {' · Friends since '}
+                  {' · 成为好友于 '}
                   {new Date(player.friendsSince).toLocaleDateString('en-GB', {
                     month: 'long',
                     year: 'numeric',
@@ -294,7 +290,7 @@ function Card({
             {!self && (
               <button
                 type="button"
-                aria-label="More"
+                aria-label="更多"
                 onClick={() => {
                   sound.play('tap')
                   setMore(true)
@@ -342,7 +338,7 @@ function Card({
             </dl>
           ) : (
             <p className="border-t border-foreground/[0.08] px-6 py-5 text-center text-sm text-muted-foreground @3xl:border-t-0">
-              {self ? 'You’re not showing anything yet.' : 'Nothing shown.'}
+              {self ? '暂未展示任何内容。' : '没有公开信息。'}
             </p>
           )}
 
@@ -351,16 +347,16 @@ function Card({
           {(self || player.shown.includes('games')) && (
             <section className="flex flex-col gap-3 border-t border-foreground/[0.08] px-4 py-5 sm:px-6">
               <div className="flex items-baseline justify-between px-1">
-                <h2 className="text-base font-semibold tracking-tight">Games</h2>
+                <h2 className="text-base font-semibold tracking-tight">牌局</h2>
                 <Link
                   href={gamesHref(player.handle)}
                   onClick={() => sound.play('tap')}
                   className="text-sm text-muted-foreground underline-offset-4 transition hover:text-foreground hover:underline"
                 >
-                  All games
+                  全部牌局
                 </Link>
               </div>
-              <GameList handle={player.handle} limit={5} empty="No games yet." />
+              <GameList handle={player.handle} limit={5} empty="暂无牌局。" />
             </section>
           )}
         </div>
@@ -372,7 +368,7 @@ function Card({
             {player.relation === 'friends' && (
               <SheetRow
                 icon={UserMinus}
-                label="Remove friend"
+                label="删除好友"
                 onClick={() => {
                   setMore(false)
                   void act(() => removeFriend(player.handle), 'tap')
@@ -382,7 +378,7 @@ function Card({
             {player.relation === 'sent' && (
               <SheetRow
                 icon={X}
-                label="Cancel request"
+                label="取消申请"
                 onClick={() => {
                   setMore(false)
                   void act(() => removeFriend(player.handle), 'tap')
@@ -392,7 +388,7 @@ function Card({
             {player.relation === 'received' && (
               <SheetRow
                 icon={X}
-                label="Decline request"
+                label="拒绝申请"
                 onClick={() => {
                   setMore(false)
                   void act(() => answerFriend(player.handle, false), 'tap')
@@ -401,7 +397,7 @@ function Card({
             )}
             <SheetRow
               icon={Ban}
-              label="Block"
+              label="屏蔽"
               danger
               onClick={() => {
                 setMore(false)
@@ -410,7 +406,7 @@ function Card({
             />
             <SheetRow
               icon={Flag}
-              label="Report"
+              label="举报"
               danger
               onClick={() => {
                 setMore(false)
@@ -523,17 +519,17 @@ function BlockBody({
   return (
     <div className="flex flex-col gap-4">
       <DialogHeader>
-        <DialogTitle>Block {player.name}?</DialogTitle>
+        <DialogTitle>屏蔽 {player.name}?</DialogTitle>
       </DialogHeader>
       <ul className="flex list-disc flex-col gap-1 pl-5 text-sm text-muted-foreground">
-        <li>You won’t be friends.</li>
-        <li>Neither of you can find or see the other’s profile.</li>
-        <li>No camera or voice between you, and they can’t join rooms you host.</li>
+        <li>你们将不再是好友。</li>
+        <li>双方无法查找或查看彼此的个人主页。</li>
+        <li>关闭双方的视频和语音，对方也无法加入你的房间。</li>
       </ul>
-      <p className="text-sm text-muted-foreground">They aren’t told. You can unblock in Friends.</p>
+      <p className="text-sm text-muted-foreground">系统不会通知对方，可在好友列表中取消屏蔽。</p>
       {problem && <p className="text-sm text-destructive">{problem}</p>}
       <div className="flex flex-wrap justify-end gap-2">
-        <RowButton onClick={onClose}>Cancel</RowButton>
+        <RowButton onClick={onClose}>取消</RowButton>
         <button
           type="button"
           disabled={busy}
@@ -541,7 +537,7 @@ function BlockBody({
           className="flex min-h-9 items-center gap-2 rounded-xl bg-destructive/15 px-3 text-sm font-medium text-destructive transition hover:bg-destructive/25 disabled:opacity-50"
         >
           {busy && <Loader2 className="size-4 animate-spin" />}
-          Block
+          屏蔽
         </button>
       </div>
     </div>
@@ -572,14 +568,12 @@ function ReportBody({ player, onClose }: { player: Player; onClose: () => void }
     return (
       <div className="flex flex-col gap-4">
         <DialogHeader>
-          <DialogTitle>Thanks for telling us</DialogTitle>
+          <DialogTitle>感谢反馈</DialogTitle>
         </DialogHeader>
-        <p className="text-sm text-muted-foreground">
-          We’ll look at it. You can also block {player.name}.
-        </p>
+        <p className="text-sm text-muted-foreground">我们会核查，也可屏蔽 {player.name}.</p>
         <div className="flex justify-end">
           <RowButton primary onClick={onClose}>
-            Done
+            完成
           </RowButton>
         </div>
       </div>
@@ -589,7 +583,7 @@ function ReportBody({ player, onClose }: { player: Player; onClose: () => void }
   return (
     <div className="flex flex-col gap-4">
       <DialogHeader>
-        <DialogTitle>Report {player.name}</DialogTitle>
+        <DialogTitle>举报 {player.name}</DialogTitle>
       </DialogHeader>
       <div className="flex flex-col gap-2">
         {PROFILE_REPORT_REASONS.map((r) => (
@@ -617,15 +611,15 @@ function ReportBody({ player, onClose }: { player: Player; onClose: () => void }
         onChange={(e) => setNote(e.target.value)}
         maxLength={500}
         rows={3}
-        placeholder="Anything we should know (optional)"
-        aria-label="Anything we should know"
+        placeholder="补充说明（选填）"
+        aria-label="补充说明"
         className="resize-none rounded-xl border border-foreground/15 bg-foreground/[0.03] px-3 py-2.5 text-sm outline-none focus:border-foreground/40"
       />
       {problem && <p className="text-sm text-destructive">{problem}</p>}
       <div className="flex flex-wrap justify-end gap-2">
-        <RowButton onClick={onClose}>Cancel</RowButton>
+        <RowButton onClick={onClose}>取消</RowButton>
         <RowButton primary disabled={!reason || busy} onClick={() => void send()}>
-          Send report
+          提交举报
         </RowButton>
       </div>
     </div>
@@ -653,9 +647,9 @@ function OwnChips() {
           ))}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-sm font-medium">Chips</span>
+          <span className="block text-sm font-medium">筹码</span>
           <span className="block text-xs text-muted-foreground tabular-nums">
-            {earned.length} of {AWARDS.length}
+            {earned.length} / {AWARDS.length}
           </span>
         </span>
         <ChevronRight className="size-4 shrink-0 text-muted-foreground/60" />

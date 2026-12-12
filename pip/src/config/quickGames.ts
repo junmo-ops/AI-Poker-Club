@@ -34,8 +34,8 @@ export interface QuickGame extends MembersOnly {
 export const QUICK_GAMES: readonly QuickGame[] = [
   {
     id: 'solitaire',
-    title: 'Poker Solitaire',
-    short: 'Place 25 cards on a grid. Every row and column is a hand.',
+    title: '扑克接龙',
+    short: '摆放 25 张牌，每行每列各算一手。',
     accent: '#4FB4A6',
     href: '/game/quick/solitaire',
     unit: 'points',
@@ -43,8 +43,8 @@ export const QUICK_GAMES: readonly QuickGame[] = [
   },
   {
     id: 'ten-hands',
-    title: 'Ten Hands',
-    short: 'Ten fast hands from 1,000 chips. Finish with as many as you can.',
+    title: '十手挑战',
+    short: '带着 1,000 筹码快打十手，看最后能留下多少。',
     accent: '#E0A458',
     href: '/game/quick/ten-hands',
     unit: 'chips',
@@ -54,8 +54,8 @@ export const QUICK_GAMES: readonly QuickGame[] = [
     // Hold'em with one hole card face down, even to you, until the river
     // (MYSTERY_TABLE in config/venues). Ten hands against five regulars.
     id: 'mystery',
-    title: 'Mystery Card',
-    short: 'One of your cards stays face down until the river.',
+    title: '神秘底牌',
+    short: '一张底牌要到河牌圈才揭晓。',
     accent: '#B08BE0',
     href: '/game/quick/mystery',
     unit: 'chips',

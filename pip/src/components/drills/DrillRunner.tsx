@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { pokerTerm } from '@/lib/pokerText'
 import { useRouter } from 'next/navigation'
 import { MotionConfig, motion } from 'framer-motion'
 import { AppBar } from '@/components/AppBar'
@@ -213,14 +214,14 @@ function ModeSwitch({
   onPick: (value: boolean) => void
 }) {
   const segments: { label: string; value: boolean }[] = [
-    { label: 'One spot', value: false },
+    { label: '单题', value: false },
     { label: PLAY_IT_OUT_MODE.label, value: true },
   ]
   return (
     <fieldset className="mx-auto mt-1 grid w-full max-w-sm grid-cols-2 gap-1 rounded-2xl bg-foreground/[0.04] p-1">
       {/* `sr-only` is absolute, so the legend names the pair for a screen
           reader without taking a cell of the grid. */}
-      <legend className="sr-only">{`How to play ${kind.title}`}</legend>
+      <legend className="sr-only">{`${kind.title}玩法`}</legend>
       {segments.map((segment) => (
         <button
           key={segment.label}
@@ -447,8 +448,8 @@ function Run({
                 ? across.map((hand) => (
                     <Holding
                       key={hand.label}
-                      label={hand.label}
-                      detail={hand.detail}
+                      label={pokerTerm(hand.label)}
+                      detail={hand.detail && pokerTerm(hand.detail)}
                       cards={hand.cards}
                       dim={!allowed}
                     />
@@ -467,7 +468,7 @@ function Run({
               {drill.stakes && <Pot stakes={drill.stakes} />}
               {settled ? (
                 <TalkLine tone={grade.correct ? 'right' : 'wrong'}>
-                  {newBest ? `Best run yet — ${grade.explanation}` : grade.explanation}
+                  {newBest ? `最佳连对纪录 · ${grade.explanation}` : grade.explanation}
                 </TalkLine>
               ) : (
                 // The question, locked or not: on a kind nobody has paid for it
@@ -483,8 +484,8 @@ function Run({
                 five.heroCards
               ) : (
                 <Holding
-                  label={hero.label}
-                  detail={hero.detail}
+                  label={pokerTerm(hero.label)}
+                  detail={hero.detail && pokerTerm(hero.detail)}
                   cards={hero.cards}
                   size="hero"
                   avatar={avatar ?? undefined}
@@ -505,7 +506,7 @@ function Run({
             onJoin={() => router.push(membershipForDrill(kind.id))}
           />
         ) : settled ? (
-          <NextButton label="Next hand" onClick={another} />
+          <NextButton label="下一手" onClick={another} />
         ) : isPickFive ? (
           <PickCounter left={five.left} />
         ) : barChoices.length > 0 ? (
@@ -527,7 +528,7 @@ function Run({
             {barChoices.map((choice) => (
               <Answer
                 key={choice.id}
-                label={choice.label}
+                label={pokerTerm(choice.label)}
                 spoken={choice.spoken}
                 shortcut={shortcutOf(choice.id)}
                 numeric={numeric}
@@ -539,7 +540,7 @@ function Run({
         ) : (
           // Every choice is a hand, so the felt is the answer sheet and the bar
           // says so rather than sitting empty.
-          <p className="py-4 text-center text-sm text-muted-foreground">Tap a hand to answer.</p>
+          <p className="py-4 text-center text-sm text-muted-foreground">点选一手牌作答。</p>
         )}
       </ActionBar>
 
@@ -586,7 +587,7 @@ function HandSeat({
       aria-pressed={chosen}
       // The cards are the control here, and "A♠" is read inconsistently or not
       // at all, so the button says what it holds.
-      aria-label={`${choice.label}: ${choice.cards.map(cardName).join(' and ')}`}
+      aria-label={`${pokerTerm(choice.label)}：${choice.cards.map(cardName).join('、')}`}
       animate={{ y: chosen && !settled ? -6 : 0 }}
       transition={{ type: 'spring', stiffness: 420, damping: 28 }}
       className={cn(
@@ -610,7 +611,7 @@ function HandSeat({
         ))}
       </span>
       <span className="flex items-baseline gap-1.5" aria-hidden>
-        <span className="text-xs font-medium">{choice.label}</span>
+        <span className="text-xs font-medium">{pokerTerm(choice.label)}</span>
         {settled && choice.detail ? (
           <span className="text-xs text-muted-foreground">{choice.detail}</span>
         ) : (

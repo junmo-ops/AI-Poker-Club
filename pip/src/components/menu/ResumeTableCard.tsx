@@ -36,13 +36,13 @@ export function ResumeTableCard({
 
   return (
     <WideTableCard
-      eyebrow="Your table"
+      eyebrow="自建牌桌"
       title={venue.name}
-      line={stack === undefined ? 'Game in progress' : `Your stack: ${money(stack)}`}
+      line={stack === undefined ? '牌局进行中' : `桌上筹码：${money(stack)}`}
       cover={
         <VenueArt id={venue.id} accent={venue.accent} className="absolute inset-0 size-full" />
       }
-      cta="Back to table"
+      cta="返回牌桌"
       onOpen={() => {
         sound.play('tap')
         router.push(`/play/${snapshot.venueId}`)

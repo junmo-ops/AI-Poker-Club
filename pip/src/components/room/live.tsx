@@ -84,7 +84,7 @@ export function SeatFace({
             sound.play('tap')
             onExpand()
           }}
-          aria-label="Show camera larger"
+          aria-label="放大画面"
           // The hero panel's face sits in a layer that ignores taps; this one
           // takes them.
           className="pointer-events-auto block size-full rounded-full"
@@ -129,7 +129,7 @@ export function FaceViewer({
       exit={{ opacity: 0 }}
       onClick={onClose}
       role="dialog"
-      aria-label={`${name}’s camera`}
+      aria-label={`${name}的摄像头`}
       className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-background/85 p-4 backdrop-blur-md"
     >
       <motion.div
@@ -237,10 +237,9 @@ export function TableAudio({ media }: { media: Record<string, MediaState> }) {
 }
 
 const PROBLEM_COPY = {
-  denied:
-    'Pip isn’t allowed to use your camera or mic. Turn it on in your settings, then try again.',
-  unsupported: 'This browser can’t share a camera or mic.',
-  unavailable: 'No camera or mic was found, or another app is using it.',
+  denied: '无法访问摄像头或麦克风，请在设置中允许访问后重试。',
+  unsupported: '当前浏览器不支持音视频。',
+  unavailable: '未找到摄像头或麦克风，或正在被其他应用使用。',
 } as const
 
 /**
@@ -267,10 +266,10 @@ export function MediaControls({
   if (!mediaSupported()) return null
   const buttons = locked ? (
     <>
-      <LockedButton bar={bar} label="Camera" onClick={locked}>
+      <LockedButton bar={bar} label="摄像头" onClick={locked}>
         <VideoOff className="size-4" />
       </LockedButton>
-      <LockedButton bar={bar} label="Mic" onClick={locked}>
+      <LockedButton bar={bar} label="麦克风" onClick={locked}>
         <MicOff className="size-4" />
       </LockedButton>
     </>
@@ -279,7 +278,7 @@ export function MediaControls({
       <MediaButton
         bar={bar}
         on={camera}
-        label={camera ? 'Turn camera off' : 'Turn camera on'}
+        label={camera ? '关闭摄像头' : '开启摄像头'}
         onClick={() => {
           sound.play('tap')
           void toggleCamera()
@@ -290,7 +289,7 @@ export function MediaControls({
       <MediaButton
         bar={bar}
         on={mic}
-        label={mic ? 'Mute' : 'Turn mic on'}
+        label={mic ? '静音' : '开启麦克风'}
         onClick={() => {
           sound.play('tap')
           void toggleMic()
@@ -321,7 +320,7 @@ export function CameraToggle() {
   if (!mediaSupported()) return null
   if (locked) {
     return (
-      <LockedButton bar label="Camera" onClick={locked}>
+      <LockedButton bar label="摄像头" onClick={locked}>
         <VideoOff className="size-4" />
       </LockedButton>
     )
@@ -330,7 +329,7 @@ export function CameraToggle() {
     <MediaButton
       bar
       on={camera}
-      label={camera ? 'Turn camera off' : 'Turn camera on'}
+      label={camera ? '关闭摄像头' : '开启摄像头'}
       onClick={() => {
         sound.play('tap')
         void toggleCamera()
@@ -348,7 +347,7 @@ export function MicToggle() {
   if (!mediaSupported()) return null
   if (locked) {
     return (
-      <LockedButton bar label="Mic" onClick={locked}>
+      <LockedButton bar label="麦克风" onClick={locked}>
         <MicOff className="size-4" />
       </LockedButton>
     )
@@ -357,7 +356,7 @@ export function MicToggle() {
     <MediaButton
       bar
       on={mic}
-      label={mic ? 'Mute' : 'Turn mic on'}
+      label={mic ? '静音' : '开启麦克风'}
       onClick={() => {
         sound.play('tap')
         void toggleMic()
@@ -405,7 +404,7 @@ function LockedButton({
   onClick: () => void
   children: React.ReactNode
 }) {
-  const text = `${label}, with the membership`
+  const text = `${label}，会员专享`
   return (
     <button
       onClick={onClick}

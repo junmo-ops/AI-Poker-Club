@@ -112,7 +112,7 @@ function Row({ onClose, onInstall }: { onClose: () => void; onInstall: () => voi
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close"
+          aria-label="关闭"
           className="-ml-1 grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground transition hover:bg-foreground/[0.06] hover:text-foreground active:scale-95"
         >
           <X className="size-4" />
@@ -125,15 +125,15 @@ function Row({ onClose, onInstall }: { onClose: () => void; onInstall: () => voi
           className="size-11 shrink-0 rounded-xl shadow-md shadow-black/40 ring-1 ring-foreground/10"
         />
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold">Pip: Poker</p>
-          <p className="truncate text-xs text-muted-foreground">Add Pip to your home screen</p>
+          <p className="truncate text-sm font-semibold">Pip 德州扑克</p>
+          <p className="truncate text-xs text-muted-foreground">把 Pip 添加到主屏幕</p>
         </div>
         <button
           type="button"
           onClick={onInstall}
           className="shrink-0 rounded-full bg-primary px-4 py-1.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-black/20 transition hover:bg-primary/90 active:scale-95"
         >
-          Install
+          安装
         </button>
       </div>
     </div>

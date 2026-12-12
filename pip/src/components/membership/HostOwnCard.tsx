@@ -70,7 +70,7 @@ export function HostOwnCard({ onGo }: { onGo: (href: string) => void }) {
           }}
           className="flex flex-1 items-center justify-center rounded-2xl bg-primary py-3 text-sm font-semibold text-primary-foreground shadow-lg shadow-black/20 transition hover:bg-primary/90 active:scale-[0.98]"
         >
-          See the membership
+          查看会员权益
         </button>
       </div>
     </div>

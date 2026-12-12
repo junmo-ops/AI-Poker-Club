@@ -38,11 +38,7 @@ export function StreakBadge() {
       <motion.button
         type="button"
         aria-haspopup="dialog"
-        aria-label={
-          run > 0
-            ? `${run}-day streak. See your streak rewards`
-            : 'No streak yet. See streak rewards'
-        }
+        aria-label={run > 0 ? `已连续玩 ${run} 天，查看连玩奖励` : '还没有连玩记录，查看奖励'}
         onClick={() => {
           sound.play('tap')
           setOpen(true)
@@ -65,14 +61,14 @@ export function StreakBadge() {
         />
         <span className="tabular-nums">
           {playedToday ? (
-            <span className="font-semibold">{run}-day streak</span>
+            <span className="font-semibold">{run} 天连玩</span>
           ) : atRisk ? (
             <>
-              <span className="font-semibold">{run}-day streak</span>
-              <span className="text-muted-foreground"> · play today to keep it</span>
+              <span className="font-semibold">{run} 天连玩</span>
+              <span className="text-muted-foreground"> · 今天再玩一手就能续上</span>
             </>
           ) : (
-            'Play a hand each day to build a streak'
+            '每天玩一手，累积连玩天数'
           )}
         </span>
       </motion.button>

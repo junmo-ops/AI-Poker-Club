@@ -48,26 +48,26 @@ export function neverReachedServer(error: unknown): boolean {
 
 export function friendly(message: string): string {
   const m = message.toLowerCase()
-  if (m.includes('invalid login')) return 'That email and password don’t match.'
-  if (m.includes('already registered')) return 'There’s already an account on that email.'
+  if (m.includes('invalid login')) return '邮箱或密码不正确。'
+  if (m.includes('already registered')) return '这个邮箱已注册。'
   if (m.includes('different from the old') || m.includes('should be different'))
-    return 'That’s the password you already have. Pick a different one.'
+    return '新密码与当前密码相同，请更换。'
   if (m.includes('reauthentication') || m.includes('reauthenticate'))
-    return 'Sign out and back in, then try again.'
+    return '请退出后重新登录再试。'
   // Above the two catch-alls on purpose: Supabase's throttle message is "Email
   // rate limit exceeded", which the email branch was swallowing and answering
   // with advice about the address being malformed.
   if (m.includes('rate limit') || m.includes('too many') || m.includes('for security purposes'))
-    return 'Too many tries. Give it a minute.'
+    return '尝试次数过多，请稍后再试。'
   // A provider switched off in the dashboard while the build still offers it.
-  if (m.includes('provider')) return 'That sign-in option isn’t working right now. Use your email.'
+  if (m.includes('provider')) return '暂时无法通过此方式登录，请用邮箱登录。'
   // Supabase refusing a native Google or Apple ID token: the nonce check (on
   // for Google, which can't pass one on iOS) or a client ID missing from the
   // provider's list ("Unacceptable audience"). A setup problem, not the
   // player's, so it says what still works rather than "something went wrong".
   if (m.includes('nonce') || m.includes('audience') || m.includes('id_token'))
-    return 'That sign-in option isn’t set up for the app yet. Use another, or your email.'
-  if (m.includes('password')) return 'Passwords need to be at least 8 characters.'
-  if (m.includes('email')) return 'That doesn’t look like a valid email address.'
-  return 'Something went wrong. Your progress is safe on this device.'
+    return '当前应用尚未配置此登录方式，请使用其他方式或邮箱登录。'
+  if (m.includes('password')) return '密码至少需要 8 个字符。'
+  if (m.includes('email')) return '请输入有效的邮箱地址。'
+  return '操作失败，游戏进度仍保留在本机。'
 }

@@ -34,9 +34,9 @@ export function bandState(metric: LeakMetric): BandState {
 }
 
 const VERDICT: Record<BandState, string> = {
-  low: 'Too low',
-  in: 'Good',
-  high: 'Too high',
+  low: '偏低',
+  in: '适中',
+  high: '偏高',
 }
 
 export function BandMeter({ metric, className }: { metric: LeakMetric; className?: string }) {
@@ -96,7 +96,7 @@ export function BandMeter({ metric, className }: { metric: LeakMetric; className
       </div>
       <p className="mt-2 flex items-center gap-1.5 text-2xs text-muted-foreground/80 tabular-nums">
         <span className="size-2 shrink-0 rounded-full bg-foreground/20" />
-        Grey is typical: {show(metric.band[0])}–{show(metric.band[1])}
+        灰色为常见范围： {show(metric.band[0])}–{show(metric.band[1])}
       </p>
     </div>
   )

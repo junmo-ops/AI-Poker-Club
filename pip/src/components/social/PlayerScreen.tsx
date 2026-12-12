@@ -20,7 +20,7 @@ export function PlayerScreen() {
 
   const body = () => {
     if (!socialEnabled()) {
-      return <p className="text-sm text-muted-foreground">Profiles aren’t open yet.</p>
+      return <p className="text-sm text-muted-foreground">个人主页暂未开放。</p>
     }
     if (!hydrated || !ready) {
       return (
@@ -30,22 +30,22 @@ export function PlayerScreen() {
     if (!signedIn) {
       return (
         <div className="flex flex-col gap-3 rounded-2xl border border-foreground/10 bg-foreground/[0.03] p-4">
-          <p className="text-sm">Make an account to see players’ profiles.</p>
+          <p className="text-sm">注册账号即可查看玩家主页。</p>
           <Link
             href="/game?account=new"
             className="rounded-xl bg-primary px-4 py-2.5 text-center text-sm font-medium text-primary-foreground"
           >
-            Make an account
+            注册账号
           </Link>
         </div>
       )
     }
-    if (!handle) return <p className="text-sm text-muted-foreground">That player isn’t here.</p>
+    if (!handle) return <p className="text-sm text-muted-foreground">未找到该玩家。</p>
     return <PlayerView key={handle} handle={handle} />
   }
 
   return (
-    <PageShell leading="back" backLabel="Back" onBack={() => router.back()}>
+    <PageShell leading="back" backLabel="返回" onBack={() => router.back()}>
       <div className="flex w-full flex-col gap-5">{body()}</div>
     </PageShell>
   )

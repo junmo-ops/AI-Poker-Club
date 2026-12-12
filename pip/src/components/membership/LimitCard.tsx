@@ -122,7 +122,7 @@ export function LimitCard({
           <div className="min-w-0 flex-1 text-left">
             <span className="inline-flex items-center gap-1.5 text-2xs font-medium uppercase tracking-wider text-muted-foreground">
               <Star className="size-3 fill-pip text-pip" />
-              Pip Membership
+              Pip 会员
             </span>
             <h2 className="mt-1 text-lg font-semibold leading-snug tracking-tight">{card.title}</h2>
             <p className="mt-0.5 text-sm text-muted-foreground">{card.line}</p>
@@ -143,7 +143,7 @@ export function LimitCard({
             }}
             className="flex w-full items-center justify-center rounded-2xl bg-primary py-3.5 text-base font-semibold text-primary-foreground shadow-lg shadow-black/20 transition hover:bg-primary/90 active:scale-[0.98]"
           >
-            See the membership
+            查看会员权益
           </Link>
           <p className="text-sm tabular-nums text-muted-foreground">{freeAgain(now, kind)}</p>
         </div>

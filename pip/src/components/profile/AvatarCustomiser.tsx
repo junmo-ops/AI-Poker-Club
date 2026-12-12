@@ -46,8 +46,8 @@ export function AvatarCustomiser({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className={ROOMY_DIALOG}>
         <DialogHeader>
-          <DialogTitle>Customise avatar</DialogTitle>
-          <DialogDescription>Pick each feature.</DialogDescription>
+          <DialogTitle>自定义头像</DialogTitle>
+          <DialogDescription>自由搭配五官和配饰。</DialogDescription>
         </DialogHeader>
         {/* Mounted only while open, so the draft starts from the face each time. */}
         {open && (
@@ -172,7 +172,7 @@ function Customiser({
             }}
             className="flex items-center gap-2 rounded-full bg-foreground/5 px-4 py-1.5 text-sm font-medium text-foreground transition hover:bg-foreground/10 active:scale-95"
           >
-            <Shuffle className="size-4" /> Shuffle
+            <Shuffle className="size-4" /> 随机
           </button>
         </div>
 
@@ -188,7 +188,7 @@ function Customiser({
                 const selected = current[part] === value
                 const label =
                   value === NO_PART
-                    ? `No ${entry.label.toLowerCase()}`
+                    ? `无${entry.label.toLowerCase()}`
                     : `${entry.label} ${entry.values.indexOf(value) + 1}`
                 return (
                   <button
@@ -207,7 +207,7 @@ function Customiser({
                     <img src={src} alt="" draggable={false} className="size-full" />
                     {value === NO_PART && (
                       <span className="absolute inset-0 flex items-center justify-center bg-background/55 text-xs font-medium text-foreground">
-                        None
+                        无
                       </span>
                     )}
                   </button>
@@ -227,7 +227,7 @@ function Customiser({
           }}
           className="flex-1 rounded-2xl bg-foreground/[0.06] py-3 font-medium transition hover:bg-foreground/[0.12] md:flex-none md:px-8"
         >
-          Cancel
+          取消
         </button>
         <button
           type="button"
@@ -237,7 +237,7 @@ function Customiser({
           }}
           className="flex-1 rounded-2xl bg-primary py-3 font-semibold text-primary-foreground transition hover:bg-primary/90 active:scale-[0.98] md:ml-auto md:flex-none md:px-10"
         >
-          Done
+          完成
         </button>
       </div>
     </div>

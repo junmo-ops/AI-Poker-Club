@@ -11,7 +11,7 @@ import { Tutorial } from '@/components/learn/Tutorial'
 export default function Page() {
   const router = useRouter()
   return (
-    <PageShell leading="back" backLabel="Learn" onBack={() => router.push('/game/learn')}>
+    <PageShell leading="back" backLabel="学习" onBack={() => router.push('/game/learn')}>
       <Tutorial inApp />
     </PageShell>
   )

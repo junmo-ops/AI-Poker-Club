@@ -79,25 +79,25 @@ const openShelf = (kind: ShopItem['kind']) =>
 const SHELVES: readonly { id: ShelfId; label: string; items: readonly ShopItem[] }[] = [
   {
     id: 'back',
-    label: 'Card backs',
+    label: '牌背',
     items: SHOP_BACKS.map((d) => SHOP_ITEMS.find((i) => i.id === d.id)!),
   },
-  { id: 'face', label: 'Deck', items: DECK_FACES.filter((f) => !f.membersOnly) },
+  { id: 'face', label: '牌面', items: DECK_FACES.filter((f) => !f.membersOnly) },
   {
     id: 'finish',
-    label: 'Table',
+    label: '牌桌',
     items: TABLE_FINISHES.filter((f) => !f.membersOnly && !earned(f)),
   },
-  { id: 'ring', label: 'Rings', items: openShelf('ring') },
-  { id: 'button', label: 'Buttons', items: openShelf('button') },
-  { id: 'sound', label: 'Sound', items: openShelf('sound') },
-  { id: 'flair', label: 'Flairs', items: openShelf('flair') },
-  { id: 'backdrop', label: 'Backgrounds', items: openShelf('backdrop') },
-  { id: 'souvenir', label: 'Souvenirs', items: SOUVENIRS.filter((s) => !earned(s)) },
-  { id: 'members', label: 'Members', items: SHOP_ITEMS.filter((item) => item.membersOnly) },
+  { id: 'ring', label: '头像框', items: openShelf('ring') },
+  { id: 'button', label: '庄家按钮', items: openShelf('button') },
+  { id: 'sound', label: '音效', items: openShelf('sound') },
+  { id: 'flair', label: '标识', items: openShelf('flair') },
+  { id: 'backdrop', label: '背景', items: openShelf('backdrop') },
+  { id: 'souvenir', label: '纪念品', items: SOUVENIRS.filter((s) => !earned(s)) },
+  { id: 'members', label: '会员', items: SHOP_ITEMS.filter((item) => item.membersOnly) },
   {
     id: 'streak',
-    label: 'Streak',
+    label: '连玩',
     items: SHOP_ITEMS.filter(earned).sort((a, b) => (a.streakDay ?? 0) - (b.streakDay ?? 0)),
   },
 ]
@@ -228,17 +228,17 @@ function Shop({ initial }: { initial?: string }) {
       >
         {pearl && <PlayerAvatar spec={pearl.avatar} size={44} className="size-10 shrink-0" />}
         <div className="min-w-0 flex-1">
-          <DialogTitle className="text-base">The Chip Shop</DialogTitle>
+          <DialogTitle className="text-base">筹码商店</DialogTitle>
           <DialogDescription className="truncate text-xs">
-            {line ?? 'Style, never edge.'}
+            {line ?? '只改外观，不影响胜负。'}
           </DialogDescription>
         </div>
         <p className="shrink-0 rounded-full bg-foreground/[0.07] px-3 py-1 text-sm font-semibold tabular-nums">
           <CountUp value={profile.roll} format={(n) => money(Math.round(n))} />
-          <span className="ml-1 text-xs font-medium text-muted-foreground">chips</span>
+          <span className="ml-1 text-xs font-medium text-muted-foreground">筹码</span>
         </p>
         <DialogClose
-          aria-label="Close"
+          aria-label="关闭"
           className="absolute top-1/2 right-3 grid size-7 -translate-y-1/2 place-items-center rounded-full bg-foreground/[0.07] text-muted-foreground transition hover:bg-foreground/[0.14] hover:text-foreground focus-visible:ring-2 focus-visible:ring-foreground/40 focus-visible:outline-none"
         >
           <XIcon className="size-4" />
@@ -355,7 +355,7 @@ function Tile({
     >
       {saving && status === 'short' && (
         <Bookmark
-          aria-label="Saving for this"
+          aria-label="攒筹码购买"
           className="absolute top-1.5 right-1.5 size-3.5 fill-primary text-primary"
         />
       )}
@@ -385,7 +385,7 @@ function TileStatus({
     if (equipped) {
       return (
         <span className={cn(base, 'font-semibold text-primary')}>
-          <Check className="size-3" strokeWidth={3} /> In use
+          <Check className="size-3" strokeWidth={3} /> 使用中
         </span>
       )
     }
@@ -394,24 +394,23 @@ function TileStatus({
     const label =
       left > 0 && !owned.includes(item.id)
         ? left === 1
-          ? 'Last day'
-          : `${left} days left`
+          ? '最后一天'
+          : `剩 ${left} 天`
         : item.kind === 'souvenir'
-          ? 'On your shelf'
+          ? '已收藏'
           : item.kind === 'backdrop'
-            ? 'Yours'
+            ? '已获得'
             : item.price > 0
-              ? 'Owned'
+              ? '已拥有'
               : item.membersOnly
-                ? 'Included'
-                : 'Free'
+                ? '已包含'
+                : '免费'
     return <span className={cn(base, 'text-muted-foreground')}>{label}</span>
   }
   if (status === 'streak') {
     return (
       <span className={cn(base, 'text-streak')}>
-        <Flame className="size-2.5 shrink-0" />
-        Day {item.streakDay}
+        <Flame className="size-2.5 shrink-0" />第 {item.streakDay} 天
       </span>
     )
   }
@@ -421,8 +420,8 @@ function TileStatus({
         <Lock className="size-2.5 shrink-0" />
         <span className="truncate">
           {status === 'members'
-            ? 'Members'
-            : `Win ${venueById(item.requiresVenueWin ?? '')?.name ?? ''}`}
+            ? '会员'
+            : `赢下${venueById(item.requiresVenueWin ?? '')?.name ?? ''}`}
         </span>
       </span>
     )
@@ -699,7 +698,7 @@ function SoundStage({ item }: { item: ShopItem }) {
         }}
         className="flex items-center gap-1.5 rounded-full bg-foreground/90 px-4 py-1.5 text-sm font-semibold text-background shadow-lg shadow-black/30 transition active:scale-95"
       >
-        <Play className="size-3.5 fill-current" /> Listen
+        <Play className="size-3.5 fill-current" /> 试听
       </button>
     </div>
   )
@@ -750,7 +749,7 @@ function Action({
     if (item.kind === 'souvenir') {
       return (
         <button type="button" disabled className={inert}>
-          <Check className="size-4" /> On your shelf
+          <Check className="size-4" /> 已收藏
         </button>
       )
     }
@@ -758,7 +757,7 @@ function Action({
       // Chosen on the profile itself, where it is seen (social/BackdropDialog).
       return (
         <p className={inert}>
-          <Check className="size-4" /> Yours. Choose it on your profile.
+          <Check className="size-4" /> 已获得，可在个人资料中设置。
         </p>
       )
     }
@@ -779,11 +778,11 @@ function Action({
           }}
           className={quiet}
         >
-          Take off
+          卸下
         </button>
       ) : (
         <button type="button" disabled className={inert}>
-          <Check className="size-4" /> In use
+          <Check className="size-4" /> 使用中
         </button>
       )
     }
@@ -796,7 +795,7 @@ function Action({
         }}
         className={primary}
       >
-        Use
+        使用
       </button>
     )
   }
@@ -807,7 +806,7 @@ function Action({
     return (
       <Link href={membershipForShopItem(item.id)} className={quiet}>
         <Lock className="size-4" />
-        {item.price > 0 ? `Members · ${money(item.price)}` : 'With the membership'}
+        {item.price > 0 ? `会员 · ${money(item.price)}` : '会员专享'}
       </Link>
     )
   }
@@ -815,7 +814,7 @@ function Action({
   if (status === 'streak') {
     return (
       <button type="button" disabled className={inert}>
-        <Flame className="size-4 text-streak" /> Keep a {item.streakDay}-day streak
+        <Flame className="size-4 text-streak" /> 连续玩 {item.streakDay} 天
       </button>
     )
   }
@@ -823,7 +822,7 @@ function Action({
   if (status === 'win') {
     return (
       <button type="button" disabled className={inert}>
-        <Lock className="size-4" /> Win {venueById(item.requiresVenueWin ?? '')?.name ?? ''} first
+        <Lock className="size-4" /> 赢下 {venueById(item.requiresVenueWin ?? '')?.name ?? ''} 后解锁
       </button>
     )
   }
@@ -841,7 +840,7 @@ function Action({
           />
           <span className="relative flex min-w-0 flex-1 items-center gap-2">
             <Bookmark className="size-4 shrink-0 fill-primary text-primary" />
-            <span className="truncate tabular-nums">Saving · {money(short)} to go</span>
+            <span className="truncate tabular-nums">攒筹码中 · 还差 {money(short)}</span>
           </span>
           <button
             type="button"
@@ -851,7 +850,7 @@ function Action({
             }}
             className="relative shrink-0 rounded-full px-3 py-1 text-sm font-medium text-muted-foreground transition hover:bg-foreground/10 hover:text-foreground"
           >
-            Stop
+            取消
           </button>
         </div>
       )
@@ -867,7 +866,7 @@ function Action({
         className={quiet}
       >
         <Bookmark className="size-4 shrink-0" />
-        <span className="truncate tabular-nums">Save up for this · {money(short)} to go</span>
+        <span className="truncate tabular-nums">设为目标 · 还差 {money(short)}</span>
       </button>
     )
   }
@@ -893,7 +892,7 @@ function Action({
       }}
       className={cn(primary, confirming && 'bg-foreground text-background hover:bg-foreground/90')}
     >
-      {confirming ? `Tap again to buy · ${money(item.price)}` : `Buy · ${money(item.price)}`}
+      {confirming ? `再次点击确认 · ${money(item.price)}` : `购买 · ${money(item.price)}`}
     </motion.button>
   )
 }

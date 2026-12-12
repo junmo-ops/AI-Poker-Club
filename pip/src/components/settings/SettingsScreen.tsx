@@ -31,14 +31,14 @@ export function SettingsScreen() {
   }
 
   return (
-    <PageShell leading="back" backLabel="Back" onBack={back} settings="none">
+    <PageShell leading="back" backLabel="返回" onBack={back} settings="none">
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease: 'easeOut' }}
         className="w-full"
       >
-        <h1 className="mb-8 px-1 text-3xl font-semibold tracking-tight md:text-4xl">Settings</h1>
+        <h1 className="mb-8 px-1 text-3xl font-semibold tracking-tight md:text-4xl">设置</h1>
 
         {/* Columns rather than a grid, so the two sides balance by height
             whichever groups are showing: signed out there is no Notifications,

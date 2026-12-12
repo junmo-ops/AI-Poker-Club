@@ -30,8 +30,8 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://playpip.io'),
   // Feed discovery for readers — emitted as a <link rel="alternate"> on every page.
   alternates: { types: { 'application/rss+xml': 'https://playpip.io/rss.xml' } },
-  title: 'Pip — clean poker',
-  description: "Casual Texas Hold'em, redesigned. No fake felt, no neon.",
+  title: 'Pip · 德州扑克',
+  description: '在浏览器中与 AI 常客打德州扑克，使用虚拟筹码。',
   // Safari's Smart App Banner is not set here: pages opt in with APP_BANNER
   // (config/site.ts), so it never shows at a table or in the welcome steps.
   appleWebApp: {
@@ -45,17 +45,16 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: 'Pip',
     url: 'https://playpip.io',
-    title: 'Poker without the casino.',
-    description:
-      "Real Texas Hold'em vs AI, wrapped in a calm, modern app. Play money, no account needed, open source.",
-    locale: 'en_GB',
+    title: '轻松玩德州扑克',
+    description: '与 AI 同桌的开源德州扑克，使用虚拟筹码，无需注册。',
+    locale: 'zh_CN',
   },
   twitter: {
     card: 'summary_large_image',
     site: '@playpipio',
     creator: '@playpipio',
-    title: 'Poker without the casino.',
-    description: "Real Texas Hold'em vs AI. Play money, no account needed, open source.",
+    title: '轻松玩德州扑克',
+    description: '开源德州扑克，虚拟筹码，无需注册。',
   },
 }
 
@@ -83,7 +82,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="zh-CN"
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
       style={{ colorScheme: 'dark' }}

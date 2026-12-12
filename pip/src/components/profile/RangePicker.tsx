@@ -37,7 +37,7 @@ export function RangePicker({
       {/* `sr-only` is absolute, so the legend names the group for a screen
           reader without taking a slot in the row. Same shape the drills' mode
           switch uses. */}
-      <legend className="sr-only">How far back the graph looks</legend>
+      <legend className="sr-only">图表时间范围</legend>
       {ROLL_RANGES.map((range) => {
         const enough = rangeHasEnough(points, range, now)
         const on = range.id === value.id

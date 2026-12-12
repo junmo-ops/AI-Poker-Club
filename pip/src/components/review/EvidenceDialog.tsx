@@ -64,8 +64,8 @@ export function EvidenceDialog({
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>
             {decoded.length > 0
-              ? `The ${decoded.length === 1 ? 'hand' : `${decoded.length} hands`} this cost you the most in.`
-              : 'No hand has been kept for this one yet.'}
+              ? `在${decoded.length === 1 ? 'hand' : `${decoded.length} 手`}损失最多的一手。`
+              : '尚未保存相关手牌。'}
           </DialogDescription>
         </DialogHeader>
 
@@ -77,17 +77,17 @@ export function EvidenceDialog({
                 <StepButton
                   onClick={() => setAt((i) => Math.max(0, i - 1))}
                   disabled={at === 0}
-                  aria-label="Previous hand"
+                  aria-label="上一手"
                 >
                   <ChevronLeft className="size-4" />
                 </StepButton>
                 <span className="text-2xs tabular-nums text-muted-foreground">
-                  {at + 1} of {decoded.length}
+                  {at + 1} / {decoded.length}
                 </span>
                 <StepButton
                   onClick={() => setAt((i) => Math.min(decoded.length - 1, i + 1))}
                   disabled={at >= decoded.length - 1}
-                  aria-label="Next hand"
+                  aria-label="下一手"
                 >
                   <ChevronRight className="size-4" />
                 </StepButton>
@@ -110,7 +110,7 @@ function EvidenceHandView({ record, line }: { record: HandRecord; line: string }
   return (
     <div className="flex flex-col gap-3">
       <p className="text-2xs uppercase tracking-[0.2em] text-muted-foreground/70 tabular-nums">
-        Hand #{record.handNo} · Blinds {money(record.smallBlind)}/{money(record.bigBlind)}
+        第{record.handNo} 手 · 盲注 {money(record.smallBlind)}/{money(record.bigBlind)}
       </p>
 
       <div className="flex min-h-[4.75rem] items-center justify-center gap-1.5">
@@ -118,7 +118,7 @@ function EvidenceHandView({ record, line }: { record: HandRecord; line: string }
           community.map((card, i) => <CardTag key={i} index={i} card={card} size="sm" />)
         ) : (
           <span className="text-2xs uppercase tracking-[0.3em] text-muted-foreground/40">
-            Pre-flop
+            翻牌前
           </span>
         )}
       </div>
@@ -144,7 +144,7 @@ function EvidenceHandView({ record, line }: { record: HandRecord; line: string }
 
       <details className="group">
         <summary className="cursor-pointer list-none text-2xs uppercase tracking-[0.2em] text-muted-foreground/70 transition hover:text-foreground">
-          Play-by-play
+          行动记录
         </summary>
         <div className="mt-3 flex flex-col gap-1 rounded-2xl bg-foreground/[0.03] p-4">
           <HandTimeline record={record} />

@@ -43,13 +43,13 @@ export function TappedSpot() {
             <>
               <Board cards={drill.board} slots={5} />
               {stakes && <Pot stakes={stakes} />}
-              <TalkLine>{`${opponent.name} bets ${formatChips(stakes?.toCall ?? 0)}. Call or fold?`}</TalkLine>
+              <TalkLine>{`${opponent.name}下注 ${formatChips(stakes?.toCall ?? 0)}。跟注还是弃牌？`}</TalkLine>
             </>
           }
           hero={
             hero && (
               <Holding
-                label="You"
+                label="你"
                 detail={hero.detail}
                 cards={hero.cards}
                 size="hero"

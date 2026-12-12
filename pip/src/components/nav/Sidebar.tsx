@@ -10,6 +10,7 @@
 // It took Style, Settings and the profile off the top bar, which now says pip
 // and shows the Friends count only when something is waiting.
 
+import { pokerTerm } from '@/lib/pokerText'
 import { useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -97,7 +98,7 @@ function Who({ onOpen }: { onOpen: () => void }) {
       )}
       <span className="min-w-0 flex-1 leading-tight">
         <span className="flex min-w-0 items-center gap-1.5 font-medium">
-          <span className="truncate">{name || 'Player'}</span>
+          <span className="truncate">{name || '玩家'}</span>
           <Flair id={flair} size={15} />
         </span>
         {/* The rating sits under the name, where the eye already is, rather than
@@ -105,20 +106,20 @@ function Who({ onOpen }: { onOpen: () => void }) {
         {rated ? (
           <span className="mt-0.5 block truncate text-xs text-muted-foreground">
             {decisions === 0 ? (
-              'Unrated'
+              '暂无评级'
             ) : (
               <>
                 <span className="font-semibold tabular-nums text-foreground">
                   {value.toLocaleString('en-GB')}
                 </span>
                 {' · '}
-                {isProvisional(decisions) ? 'Provisional' : bandFor(value)}
+                {isProvisional(decisions) ? '暂定' : pokerTerm(bandFor(value))}
               </>
             )}
           </span>
         ) : (
           <span className="block truncate text-xs text-muted-foreground">
-            {handle ? `@${handle}` : rankFor(peakRoll).name}
+            {handle ? `@${handle}` : pokerTerm(rankFor(peakRoll).name)}
           </span>
         )}
       </span>
@@ -221,12 +222,12 @@ function SidebarBody({ onGo }: { onGo?: () => void }) {
   const [accountOpen, setAccountOpen] = useState(false)
 
   const play: Item[] = [
-    { href: '/game', label: 'Home', icon: House },
-    { href: '/game/ladder', label: 'Venues', icon: MapIcon, also: ['/game/table'] },
-    { href: '/game/rail', label: 'The Rail', icon: Sparkles },
-    { href: '/game/side', label: 'Side Tables', icon: Layers, also: ['/game/blackjack'] },
+    { href: '/game', label: '大厅', icon: House },
+    { href: '/game/ladder', label: '牌场', icon: MapIcon, also: ['/game/table'] },
+    { href: '/game/rail', label: '特别牌局', icon: Sparkles },
+    { href: '/game/side', label: '特色牌桌', icon: Layers, also: ['/game/blackjack'] },
     ...(roomsConfigured()
-      ? [{ href: '/game/multiplayer', label: 'Multiplayer', icon: Wifi, also: ['/game/room'] }]
+      ? [{ href: '/game/multiplayer', label: '多人游戏', icon: Wifi, also: ['/game/room'] }]
       : []),
   ]
   const people: Item[] = [
@@ -234,19 +235,19 @@ function SidebarBody({ onGo }: { onGo?: () => void }) {
       ? [
           {
             href: '/game/friends',
-            label: 'Friends',
+            label: '好友',
             icon: Users,
             also: ['/game/player'],
             badge: unread,
           },
         ]
       : []),
-    ...(ratingEnabled() ? [{ href: '/game/leaderboard', label: 'Leaderboard', icon: Trophy }] : []),
+    ...(ratingEnabled() ? [{ href: '/game/leaderboard', label: '排行榜', icon: Trophy }] : []),
   ]
   const better: Item[] = [
-    { href: '/game/drills', label: 'Drills', icon: Dumbbell },
-    { href: '/game/learn', label: 'Learn with Webb', icon: GraduationCap, also: ['/game/lessons'] },
-    { href: '/stats', label: 'Your stats', icon: BarChart3 },
+    { href: '/game/drills', label: '训练', icon: Dumbbell },
+    { href: '/game/learn', label: '跟韦伯学牌', icon: GraduationCap, also: ['/game/lessons'] },
+    { href: '/stats', label: '我的战绩', icon: BarChart3 },
   ]
 
   return (
@@ -269,7 +270,7 @@ function SidebarBody({ onGo }: { onGo?: () => void }) {
           }}
           className="flex min-h-10 items-center justify-center gap-2 rounded-xl bg-primary px-3 text-sm font-medium text-primary-foreground transition hover:bg-primary/85 active:scale-[0.98]"
         >
-          <UserPlus className="size-4" /> Create a free account
+          <UserPlus className="size-4" /> 免费注册
         </button>
       )}
       {/* A small heading over each group, as a sidebar on a Mac has: space
@@ -277,9 +278,9 @@ function SidebarBody({ onGo }: { onGo?: () => void }) {
       <nav className="flex shrink-0 flex-col gap-3.5 lg:-mx-1 lg:min-h-0 lg:flex-1 lg:shrink lg:overflow-y-auto lg:px-1">
         {(
           [
-            ['Play', play],
-            ['People', people],
-            ['Learn', better],
+            ['开始游戏', play],
+            ['社交', people],
+            ['学习', better],
           ] as const
         )
           .filter(([, items]) => items.length > 0)
@@ -301,20 +302,18 @@ function SidebarBody({ onGo }: { onGo?: () => void }) {
       <div className="flex flex-col gap-0.5 border-t border-foreground/[0.07] pt-3">
         <Action
           icon={ShoppingBag}
-          label="Pearl’s counter"
+          label="珀尔小铺"
           // Your chips, where they are spent. Your own Roll, shown only to you.
           trail={hydrated ? shortChips(roll) : undefined}
           trailLabel="chips"
           onClick={() => setShopOpen(true)}
         />
-        <Action icon={Palette} label="Style" onClick={() => setStyleOpen(true)} />
+        <Action icon={Palette} label="外观" onClick={() => setStyleOpen(true)} />
         {!member && (
-          <NavLink item={{ href: '/membership', label: 'Membership', icon: Crown }} onGo={onGo} />
+          <NavLink item={{ href: '/membership', label: '会员', icon: Crown }} onGo={onGo} />
         )}
-        <NavLink item={{ href: '/settings', label: 'Settings', icon: Settings }} onGo={onGo} />
-        {team && (
-          <NavLink item={{ href: '/game/admin', label: 'Admin', icon: Gauge }} onGo={onGo} />
-        )}
+        <NavLink item={{ href: '/settings', label: '设置', icon: Settings }} onGo={onGo} />
+        {team && <NavLink item={{ href: '/game/admin', label: '管理', icon: Gauge }} onGo={onGo} />}
       </div>
       <ProfileDialog open={profileOpen} onOpenChange={setProfileOpen} />
       <StyleDialog open={styleOpen} onOpenChange={setStyleOpen} />
@@ -354,7 +353,7 @@ export function SidebarDrawer({
         <DialogPrimitive.Popup
           ref={popup}
           initialFocus={popup}
-          aria-label="Menu"
+          aria-label="菜单"
           className={cn(
             'fixed inset-y-0 left-0 z-50 flex w-[min(20rem,calc(100%-3rem))] flex-col bg-popover text-popover-foreground ring-1 ring-foreground/10 outline-none',
             'pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] px-3',
@@ -366,7 +365,7 @@ export function SidebarDrawer({
           {/* No cross on show: a tap outside or Escape closes the drawer, and a
               cross sat on top of the profile row. This one is for a screen
               reader, last in the drawer so the profile row takes first focus. */}
-          <DialogPrimitive.Close className="sr-only">Close menu</DialogPrimitive.Close>
+          <DialogPrimitive.Close className="sr-only">关闭菜单</DialogPrimitive.Close>
         </DialogPrimitive.Popup>
       </DialogPortal>
     </DialogPrimitive.Root>

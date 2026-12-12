@@ -61,10 +61,10 @@ export const CUSTOM_SPEEDS = [2, 5, 9, 14] as const
  * speed added later.
  */
 export const CUSTOM_SPEED_WORDS: Record<number, string> = {
-  2: 'Hyper',
-  5: 'Fast',
-  9: 'Standard',
-  14: 'Slow',
+  2: '极速',
+  5: '快速',
+  9: '标准',
+  14: '慢速',
 }
 
 export interface CustomTableSpec {
@@ -141,22 +141,21 @@ export function maxBounty(buyIn: number): number {
  */
 export function refuseCustomTable(spec: CustomTableSpec): string | null {
   if (!CUSTOM_SEATS.includes(spec.seats as (typeof CUSTOM_SEATS)[number])) {
-    return 'That is not a number of seats this table can have.'
+    return '牌桌不支持这个座位数。'
   }
-  if (!CUSTOM_BUY_INS.includes(spec.buyIn)) return 'That is not a buy-in you can build at.'
+  if (!CUSTOM_BUY_INS.includes(spec.buyIn)) return '请选择有效的买入额。'
   if (!CUSTOM_DEPTHS.includes(spec.depth as (typeof CUSTOM_DEPTHS)[number])) {
-    return 'That is not a stack depth you can sit with.'
+    return '请选择有效的筹码深度。'
   }
   if (!CUSTOM_SPEEDS.includes(spec.handsPerLevel as (typeof CUSTOM_SPEEDS)[number])) {
-    return 'That is not a speed you can set.'
+    return '请选择有效的游戏速度。'
   }
   if (spec.bounty < 0 || spec.bounty > maxBounty(spec.buyIn)) {
-    return 'That bounty is more than this table can fund.'
+    return '赏金超过牌桌预算。'
   }
-  if (spec.castIds.length > spec.seats - 1)
-    return 'You have invited more players than there are seats.'
+  if (spec.castIds.length > spec.seats - 1) return '邀请人数超过了座位数。'
   for (const id of spec.castIds) {
-    if (!CAST.some((ch) => ch.id === id)) return 'One of those players is not in the cast.'
+    if (!CAST.some((ch) => ch.id === id)) return '有一位受邀牌手不在角色名单中。'
   }
   return null
 }
@@ -205,8 +204,8 @@ export function customVenue(spec: CustomTableSpec): Venue {
   const rung = rungFor(spec.buyIn)
   return {
     id: CUSTOM_VENUE_ID,
-    name: 'Your table',
-    tagline: `${spec.seats} seats, ${spec.depth === 1 ? 'standard' : `${spec.depth}× `}stacks.`,
+    name: '自建牌桌',
+    tagline: `${spec.seats} 人桌，${spec.depth === 1 ? 'standard' : `${spec.depth}× `}筹码。`,
     buyIn: spec.buyIn,
     startingStack: spec.buyIn * spec.depth,
     smallBlind: rung.smallBlind,

@@ -1,3 +1,4 @@
+import { pokerTerm } from '../pokerText'
 import {
   RANKS,
   SUIT_GLYPH,
@@ -5,7 +6,6 @@ import {
   type Rank,
   type Rng,
   mulberry32,
-  rankName,
   shuffledDeck,
 } from '@/lib/poker/cards'
 import {
@@ -130,7 +130,7 @@ function mirage(cards: Card[], made: EvaluatedHand): boolean {
 /** "a flush" -> "Flush", "two pair" -> "Two pair". What a button says. */
 function label(phrase: string): string {
   const bare = phrase.replace(/^an? /, '')
-  return bare[0].toUpperCase() + bare.slice(1)
+  return pokerTerm(bare)
 }
 
 /**
@@ -232,7 +232,7 @@ export function generateWhatsYourHand(seed: number): Generated {
     choices,
     hands: [
       {
-        label: 'You',
+        label: '你',
         cards: hole,
         // No `detail` — naming the hand is the question, so a panel that named
         // it would be printing the answer above the buttons.
@@ -261,35 +261,35 @@ function explain(
   board: Card[],
   tempted: string | null,
 ): string {
-  const named = `${phrase[0].toUpperCase()}${phrase.slice(1)}`
+  const named = pokerTerm(phrase)
   const five = bestFive(made)
 
   let body: string
   if (shape === 'plays-the-board') {
-    body = `${named}, and it is all on the board — neither of your cards improves it, so everybody at this table has the same hand.`
+    body = `${named}。最佳五张全是公共牌，两张底牌都没能提升牌力。`
   } else if (shape === 'uses-one') {
     const working = workingCard(hole, board)
     const dead = working ? hole.find((card) => card !== working) : null
     body =
       working && dead
-        ? `${named}, using the ${rankName(working.rank)} from your hand. The ${rankName(dead.rank)} does nothing here.`
-        : `${named}, and only one of your two cards is doing any work.`
+        ? `${named}。用到了底牌中的 ${working.rank === 'T' ? '10' : working.rank}，另一张 ${dead.rank === 'T' ? '10' : dead.rank} 没用上。`
+        : `${named}。只用到一张底牌。`
   } else {
-    body = `${named}, using both your cards.`
+    body = `${named}。两张底牌都用上了。`
   }
 
   const tail = tempted
     ? tempted === 'Flush'
-      ? ' There are four of one suit out there, which is one short.'
-      : ' There are four to a straight out there, which is one short.'
+      ? '同花色只有四张，还差一张。'
+      : '顺子还差一张。'
     : ''
 
   // The five that play, spelled out, because the name of a hand and the cards
   // that make it are two different things to learn and this kind teaches both.
   // Ten renders as "10" here for the same reason it does on a card face.
-  const cards = ` The five that play: ${five
+  const cards = `最佳五张： ${five
     .map((card) => `${card.rank === 'T' ? '10' : card.rank}${SUIT_GLYPH[card.suit]}`)
-    .join(' ')}.`
+    .join(' ')}。`
 
   return `${body}${tail}${cards}`
 }

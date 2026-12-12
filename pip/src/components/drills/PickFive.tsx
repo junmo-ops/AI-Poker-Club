@@ -248,11 +248,7 @@ export function PickCounter({ left }: { left: number }) {
           />
         ))}
       </span>
-      <span>
-        {left === 0
-          ? 'Reading the hand…'
-          : `${left} more card${left === 1 ? '' : 's'} — tap the ones that play`}
-      </span>
+      <span>{left === 0 ? '正在分析手牌…' : `还需选 ${left} 张，点出最佳组合`}</span>
     </div>
   )
 }

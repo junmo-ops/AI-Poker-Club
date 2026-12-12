@@ -42,7 +42,7 @@ export function SameHandThreeSeats() {
         The cards do not change between the panels. Only the seat does.
       </p>
 
-      <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Starting hands">
+      <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="起手牌">
         {COMPARED_HANDS.map((option) => (
           <button
             key={option}
@@ -101,7 +101,7 @@ function SeatVerdict({ seat, hand, cards }: { seat: Seat; hand: string; cards: r
         >
           {opens ? <Check className="size-3.5" /> : <X className="size-3.5" />}
         </span>
-        {opens ? 'Raise' : 'Fold'}
+        {opens ? '加注' : '弃牌'}
       </p>
     </div>
   )

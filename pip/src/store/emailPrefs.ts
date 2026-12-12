@@ -34,7 +34,7 @@ export const useEmailPrefs = create<EmailPrefsState>()((set, get) => ({
     const next = { ...before, [key]: !before[key] }
     set({ prefs: next, error: null })
     if (!(await writeEmailPrefs(next))) {
-      set({ prefs: before, error: 'Could not save that. Try again in a moment.' })
+      set({ prefs: before, error: '暂时无法保存，请稍后再试。' })
     }
   },
 }))

@@ -1,5 +1,6 @@
 'use client'
 
+import { pokerTerm } from '@/lib/pokerText'
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { ChevronLeft, Palette, Settings } from 'lucide-react'
@@ -46,7 +47,7 @@ type Leading = 'profile' | 'back' | 'none'
  */
 export function AppBar({
   leading = 'back',
-  backLabel = 'Menu',
+  backLabel = '菜单',
   onBack,
   title,
   actions,
@@ -86,10 +87,10 @@ export function AppBar({
   // Under the name: the Pip Rating, as in the sidebar. The Roll's rank only in
   // a build without the rating.
   const under = !ratingEnabled()
-    ? rankFor(peakRoll).name
+    ? pokerTerm(rankFor(peakRoll).name)
     : rating.core.decisions === 0
-      ? 'Unrated'
-      : `Rating ${ratingOf(rating.core).toLocaleString('en-GB')}`
+      ? '暂无评级'
+      : `评分 ${ratingOf(rating.core).toLocaleString('en-GB')}`
   // The player's own ring, on the player's own face. Every other avatar in
   // the app belongs to somebody in the cast and wears nothing.
   const ring = avatarRingById(avatarRing)
@@ -136,7 +137,7 @@ export function AppBar({
               setMenuOpen(true)
             }}
             className="flex items-center gap-3 justify-self-start rounded-full py-1 pl-1 pr-3 transition hover:bg-foreground/5 active:scale-[0.98] lg:hidden"
-            aria-label="Menu"
+            aria-label="菜单"
           >
             {avatar && <PlayerAvatar spec={avatar} size={40} ring={ring} />}
             <div className="text-left leading-tight">
@@ -154,7 +155,7 @@ export function AppBar({
               openOwn()
             }}
             className="flex items-center gap-3 justify-self-start rounded-full py-1 pl-1 pr-3 transition hover:bg-foreground/5 active:scale-[0.98]"
-            aria-label="Your profile"
+            aria-label="个人资料"
           >
             {avatar && <PlayerAvatar spec={avatar} size={40} ring={ring} />}
             <div className="text-left leading-tight">
@@ -209,7 +210,7 @@ export function AppBar({
                 nav ? 'order-last' : 'hidden @[20rem]:inline',
               )}
             >
-              pip
+              Pip
             </span>
           )}
           {/* Signed out only, and it vanishes permanently once there is an
@@ -234,7 +235,7 @@ export function AppBar({
                     setStyleOpen(true)
                   }}
                   className="rounded-full p-1.5 text-muted-foreground transition @[20rem]:p-2 hover:bg-foreground/5 hover:text-foreground"
-                  aria-label="Style"
+                  aria-label="外观"
                 >
                   <Palette className="size-4" />
                 </button>
@@ -247,7 +248,7 @@ export function AppBar({
                     else setSettingsOpen(true)
                   }}
                   className="rounded-full p-1.5 text-muted-foreground transition @[20rem]:p-2 hover:bg-foreground/5 hover:text-foreground"
-                  aria-label="Settings"
+                  aria-label="设置"
                 >
                   <Settings className="size-4" />
                 </button>

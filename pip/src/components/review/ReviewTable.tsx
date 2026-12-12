@@ -233,7 +233,7 @@ export function ReviewTable({
   if (!frame || !record) {
     return (
       <div className="flex h-dvh items-center justify-center px-6 text-center">
-        <p className="text-sm text-muted-foreground">This session has no completed hands in it.</p>
+        <p className="text-sm text-muted-foreground">本局没有已完成的手牌。</p>
       </div>
     )
   }
@@ -288,7 +288,7 @@ export function ReviewTable({
 
   const potLine = frame.pot !== null && (
     <div className="flex shrink-0 items-baseline gap-2">
-      <span className="text-2xs uppercase tracking-[0.2em] text-muted-foreground">Pot</span>
+      <span className="text-2xs uppercase tracking-[0.2em] text-muted-foreground">底池</span>
       <CountUp
         value={frame.pot}
         format={money}
@@ -302,7 +302,7 @@ export function ReviewTable({
     <div className="flex w-full items-center justify-between gap-3 rounded-2xl border border-foreground/10 bg-foreground/[0.03] px-3 py-2.5">
       {shared ? (
         <span className="min-w-0 truncate px-2 py-1.5 text-sm font-medium text-muted-foreground">
-          Shared hand
+          分享手牌
         </span>
       ) : (
         <button
@@ -315,13 +315,13 @@ export function ReviewTable({
         >
           <List className="size-4 shrink-0" />
           <span className="truncate">
-            Hand {handIndex + 1} of {session.hands.length}
+            手牌 {handIndex + 1} / {session.hands.length}
           </span>
         </button>
       )}
 
       <div className="flex items-center gap-2">
-        <StepArrow onClick={() => moveStep(-1)} disabled={atSessionStart} label="Back a move">
+        <StepArrow onClick={() => moveStep(-1)} disabled={atSessionStart} label="上一步">
           <ChevronLeft className="size-5" />
         </StepArrow>
         <span className="w-16 text-center text-2xs tabular-nums text-muted-foreground">
@@ -332,7 +332,7 @@ export function ReviewTable({
         <StepArrow
           onClick={() => moveStep(1)}
           disabled={atSessionEnd}
-          label={step >= total ? 'Next hand' : 'Forward a move'}
+          label={step >= total ? '下一手' : '下一步'}
           primary
         >
           <ChevronRight className="size-5" />
@@ -410,7 +410,7 @@ export function ReviewTable({
             <>
               <span className="text-sm font-medium text-muted-foreground">{session.venueName}</span>
               <span className="text-2xs tabular-nums text-muted-foreground/60">
-                Hand #{record.handNo} · Blinds {record.smallBlind.toLocaleString()}/
+                第{record.handNo} 手 · 盲注 {record.smallBlind.toLocaleString()}/
                 {record.bigBlind.toLocaleString()}
               </span>
             </>
@@ -428,17 +428,17 @@ export function ReviewTable({
                 onClick={() => sound.play('tap')}
                 className="mr-1 rounded-full bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground transition hover:bg-primary/90 active:scale-[0.98]"
               >
-                Play free
+                免费玩
               </Link>
             ) : plain ? undefined : (
               <button
                 type="button"
                 onClick={shareHand}
-                aria-label="Share this hand"
+                aria-label="分享这手牌"
                 className="flex items-center gap-1.5 rounded-full px-2.5 py-2 text-xs text-muted-foreground transition hover:bg-foreground/5 hover:text-foreground"
               >
                 <Link2 className="size-4" />
-                <span className="hidden sm:inline">{copied ? 'Link copied' : 'Share hand'}</span>
+                <span className="hidden sm:inline">{copied ? '链接已复制' : '分享手牌'}</span>
               </button>
             )
           }
@@ -544,7 +544,7 @@ export function ReviewTable({
                 isButton={hand.players[hand.buttonIndex]?.id === HERO_ID}
                 isActive={frame.last?.playerId === HERO_ID}
                 defaultPage={1}
-                oddsLabel={odds?.exact === false ? '≈ to win' : 'to win'}
+                oddsLabel={odds?.exact === false ? '预计胜率' : '胜率'}
               />
             </div>
 

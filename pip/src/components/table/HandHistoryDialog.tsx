@@ -44,11 +44,11 @@ export function HandHistoryDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Last hand</DialogTitle>
+          <DialogTitle>上一手</DialogTitle>
           <DialogDescription>
             {record
-              ? `Hand #${record.handNo} · Blinds ${money(record.smallBlind)}/${money(record.bigBlind)}`
-              : 'Finish a hand to review it here.'}
+              ? `第 ${record.handNo} 手 · 盲注 ${money(record.smallBlind)}/${money(record.bigBlind)}`
+              : '打完一手后，即可在这里回看。'}
           </DialogDescription>
         </DialogHeader>
 
@@ -62,7 +62,7 @@ export function HandHistoryDialog({
               className="mt-1 flex items-center justify-center gap-1.5 self-start rounded-full px-3 py-1.5 text-xs text-muted-foreground transition hover:bg-foreground/5 hover:text-foreground"
             >
               <Link2 className="size-3.5" />
-              {copied ? 'Link copied' : 'Share this hand'}
+              {copied ? '链接已复制' : '分享这手牌'}
             </button>
           </>
         )}

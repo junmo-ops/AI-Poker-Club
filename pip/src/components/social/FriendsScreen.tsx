@@ -50,9 +50,9 @@ import { ProfileDialog } from '@/components/profile/ProfileDialog'
 type Tab = 'friends' | 'inbox' | 'find'
 
 const TABS: { value: Tab; label: string }[] = [
-  { value: 'friends', label: 'Friends' },
-  { value: 'inbox', label: 'Inbox' },
-  { value: 'find', label: 'Find' },
+  { value: 'friends', label: '好友' },
+  { value: 'inbox', label: '收件箱' },
+  { value: 'find', label: '查找' },
 ]
 
 /* Rows that Framer animates must not carry Tailwind's bare `transition`: it
@@ -86,18 +86,18 @@ export function FriendsScreen() {
 
   const body = () => {
     if (!socialEnabled()) {
-      return <p className="text-sm text-muted-foreground">Friends aren’t open yet.</p>
+      return <p className="text-sm text-muted-foreground">好友功能暂未开放。</p>
     }
     if (!hydrated || !ready) return <Skeleton />
     if (!signedIn) {
       return (
         <Panel>
-          <p className="text-sm">Make an account to add friends.</p>
+          <p className="text-sm">注册账号即可添加好友。</p>
           <Link
             href="/game?account=new"
             className="rounded-xl bg-primary px-4 py-2.5 text-center text-sm font-medium text-primary-foreground"
           >
-            Make an account
+            注册账号
           </Link>
         </Panel>
       )
@@ -106,7 +106,7 @@ export function FriendsScreen() {
     if (me === null) {
       return (
         <Panel>
-          <p className="text-sm">Choose a handle so friends can find you.</p>
+          <p className="text-sm">设置用户名，方便好友找到你。</p>
           <button
             type="button"
             onClick={() => {
@@ -115,7 +115,7 @@ export function FriendsScreen() {
             }}
             className="rounded-xl bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground"
           >
-            Make your profile
+            创建个人主页
           </button>
         </Panel>
       )
@@ -139,7 +139,7 @@ export function FriendsScreen() {
   const side = wide && me ? (tab === 'friends' && picked) || me.handle : null
 
   return (
-    <PageShell leading="back" backLabel="Back" onBack={() => router.push('/game')}>
+    <PageShell leading="back" backLabel="返回" onBack={() => router.push('/game')}>
       <div
         className={cn(
           'grid w-full gap-8',
@@ -148,7 +148,7 @@ export function FriendsScreen() {
       >
         <div className="flex min-w-0 flex-col gap-5">
           <header className="flex items-center justify-between gap-3">
-            <h1 className="px-1 text-3xl font-semibold tracking-tight md:text-4xl">Friends</h1>
+            <h1 className="px-1 text-3xl font-semibold tracking-tight md:text-4xl">好友</h1>
             {me && !side && (
               <Link
                 href={profileHref(me.handle)}
@@ -344,18 +344,18 @@ function Answer({ handle, onDone }: { handle: string; onDone: (r: Relation) => v
         transition={{ type: 'spring', stiffness: 500, damping: 18 }}
         className="flex items-center gap-1.5 text-sm font-medium text-emerald-400"
       >
-        <Check className="size-4" /> Friends
+        <Check className="size-4" /> 好友
       </motion.span>
     )
   }
-  if (state === 'none') return <span className="text-sm text-muted-foreground">Declined</span>
+  if (state === 'none') return <span className="text-sm text-muted-foreground">已拒绝</span>
   return (
     <>
       <RowButton primary disabled={state === 'busy'} onClick={() => void answer(true)}>
-        Accept
+        接受
       </RowButton>
       <RowButton disabled={state === 'busy'} onClick={() => void answer(false)}>
-        Decline
+        拒绝
       </RowButton>
     </>
   )
@@ -393,18 +393,18 @@ function Suggested({ onAdded }: { onAdded?: () => void }) {
   }
 
   return (
-    <Group label="Suggested">
+    <Group label="推荐">
       {people.map((p) => (
         <Person key={p.handle} person={p} note={p.reason}>
           {asked[p.handle] === 'friends' ? (
             <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
-              <Check className="size-4" /> Friends
+              <Check className="size-4" /> 好友
             </span>
           ) : asked[p.handle] ? (
-            <span className="text-sm text-muted-foreground">Requested</span>
+            <span className="text-sm text-muted-foreground">已申请</span>
           ) : (
             <RowButton primary disabled={busy === p.handle} onClick={() => void add(p.handle)}>
-              Add
+              添加
             </RowButton>
           )}
         </Person>
@@ -460,7 +460,7 @@ function FriendsTab({
   }
 
   if (failed && !friends) {
-    return <p className="text-sm text-muted-foreground">Couldn’t reach Pip. Try again later.</p>
+    return <p className="text-sm text-muted-foreground">无法连接 Pip，请稍后重试。</p>
   }
   if (!friends) return <Skeleton />
 
@@ -471,7 +471,7 @@ function FriendsTab({
     <div className="flex flex-col gap-6">
       {mine.length > 0 && (
         <section className="flex flex-col gap-3">
-          <SectionLabel>Challenge a friend</SectionLabel>
+          <SectionLabel>挑战好友</SectionLabel>
           <div className="-mx-1 flex gap-3 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {mine.map((f, i) => (
               <motion.button
@@ -502,7 +502,7 @@ function FriendsTab({
       )}
 
       {received.length > 0 && (
-        <Group label="Requests">
+        <Group label="好友申请">
           {received.map((f) => (
             <Person key={f.handle} person={f}>
               <Answer handle={f.handle} onDone={load} />
@@ -516,12 +516,10 @@ function FriendsTab({
           <span className="flex size-12 items-center justify-center rounded-full bg-foreground/[0.06]">
             <UserPlus className="size-5 text-muted-foreground" />
           </span>
-          <p className="text-sm text-muted-foreground">
-            No friends yet. Find people by their handle in Find.
-          </p>
+          <p className="text-sm text-muted-foreground">暂无好友，可通过用户名查找。</p>
         </div>
       ) : (
-        <Group label={`Friends · ${mine.length}`}>
+        <Group label={`好友 · ${mine.length}`}>
           {mine.map((f) => (
             <Person
               key={f.handle}
@@ -538,14 +536,14 @@ function FriendsTab({
       <Suggested onAdded={load} />
 
       {sent.length > 0 && (
-        <Group label="Sent">
+        <Group label="已发送">
           {sent.map((f) => (
-            <Person key={f.handle} person={f} note="Requested">
+            <Person key={f.handle} person={f} note="已申请">
               <RowButton
                 disabled={busy === f.handle}
                 onClick={() => void act(f.handle, () => removeFriend(f.handle))}
               >
-                Cancel
+                取消
               </RowButton>
             </Person>
           ))}
@@ -562,7 +560,7 @@ function FriendsTab({
             }}
             className="flex items-center gap-1.5 self-start px-1 text-2xs font-medium uppercase tracking-[0.15em] text-muted-foreground transition hover:text-foreground"
           >
-            Blocked · {blocks.length}
+            已屏蔽 · {blocks.length}
             <ChevronDown className={cn('size-3.5 transition', showBlocked && 'rotate-180')} />
           </button>
           <AnimatePresence initial={false}>
@@ -589,7 +587,7 @@ function FriendsTab({
                       disabled={busy === b.userId}
                       onClick={() => void act(b.userId, () => unblockPlayer(b.userId))}
                     >
-                      Unblock
+                      取消屏蔽
                     </RowButton>
                   </li>
                 ))}
@@ -606,12 +604,12 @@ function FriendsTab({
 
 function ago(iso: string, now: number): string {
   const mins = Math.max(0, Math.round((now - Date.parse(iso)) / 60_000))
-  if (mins < 1) return 'Just now'
-  if (mins < 60) return `${mins} min ago`
+  if (mins < 1) return '刚刚'
+  if (mins < 60) return `${mins} 分钟前`
   const hours = Math.round(mins / 60)
-  if (hours < 24) return `${hours} h ago`
+  if (hours < 24) return `${hours} 小时前`
   const days = Math.round(hours / 24)
-  return days === 1 ? 'Yesterday' : `${days} days ago`
+  return days === 1 ? '昨天' : `${days} 天前`
 }
 
 /** A live room is gone long before this; a slow one keeps its seat for days. */
@@ -630,11 +628,11 @@ function GameCard({ notice, now, index }: { notice: Notice; now: number; index: 
   const what =
     notice.kind === 'challenge'
       ? notice.slow
-        ? 'challenged you to a slow game'
-        : 'challenged you'
+        ? '向你发起慢速局挑战'
+        : '向你发起挑战'
       : notice.slow
-        ? 'invited you to a slow game'
-        : 'invited you to their table'
+        ? '邀请你参加慢速局'
+        : '邀请你入座'
   return (
     <motion.li
       initial={{ opacity: 0, y: 12 }}
@@ -662,7 +660,7 @@ function GameCard({ notice, now, index }: { notice: Notice; now: number; index: 
             <span className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-xs text-white/70">
               {live && (
                 <span className="flex items-center gap-1 font-medium text-emerald-300">
-                  <span className="size-1.5 animate-pulse rounded-full bg-emerald-300" /> Live now
+                  <span className="size-1.5 animate-pulse rounded-full bg-emerald-300" /> 进行中
                 </span>
               )}
               {live && <span>·</span>}
@@ -678,7 +676,7 @@ function GameCard({ notice, now, index }: { notice: Notice; now: number; index: 
           onClick={join}
           className="min-h-10 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-lg shadow-black/30 transition-colors hover:bg-primary/90"
         >
-          Join
+          加入
         </motion.button>
       </div>
     </motion.li>
@@ -687,9 +685,9 @@ function GameCard({ notice, now, index }: { notice: Notice; now: number; index: 
 
 /** What a row under Earlier says happened. */
 function earlierNote(n: Notice): string {
-  if (n.kind === 'challenge') return 'Challenged you to a slow game'
-  if (n.kind === 'invite') return 'Invited you to a slow game'
-  return n.kind === 'friend-accepted' ? 'Accepted your request' : 'Now friends'
+  if (n.kind === 'challenge') return '向你发起慢速局挑战'
+  if (n.kind === 'invite') return '邀请你参加慢速局'
+  return n.kind === 'friend-accepted' ? '已接受你的申请' : '已成为好友'
 }
 
 function InboxTab() {
@@ -708,7 +706,7 @@ function InboxTab() {
 
   if (!notices) return <Skeleton />
   if (notices.length === 0) {
-    return <p className="px-1 text-sm text-muted-foreground">Nothing yet.</p>
+    return <p className="px-1 text-sm text-muted-foreground">暂无消息。</p>
   }
 
   const seated = new Set(slowGames.filter((g) => g.you !== null).map((g) => g.code))
@@ -722,7 +720,7 @@ function InboxTab() {
     <div className="flex flex-col gap-6">
       {games.length > 0 && (
         <section className="flex flex-col gap-3">
-          <SectionLabel>Games</SectionLabel>
+          <SectionLabel>牌局</SectionLabel>
           <ul className="flex flex-col gap-3">
             {games.map((n, i) => (
               <GameCard key={n.id} notice={n} now={now} index={i} />
@@ -731,7 +729,7 @@ function InboxTab() {
         </section>
       )}
       {requests.length > 0 && (
-        <Group label="Friend requests">
+        <Group label="好友申请">
           {requests.map((n) => (
             <Person key={n.id} person={n.from} note={ago(n.at, now)}>
               <Answer handle={n.from.handle} onDone={() => void loadNotices()} />
@@ -740,7 +738,7 @@ function InboxTab() {
         </Group>
       )}
       {rest.length > 0 && (
-        <Group label="Earlier">
+        <Group label="更早">
           {rest.map((n) => (
             <Person key={n.id} person={n.from} note={`${earlierNote(n)} · ${ago(n.at, now)}`} />
           ))}
@@ -799,11 +797,11 @@ function FindTab() {
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Handle or name"
+          placeholder="用户名或昵称"
           autoCapitalize="none"
           autoCorrect="off"
           spellCheck={false}
-          aria-label="Search players"
+          aria-label="搜索玩家"
           className="min-w-0 flex-1 bg-transparent py-3 outline-none placeholder:text-muted-foreground/70"
         />
       </label>
@@ -813,20 +811,20 @@ function FindTab() {
       ) : !results ? (
         <Skeleton />
       ) : results.length === 0 ? (
-        <p className="px-1 text-sm text-muted-foreground">Nobody by that name.</p>
+        <p className="px-1 text-sm text-muted-foreground">未找到该玩家。</p>
       ) : (
         <Group>
           {results.map((p) => (
             <Person key={p.handle} person={p}>
               {p.relation === 'friends' ? (
                 <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                  <Check className="size-4" /> Friends
+                  <Check className="size-4" /> 好友
                 </span>
               ) : p.relation === 'sent' ? (
-                <span className="text-sm text-muted-foreground">Requested</span>
+                <span className="text-sm text-muted-foreground">已申请</span>
               ) : (
                 <RowButton primary disabled={busy === p.handle} onClick={() => void add(p.handle)}>
-                  {p.relation === 'received' ? 'Accept' : 'Add'}
+                  {p.relation === 'received' ? '接受' : '添加'}
                 </RowButton>
               )}
             </Person>

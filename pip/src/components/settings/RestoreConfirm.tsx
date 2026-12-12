@@ -20,22 +20,22 @@ export function RestoreConfirm({
   return (
     <div className="flex flex-col gap-3 rounded-2xl bg-foreground/[0.04] p-4">
       <p className="text-sm">
-        Replace your profile with <span className="font-medium">{summary.name}</span> —{' '}
-        {money(summary.roll)} chips, {summary.chipsEarned} award chips?
+        将本机资料替换为 <span className="font-medium">{summary.name}</span> — {money(summary.roll)}{' '}
+        筹码， {summary.chipsEarned} 枚徽章？
       </p>
-      <p className="text-xs text-muted-foreground">This overwrites everything on this device.</p>
+      <p className="text-xs text-muted-foreground">此操作将覆盖本机的全部游戏进度。</p>
       <div className="flex gap-2">
         <button
           onClick={onCancel}
           className="min-h-11 flex-1 rounded-xl bg-foreground/[0.06] py-3 text-sm font-medium transition hover:bg-foreground/[0.12]"
         >
-          Cancel
+          取消
         </button>
         <button
           onClick={onConfirm}
           className="min-h-11 flex-1 rounded-xl bg-primary py-3 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
         >
-          Restore
+          恢复
         </button>
       </div>
     </div>

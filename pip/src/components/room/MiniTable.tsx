@@ -15,7 +15,7 @@ import { PlayingCard } from '@/components/PlayingCard'
 import { venueImage } from '@/components/menu/VenueArt'
 import { ChipStack } from '@/components/table/surface'
 import { venueById } from '@/config/venues'
-import { opponents, ordinal, timeLeft, type SlowCard } from '@/lib/multiplayer/slowCard'
+import { opponents, timeLeft, type SlowCard } from '@/lib/multiplayer/slowCard'
 import { useMoney } from '@/lib/useMoney'
 import { cn } from '@/lib/utils'
 
@@ -71,23 +71,23 @@ export function MiniTable({
 
   const status = yourMove
     ? card.dueAt !== null
-      ? `${card.lastChance ? 'Last chance' : 'Your move'} · ${timeLeft(card.dueAt - now)}`
-      : 'Your move'
+      ? `${card.lastChance ? '最后机会' : '轮到你了'} · ${timeLeft(card.dueAt - now)}`
+      : '轮到你了'
     : finished
       ? card.place === 1
-        ? 'You won'
+        ? '你赢了'
         : card.place
-          ? `You finished ${ordinal(card.place)}`
-          : 'Finished'
+          ? `你获得第 ${card.place} 名`
+          : '已结束'
       : lobby
         ? card.seats.length < card.maxSeats
-          ? 'Waiting for players'
+          ? '等待玩家'
           : card.isHost
-            ? 'Ready to deal'
-            : 'Waiting for the deal'
+            ? '可以发牌'
+            : '等待发牌'
         : toAct
-          ? `${toAct.name} to act`
-          : 'Next hand'
+          ? `轮到${toAct.name}行动`
+          : '下一手'
 
   return (
     <motion.button
@@ -234,7 +234,7 @@ export function MiniTable({
 
       <div className="flex items-center justify-between gap-2 px-4 pb-3.5 pt-1">
         <span className="min-w-0 truncate text-sm font-semibold">
-          {others.length > 0 ? opponents(card) : `${card.moveHours}h a move`}
+          {others.length > 0 ? opponents(card) : `每步 ${card.moveHours} 小时`}
         </span>
         <span
           className={cn(

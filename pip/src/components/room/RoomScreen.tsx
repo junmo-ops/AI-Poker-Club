@@ -47,15 +47,15 @@ import { RoomLobby } from './RoomLobby'
 import { RoomTable } from './RoomTable'
 
 const ERROR_COPY: Partial<Record<ServerError, string>> = {
-  auth: 'Sign in again to sit down.',
-  'members-only': 'This comes with the membership.',
-  'no-room': 'There’s no room with that code. It may have finished, or the code is mistyped.',
-  full: 'That table is full.',
-  started: 'That game has already started. Only the players who sat down before the deal can join.',
-  'not-invited': 'That table was matched for other players.',
-  closed: 'That room has closed.',
+  auth: '请重新登录后入座。',
+  'members-only': '此功能为会员专享。',
+  'no-room': '房间不存在，可能已结束或房间码有误。',
+  full: '牌桌已满。',
+  started: '牌局已经开始，仅开局前入座的玩家可以重返。',
+  'not-invited': '牌桌已匹配其他玩家。',
+  closed: '房间已关闭。',
   kicked: 'The host removed you from this room.',
-  'too-many': 'You’re in ten slow games already. Finish one first.',
+  'too-many': '你已参加十场慢速局，请先结束一场。',
 }
 
 export function RoomScreen() {
@@ -129,15 +129,15 @@ export function RoomScreen() {
     router.push(`/game/review?room=${code}`)
   }
 
-  if (leaving) return <Waiting label="Leaving the table" />
+  if (leaving) return <Waiting label="正在离桌" />
   if (!roomsConfigured()) return <Unavailable />
-  if (!code) return <NoRoom message="That link doesn’t have a room code in it." />
+  if (!code) return <NoRoom message="链接中没有房间码。" />
   if (!sitting) return <JoinGate code={code} />
 
   if (connection === 'gone' || (!view && error)) {
     return <NoRoom message={(error && ERROR_COPY[error]) ?? 'The table closed.'} />
   }
-  if (!view) return <Waiting label="Pulling up a chair" />
+  if (!view) return <Waiting label="正在入座" />
 
   // Camera and mic at the tables friends share by code: a private room or a
   // slow game. A room hosted without the membership has neither: its host
@@ -168,7 +168,7 @@ export function RoomScreen() {
           onHostOwn={notMember && view.kind === 'private' && !view.isHost ? leaveTo : undefined}
         />
       ) : (
-        <Waiting label="Dealing" />
+        <Waiting label="正在发牌" />
       )}
     </>
   )
@@ -234,7 +234,7 @@ function JoinGate({ code }: { code: string }) {
     }
   }, [code])
 
-  if (peek === 'loading' || !ready) return <Waiting label="Finding the room" />
+  if (peek === 'loading' || !ready) return <Waiting label="正在查找房间" />
   if (!peek || peek.phase === 'closed' || peek.phase === 'finished') {
     return signedIn ? <NoRoom message={ERROR_COPY['no-room']!} /> : <TableOver code={code} />
   }
@@ -251,7 +251,7 @@ function JoinGate({ code }: { code: string }) {
   }
 
   return (
-    <PageShell leading="back" backLabel="Multiplayer" onBack={toMultiplayer}>
+    <PageShell leading="back" backLabel="多人游戏" onBack={toMultiplayer}>
       <div className="mx-auto flex w-full max-w-sm flex-1 flex-col items-center justify-center gap-6 py-10 text-center">
         {hasPlayer || shut ? (
           <div className="grid size-14 place-items-center rounded-full bg-foreground/[0.06]">
@@ -259,21 +259,21 @@ function JoinGate({ code }: { code: string }) {
           </div>
         ) : null}
         <div>
-          <p className="text-2xs uppercase tracking-[0.25em] text-muted-foreground">Room {code}</p>
+          <p className="text-2xs uppercase tracking-[0.25em] text-muted-foreground">房间 {code}</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight">
             {peek.kind === 'quick'
-              ? 'Your quick match'
+              ? '你的快速匹配'
               : peek.host
                 ? peek.kind === 'slow'
-                  ? `${peek.host}’s slow game`
-                  : `${peek.host}’s table`
-                : 'A table'}
+                  ? `${peek.host}的慢速局`
+                  : `${peek.host}的牌桌`
+                : '牌桌'}
           </h1>
           <p className="mt-2 text-muted-foreground">
-            {venue?.name ?? 'Ladder'} stakes ·{' '}
-            {peek.kind === 'slow' && peek.moveHours ? `${peek.moveHours}h a move · ` : ''}
-            {peek.forRoll === false ? 'For fun' : `${money(peek.buyIn)} buy-in`} · {peek.seated} of{' '}
-            {peek.maxSeats} seated
+            {venue?.name ?? 'Ladder'} 注额 ·{' '}
+            {peek.kind === 'slow' && peek.moveHours ? `每步 ${peek.moveHours} 小时 · ` : ''}
+            {peek.forRoll === false ? '休闲局' : `买入 ${money(peek.buyIn)}`} · {peek.seated} /{' '}
+            {peek.maxSeats} 已入座
           </p>
         </div>
 
@@ -287,24 +287,22 @@ function JoinGate({ code }: { code: string }) {
               onClick={() => sound.play('call')}
               className={primaryButton}
             >
-              Create a free account
+              免费注册
             </Link>
             <button type="button" onClick={() => openAccount('signin')} className={quietButton}>
-              Already have an account? Sign in
+              已有账号？登录
             </button>
           </>
         ) : !hasPlayer ? (
           <MakePlayer onSignIn={signedIn ? null : () => openAccount('signin')} />
         ) : !signedIn ? (
           <>
-            <p className="text-sm text-muted-foreground">
-              A free account is all a friend’s table needs.
-            </p>
+            <p className="text-sm text-muted-foreground">免费账号即可加入好友桌。</p>
             <button type="button" onClick={() => openAccount('signup')} className={primaryButton}>
-              Create a free account to join
+              免费注册并加入
             </button>
             <button type="button" onClick={() => openAccount('signin')} className={quietButton}>
-              Already have an account? Sign in
+              已有账号？登录
             </button>
           </>
         ) : full ? (
@@ -312,11 +310,10 @@ function JoinGate({ code }: { code: string }) {
         ) : short ? (
           <>
             <p className="text-sm text-muted-foreground">
-              The buy-in is {money(peek.buyIn)} and your Roll has {money(spendable)}. Win a few
-              hands on the ladder and come back.
+              买入需 {money(peek.buyIn)} ，你现有 {money(spendable)}。去晋级赛赢些筹码再回来吧。
             </p>
             <Link href="/game" className={secondaryButton}>
-              Play the ladder
+              参加晋级赛
             </Link>
           </>
         ) : (
@@ -328,7 +325,7 @@ function JoinGate({ code }: { code: string }) {
             }}
             className={primaryButton}
           >
-            {peek.phase === 'playing' ? 'Back to the table' : 'Join'}
+            {peek.phase === 'playing' ? '返回牌桌' : '加入'}
           </button>
         )}
       </div>
@@ -365,7 +362,7 @@ function MakePlayer({ onSignIn }: { onSignIn: (() => void) | null }) {
   return (
     <>
       <div className="w-full rounded-3xl border border-foreground/10 bg-foreground/[0.02] p-5">
-        <p className="mb-4 font-semibold">Make your player</p>
+        <p className="mb-4 font-semibold">创建角色</p>
         <AvatarEditor
           spec={spec}
           name={name}
@@ -377,11 +374,11 @@ function MakePlayer({ onSignIn }: { onSignIn: (() => void) | null }) {
         />
       </div>
       <button type="button" onClick={make} disabled={!name.trim()} className={primaryButton}>
-        Next
+        下一步
       </button>
       {onSignIn && (
         <button type="button" onClick={onSignIn} className={quietButton}>
-          Already have an account? Sign in
+          已有账号？登录
         </button>
       )}
     </>
@@ -398,7 +395,7 @@ function TableOver({ code }: { code: string }) {
   const toMultiplayer = useToMultiplayer()
   const created = useProfile((s) => s.created)
   return (
-    <PageShell leading="back" backLabel="Multiplayer" onBack={toMultiplayer}>
+    <PageShell leading="back" backLabel="多人游戏" onBack={toMultiplayer}>
       <div className="grid flex-1 grid-cols-1 items-center gap-10 py-8 lg:grid-cols-[1fr_1.1fr] lg:gap-14 lg:py-14">
         <div className="max-w-xl">
           <span
@@ -406,34 +403,33 @@ function TableOver({ code }: { code: string }) {
             className="rise-in inline-flex items-center gap-2 rounded-full border border-foreground/10 bg-foreground/[0.03] px-3 py-1 text-xs font-medium text-muted-foreground"
           >
             <Spade className="size-3.5 fill-current text-pip" />
-            Room {code} has closed
+            房间 {code} 已关闭
           </span>
           <h1
             style={riseDelay(1)}
             className="rise-in mt-6 text-4xl font-semibold leading-[1.05] tracking-tight text-balance md:text-5xl"
           >
-            That game’s over.
+            牌局已结束。
             <br />
-            The next one’s on Pip.
+            下一局，来 Pip 玩。
           </h1>
           <p
             style={riseDelay(2)}
             className="rise-in mt-5 text-lg leading-relaxed text-muted-foreground text-pretty"
           >
-            Texas Hold’em against a cast of AI regulars, free in your browser. Press Play and you’re
-            dealt in. Your odds sit beside your cards while you learn.
+            免费在浏览器中与 AI 常客玩德州扑克，入座就能开局，底牌旁显示胜率。
           </p>
           <div style={riseDelay(3)} className="rise-in mt-8">
             <PlayButton size="lg" />
           </div>
           {!created && (
             <p style={riseDelay(4)} className="rise-in mt-4 text-sm text-muted-foreground">
-              Already have an account?{' '}
+              已有账号？{' '}
               <Link
                 href="/game?account=signin"
                 className="font-medium text-foreground underline-offset-2 transition hover:text-pip hover:underline"
               >
-                Sign in
+                登录
               </Link>
             </p>
           )}
@@ -462,11 +458,11 @@ function Waiting({ label }: { label: string }) {
 function NoRoom({ message }: { message: string }) {
   const toMultiplayer = useToMultiplayer()
   return (
-    <PageShell leading="back" backLabel="Multiplayer" onBack={toMultiplayer}>
+    <PageShell leading="back" backLabel="多人游戏" onBack={toMultiplayer}>
       <div className="mx-auto flex max-w-sm flex-1 flex-col items-center justify-center gap-4 py-10 text-center">
         <p className="text-muted-foreground">{message}</p>
         <Link href="/game/multiplayer" className={secondaryButton}>
-          Multiplayer
+          多人游戏
         </Link>
       </div>
     </PageShell>
@@ -474,5 +470,5 @@ function NoRoom({ message }: { message: string }) {
 }
 
 function Unavailable() {
-  return <NoRoom message="Multiplayer isn’t switched on in this version of Pip." />
+  return <NoRoom message="当前版本未开启多人游戏。" />
 }

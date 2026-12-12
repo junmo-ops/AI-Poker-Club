@@ -40,10 +40,10 @@ import { ShoveLesson } from './ShoveLesson'
  */
 
 const SHOVE_LINES = [
-  'Every one. Short stacks are less frightening than they were.',
-  'Most of them. The ones you missed are worth a second look.',
-  'Some of them. The stack and the seat move the line more than the cards do.',
-  'Not many this time. The lesson is one tap away, and so is another ten.',
+  '全部答对！短筹码也没那么可怕。',
+  '大部分答对了，错题值得再看一遍。',
+  '答对了一部分。筹码深度和位置对决策的影响可能比牌本身还大。',
+  '这次答对的不多，可以先看课程，再练十题。',
 ] as const
 
 /** Round the table: regulars of the low and middle tables, so the faces are a tournament's. */
@@ -266,14 +266,11 @@ function Spot({
               <TalkLine>
                 {allowed ? (
                   <>
-                    {seat === 'utg' ? 'You are first to act' : 'It folds to you'}{' '}
-                    {SHOVE_WHERE[seat]} with{' '}
-                    <span className="font-medium tabular-nums text-foreground">
-                      {stack} big blinds
-                    </span>
+                    {seat === 'utg' ? '你最先行动' : '前面都弃牌了'} {SHOVE_WHERE[seat]} 牌型：{' '}
+                    <span className="font-medium tabular-nums text-foreground">{stack} 大盲注</span>
                     .{' '}
                     <span className="whitespace-nowrap font-medium text-foreground">
-                      All in, or fold?
+                      全下还是弃牌？
                     </span>
                   </>
                 ) : (
@@ -298,16 +295,16 @@ function Spot({
           <div className="flex flex-col gap-2">
             <Breakdown drill={drill} />
             <NextButton
-              label={last ? 'See how you did' : `Next hand · ${answered + 1} of ${PACK_SIZE}`}
+              label={last ? '查看成绩' : `下一手 · ${answered + 1} / ${PACK_SIZE}`}
               onClick={onward}
             />
           </div>
         ) : (
           <div className="grid grid-cols-2 gap-2">
-            <Answer label="Fold" shortcut="1" state="open" onPick={() => pick('fold')} />
+            <Answer label="弃牌" shortcut="1" state="open" onPick={() => pick('fold')} />
             <Answer
-              label={`All in ${formatChips(chips)}`}
-              spoken={`All in, ${formatChips(chips)} chips`}
+              label={`全下 ${formatChips(chips)}`}
+              spoken={`全下 ${formatChips(chips)} 筹码`}
               shortcut="2"
               state="open"
               onPick={() => pick('shove')}
@@ -365,20 +362,20 @@ function Breakdown({ drill }: { drill: Drill }) {
       </div>
       <div className="mt-2 grid grid-cols-3 items-end gap-2 text-center [@media(max-height:800px)]:mt-0">
         <Stat
-          label="All fold"
+          label="全部弃牌"
           value={`${pct(shove.foldAll)}%`}
-          note={`+${BLINDS} blinds`}
+          note={`+${BLINDS} 大盲注`}
           tone="win"
         />
         <Stat
-          label="You are called"
+          label="有人跟注"
           value={`${pct(called)}%`}
-          note={`you win ${pct(shove.equityCalled)}%`}
+          note={`你的胜率为 ${pct(shove.equityCalled)}%`}
         />
         <Stat
-          label="Shove vs fold"
-          value={`${signed(shove.ev)} bb`}
-          note="against folding"
+          label="全下与弃牌"
+          value={`${signed(shove.ev)} 大盲注`}
+          note="相比弃牌"
           tone={good ? 'win' : 'lose'}
           big
         />

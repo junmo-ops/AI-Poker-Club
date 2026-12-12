@@ -13,6 +13,7 @@
 // Whether you may sit down is asked of `lib/sitDown`, the function the route
 // asks, so a page that offers a table is a page whose button seats you.
 
+import { pokerTerm } from '@/lib/pokerText'
 import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -44,7 +45,7 @@ import {
   type Venue,
 } from '@/config/venues'
 import { isChallengeTable } from '@/lib/challenge'
-import { dailyDateKey, ordinal } from '@/lib/daily'
+import { dailyDateKey } from '@/lib/daily'
 import { TASTE_COPY } from '@/lib/membership/taste'
 import { challengeOnOffer, refuseSitDown, type SitDownRefusal } from '@/lib/sitDown'
 import { sound } from '@/lib/sound'
@@ -63,30 +64,29 @@ const money = formatChips
 /** How good the other players are, read off the venue's own AI profile. */
 function difficulty(venue: Venue): { level: 1 | 2 | 3 | 4 | 5; label: string } {
   const skill = venue.ai.skill ?? 1
-  if (skill <= 0.35) return { level: 1, label: 'Gentle' }
-  if (skill <= 0.5) return { level: 2, label: 'Casual' }
-  if (skill <= 0.7) return { level: 3, label: 'Regulars' }
-  if (skill <= 0.9) return { level: 4, label: 'Sharp' }
-  return { level: 5, label: 'Expert' }
+  if (skill <= 0.35) return { level: 1, label: '入门' }
+  if (skill <= 0.5) return { level: 2, label: '休闲' }
+  if (skill <= 0.7) return { level: 3, label: '常规' }
+  if (skill <= 0.9) return { level: 4, label: '进阶' }
+  return { level: 5, label: '专家' }
 }
 
 /** What is different about how this table plays, where anything is. */
 function formatNote(venue: Venue): string | null {
-  if (venue.cash)
-    return 'Cash game. No prize and no clock. Sit down with a stack, play as many hands as you like, and stand up whenever with what is in front of you. Bust and you can rebuy or walk.'
+  if (venue.cash) return '常规桌不设奖金和时限。随时带着桌上的筹码离开，输光也能重新买入。'
   if (venue.daily)
-    return `One tournament a day, free to enter, with the same cards for everyone. You play at the ${venue.dailyTier ?? 'Amateur'} tier: the higher your rank, the harder the regulars play and the more it pays. You get one go, and leaving early still counts.`
+    return `每天一场免费锦标赛，所有人拿到相同的牌。你在${pokerTerm(venue.dailyTier ?? 'Amateur')}组，段位越高，对手越强，奖励也越多。每天仅一次，提前离开也计入。`
   switch (venue.format) {
     case 'turbo':
-      return `Blinds rise every ${venue.handsPerLevel} hands instead of ${HANDS_PER_LEVEL}.`
+      return `每 ${venue.handsPerLevel} 手涨盲，常规为 ${HANDS_PER_LEVEL} 手。`
     case 'hyper':
-      return `Short stacks, and blinds rising every ${venue.handsPerLevel} hands.`
+      return `短筹码局，每 ${venue.handsPerLevel} 手涨盲。`
     case 'deep':
-      return 'Everyone starts with double the usual chips and the blinds climb slowly.'
+      return '双倍起始筹码，缓慢涨盲。'
     case 'duel':
-      return 'One opponent, every hand contested. Fold too much and the blinds eat you.'
+      return '单挑，每手都要争夺。弃牌过多会被盲注拖垮。'
     case 'bounty':
-      return 'Bust an opponent and their bounty pays into your Roll on the spot.'
+      return '淘汰对手，赏金立即到账。'
     default:
       return null
   }
@@ -97,13 +97,13 @@ function recordLine(records: readonly (VenueRecord | undefined)[], cash: boolean
   const played = records.filter((r): r is VenueRecord => Boolean(r))
   const entered = played.reduce((n, r) => n + r.entered, 0)
   if (entered === 0) return null
-  const times = `${entered} ${entered === 1 ? 'time' : 'times'}`
-  if (cash) return `Sat down ${times}`
+  const times = entered
+  if (cash) return `入座 ${times} 次`
   const won = played.reduce((n, r) => n + r.won, 0)
-  if (won > 0) return `Won ${won} of ${entered}`
+  if (won > 0) return `获胜 ${won} / ${entered} 局`
   const finishes = played.flatMap((r) => (r.bestFinish ? [r.bestFinish] : []))
-  if (finishes.length > 0) return `Best finish ${ordinal(Math.min(...finishes))}, played ${times}`
-  return `Played ${times}`
+  if (finishes.length > 0) return `最好第 ${Math.min(...finishes)} 名，共 ${times} 局`
+  return `已玩 ${times} 局`
 }
 
 /** What the button says when the table will not seat you. */
@@ -112,20 +112,20 @@ function refusalLabel(refusal: SitDownRefusal, venue: Venue): string {
     case 'members-only':
       return MEMBERS_ONLY_NOTE
     case 'cannot-afford':
-      return `Need ${money(venue.buyIn)} to buy in`
+      return `还需 ${money(venue.buyIn)} 才能买入`
     case 'freeroll-closed':
-      return 'Opens when you run out of chips'
+      return '筹码用完后开放'
     case 'not-your-challenge':
-      return 'No challenge waiting here'
+      return '暂无挑战'
     case 'streak-locked':
-      return 'Not unlocked yet'
+      return '尚未解锁'
   }
 }
 
 /** The way in, as the button reads it. */
 function playLabel(venue: Venue, sitDown: boolean): string {
-  if (venue.freeroll || venue.buyIn === 0) return 'Play free'
-  return sitDown ? `Sit down for ${money(venue.buyIn)}` : `Play for ${money(venue.buyIn)}`
+  if (venue.freeroll || venue.buyIn === 0) return '免费玩'
+  return sitDown ? `买入 ${money(venue.buyIn)} 入座` : `投入 ${money(venue.buyIn)} 开局`
 }
 
 // --- the frame ---------------------------------------------------------------
@@ -138,7 +138,7 @@ interface Back {
 /** Back to the lobby, when the page was opened from it (`?from=home`). */
 function backFor(fallback: Back): Back {
   const from = new URLSearchParams(window.location.search).get('from')
-  return from === 'home' ? { href: '/game', label: 'Menu' } : fallback
+  return from === 'home' ? { href: '/game', label: '菜单' } : fallback
 }
 
 function Screen({
@@ -250,7 +250,7 @@ function Players({ from, to }: { from: Venue; to?: Venue }) {
   const hardest = difficulty(to ?? from)
   return (
     <span className="flex items-center gap-2">
-      {easiest.label === hardest.label ? easiest.label : `${easiest.label} to ${hardest.label}`}
+      {easiest.label === hardest.label ? easiest.label : `${easiest.label} 至 ${hardest.label}`}
       <span className="flex gap-1">
         {[1, 2, 3, 4, 5].map((i) => (
           <span
@@ -340,33 +340,29 @@ function VenueFacts({
   return (
     <Facts>
       <Fact
-        label="Buy-in"
-        value={venue.freeroll || venue.buyIn === 0 ? 'Free' : money(venue.buyIn)}
+        label="买入"
+        value={venue.freeroll || venue.buyIn === 0 ? '免费' : money(venue.buyIn)}
       />
-      <Fact label="Starting stack" value={money(venue.startingStack ?? venue.buyIn)} />
+      <Fact label="起始筹码" value={money(venue.startingStack ?? venue.buyIn)} />
       <Fact
-        label="Blinds"
-        value={
-          venue.escalation !== false ? `${blinds}, up every ${pace} hands` : `${blinds}, fixed`
-        }
+        label="盲注"
+        value={venue.escalation !== false ? `${blinds}，每 ${pace} 手涨盲` : `${blinds}，固定不变`}
         wide
       />
-      {!venue.cash && <Fact label="Winner takes" value={money(table.prize)} />}
+      {!venue.cash && <Fact label="冠军奖金" value={money(table.prize)} />}
       {venue.runnerUpPrize !== undefined && (
-        <Fact label="Second takes" value={money(venue.runnerUpPrize)} />
+        <Fact label="亚军奖金" value={money(venue.runnerUpPrize)} />
       )}
-      {venue.bounty !== undefined && (
-        <Fact label="Each knockout" value={`+${money(venue.bounty)}`} />
-      )}
-      {!choices && <Fact label="Seats" value={`${venue.seats} players`} />}
-      <Fact label="Players" value={<Players from={venue} />} />
-      {rung > 0 && <Fact label="Ladder" value={`Rung ${rung} of ${VENUES.length}`} />}
+      {venue.bounty !== undefined && <Fact label="每淘汰一人" value={`+${money(venue.bounty)}`} />}
+      {!choices && <Fact label="座位" value={`${venue.seats} 人`} />}
+      <Fact label="对手难度" value={<Players from={venue} />} />
+      {rung > 0 && <Fact label="晋级赛" value={`第 ${rung}/${VENUES.length} 关`} />}
       {choices && (
         <div className={cn(TILE, 'basis-full')}>
           <div className="mb-2 flex items-baseline justify-between">
-            <span className="text-xs text-muted-foreground">Seats</span>
+            <span className="text-xs text-muted-foreground">座位</span>
             <span className="text-sm font-semibold tabular-nums">
-              {table.seats} players{table.seats === venue.seats ? '' : `, usually ${venue.seats}`}
+              {table.seats} 人{table.seats === venue.seats ? '' : `，默认 ${venue.seats} 人`}
             </span>
           </div>
           <Segmented
@@ -397,9 +393,9 @@ function cover(
 
 /** Where a table's page goes back to when nothing says otherwise. */
 function homeOf(venue: Venue): Back {
-  if (venue.cash) return { href: '/game/rail', label: 'The Rail' }
-  if (VENUES.some((v) => v.id === venue.id)) return { href: '/game/ladder', label: 'Venues' }
-  return { href: '/game', label: 'Menu' }
+  if (venue.cash) return { href: '/game/rail', label: '特别牌局' }
+  if (VENUES.some((v) => v.id === venue.id)) return { href: '/game/ladder', label: '牌场' }
+  return { href: '/game', label: '菜单' }
 }
 
 /** The page for one table: a ladder rung, a Rail room, the Daily, a challenge. */
@@ -449,7 +445,7 @@ function VenueScreenBody({ id }: { id: string }) {
         <VenueFacts venue={venue} table={table} onSeats={setSeats} />
         <Note text={formatNote(venue)} />
         {playedToday ? (
-          <Shut label="Played today" />
+          <Shut label="今天已参加" />
         ) : refusal ? (
           <Shut
             label={refusalLabel(refusal, venue)}
@@ -497,7 +493,7 @@ function FamilyScreenBody({ id }: { id: string }) {
   const play = (venue: Venue) => router.push(playPath(venue))
 
   return (
-    <Screen back={backFor({ href: '/game/side', label: 'Side Tables' })} title={family.game}>
+    <Screen back={backFor({ href: '/game/side', label: '特色牌桌' })} title={family.game}>
       <TableCard
         art={
           <VenueArt id={family.art} accent={family.accent} className="absolute inset-0 size-full" />
@@ -532,7 +528,7 @@ function FamilyScreenBody({ id }: { id: string }) {
         ) : spendable >= room.buyIn ? (
           <PlayButton label={playLabel(room, false)} onPlay={() => play(room)} />
         ) : (
-          <Shut label={`Need ${money(room.buyIn)} to buy in`} />
+          <Shut label={`还需 ${money(room.buyIn)} 才能买入`} />
         )}
       </TableCard>
       {shut && checked && taste.ready && taste.record && <LimitCard kind="table" narrow />}
@@ -554,7 +550,7 @@ function FamilyFacts({ stakes }: { stakes: readonly Venue[] }) {
   }
   const multiple = (read: (v: Venue) => number) => shared((v) => read(v) / v.buyIn)
   const range = (read: (v: Venue) => number) =>
-    `${money(read(cheapest))} to ${money(read(dearest))}`
+    `${money(read(cheapest))} 至 ${money(read(dearest))}`
   const stack = multiple((v) => v.startingStack ?? v.buyIn)
   const prize = multiple((v) => v.prize)
   const seats = shared((v) => v.seats)
@@ -562,15 +558,15 @@ function FamilyFacts({ stakes }: { stakes: readonly Venue[] }) {
 
   return (
     <Facts>
-      <Fact label="Buy-in" value={range((v) => v.buyIn)} wide />
+      <Fact label="买入" value={range((v) => v.buyIn)} wide />
       <Fact
-        label="Starting stack"
-        value={stack ? `${stack}× the buy-in` : range((v) => v.startingStack ?? v.buyIn)}
+        label="起始筹码"
+        value={stack ? `买入额的 ${stack} 倍` : range((v) => v.startingStack ?? v.buyIn)}
       />
-      <Fact label="Winner takes" value={prize ? `${prize}× the buy-in` : range((v) => v.prize)} />
-      {seats !== null && <Fact label="Seats" value={`${seats} players`} />}
-      {pace !== null && <Fact label="Blinds" value={`Up every ${pace} hands`} />}
-      <Fact label="Players" value={<Players from={cheapest} to={dearest} />} wide />
+      <Fact label="冠军奖金" value={prize ? `买入额的 ${prize} 倍` : range((v) => v.prize)} />
+      {seats !== null && <Fact label="座位" value={`${seats} 人`} />}
+      {pace !== null && <Fact label="盲注" value={`每 ${pace} 手涨盲`} />}
+      <Fact label="对手难度" value={<Players from={cheapest} to={dearest} />} wide />
     </Facts>
   )
 }
@@ -589,11 +585,11 @@ function StakeOptions({
 }) {
   return (
     <div className="flex flex-col gap-2.5">
-      <h2 className="text-sm font-semibold">Choose your table</h2>
+      <h2 className="text-sm font-semibold">选择牌桌</h2>
       {family.rooms.map((room) => {
         const open = spendable >= room.buyIn
         const record = recordLine([records[room.id]], false)
-        const facts = `Start with ${money(room.startingStack ?? room.buyIn)}${room.prize > 0 ? `, win ${money(room.prize)}` : ''}`
+        const facts = `起始 ${money(room.startingStack ?? room.buyIn)}${room.prize > 0 ? `，奖金 ${money(room.prize)}` : ''}`
         return (
           <button
             key={room.id}
@@ -625,7 +621,7 @@ function StakeOptions({
                 <span className="truncate text-sm text-muted-foreground">{room.name}</span>
               </span>
               <span className="mt-0.5 block text-sm tabular-nums text-muted-foreground">
-                {open ? facts : `Need ${money(room.buyIn)} to buy in`}
+                {open ? facts : `还需 ${money(room.buyIn)} 才能买入`}
               </span>
               {record && open && (
                 <span className="mt-1 flex items-center gap-1 text-xs font-medium tabular-nums">

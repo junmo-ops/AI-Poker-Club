@@ -6,58 +6,49 @@ import { friendly, neverReachedServer } from '../src/lib/sync/errors'
 // not survivable is a specific message being answered by the wrong advice.
 
 test('a wrong sign-in is about the pair, not the password', (t) => {
-  t.is(friendly('Invalid login credentials'), 'That email and password don’t match.')
+  t.is(friendly('Invalid login credentials'), '邮箱或密码不正确。')
 })
 
 test('a refused native ID token says it is a setup problem', (t) => {
   // Supabase's own wording for the two ways it turns down an app sign-in.
-  const setup = 'That sign-in option isn’t set up for the app yet. Use another, or your email.'
+  const setup = '当前应用尚未配置此登录方式，请使用其他方式或邮箱登录。'
   t.is(friendly('Passed nonce and nonce in id_token should either both exist or not.'), setup)
   t.is(friendly('Unacceptable audience in id_token: [abc.apps.googleusercontent.com]'), setup)
 })
 
 test('a taken email says so', (t) => {
-  t.is(friendly('User already registered'), 'There’s already an account on that email.')
+  t.is(friendly('User already registered'), '这个邮箱已注册。')
 })
 
 test('reusing the current password is not a length complaint', (t) => {
   const out = friendly('New password should be different from the old password.')
-  t.is(out, 'That’s the password you already have. Pick a different one.')
+  t.is(out, '新密码与当前密码相同，请更换。')
 })
 
 test('a stale session asking for reauthentication says what to do', (t) => {
-  t.is(
-    friendly('Reauthentication is needed to change the password'),
-    'Sign out and back in, then try again.',
-  )
+  t.is(friendly('Reauthentication is needed to change the password'), '请退出后重新登录再试。')
 })
 
 test('a short password still gets the length rule', (t) => {
-  t.is(
-    friendly('Password should be at least 8 characters'),
-    'Passwords need to be at least 8 characters.',
-  )
+  t.is(friendly('Password should be at least 8 characters'), '密码至少需要 8 个字符。')
 })
 
 test('a bad address is about the address', (t) => {
-  t.is(
-    friendly('Unable to validate email address'),
-    'That doesn’t look like a valid email address.',
-  )
+  t.is(friendly('Unable to validate email address'), '请输入有效的邮箱地址。')
 })
 
 // This one is why the file exists. "Email rate limit exceeded" was reaching the
 // email branch first and telling the player their address was malformed.
 test('rate limiting asks for patience, even though it says "email"', (t) => {
-  t.is(friendly('Email rate limit exceeded'), 'Too many tries. Give it a minute.')
+  t.is(friendly('Email rate limit exceeded'), '尝试次数过多，请稍后再试。')
   t.is(
     friendly('For security purposes, you can only request this after 51 seconds.'),
-    'Too many tries. Give it a minute.',
+    '尝试次数过多，请稍后再试。',
   )
 })
 
 test('anything else reassures about local progress', (t) => {
-  t.is(friendly('fetch failed'), 'Something went wrong. Your progress is safe on this device.')
+  t.is(friendly('fetch failed'), '操作失败，游戏进度仍保留在本机。')
 })
 
 // `neverReachedServer` decides whether an anonymous event fires. It is the only

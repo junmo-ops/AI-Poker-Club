@@ -51,7 +51,7 @@ export function TappedHiLo() {
           }
           hero={
             <Holding
-              label="You"
+              label="你"
               detail={`low: ${hero.lowPhrase}`}
               cards={hero.cards}
               layout="below"

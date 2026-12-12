@@ -39,10 +39,10 @@ export function PreActions({
     current?.kind === kind && (kind !== 'call' || current.amount === owed)
 
   const options: { kind: PreKind; label: string; amount?: number }[] = [
-    { kind: 'check-fold', label: owed > 0 ? 'Fold' : 'Check/Fold' },
+    { kind: 'check-fold', label: owed > 0 ? '弃牌' : '过牌或弃牌' },
     owed > 0
-      ? { kind: 'call', label: `Call ${money(owed)}`, amount: owed }
-      : { kind: 'check', label: 'Check' },
+      ? { kind: 'call', label: `跟注 ${money(owed)}`, amount: owed }
+      : { kind: 'check', label: '过牌' },
   ]
 
   return (

@@ -155,7 +155,7 @@ export function StreakSheet({
               transition={{ duration: 0.15 }}
             >
               {heroGone && <Flame className={flameClass(run, 'size-5')} aria-hidden />}
-              <span className="tabular-nums">{heroGone ? runLabel(run) : 'Streak'}</span>
+              <span className="tabular-nums">{heroGone ? runLabel(run) : '连玩'}</span>
             </motion.span>
           </AnimatePresence>
         }
@@ -167,7 +167,7 @@ export function StreakSheet({
 }
 
 function runLabel(run: number): string {
-  return run > 0 ? `${run} ${run === 1 ? 'day' : 'days'}` : 'No streak yet'
+  return run > 0 ? `${run} 天` : '暂无连玩记录'
 }
 
 function flameClass(run: number, size: string): string {
@@ -245,7 +245,7 @@ function Body({ onHero }: { onHero: (gone: boolean) => void }) {
         </div>
 
         {/* --- had, today, coming ----------------------------------------- */}
-        <ol aria-label="Streak rewards" className="flex flex-col">
+        <ol aria-label="连玩奖励" className="flex flex-col">
           {rows.map((row, i) => (
             <TimelineRow
               key={row.kind === 'day' ? row.reward.streakDay : `${row.from}-${row.to}`}
@@ -263,9 +263,7 @@ function Body({ onHero }: { onHero: (gone: boolean) => void }) {
           ))}
         </ol>
 
-        <p className="mt-4 text-center text-xs text-muted-foreground">
-          Miss a day and it starts again.
-        </p>
+        <p className="mt-4 text-center text-xs text-muted-foreground">中断一天将重新计算。</p>
       </div>
     </MotionConfig>
   )
@@ -304,39 +302,39 @@ function TimelineRow({
     PICK_DAYS.includes(row.reward.streakDay) &&
     (had || row.reward.choices.length > 0)
   const bonus = row.kind === 'day' && row.reward.bonus > 0
-  const special = pick ? (had ? 'Your pick' : 'Pick one') : bonus ? 'Bonus day' : null
+  const special = pick ? (had ? '自选奖励' : '任选一项') : bonus ? '奖励日' : null
   const title =
     row.kind === 'run'
-      ? `Days ${row.from} to ${row.to}`
+      ? `第 ${row.from} 至 ${row.to} 天`
       : isToday
-        ? 'Today'
+        ? '今天'
         : unlock
           ? unlock.name
           : special
             ? special
             : tomorrow
-              ? 'Tomorrow'
-              : `Day ${row.reward.streakDay}`
+              ? '明天'
+              : `第 ${row.reward.streakDay} 天`
 
   const sub =
     row.kind === 'run'
-      ? `${row.to - row.from + 1} days`
+      ? `${row.to - row.from + 1} 天`
       : [
-          isToday || unlock || special || tomorrow ? `Day ${row.reward.streakDay}` : null,
+          isToday || unlock || special || tomorrow ? `第 ${row.reward.streakDay} 天` : null,
           isToday && unlock ? unlock.name : null,
           isToday && special ? special : null,
           isToday
             ? claimed
-              ? 'Claimed'
-              : 'Not claimed yet'
+              ? '已领取'
+              : '未领取'
             : had
               ? dateLabel(row.key)
               : (unlock || special) && tomorrow
-                ? 'Tomorrow'
+                ? '明天'
                 : tomorrow
                   ? null
-                  : `in ${row.offset} days`,
-          unlock && when === 'coming' && owned ? 'Already yours' : null,
+                  : `${row.offset} 天后`,
+          unlock && when === 'coming' && owned ? '已拥有' : null,
         ]
           .filter(Boolean)
           .join(' · ')
@@ -428,7 +426,7 @@ function TimelineRow({
             {money(chips)}
           </span>
           <span className="text-2xs text-muted-foreground whitespace-nowrap">
-            {row.kind === 'run' ? 'chips a day' : 'chips'}
+            {row.kind === 'run' ? '筹码 / 天' : 'chips'}
           </span>
         </span>
         <Coin size={isToday ? 22 : 16} />

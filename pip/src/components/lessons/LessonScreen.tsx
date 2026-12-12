@@ -81,13 +81,13 @@ export function LessonScreen({ lesson }: { lesson: Lesson }) {
         <AppBar
           className="z-20"
           leading="back"
-          backLabel="Learn"
+          backLabel="学习"
           showWordmark={false}
           onBack={() => router.push('/game/learn')}
           title={
             <span className="flex flex-col items-center">
               <span className="text-sm font-medium text-muted-foreground">{lesson.title}</span>
-              <span className="text-2xs text-muted-foreground/60">Lessons with Webb</span>
+              <span className="text-2xs text-muted-foreground/60">跟韦伯学牌</span>
             </span>
           }
         />
@@ -277,7 +277,7 @@ function Beats({ lesson, allowed }: { lesson: Lesson; allowed: boolean }) {
                 yet — back to the shelf, which is then the only way on. */}
             {practice ? (
               <NextButton
-                label={`${practice.title} · ${PACKS.includes(practice.id) ? 'ten hands' : 'practise'}`}
+                label={`${practice.title} · ${PACKS.includes(practice.id) ? '十手牌' : 'practise'}`}
                 onClick={() => {
                   sound.play('deal')
                   router.push(drillHref(practice.id, 'learn'))
@@ -285,7 +285,7 @@ function Beats({ lesson, allowed }: { lesson: Lesson; allowed: boolean }) {
               />
             ) : (
               <NextButton
-                label="Back to the shelf"
+                label="返回课程"
                 onClick={() => {
                   sound.play('tap')
                   router.push('/game/learn')
@@ -298,7 +298,7 @@ function Beats({ lesson, allowed }: { lesson: Lesson; allowed: boolean }) {
                 onClick={() => go(0)}
                 className="px-2 py-2 font-medium text-muted-foreground transition hover:text-foreground"
               >
-                From the top
+                重新开始
               </button>
               {practice && (
                 <button
@@ -306,7 +306,7 @@ function Beats({ lesson, allowed }: { lesson: Lesson; allowed: boolean }) {
                   onClick={() => router.push('/game/learn')}
                   className="px-2 py-2 font-medium text-muted-foreground transition hover:text-foreground"
                 >
-                  Back to the shelf
+                  返回课程
                 </button>
               )}
             </div>
@@ -317,7 +317,7 @@ function Beats({ lesson, allowed }: { lesson: Lesson; allowed: boolean }) {
               <button
                 type="button"
                 onClick={() => go(index - 1)}
-                aria-label="Back a beat"
+                aria-label="上一步"
                 className="grid size-[3.25rem] shrink-0 place-items-center rounded-2xl border border-foreground/15 bg-foreground/[0.03] transition hover:bg-foreground/[0.06] active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
               >
                 <ChevronLeft className="size-5" />
@@ -328,7 +328,7 @@ function Beats({ lesson, allowed }: { lesson: Lesson; allowed: boolean }) {
               onClick={() => go(index + 1)}
               className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-primary py-4 text-base font-semibold text-primary-foreground transition hover:bg-primary/90 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
             >
-              {index === 0 ? 'Deal me in' : 'Next'}
+              {index === 0 ? '开始实战' : '下一步'}
               <ChevronRight className="size-4" />
             </button>
           </div>
@@ -363,7 +363,7 @@ function labelFor(
   faces: Partial<Record<SeatId, SeatFace>>,
 ): string {
   if (beat.ask?.kind !== 'acts-first') return label
-  return id === beat.scene.heroSeat ? 'You' : (faces[id as SeatId]?.name ?? label)
+  return id === beat.scene.heroSeat ? '你' : (faces[id as SeatId]?.name ?? label)
 }
 
 function spokenFor(
@@ -402,7 +402,7 @@ function WebbSays({
     >
       {webb && <PlayerAvatar spec={webb.avatar} size={30} className="mt-0.5 shrink-0" />}
       <div className="min-w-0 flex-1 rounded-2xl rounded-tl-md bg-foreground/[0.05] px-3.5 py-2.5">
-        <p className="text-2xs font-medium text-muted-foreground">Webb</p>
+        <p className="text-2xs font-medium text-muted-foreground">韦伯</p>
         {right === null ? (
           <>
             <p
@@ -421,7 +421,7 @@ function WebbSays({
           <>
             <p className="mt-0.5 text-sm leading-snug">
               <span className={cn('font-medium', right ? 'text-emerald-500' : 'text-primary')}>
-                {right ? 'That’s it. ' : 'Not this time. '}
+                {right ? '答对了。' : '这次没猜中。'}
               </span>
               <span className="text-foreground/90">{question?.because}</span>
             </p>
@@ -447,7 +447,7 @@ function BeatProgress({ count, at }: { count: number; at: number }) {
   return (
     <ol
       className="mx-auto flex w-full max-w-2xl gap-1 px-4 pt-1"
-      aria-label={`Beat ${at + 1} of ${count}`}
+      aria-label={`第 ${at + 1} / ${count} 步`}
     >
       {Array.from({ length: count }, (_, i) => (
         <li key={i} className="h-1 flex-1 overflow-hidden rounded-full bg-foreground/10">

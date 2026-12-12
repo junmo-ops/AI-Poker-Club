@@ -1,5 +1,6 @@
 'use client'
 
+import { pokerTerm } from '@/lib/pokerText'
 import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import { PlayerAvatar } from '@/components/PlayerAvatar'
@@ -96,15 +97,13 @@ export function StatsPage() {
         <div className="flex items-center gap-4">
           {avatar && <PlayerAvatar spec={avatar} size={64} ring={ring} />}
           <div>
-            <p className="text-2xs uppercase tracking-[0.2em] text-muted-foreground">
-              The story so far
-            </p>
+            <p className="text-2xs uppercase tracking-[0.2em] text-muted-foreground">战绩概览</p>
             <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">{name}</h1>
-            <p className="text-sm text-muted-foreground">{rank.name}</p>
+            <p className="text-sm text-muted-foreground">{pokerTerm(rank.name)}</p>
           </div>
         </div>
         <div className="text-right">
-          <p className="text-2xs uppercase tracking-[0.2em] text-muted-foreground">Peak Roll</p>
+          <p className="text-2xs uppercase tracking-[0.2em] text-muted-foreground">峰值筹码</p>
           <CountUp
             value={peakRoll}
             format={money}
@@ -122,8 +121,8 @@ export function StatsPage() {
       >
         <Card>
           <div className="mb-4 flex items-baseline justify-between gap-4">
-            <CardLabel>Rank</CardLabel>
-            <p className="text-xs text-muted-foreground/70">Earned on your peak Roll</p>
+            <CardLabel>段位</CardLabel>
+            <p className="text-xs text-muted-foreground/70">按历史最高筹码评定</p>
           </div>
           <RankLadder peakRoll={peakRoll} accent={accent} format={money} />
         </Card>
@@ -138,7 +137,7 @@ export function StatsPage() {
       >
         {/* play style — the centrepiece, full-height on the left */}
         <Card className="flex flex-col lg:col-span-1">
-          <CardLabel>Your play style</CardLabel>
+          <CardLabel>我的牌风</CardLabel>
           <PlayStyleChart style={style} className="mt-3" accent={accent} />
           {style.ready ? (
             <>
@@ -151,22 +150,22 @@ export function StatsPage() {
                 </p>
               </div>
               <div className="mt-auto grid grid-cols-3 gap-2 pt-5">
-                <Mini label="Hands" value={`${Math.round(style.looseness * 100)}%`} sub="VPIP" />
+                <Mini label="手牌" value={`${Math.round(style.looseness * 100)}%`} sub="入池率" />
                 <Mini
-                  label="Aggression"
+                  label="激进度"
                   value={`${Math.round(style.aggression * 100)}%`}
-                  sub="bet/call"
+                  sub="下注 / 跟注"
                 />
                 <Mini
-                  label="Fold to bet"
+                  label="面对下注弃牌率"
                   value={`${Math.round(style.foldToBet * 100)}%`}
-                  sub="discipline"
+                  sub="自律性"
                 />
               </div>
             </>
           ) : (
             <p className="mt-4 text-center text-sm text-muted-foreground">
-              {Math.max(0, 20 - style.hands)} more hands and your style earns a name.
+              {Math.max(0, 20 - style.hands)} 手后即可评定牌风。
             </p>
           )}
           {/* The chart says where you are; the report says what it is costing
@@ -179,19 +178,19 @@ export function StatsPage() {
               href="/game/report"
               className="text-sm text-muted-foreground underline underline-offset-4 transition hover:text-foreground"
             >
-              Read the full report
+              查看完整报告
             </Link>
             <Link
               href="/game/review"
               className="text-sm text-muted-foreground underline underline-offset-4 transition hover:text-foreground"
             >
-              Review your last session
+              复盘上一局
             </Link>
             <Link
               href="/game/games"
               className="text-sm text-muted-foreground underline underline-offset-4 transition hover:text-foreground"
             >
-              Game history
+              牌局记录
             </Link>
             {roomReviews.map((r) => (
               <Link
@@ -199,8 +198,8 @@ export function StatsPage() {
                 href={`/game/review?room=${r.room.code}`}
                 className="text-sm text-muted-foreground underline underline-offset-4 transition hover:text-foreground"
               >
-                Review {r.room.kind === 'slow' ? 'your slow game' : 'your multiplayer game'} ·{' '}
-                {r.hands.length === 1 ? '1 hand' : `${r.hands.length} hands`}
+                复盘 {r.room.kind === 'slow' ? '你的慢速对局' : '你的多人对局'} ·{' '}
+                {r.hands.length === 1 ? '1 hand' : `${r.hands.length} 手`}
               </Link>
             ))}
           </div>
@@ -210,7 +209,7 @@ export function StatsPage() {
         <div className="flex flex-col gap-4 lg:col-span-2">
           <Card>
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-              <CardLabel>Your Roll</CardLabel>
+              <CardLabel>我的筹码</CardLabel>
               <p className="text-2xl font-semibold tabular-nums">{money(roll)}</p>
             </div>
             {rollHistory.length >= 2 ? (
@@ -235,21 +234,19 @@ export function StatsPage() {
                     {/* Low and high are of what is drawn, not of the career:
                         a span that hides a crash must not keep reporting it. */}
                     <div className="mt-1 flex justify-between text-2xs tabular-nums text-muted-foreground/70">
-                      <span>low {money(Math.min(...shown.map((p) => p.roll)))}</span>
-                      <span>high {money(Math.max(...shown.map((p) => p.roll)))}</span>
+                      <span>最低 {money(Math.min(...shown.map((p) => p.roll)))}</span>
+                      <span>最高 {money(Math.max(...shown.map((p) => p.roll)))}</span>
                     </div>
                   </div>
                 ) : (
                   <div className="mt-3 flex h-40 items-center justify-center rounded-xl bg-foreground/[0.03]">
-                    <p className="text-sm text-muted-foreground">Nothing recorded in this span.</p>
+                    <p className="text-sm text-muted-foreground">这段时间还没有记录。</p>
                   </div>
                 )}
               </>
             ) : (
               <div className="mt-3 flex h-40 items-center justify-center rounded-xl bg-foreground/[0.03]">
-                <p className="text-sm text-muted-foreground">
-                  Win a few, lose a few. Your story starts here.
-                </p>
+                <p className="text-sm text-muted-foreground">有输有赢，牌桌故事就从这里开始。</p>
               </div>
             )}
           </Card>
@@ -258,24 +255,24 @@ export function StatsPage() {
               labels keep their tiles at a bigger text size. */}
           <div className="@container flex flex-1 flex-col">
             <div className="grid flex-1 grid-cols-1 gap-4 @[19rem]:grid-cols-2 @[37rem]:grid-cols-3">
-              <Stat label="Hands played" value={stats.handsPlayed.toLocaleString()} />
+              <Stat label="总手数" value={stats.handsPlayed.toLocaleString()} />
               <Stat
-                label="Hands won"
+                label="获胜手数"
                 value={stats.handsWon.toLocaleString()}
                 detail={winRate !== null ? `${winRate}%` : undefined}
               />
               <Stat
-                label="Showdowns won"
+                label="摊牌获胜"
                 value={stats.showdownsWon.toLocaleString()}
                 detail={showdownRate !== null ? `${showdownRate}%` : undefined}
               />
-              <Stat label="Biggest pot" value={money(stats.biggestPot)} />
+              <Stat label="最大底池" value={money(stats.biggestPot)} />
               <Stat
-                label="Tournaments won"
+                label="夺冠次数"
                 value={stats.tournamentsWon.toLocaleString()}
                 detail={tourneyRate !== null ? `${tourneyRate}%` : undefined}
               />
-              <Stat label="Best rank" value={rank.name} />
+              <Stat label="最高段位" value={pokerTerm(rank.name)} />
             </div>
           </div>
         </div>
@@ -288,10 +285,10 @@ export function StatsPage() {
         <Reveal className="mt-4">
           <Card>
             <div className="mb-3 flex items-baseline justify-between">
-              <CardLabel>Venues</CardLabel>
+              <CardLabel>牌场</CardLabel>
               {favourite && (
                 <p className="text-xs text-muted-foreground/70">
-                  Most played · <span className="text-muted-foreground">{favourite.name}</span>
+                  最常玩 · <span className="text-muted-foreground">{favourite.name}</span>
                 </p>
               )}
             </div>
@@ -307,10 +304,10 @@ export function StatsPage() {
                     <span className="min-w-0 flex-1 truncate text-sm">{venue.name}</span>
                     <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
                       {rec.won > 0
-                        ? `${rec.won} ${rec.won === 1 ? 'win' : 'wins'}`
+                        ? `获胜 ${rec.won} 局`
                         : rec.bestFinish !== null
-                          ? `best ${ordinal(rec.bestFinish)}`
-                          : `played ${rec.entered}`}
+                          ? `最好第 ${rec.bestFinish} 名`
+                          : `玩过 ${rec.entered} 次`}
                     </span>
                   </div>
                 )
@@ -324,11 +321,11 @@ export function StatsPage() {
       <Reveal className="mt-4">
         <Card>
           <div className="mb-3 flex items-baseline justify-between gap-4">
-            <CardLabel>Drills</CardLabel>
+            <CardLabel>训练</CardLabel>
             {/* The one thing worth saying about these numbers, and it is the
                 opposite of what a streak says. No count of what is left, no
                 date, nothing to be behind on. */}
-            <p className="text-xs text-muted-foreground/70">Yours. None of it expires</p>
+            <p className="text-xs text-muted-foreground/70">已获得，永久有效</p>
           </div>
           {playedDrills.length > 0 ? (
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
@@ -340,14 +337,12 @@ export function StatsPage() {
             // A line and a way in, and nothing more. Not a row of zeroes and not
             // a pitch: the drills are there whenever somebody wants them.
             <div className="flex flex-col items-center justify-center gap-2 rounded-xl bg-foreground/[0.03] px-4 py-8 text-center">
-              <p className="text-sm text-muted-foreground">
-                Every spot you answer draws a line here.
-              </p>
+              <p className="text-sm text-muted-foreground">每次答题都会留下记录。</p>
               <Link
                 href="/game/drills"
                 className="text-sm text-muted-foreground underline underline-offset-4 transition hover:text-foreground"
               >
-                Open the drills
+                去训练
               </Link>
             </div>
           )}
@@ -407,7 +402,7 @@ function DrillStanding({
             value={record.rating}
             className="block text-2xl font-semibold tabular-nums leading-none"
           />
-          <p className="mt-1 text-3xs uppercase tracking-[0.12em] text-muted-foreground">Rating</p>
+          <p className="mt-1 text-3xs uppercase tracking-[0.12em] text-muted-foreground">评分</p>
         </div>
       </div>
 
@@ -418,18 +413,18 @@ function DrillStanding({
         <div className="mt-3">
           <RatingGraph history={history} accent={accent} className="h-24 w-full" />
           <div className="mt-1 flex justify-between text-2xs tabular-nums text-muted-foreground/70">
-            <span>low {Math.min(...ratings).toLocaleString()}</span>
-            <span>high {Math.max(...ratings).toLocaleString()}</span>
+            <span>最低 {Math.min(...ratings).toLocaleString()}</span>
+            <span>最高 {Math.max(...ratings).toLocaleString()}</span>
           </div>
         </div>
       )}
 
       <div className="mt-3 grid grid-cols-3 gap-2">
-        <Fact label="Answered" value={record.answered.toLocaleString()} />
-        <Fact label="Right" value={accuracy !== null ? `${accuracy}%` : '–'} />
+        <Fact label="已答题数" value={record.answered.toLocaleString()} />
+        <Fact label="正确" value={accuracy !== null ? `${accuracy}%` : '–'} />
         {/* A personal best, not a streak: nothing here can be lost by being
             away. "Best 1" is one right answer rather than a run, so it waits. */}
-        <Fact label="Best run" value={record.bestRun > 1 ? record.bestRun.toLocaleString() : '–'} />
+        <Fact label="最佳连胜" value={record.bestRun > 1 ? record.bestRun.toLocaleString() : '–'} />
       </div>
 
       {line && <p className="mt-3 text-sm leading-snug text-muted-foreground">{line}</p>}
@@ -448,7 +443,7 @@ function DrillStanding({
                   under it and invites a comparison between rows that ten
                   answers cannot support. */}
               <dd className="shrink-0 text-xs tabular-nums text-muted-foreground">
-                {shape.correct} of {shape.answered}
+                {shape.correct} / {shape.answered}
               </dd>
             </div>
           ))}
@@ -466,10 +461,4 @@ function Fact({ label, value }: { label: string; value: string }) {
       <p className="mt-1 text-3xs uppercase tracking-[0.1em] text-muted-foreground">{label}</p>
     </div>
   )
-}
-
-function ordinal(n: number): string {
-  const s = ['th', 'st', 'nd', 'rd']
-  const v = n % 100
-  return n + (s[(v - 20) % 10] || s[v] || s[0])
 }

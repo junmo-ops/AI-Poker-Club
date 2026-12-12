@@ -63,7 +63,7 @@ test('no table push in the quiet hours or with pushes off', (t) => {
 
 test('a table push says who, where and how full, and opens the join screen', (t) => {
   t.deepEqual(tablePush(news), {
-    copy: { title: 'Sam opened a table', body: 'The Pub, 300 buy-in. 1 of 4 seated.' },
+    copy: { title: 'Sam opened a table', body: '小酒馆, 300 buy-in. 1 of 4 seated.' },
     url: '/game/room?code=ABCDEF',
     tag: 'room-ABCDEF',
   })

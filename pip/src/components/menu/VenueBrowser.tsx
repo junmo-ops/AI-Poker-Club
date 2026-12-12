@@ -13,7 +13,7 @@ import { VenueTile, type TileVM } from './venueCard'
 import { useRequireProfile } from './useRequireProfile'
 
 /** The one sentence a member-only table is refused in, on the tile and on its page. */
-export const MEMBERS_ONLY_NOTE = 'Comes with the membership'
+export const MEMBERS_ONLY_NOTE = '会员专享'
 
 /** Shut for the membership rather than for money. */
 export const memberLocked = (thing: { membersOnly?: boolean }, member: boolean) =>
@@ -63,7 +63,7 @@ export function VenueBrowser({
           tag: venueTag(venue),
           index,
           tier: tiered ? index + 1 : undefined,
-          line: `Buy-in ${money(venue.buyIn)}${venue.prize > 0 ? ` · win ${money(venue.prize)}` : ''}`,
+          line: `买入 ${money(venue.buyIn)}${venue.prize > 0 ? ` · 奖金 ${money(venue.prize)}` : ''}`,
           // Two locks, and the membership one comes first: telling a player
           // with 400 chips that a 3,000 member room needs 3,000 sends them off
           // to win chips that will not open it.
@@ -72,7 +72,7 @@ export function VenueBrowser({
             ? MEMBERS_ONLY_NOTE
             : affordable
               ? undefined
-              : `Need ${money(venue.buyIn)}`,
+              : `还需 ${money(venue.buyIn)}`,
           // Marks the kind, not the lock — so it stays on once you have joined.
           premium: Boolean(venue.membersOnly),
           onOpen: () => {

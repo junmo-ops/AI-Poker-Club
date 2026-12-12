@@ -34,7 +34,7 @@ export function TableKeysDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-sm">
         <DialogHeader>
-          <DialogTitle>Keyboard</DialogTitle>
+          <DialogTitle>键盘</DialogTitle>
         </DialogHeader>
         <dl className="flex flex-col gap-1.5 pt-1">
           {KEY_LIST.map((row) => (

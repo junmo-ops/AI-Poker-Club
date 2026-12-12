@@ -36,7 +36,7 @@ export function Sheen() {
 export function DoubleBadge() {
   return (
     <span className="shrink-0 rounded-full bg-pip/20 px-1.5 py-0.5 text-2xs font-bold whitespace-nowrap text-pip">
-      ×2 member
+      会员双倍
     </span>
   )
 }

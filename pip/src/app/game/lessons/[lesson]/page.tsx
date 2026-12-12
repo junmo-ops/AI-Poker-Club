@@ -19,7 +19,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lesson } = await params
   const { title, blurb } = lessonById(lesson)
-  return { title: `${title} · Lessons with Webb · Pip`, description: blurb }
+  return { title: `${title} · 跟韦伯学牌 · Pip`, description: blurb }
 }
 
 export default async function Page({ params }: { params: Promise<{ lesson: string }> }) {

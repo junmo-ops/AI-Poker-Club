@@ -21,7 +21,7 @@ export function RatingHistory({ points }: { points: RatingPoint[] }) {
   if (data.length < 2) {
     return (
       <p className="rounded-2xl bg-foreground/[0.03] p-4 text-sm text-muted-foreground">
-        Your graph starts on your second day of rated hands.
+        累计两天有评分记录后显示趋势。
       </p>
     )
   }
@@ -39,12 +39,7 @@ export function RatingHistory({ points }: { points: RatingPoint[] }) {
   const last = data[data.length - 1]
   return (
     <figure className="rounded-2xl bg-foreground/[0.03] p-3">
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        className="h-32 w-full"
-        role="img"
-        aria-label="Your Pip Rating by day"
-      >
+      <svg viewBox={`0 0 ${W} ${H}`} className="h-32 w-full" role="img" aria-label="每日 Pip 评分">
         <defs>
           <linearGradient id={id} x1="0" x2="0" y1="0" y2="1">
             <stop offset="0%" stopColor="var(--color-pip)" stopOpacity="0.35" />
@@ -65,7 +60,7 @@ export function RatingHistory({ points }: { points: RatingPoint[] }) {
       <figcaption className="mt-1 flex justify-between text-2xs text-muted-foreground tabular-nums">
         <span>{dayLabel(data[0].date)}</span>
         <span>
-          Low {min.toLocaleString('en-GB')} · High {max.toLocaleString('en-GB')}
+          最低 {min.toLocaleString('en-GB')} · 最高 {max.toLocaleString('en-GB')}
         </span>
         <span>{dayLabel(last.date)}</span>
       </figcaption>

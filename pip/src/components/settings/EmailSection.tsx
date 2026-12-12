@@ -43,8 +43,8 @@ export function EmailRows() {
       <SwitchRow
         icon={Flame}
         tint="streak"
-        label="Streak email"
-        hint="At 18:00 UTC on a day you have not played yet, if you played the day before."
+        label="连玩提醒邮件"
+        hint="昨天玩过但今天还没玩时，于协调世界时 18:00 提醒。"
         checked={prefs?.dailyReminder ?? false}
         disabled={status !== 'ready'}
         onChange={() => flip('dailyReminder')}
@@ -52,16 +52,16 @@ export function EmailRows() {
       <SwitchRow
         icon={CalendarDays}
         tint="blue"
-        label="Weekly summary"
-        hint="On Mondays: your Roll, what you played and your streak."
+        label="每周摘要"
+        hint="每周一发送筹码、牌局和连玩记录。"
         checked={prefs?.weeklyDigest ?? false}
         disabled={status !== 'ready'}
         onChange={() => flip('weeklyDigest')}
       />
       <p className="px-4 py-3 text-xs leading-relaxed text-muted-foreground">
         {status === 'unavailable'
-          ? 'Your email settings could not be loaded. Try again when you are online.'
-          : `Emails go to ${address ?? 'your account’s address'}. Every one has a link to stop them.`}
+          ? '无法加载邮件设置，请联网后重试。'
+          : `邮件将发送至 ${address ?? '账号邮箱'}，每封邮件都可退订。`}
       </p>
       {error && <p className="px-4 py-3 text-xs leading-relaxed text-suit-red">{error}</p>}
     </>

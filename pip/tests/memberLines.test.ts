@@ -17,7 +17,7 @@ test('every line names features that exist', (t) => {
 test('the report leads, and the friends line shows exactly when the build sells it', (t) => {
   const rooms = Boolean(process.env.NEXT_PUBLIC_ROOMS_URL)
   const lines = memberLines()
-  t.regex(lines[0], /report/)
-  t.is(lines.includes('Host friends and quick matches with no limits'), rooms)
+  t.regex(lines[0], /个人打法分析/)
+  t.is(lines.includes('不限次数创建好友桌'), rooms)
   t.is(lines.length, MEMBER_LINES.length - (rooms ? 0 : 1), 'only multiplayer depends on the build')
 })

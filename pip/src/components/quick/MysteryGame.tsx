@@ -57,7 +57,7 @@ export function MysteryGame() {
 
   if (!ready) return <Splash />
 
-  const options: StartOption[] = [{ label: 'Play', start: sitDown }]
+  const options: StartOption[] = [{ label: '开始游戏', start: sitDown }]
 
   if (!atTable) {
     return (
@@ -67,10 +67,10 @@ export function MysteryGame() {
           view={view}
           options={options}
           rules={[
-            'Hold’em, six at the table, 1,000 chips each.',
-            'One of your two cards is dealt face down. Nobody sees it, you included.',
-            'It turns over when the river is dealt. Everyone else’s does too.',
-            'Ten hands. Your score is the chips you finish with.',
+            '六人德州扑克，每人起始 1,000 筹码。',
+            '两张底牌中有一张暗置，连你也看不到。',
+            '发河牌时，所有人的暗牌同时翻开。',
+            '共十手，最终筹码就是得分。',
           ]}
         />
       </QuickPage>
@@ -105,9 +105,9 @@ export function MysteryGame() {
 function Result({ chips }: { chips: number }) {
   const diff = chips - START
   const rows = [
-    ['Started with', formatChips(START)],
-    ['Finished with', formatChips(chips)],
-    [diff >= 0 ? 'Up' : 'Down', formatChips(Math.abs(diff))],
+    ['起始筹码', formatChips(START)],
+    ['最终筹码', formatChips(chips)],
+    [diff >= 0 ? '盈利' : '亏损', formatChips(Math.abs(diff))],
   ]
   return (
     <ul className="divide-y divide-foreground/[0.06] rounded-2xl bg-foreground/[0.03] ring-1 ring-foreground/10">

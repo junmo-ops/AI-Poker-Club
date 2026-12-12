@@ -29,7 +29,7 @@ export function TappedDeepStack() {
               <span className="flex items-baseline justify-between gap-3">
                 <span className="font-semibold tabular-nums">{money(table.buyIn)} to sit</span>
                 <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
-                  {money(table.startingStack ?? table.buyIn)} chips
+                  {money(table.startingStack ?? table.buyIn)} 筹码
                 </span>
               </span>
               {twin && (

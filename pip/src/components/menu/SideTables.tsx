@@ -91,9 +91,7 @@ export function SideTables() {
       // The cheapest way in. Over several rooms it says "From", and the
       // family's page has every price.
       price:
-        family.rooms.length > 1
-          ? `From ${money(cheapest.buyIn)}`
-          : `Buy-in ${money(cheapest.buyIn)}`,
+        family.rooms.length > 1 ? `${money(cheapest.buyIn)} 起` : `买入 ${money(cheapest.buyIn)}`,
       // The membership lock comes before the Roll: telling a non-member with
       // 400 chips that a member room needs 3,000 sends them off to win chips
       // that will not open it.
@@ -134,11 +132,11 @@ export function SideTables() {
   const cheapestSeat = Math.min(...SIDE_SHELF.map((f) => f.rooms[0].buyIn))
 
   return (
-    <SectionScreen title="Side Tables" subtitle="Other games, and Hold’em with a twist.">
+    <SectionScreen title="特色牌桌" subtitle="其他玩法和特色德州扑克。">
       {/* Quick games first: a round of a minute or two, and the quickest way
           to play anything here (config/quickGames). */}
       {QUICK_GAMES.length > 0 && (
-        <Shelf title="Quick games">
+        <Shelf title="快速游戏">
           {QUICK_GAMES.map((game, i) => (
             <QuickCard key={game.id} game={game} index={i} />
           ))}
@@ -167,13 +165,13 @@ export function SideTables() {
           blackjack is two lists (what you sit down with, and which house). It
           rides on the games shelf as its own card, the way the builder rides on
           the twists shelf. */}
-      <Shelf title="Other games">
+      <Shelf title="其他玩法">
         {games.map((family, i) => (
           <ShelfCard key={family.id} model={card(family, i)} />
         ))}
         <BlackjackCard member={member} index={games.length} />
       </Shelf>
-      <Shelf title="Hold’em with a twist">
+      <Shelf title="特色德州扑克">
         {twists.map((family, i) => (
           <ShelfCard key={family.id} model={card(family, games.length + 1 + i)} />
         ))}
@@ -247,12 +245,12 @@ function FreeTodayCard({
             {TASTE_COPY.tile}
           </span>
           <h2 className="mt-3 text-xl font-semibold md:text-2xl leading-tight tracking-tight">
-            One table is free today
+            今天可免费体验一桌
           </h2>
           <p className="mt-1 text-muted-foreground">
             {featured
-              ? 'Pick any game or twist below, or start here.'
-              : `The cheapest seat is ${cheapest} chips. Win some on the ladder first.`}
+              ? '任选下方玩法，或从这里开始。'
+              : `最低买入 ${cheapest} 筹码，先去晋级赛赢些筹码吧。`}
           </p>
         </div>
         {featured && (
@@ -261,7 +259,7 @@ function FreeTodayCard({
             onClick={() => onPlay(featured)}
             className="flex w-full items-center justify-center gap-1.5 rounded-2xl bg-primary py-3.5 text-base font-semibold text-primary-foreground shadow-lg shadow-black/20 transition hover:bg-primary/90 active:scale-[0.98] sm:mt-auto sm:w-auto sm:self-start sm:px-6"
           >
-            Play {featured.game} free
+            开始游戏 {featured.game} 免费
             <ChevronRight className="size-4" />
           </button>
         )}
@@ -285,7 +283,7 @@ function QuickCard({ game, index }: { game: QuickGame; index: number }) {
         accent: game.accent,
         title: game.title,
         short: game.short,
-        price: view.best !== null ? `Best ${formatScore(game, view.best)}` : '',
+        price: view.best !== null ? `最佳 ${formatScore(game, view.best)}` : '',
         state: view.member
           ? { kind: 'play' }
           : view.freeLeft || !view.ready
@@ -321,9 +319,9 @@ function BuildCard({ member, index }: { member: boolean; index: number }) {
       model={{
         art: <CategoryArt id="custom" accent={BUILD_ACCENT} className="size-full" />,
         accent: BUILD_ACCENT,
-        title: 'Build your own',
-        short: 'Pick the seats, stakes, stack depth and speed.',
-        price: 'Any buy-in',
+        title: '自建牌桌',
+        short: '自选人数、买入、筹码深度和节奏。',
+        price: '不限买入',
         state: member ? { kind: 'play' } : { kind: 'members' },
         index,
         onOpen: () => {

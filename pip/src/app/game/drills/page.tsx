@@ -11,9 +11,8 @@ import { DrillIndex } from '@/components/drills/DrillIndex'
 // metadata merges a field at a time, so declaring it here would drop the
 // layout's noindex (canonical.test.ts asserts exactly that).
 export const metadata: Metadata = {
-  title: 'Drills · Pip',
-  description:
-    'Short spots with a right answer. Your rating moves with every one, and there is no limit on how many you play.',
+  title: '训练 · Pip',
+  description: '每道题都有明确答案，并会影响评分。练习不限次数。',
 }
 
 export default function Page() {

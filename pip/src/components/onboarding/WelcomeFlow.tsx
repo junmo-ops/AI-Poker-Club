@@ -52,10 +52,10 @@ import { type SyncStatus, useSync } from '@/store/sync'
 type Step = 'player' | 'ready' | 'save' | 'membership'
 const STEPS: readonly Step[] = ['player', 'ready', 'save', 'membership']
 const STEP_NAMES: Record<Step, string> = {
-  player: 'Your player',
-  ready: 'First game',
-  save: 'Save',
-  membership: 'Membership',
+  player: '创建角色',
+  ready: '初试身手',
+  save: '保存',
+  membership: '会员',
 }
 
 const primary =
@@ -128,7 +128,7 @@ function Progress({ step }: { step: Step }) {
         ))}
       </div>
       <p className="mt-2 text-xs text-muted-foreground">
-        Step {at + 1} of {STEPS.length} · {STEP_NAMES[step]}
+        第 {at + 1} / {STEPS.length} 步 · {STEP_NAMES[step]}
       </p>
     </div>
   )
@@ -165,9 +165,9 @@ function PlayerStep({
 
   return (
     <>
-      <h1 className="text-center text-3xl font-semibold tracking-tight">Make your player</h1>
+      <h1 className="text-center text-3xl font-semibold tracking-tight">创建角色</h1>
       <p className="mt-2 text-center text-muted-foreground">
-        This is who sits at the table. You can change this later.
+        这就是你在牌桌上的样子，随时可以修改。
       </p>
       <div className="mt-8 rounded-3xl border border-foreground/10 bg-foreground/[0.02] p-6">
         <AvatarEditor
@@ -179,7 +179,7 @@ function PlayerStep({
         />
       </div>
       <button type="button" onClick={enter} className={cn(primary, 'mt-6')}>
-        Next
+        下一步
       </button>
       {accountsOn && (
         <button
@@ -190,7 +190,7 @@ function PlayerStep({
           }}
           className={cn(quiet, 'mt-2')}
         >
-          Already have an account? Sign in
+          已有账号？登录
         </button>
       )}
       <AccountDialog
@@ -217,8 +217,8 @@ function ReadyStep({ onSkip }: { onSkip: () => void }) {
     <>
       <div className="flex flex-col items-center text-center">
         {avatar && <PlayerAvatar spec={avatar} size={88} />}
-        <h1 className="mt-4 text-3xl font-semibold tracking-tight">Nice to meet you, {name}</h1>
-        <p className="mt-2 text-muted-foreground">Do you know how to play Texas Hold’em?</p>
+        <h1 className="mt-4 text-3xl font-semibold tracking-tight">你好，{name}</h1>
+        <p className="mt-2 text-muted-foreground">你会玩德州扑克吗？</p>
       </div>
       <div className="mt-8 flex flex-col gap-3">
         <button
@@ -233,10 +233,8 @@ function ReadyStep({ onSkip }: { onSkip: () => void }) {
             <Spade className="size-5" />
           </span>
           <span>
-            <span className="block font-semibold">Yes, deal me in</span>
-            <span className="block text-sm text-muted-foreground">
-              A quick heads-up game against one of the regulars.
-            </span>
+            <span className="block font-semibold">会，直接开局</span>
+            <span className="block text-sm text-muted-foreground">和一位常客来场快速单挑。</span>
           </span>
         </button>
         <Link
@@ -248,10 +246,8 @@ function ReadyStep({ onSkip }: { onSkip: () => void }) {
             <GraduationCap className="size-5" />
           </span>
           <span>
-            <span className="block font-semibold">No, teach me first</span>
-            <span className="block text-sm text-muted-foreground">
-              A three-minute tour with Webb, then the same game.
-            </span>
+            <span className="block font-semibold">还不会，先学一下</span>
+            <span className="block text-sm text-muted-foreground">跟韦伯学三分钟，再来实战。</span>
           </span>
         </Link>
       </div>
@@ -263,7 +259,7 @@ function ReadyStep({ onSkip }: { onSkip: () => void }) {
         }}
         className={cn(quiet, 'mt-4')}
       >
-        Skip to lobby
+        跳过，进入大厅
       </button>
     </>
   )
@@ -286,21 +282,12 @@ function SaveStep({ status, onNext }: { status: SyncStatus; onNext: () => void }
       <div className="flex flex-col items-center text-center">
         {avatar && <PlayerAvatar spec={avatar} size={88} />}
         <h1 className="mt-4 text-3xl font-semibold tracking-tight">
-          {signedIn
-            ? 'Your player is saved'
-            : won
-              ? 'You won your first game'
-              : played
-                ? 'Good game'
-                : 'Save your player'}
+          {signedIn ? '角色已保存' : won ? '你赢了第一局！' : played ? '打得不错' : '保存角色'}
         </h1>
         <p className="mt-2 text-muted-foreground">
-          {name} · {money(roll)} chips
+          {name} · {money(roll)} 筹码
           {ratingEnabled() && rated && (
-            <span className="tabular-nums sm:hidden">
-              {' '}
-              · Rating {rating.toLocaleString('en-GB')}
-            </span>
+            <span className="tabular-nums sm:hidden"> · 评分 {rating.toLocaleString('en-GB')}</span>
           )}
         </p>
       </div>
@@ -310,11 +297,10 @@ function SaveStep({ status, onNext }: { status: SyncStatus; onNext: () => void }
       {signedIn ? (
         <>
           <p className="mt-6 text-center text-sm text-muted-foreground">
-            Your Roll, your rating, your streak and everything you win are kept on every device you
-            sign in on.
+            登录后，筹码、评分、连玩记录和奖励都会在各设备间同步。
           </p>
           <button type="button" onClick={onNext} className={cn(primary, 'mt-8')}>
-            Continue
+            继续
           </button>
         </>
       ) : (
@@ -328,7 +314,7 @@ function SaveStep({ status, onNext }: { status: SyncStatus; onNext: () => void }
             }}
             className={cn(quiet, 'mt-3')}
           >
-            Not now
+            暂时跳过
           </button>
         </>
       )}
@@ -355,20 +341,18 @@ function FirstRating() {
     <div className="mt-5 text-left sm:mt-6 sm:rounded-3xl sm:border sm:border-foreground/10 sm:bg-foreground/[0.03] sm:p-4">
       <div className="hidden items-baseline justify-between gap-3 sm:flex">
         <p className="text-sm font-medium">
-          Pip Rating{' '}
+          Pip 评分{' '}
           <span className="ml-1 text-xl font-semibold tracking-tight tabular-nums">
-            {core.decisions === 0 ? 'Unrated' : value.toLocaleString('en-GB')}
+            {core.decisions === 0 ? '暂无评级' : value.toLocaleString('en-GB')}
           </span>
         </p>
         {provisional && (
-          <p className="text-right text-xs text-muted-foreground">
-            Rated after {left} more {left === 1 ? 'hand' : 'hands'}
-          </p>
+          <p className="text-right text-xs text-muted-foreground">再玩 {left} 手即可评级</p>
         )}
       </div>
       <BandLadder rating={value} provisional={provisional} className="sm:mt-3" />
       <p className="mt-3 hidden text-sm text-muted-foreground sm:block">
-        Every call and fold is graded. Good decisions raise it, win or lose.
+        每次跟注和弃牌都会计入评分。无论输赢，合理决策都能提高评分。
       </p>
     </div>
   )
@@ -378,8 +362,8 @@ type Choice = 'free' | 'member'
 
 /** What the Free card says. The report line is the free report's own (lib/membership/freeReport). */
 const FREE_LINES = [
-  'The ladder, the Daily, the Rail and Level 1 of the lessons',
-  'One member table a day',
+  '晋级赛、每日挑战、特别牌局和第一级课程',
+  '每天体验一张会员桌',
   FREE_REPORT_COPY.line,
 ]
 
@@ -414,19 +398,19 @@ function MembershipStep({ status }: { status: SyncStatus }) {
   const choices: { id: Choice; name: string; lines: string[]; price: string; per: string }[] = [
     {
       id: 'member',
-      name: 'Pip membership',
+      name: 'Pip 会员',
       lines: memberLines(),
       price: price.monthly,
-      per: 'a month',
+      per: '/ 月',
     },
     {
       id: 'free',
-      name: 'Free',
+      name: '免费',
       lines: FREE_LINES,
       // In the membership's own currency, so a player priced in yuan doesn't see
       // "£0" next to "¥58 a month". Blank, like the member card, until it is known.
       price: price.format?.(0) ?? '',
-      per: price.format ? 'for good' : '',
+      per: price.format ? '永久免费' : '',
     },
   ]
   const signedOut = status === 'signed-out'
@@ -451,9 +435,9 @@ function MembershipStep({ status }: { status: SyncStatus }) {
   return (
     <>
       <h1 className="text-center text-3xl font-semibold tracking-tight">
-        Free to play. More if you want it.
+        免费畅玩，会员可解锁更多内容。
       </h1>
-      <div role="radiogroup" aria-label="Plan" className="mt-6 flex flex-col gap-3">
+      <div role="radiogroup" aria-label="方案" className="mt-6 flex flex-col gap-3">
         {choices.map((c) => {
           const on = choice === c.id
           const member = c.id === 'member'
@@ -528,7 +512,7 @@ function MembershipStep({ status }: { status: SyncStatus }) {
           and a flat `bg-background` bar was a black block across it. */}
       <div className="sticky bottom-0 isolate -mx-6 mt-5 px-6 pt-4 pb-[max(env(safe-area-inset-bottom),0.75rem)] before:pointer-events-none before:absolute before:inset-x-0 before:-top-8 before:bottom-0 before:-z-10 before:bg-background/10 before:backdrop-blur-xl before:[mask-image:linear-gradient(to_bottom,transparent,black_2.5rem)]">
         <button type="button" onClick={go} className={primary}>
-          {choice === 'member' ? 'See membership plans' : 'Continue for free'}
+          {choice === 'member' ? '查看会员方案' : '继续免费玩'}
         </button>
         {/* Still no account: one quiet way back to it under the button. */}
         {signedOut && (
@@ -540,7 +524,7 @@ function MembershipStep({ status }: { status: SyncStatus }) {
             }}
             className={cn(quiet, 'mt-1')}
           >
-            Create a free account
+            免费注册
           </button>
         )}
       </div>

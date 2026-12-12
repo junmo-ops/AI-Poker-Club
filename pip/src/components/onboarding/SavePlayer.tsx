@@ -49,10 +49,10 @@ const primary =
 
 /** Why an account, in four lines. */
 const ACCOUNT_REASONS = [
-  'Your Roll and your player on every device',
-  'Your Pip Rating on the leaderboard',
-  'Keep your streak, with a reminder if you want one',
-  'Needed for the membership, if you ever join',
+  '跨设备同步筹码和角色',
+  '在排行榜上展示你的 Pip 评分',
+  '开启提醒，保持连玩记录',
+  '以后开通会员也需要账号',
 ]
 
 /** The account, offered: where the player lives now, why an account, and the button. */
@@ -73,10 +73,9 @@ export function AccountCard({
       className={cn('rounded-3xl border border-foreground/10 bg-foreground/[0.02] p-6', className)}
     >
       {lead}
-      <p className="text-lg font-semibold">Save your player</p>
+      <p className="text-lg font-semibold">保存角色</p>
       <p className="mt-1 text-sm text-muted-foreground">
-        Right now your player lives in this browser only. A free account keeps it safe and on every
-        device. It takes a few seconds.
+        角色目前只保存在本浏览器。免费注册后，就能在其他设备上继续玩。
       </p>
       <ul className="mt-4 flex flex-col gap-2 hyphens-auto break-words text-sm text-muted-foreground">
         {ACCOUNT_REASONS.map((line) => (
@@ -95,10 +94,10 @@ export function AccountCard({
         }}
         className={cn(primary, 'mt-6')}
       >
-        Create a free account
+        免费注册
       </button>
       <p className="mt-3 text-center text-xs text-muted-foreground">
-        {accountsOn ? signupFact() : 'Accounts are not set up in this build.'}
+        {accountsOn ? signupFact() : '当前版本未启用账号功能。'}
       </p>
       <AccountDialog open={open} mode="signup" onOpenChange={setOpen} />
     </div>
@@ -150,7 +149,7 @@ function Once({ fallback, status }: { fallback: ReactNode; status: SyncStatus })
         }}
         className="mt-1 flex min-h-11 w-full items-center justify-center text-sm text-muted-foreground transition hover:text-foreground"
       >
-        Not now
+        暂时跳过
       </button>
     </div>
   )

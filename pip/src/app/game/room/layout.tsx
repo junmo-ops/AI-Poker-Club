@@ -7,12 +7,11 @@ import { contentSocial } from '@/config/site'
 // "Real Texas Hold'em vs AI … no account needed", on a link to a table of
 // people that takes a free account to join. The code is a query parameter, so
 // the card cannot name the room; it can describe what the link is.
-const title = 'A seat at a friend’s table'
-const description =
-  'Someone opened a Texas Hold’em table on Pip and sent you the code. Joining is free with a Pip account, and the chips are play money.'
+const title = '好友牌桌'
+const description = '好友在 Pip 开了德州扑克牌桌，凭邀请码即可加入。注册免费，使用虚拟筹码。'
 
 export const metadata: Metadata = {
-  title: 'A friend’s table · Pip',
+  title: '好友牌桌 · Pip',
   description,
   ...contentSocial({ path: '/game/room', title, description, type: 'website' }),
 }

@@ -29,7 +29,7 @@ function askable(): boolean {
   return support === 'app' && !pushAskedBefore()
 }
 
-export function PushPrompt({ question = 'Tell you when it’s your move?' }: { question?: string }) {
+export function PushPrompt({ question = '轮到你时提醒你？' }: { question?: string }) {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
@@ -66,13 +66,13 @@ export function PushPrompt({ question = 'Tell you when it’s your move?' }: { q
             onClick={() => void answer(false)}
             className="shrink-0 px-2 py-2 text-sm text-muted-foreground transition hover:text-foreground"
           >
-            Not now
+            暂时跳过
           </button>
           <button
             onClick={() => void answer(true)}
             className="shrink-0 rounded-xl bg-primary px-3.5 py-2 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90 active:scale-[0.97]"
           >
-            Turn on
+            开启
           </button>
         </motion.div>
       )}

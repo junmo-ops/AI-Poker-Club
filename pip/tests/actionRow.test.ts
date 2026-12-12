@@ -44,7 +44,7 @@ test('both tables put their actions in the one row', (t) => {
 
 test('every state of the room’s row sits inside the one row', (t) => {
   const row = read('components/room/RoomTable.tsx').split('<ActionRow')[1]?.split('</ActionRow>')[0]
-  for (const state of ['catchUp.skip', '<PreActions', '<ActionBar', 'Watching it out']) {
+  for (const state of ['catchUp.skip', '<PreActions', '<ActionBar', '正在观战']) {
     t.true(row?.includes(state), `${state} is outside <ActionRow>`)
   }
 })
@@ -117,7 +117,7 @@ test('off turn the bar draws nothing, and the row keeps its height by itself', (
   const toAct = hand.players[hand.toActIndex].id
   const other = hand.players.find((p) => p.id !== toAct)!.id
   t.is(renderToStaticMarkup(createElement(ActionBar, { hand, viewerId: other })), '')
-  t.regex(renderToStaticMarkup(createElement(ActionBar, { hand, viewerId: toAct })), /Fold/)
+  t.regex(renderToStaticMarkup(createElement(ActionBar, { hand, viewerId: toAct })), /弃牌/)
 })
 
 test('moves set ahead show only while somebody else acts, on one line each', (t) => {

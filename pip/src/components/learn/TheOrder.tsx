@@ -69,7 +69,7 @@ export function TheOrder() {
 
       <div className="mt-5 border-t border-foreground/10 pt-4">
         <p className="text-md font-medium">
-          {seat.name} acts {ordinal(place)} of {SEATS_AT_A_TABLE}{' '}
+          {seat.name} acts {ordinal(place)} / {SEATS_AT_A_TABLE}{' '}
           {postflop ? 'from the flop onwards' : 'before the flop'}.
         </p>
         <dl className="mt-3 grid grid-cols-2 gap-4">

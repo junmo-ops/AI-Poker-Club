@@ -203,7 +203,7 @@ function HandDetail({ hand }: { hand: string }) {
           )}
         </p>
         <p className="mt-1 text-md text-muted-foreground tabular-nums">
-          Dealt {pct.toFixed(2)}% of the time, about once in {oneIn} hands.
+          Dealt {pct.toFixed(2)}% of the time, about once in {oneIn} 手。
         </p>
         {note && <p className="mt-2 text-md leading-relaxed text-muted-foreground">{note}</p>}
       </div>

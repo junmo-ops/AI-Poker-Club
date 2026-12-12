@@ -120,15 +120,15 @@ export function MembershipCard({ delay = 0 }: { delay?: number }) {
         <div className="min-w-0 flex-1 text-left">
           <span className="inline-flex items-center gap-1.5 text-2xs font-medium uppercase tracking-wider text-muted-foreground">
             <Star className="size-3 fill-pip text-pip" />
-            Pip Membership
+            Pip 会员
           </span>
           <p className="mt-1 text-sm leading-relaxed">
             {roomsConfigured()
-              ? 'Multiplayer with your friends, camera and all. Plus the side tables, the other games, the drills that price a hand and the lessons past Level 1. The ladder stays free either way.'
-              : 'The side tables, the other games, the drills that price a hand and the lessons past Level 1. The ladder stays free either way.'}
+              ? '可与好友视频对战，还能解锁特色牌桌、其他玩法、底池赔率训练和进阶课程。晋级赛始终免费。'
+              : '解锁特色牌桌、其他玩法、底池赔率训练和进阶课程。晋级赛始终免费。'}
           </p>
           <span className="mt-2 inline-block text-sm font-medium underline-offset-2 group-hover:underline">
-            What it adds
+            会员权益
           </span>
         </div>
       </Link>
@@ -160,7 +160,7 @@ function ReportOffer({
       />
       <button
         type="button"
-        aria-label="Put this away"
+        aria-label="收起"
         onClick={() => {
           sound.play('tap')
           onDismiss()
@@ -172,11 +172,11 @@ function ReportOffer({
       <div className="pr-10 text-left">
         <span className="inline-flex items-center gap-1.5 text-2xs font-medium uppercase tracking-wider text-muted-foreground">
           <Star className="size-3 fill-pip text-pip" />
-          From your report
+          来自你的分析报告
         </span>
         <p className="mt-1 text-base font-semibold leading-snug">{teaser.title}</p>
         <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-          Counted over {teaser.sample.toLocaleString('en-GB')} {teaser.unit}.
+          统计范围 {teaser.sample.toLocaleString('en-GB')} {teaser.unit}.
           {(teaser.more > 0 || teaser.costBb100 !== null) && ` ${heldBack(teaser)}`}
         </p>
       </div>
@@ -188,7 +188,7 @@ function ReportOffer({
         }}
         className="mt-4 flex min-h-11 w-full items-center justify-center rounded-xl bg-primary py-3 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90 active:scale-[0.98] sm:inline-flex sm:w-auto sm:px-6"
       >
-        {teaser.more > 0 ? `See all ${teaser.more + 1} findings` : 'See your full report'}
+        {teaser.more > 0 ? `查看全部 ${teaser.more + 1} 条分析` : '查看完整报告'}
       </Link>
     </motion.div>
   )

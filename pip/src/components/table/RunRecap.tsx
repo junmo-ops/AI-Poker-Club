@@ -86,10 +86,8 @@ function RatingLine({ from, to }: { from: number; to: number }) {
   return (
     <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
       <div className="text-left">
-        <div className="text-2xs uppercase tracking-wider text-white/40">Pip Rating</div>
-        <div className="mt-0.5 text-xs text-white/60">
-          {provisional ? 'Provisional' : bandFor(to)}
-        </div>
+        <div className="text-2xs uppercase tracking-wider text-white/40">Pip 评分</div>
+        <div className="mt-0.5 text-xs text-white/60">{provisional ? '暂定' : bandFor(to)}</div>
       </div>
       <div className="flex items-baseline gap-2 tabular-nums">
         <span className="text-xl font-semibold text-white">{to.toLocaleString('en-GB')}</span>
@@ -134,10 +132,10 @@ function ReportLine() {
     <div className="mt-4 border-t border-white/10 pt-4 text-left">
       {teaser && (
         <>
-          <p className="text-2xs uppercase tracking-wider text-white/40">From your report</p>
+          <p className="text-2xs uppercase tracking-wider text-white/40">来自你的分析报告</p>
           <p className="mt-1 text-sm font-medium text-white">{teaser.title}</p>
           <p className="mt-0.5 text-xs text-white/60">
-            Counted over {teaser.sample.toLocaleString('en-GB')} {teaser.unit}.
+            统计范围 {teaser.sample.toLocaleString('en-GB')} {teaser.unit}.
           </p>
           {!yours && (teaser.more > 0 || teaser.costBb100 !== null) && (
             <p className="mt-3 text-sm text-white/80">{heldBack(teaser)}</p>
@@ -162,8 +160,8 @@ function ReportLine() {
           : free === 'open'
             ? FREE_REPORT_COPY.open
             : teaser && teaser.more > 0
-              ? `See all ${teaser.more + 1} findings`
-              : 'See your full report'}
+              ? `查看全部 ${teaser.more + 1} 条分析`
+              : '查看完整报告'}
         <ChevronRight className="size-4" />
       </button>
     </div>

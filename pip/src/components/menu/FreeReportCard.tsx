@@ -67,7 +67,7 @@ function Card({ progress, delay }: { progress: FreeReportProgress; delay: number
           </span>
           {progress.kind === 'counting' ? (
             <p className="mt-0.5 text-base font-semibold tabular-nums">
-              {progress.hands} of {progress.of} hands
+              {progress.hands} / {progress.of} 手
             </p>
           ) : progress.kind === 'almost' ? (
             <>
@@ -80,7 +80,7 @@ function Card({ progress, delay }: { progress: FreeReportProgress; delay: number
         </div>
         {ready ? (
           <span className="flex shrink-0 items-center gap-1 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-black/20 transition group-hover:bg-primary/90">
-            Read it
+            查看
             <ChevronRight className="size-4" />
           </span>
         ) : (

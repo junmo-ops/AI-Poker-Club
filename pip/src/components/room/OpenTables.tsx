@@ -44,17 +44,17 @@ export function OpenTables() {
   }, [])
 
   return (
-    <section className="flex flex-col gap-3" aria-label="Open tables">
-      <h2 className="text-lg font-semibold tracking-tight">Open tables</h2>
+    <section className="flex flex-col gap-3" aria-label="公开桌">
+      <h2 className="text-lg font-semibold tracking-tight">公开桌</h2>
       {tables === null ? (
         <div className="h-20 animate-pulse rounded-2xl bg-foreground/[0.04]" aria-busy />
       ) : tables === 'failed' ? (
         <p className="rounded-2xl bg-foreground/[0.04] px-4 py-5 text-center text-sm text-muted-foreground">
-          Couldn’t reach the tables. Try again in a moment.
+          无法连接牌桌，请稍后重试。
         </p>
       ) : tables.length === 0 ? (
         <p className="rounded-2xl bg-foreground/[0.04] px-4 py-5 text-center text-sm text-muted-foreground">
-          No open tables right now.
+          暂无公开桌。
         </p>
       ) : (
         <ul className="flex flex-col gap-2">
@@ -85,18 +85,17 @@ export function OpenTables() {
                   </span>
                   <span className="min-w-0 flex-1 py-2">
                     <span className="flex items-center gap-1.5 truncate font-medium">
-                      {t.yours ? 'Your table' : `${t.host.name}’s table`}
+                      {t.yours ? '自建牌桌' : `${t.host.name}的牌桌`}
                       {t.kind === 'slow' && (
                         <Clock
-                          aria-label="Slow game"
+                          aria-label="慢速局"
                           className="size-3.5 shrink-0 text-muted-foreground"
                         />
                       )}
                     </span>
                     <span className="block truncate text-sm text-muted-foreground tabular-nums">
-                      {venue?.name ?? 'Ladder'} ·{' '}
-                      {t.forRoll ? `${money(t.buyIn)} buy-in` : 'For fun'}
-                      {t.kind === 'slow' && t.moveHours ? ` · ${t.moveHours}h a move` : ''}
+                      {venue?.name ?? 'Ladder'} · {t.forRoll ? `买入 ${money(t.buyIn)}` : '休闲局'}
+                      {t.kind === 'slow' && t.moveHours ? ` · 每步 ${t.moveHours} 小时` : ''}
                     </span>
                   </span>
                   <span className="shrink-0 text-sm font-medium tabular-nums text-muted-foreground">

@@ -17,7 +17,7 @@ export function UpdatePrompt() {
   return (
     <div className="pointer-events-none fixed inset-x-0 top-[max(0.75rem,env(safe-area-inset-top))] z-50 flex justify-center px-4">
       <div className="pointer-events-auto flex items-center gap-3 rounded-full bg-foreground px-4 py-2.5 text-background shadow-lg">
-        <span className="text-sm font-medium">A new version of Pip is ready.</span>
+        <span className="text-sm font-medium">Pip 有新版本了</span>
         <button
           onClick={() => {
             sound.play('tap')
@@ -25,7 +25,7 @@ export function UpdatePrompt() {
           }}
           className="rounded-full bg-background/15 px-3 py-1 text-sm font-semibold transition hover:bg-background/25"
         >
-          Reload
+          重新加载
         </button>
       </div>
     </div>

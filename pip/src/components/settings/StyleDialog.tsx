@@ -90,13 +90,13 @@ interface Option {
 }
 
 const TABS: readonly { id: Kind; label: string }[] = [
-  { id: 'back', label: 'Card back' },
-  { id: 'face', label: 'Deck' },
-  { id: 'finish', label: 'Table' },
-  { id: 'ring', label: 'Ring' },
-  { id: 'flair', label: 'Flair' },
-  { id: 'button', label: 'Button' },
-  { id: 'sound', label: 'Sound' },
+  { id: 'back', label: '牌背' },
+  { id: 'face', label: '牌面' },
+  { id: 'finish', label: '牌桌' },
+  { id: 'ring', label: '头像框' },
+  { id: 'flair', label: '标识' },
+  { id: 'button', label: '庄家按钮' },
+  { id: 'sound', label: '音效' },
 ]
 
 const LOCK_ORDER: readonly Gate['by'][] = ['shop', 'win', 'streak', 'members']
@@ -105,7 +105,7 @@ const shopItem = (id: string) => SHOP_ITEMS.find((entry) => entry.id === id)
 
 /** A shop item as an option: yours, or locked the way the shop says it is. */
 function fromShop(kind: Kind, item: ShopItem, ctx: ShopContext): Option {
-  const base = { kind, id: item.id, name: item.name.replace(' Deck', ''), blurb: item.blurb }
+  const base = { kind, id: item.id, name: item.name.replace('牌面', ''), blurb: item.blurb }
   switch (shopStatus(item, ctx)) {
     case 'usable':
       return base
@@ -138,7 +138,7 @@ function optionsFor(kind: Kind, ctx: ShopContext): Option[] {
         const venue = design.unlock?.venueWin ?? ''
         return {
           ...base,
-          blurb: `Yours when you win ${venueById(venue)?.name ?? 'its table'}.`,
+          blurb: `赢下${venueById(venue)?.name ?? '对应牌桌'}即可获得。`,
           lock: { by: 'win', venue },
         }
       })
@@ -151,24 +151,15 @@ function optionsFor(kind: Kind, ctx: ShopContext): Option[] {
     }
     case 'face':
       return [
-        { kind, id: 'classic', name: 'Classic', blurb: 'The deck Pip has always dealt.' },
+        { kind, id: 'classic', name: '经典', blurb: 'Pip 最初的扑克牌。' },
         ...listed(DECK_FACES),
       ]
     case 'finish':
-      return [
-        { kind, id: null, name: 'Plain', blurb: 'The table as it comes.' },
-        ...listed(TABLE_FINISHES),
-      ]
+      return [{ kind, id: null, name: '原色', blurb: '默认桌面。' }, ...listed(TABLE_FINISHES)]
     case 'ring':
-      return [
-        { kind, id: null, name: 'No ring', blurb: 'Your face and nothing round it.' },
-        ...listed(AVATAR_RINGS),
-      ]
+      return [{ kind, id: null, name: '无头像框', blurb: '只显示头像。' }, ...listed(AVATAR_RINGS)]
     case 'flair':
-      return [
-        { kind, id: null, name: 'No flair', blurb: 'Your name and nothing after it.' },
-        ...listed(FLAIRS),
-      ]
+      return [{ kind, id: null, name: '无标识', blurb: '只显示昵称。' }, ...listed(FLAIRS)]
     case 'button':
       return listed(DEALER_BUTTONS)
     case 'sound':
@@ -292,13 +283,11 @@ function Style() {
     <MotionConfig reducedMotion="user">
       <header className="relative flex shrink-0 items-center gap-3 border-b border-foreground/[0.07] px-4 py-3 pr-12">
         <div className="min-w-0 flex-1">
-          <DialogTitle className="text-base">Style</DialogTitle>
-          <DialogDescription className="truncate text-xs">
-            How your table looks and sounds.
-          </DialogDescription>
+          <DialogTitle className="text-base">外观</DialogTitle>
+          <DialogDescription className="truncate text-xs">设置牌桌外观和音效。</DialogDescription>
         </div>
         <DialogClose
-          aria-label="Close"
+          aria-label="关闭"
           className="absolute top-1/2 right-3 grid size-7 -translate-y-1/2 place-items-center rounded-full bg-foreground/[0.07] text-muted-foreground transition hover:bg-foreground/[0.14] hover:text-foreground focus-visible:ring-2 focus-visible:ring-foreground/40 focus-visible:outline-none"
         >
           <XIcon className="size-4" />
@@ -410,7 +399,7 @@ function LookStage({ look, trying }: { look: Look; trying: boolean }) {
 
       {trying && (
         <span className="absolute top-3 left-3 z-10 rounded-full bg-background/70 px-2.5 py-1 text-2xs font-medium text-muted-foreground backdrop-blur">
-          Trying on
+          预览
         </span>
       )}
 
@@ -467,7 +456,7 @@ function LookStage({ look, trying }: { look: Look; trying: boolean }) {
           )}
           {...POP}
         >
-          <span className="hidden max-w-[10rem] truncate md:inline">{name || 'Player'}</span>
+          <span className="hidden max-w-[10rem] truncate md:inline">{name || '玩家'}</span>
           <Flair id={look.flair} size={18} />
         </motion.p>
       </div>
@@ -529,19 +518,18 @@ function TileTag({ option, equipped }: { option: Option; equipped: boolean }) {
   if (!lock) {
     return equipped ? (
       <span className={cn(base, 'font-semibold text-primary')}>
-        <Check className="size-3" strokeWidth={3} /> In use
+        <Check className="size-3" strokeWidth={3} /> 使用中
       </span>
     ) : (
       <span className={cn(base, 'text-muted-foreground')}>
-        {left > 0 ? (left === 1 ? 'Last day' : `${left} days left`) : 'Yours'}
+        {left > 0 ? (left === 1 ? '最后一天' : `剩 ${left} 天`) : '已获得'}
       </span>
     )
   }
   if (lock.by === 'streak') {
     return (
       <span className={cn(base, 'text-streak')}>
-        <Flame className="size-2.5 shrink-0" />
-        Day {lock.day}
+        <Flame className="size-2.5 shrink-0" />第 {lock.day}
       </span>
     )
   }
@@ -557,7 +545,7 @@ function TileTag({ option, equipped }: { option: Option; equipped: boolean }) {
     <span className={cn(base, 'text-muted-foreground')}>
       <Lock className="size-2.5 shrink-0" />
       <span className="truncate">
-        {lock.by === 'members' ? 'Members' : `Win ${venueById(lock.venue)?.name ?? ''}`}
+        {lock.by === 'members' ? '会员' : `赢下${venueById(lock.venue)?.name ?? ''}`}
       </span>
     </span>
   )
@@ -613,7 +601,7 @@ function Action({ option, onShop }: { option: Option; onShop: (id: string) => vo
   if (!lock) {
     return (
       <p className={inert}>
-        <Check className="size-4" /> In use
+        <Check className="size-4" /> 使用中
       </p>
     )
   }
@@ -628,7 +616,7 @@ function Action({ option, onShop }: { option: Option; onShop: (id: string) => vo
         className={cn(base, 'bg-primary text-primary-foreground hover:bg-primary/90')}
       >
         <ShoppingBag className="size-4 shrink-0" />
-        <span className="truncate tabular-nums">At Pearl’s counter · {money(lock.item.price)}</span>
+        <span className="truncate tabular-nums">珀尔小铺 · {money(lock.item.price)}</span>
       </button>
     )
   }
@@ -640,7 +628,7 @@ function Action({ option, onShop }: { option: Option; onShop: (id: string) => vo
       >
         <Lock className="size-4 shrink-0" />
         <span className="truncate tabular-nums">
-          {lock.item.price > 0 ? `Members · ${money(lock.item.price)}` : 'With the membership'}
+          {lock.item.price > 0 ? `会员 · ${money(lock.item.price)}` : '会员专享'}
         </span>
       </Link>
     )
@@ -649,14 +637,14 @@ function Action({ option, onShop }: { option: Option; onShop: (id: string) => vo
     return (
       <p className={inert}>
         <Flame className="size-4 shrink-0 text-streak" />
-        <span className="truncate">Keep a {lock.day}-day streak</span>
+        <span className="truncate">连续玩 {lock.day} 天连玩</span>
       </p>
     )
   }
   return (
     <p className={inert}>
       <Lock className="size-4 shrink-0" />
-      <span className="truncate">Win {venueById(lock.venue)?.name ?? ''} first</span>
+      <span className="truncate">赢下 {venueById(lock.venue)?.name ?? ''} 后解锁</span>
     </p>
   )
 }

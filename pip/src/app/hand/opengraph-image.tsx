@@ -5,7 +5,7 @@ import { ogContentType, ogImage, ogSize } from '@/lib/og'
 // per-hand image is impossible by design. The link still replays the real hand.
 // Prerender to a static PNG at build (required under `output: 'export'`).
 export const dynamic = 'force-static'
-export const alt = 'A poker hand shared on Pip'
+export const alt = '分享自 Pip 的一手牌'
 export const size = ogSize
 export const contentType = ogContentType
 

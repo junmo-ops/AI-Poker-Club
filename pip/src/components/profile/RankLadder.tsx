@@ -1,5 +1,6 @@
 'use client'
 
+import { pokerTerm } from '@/lib/pokerText'
 import { motion, useReducedMotion } from 'framer-motion'
 import { RANKS, nextRank, rankFor, rankIndex, rankProgress } from '@/config/ranks'
 import { cn } from '@/lib/utils'
@@ -61,7 +62,7 @@ export function RankLadder({ peakRoll, accent, format, className }: RankLadderPr
         <div className="relative">
           <div aria-hidden className="invisible flex flex-col items-center">
             <div className="h-1.5" />
-            <RungLabels name="Amateur" amount={format(1_000_000)} current />
+            <RungLabels name="业余牌手" amount={format(1_000_000)} current />
           </div>
 
           {RANKS.map((rank, i) => (
@@ -104,22 +105,26 @@ export function RankLadder({ peakRoll, accent, format, className }: RankLadderPr
                   </span>
                 )}
               </div>
-              <RungLabels name={rank.name} amount={format(rank.min)} current={i === index} />
+              <RungLabels
+                name={pokerTerm(rank.name)}
+                amount={format(rank.min)}
+                current={i === index}
+              />
             </div>
           ))}
         </div>
       </div>
 
       <p className="mt-4 text-sm text-muted-foreground">
-        You're {article(current.name)}{' '}
-        <span className="font-medium text-foreground">{current.name}</span>.{' '}
+        当前段位为
+        <span className="font-medium text-foreground">{pokerTerm(current.name)}</span>。
         {next ? (
           <>
-            <span className="tabular-nums">{format(next.min - peakRoll)}</span> more peak Roll to
-            reach {next.name}.
+            还差 <span className="tabular-nums">{format(next.min - peakRoll)}</span> 筹码即可晋升为
+            {pokerTerm(next.name)}。
           </>
         ) : (
-          <>Top of the ladder, with nothing left to climb.</>
+          <>已达到最高段位。</>
         )}
       </p>
     </div>
@@ -140,9 +145,4 @@ function RungLabels({ name, amount, current }: { name: string; amount: string; c
       <p className="whitespace-nowrap text-3xs tabular-nums text-muted-foreground/60">{amount}</p>
     </>
   )
-}
-
-/** "an Amateur", "a Regular" — the rank names are all we ever feed this. */
-function article(name: string): string {
-  return /^[aeiou]/i.test(name) ? 'an' : 'a'
 }

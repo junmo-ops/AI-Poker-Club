@@ -25,16 +25,16 @@ type Options<T> = readonly (readonly [T, string])[]
 export const SEAT_CHOICES: Options<number> = ROOM_SEATS.map((n) => [n, String(n)] as const)
 
 export const DEPTH_CHOICES: Options<RoomSettings['depth']> = [
-  [1, 'Standard'],
-  [2, 'Deep'],
-  [3, 'Very deep'],
+  [1, '标准'],
+  [2, '深筹码'],
+  [3, '超深筹码'],
 ]
 
 export const BLIND_CHOICES: Options<BlindSpeed> = [
-  ['slow', 'Slow'],
-  ['normal', 'Normal'],
-  ['turbo', 'Turbo'],
-  ['flat', 'Fixed'],
+  ['slow', '慢速'],
+  ['normal', '普通'],
+  ['turbo', '快速赛'],
+  ['flat', '固定'],
 ]
 
 export const TURN_CHOICES: Options<RoomSettings['turnSeconds']> = [
@@ -44,8 +44,8 @@ export const TURN_CHOICES: Options<RoomSettings['turnSeconds']> = [
 ]
 
 export const LEAVING_CHOICES: Options<LeavingRule> = [
-  ['keep-seat', 'Keep their seat'],
-  ['out', 'They’re out'],
+  ['keep-seat', '保留座位'],
+  ['out', '直接出局'],
 ]
 
 // --- slow games ---------------------------------------------------------------
@@ -57,9 +57,9 @@ export const MOVE_CHOICES: Options<MoveHours> = MOVE_HOURS.map((h) => [h, `${h}h
 export type EndingKind = SlowEnding['kind']
 
 export const ENDING_CHOICES: Options<EndingKind> = [
-  ['last-standing', 'Last standing'],
-  ['hands', 'After hands'],
-  ['date', 'On a date'],
+  ['last-standing', '最后一人'],
+  ['hands', '指定手数后'],
+  ['date', '指定日期'],
 ]
 
 export const ENDING_HAND_CHOICES: Options<(typeof ENDING_HANDS)[number]> = ENDING_HANDS.map(
@@ -69,6 +69,6 @@ export const ENDING_HAND_CHOICES: Options<(typeof ENDING_HANDS)[number]> = ENDIN
 export type Pace = 'live' | 'slow'
 
 export const PACE_CHOICES: Options<Pace> = [
-  ['live', 'Live'],
-  ['slow', 'Slow'],
+  ['live', '实时'],
+  ['slow', '慢速'],
 ]

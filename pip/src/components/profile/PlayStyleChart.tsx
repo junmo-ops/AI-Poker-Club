@@ -7,10 +7,10 @@ import { cn } from '@/lib/utils'
 // Quadrant labels, positioned by corner. Loose sits at the top, aggressive to
 // the right — the orientation most poker players already carry in their head.
 const CORNERS: { key: StyleKey; label: string; pos: string; align: string }[] = [
-  { key: 'station', label: 'Station', pos: 'left-3 top-3', align: 'text-left' },
-  { key: 'maniac', label: 'Maniac', pos: 'right-3 top-3', align: 'text-right' },
-  { key: 'rock', label: 'Rock', pos: 'left-3 bottom-3', align: 'text-left' },
-  { key: 'shark', label: 'Shark', pos: 'right-3 bottom-3', align: 'text-right' },
+  { key: 'station', label: '跟注站', pos: 'left-3 top-3', align: 'text-left' },
+  { key: 'maniac', label: '狂人', pos: 'right-3 top-3', align: 'text-right' },
+  { key: 'rock', label: '磐石', pos: 'left-3 bottom-3', align: 'text-left' },
+  { key: 'shark', label: '鲨鱼', pos: 'right-3 bottom-3', align: 'text-right' },
 ]
 
 /** Clamp a 0..1 value away from the very edges so the dot always reads inside. */
@@ -67,16 +67,16 @@ export function PlayStyleChart({
 
       {/* axis captions */}
       <span className="absolute left-1/2 top-2 -translate-x-1/2 text-3xs uppercase tracking-[0.18em] text-muted-foreground/45">
-        Loose
+        松
       </span>
       <span className="absolute bottom-2 left-1/2 -translate-x-1/2 text-3xs uppercase tracking-[0.18em] text-muted-foreground/45">
-        Tight
+        紧
       </span>
       <span className="absolute left-2 top-1/2 -translate-y-1/2 -rotate-90 text-3xs uppercase tracking-[0.18em] text-muted-foreground/45">
-        Passive
+        被动
       </span>
       <span className="absolute right-2 top-1/2 -translate-y-1/2 rotate-90 text-3xs uppercase tracking-[0.18em] text-muted-foreground/45">
-        Aggressive
+        激进
       </span>
 
       {/* the dot only shows once there's enough sample; the caller owns the

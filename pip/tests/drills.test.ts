@@ -54,27 +54,27 @@ const PINNED: { seed: number; answer: string; explanation: string }[] = [
   {
     seed: 36,
     answer: 'b',
-    explanation: 'Hand B takes it: three of a kind beats two pair.',
+    explanation: '乙方获胜：三条大于两对。',
   },
   {
     seed: 7,
     answer: 'b',
-    explanation: 'Hand B takes it: both make a pair, and the six outranks the four.',
+    explanation: '乙方获胜：双方都是一对，点数 6 高于 4。',
   },
   {
     seed: 27,
     answer: 'a',
-    explanation: 'Hand A takes it: both make a pair, and the king outkicks the nine.',
+    explanation: '甲方获胜：双方都是一对，踢脚 K 高于 9。',
   },
   {
     seed: 39,
     answer: 'split',
-    explanation: 'Both make two pair, and neither is higher, so the pot is split.',
+    explanation: '双方都是两对，牌力相同，平分底池。',
   },
   {
     seed: 4,
     answer: 'a',
-    explanation: 'Hand A takes it: neither hand makes a pair, and the ace outkicks the jack.',
+    explanation: '甲方获胜：双方都是高牌，踢脚 A 高于 J。',
   },
 ]
 
@@ -155,14 +155,14 @@ test('every spot deals nine distinct cards and plays five of each seven', (t) =>
 test('no explanation names a hand other than the one that won', (t) => {
   for (const drill of accepted(1, 3_000)) {
     const { explanation, answer, seed } = drill
-    t.true(explanation.endsWith('.'), `seed ${seed}: not a sentence`)
+    t.true(explanation.endsWith('。'), `seed ${seed}: not a sentence`)
     if (answer === 'split') {
-      t.true(explanation.includes('split'), `seed ${seed}: ${explanation}`)
-      t.false(explanation.includes('takes it'), `seed ${seed}: ${explanation}`)
+      t.true(explanation.includes('平分底池'), `seed ${seed}: ${explanation}`)
+      t.false(explanation.includes('获胜'), `seed ${seed}: ${explanation}`)
     } else {
-      const winner = answer === 'a' ? 'Hand A' : 'Hand B'
-      const loser = answer === 'a' ? 'Hand B' : 'Hand A'
-      t.true(explanation.startsWith(`${winner} takes it:`), `seed ${seed}: ${explanation}`)
+      const winner = answer === 'a' ? '甲方' : '乙方'
+      const loser = answer === 'a' ? '乙方' : '甲方'
+      t.true(explanation.startsWith(`${winner}获胜：`), `seed ${seed}: ${explanation}`)
       t.false(explanation.includes(loser), `seed ${seed}: ${explanation}`)
     }
   }
@@ -479,9 +479,9 @@ test('every spot carries a difficulty, and it matches how it was settled', (t) =
     // one difficulty that is a fixed number.
     if (drill.settledBy === 'split') t.is(drill.difficulty, HARDEST_SPOT, `seed ${drill.seed}`)
     // The sentence and the shape are one reading of the hand, not two.
-    if (drill.settledBy === 'kicker') t.regex(drill.explanation, /outkicks/, `seed ${drill.seed}`)
-    if (drill.settledBy === 'rank') t.regex(drill.explanation, /outranks/, `seed ${drill.seed}`)
-    if (drill.settledBy === 'category') t.regex(drill.explanation, / beats /, `seed ${drill.seed}`)
+    if (drill.settledBy === 'kicker') t.regex(drill.explanation, /踢脚/, `seed ${drill.seed}`)
+    if (drill.settledBy === 'rank') t.regex(drill.explanation, /点数/, `seed ${drill.seed}`)
+    if (drill.settledBy === 'category') t.regex(drill.explanation, /大于/, `seed ${drill.seed}`)
   }
   // All four shapes turn up in a normal sample. If one stopped, the ordering
   // the rating rests on would be describing spots that no longer exist.

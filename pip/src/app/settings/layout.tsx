@@ -5,8 +5,8 @@ import type { Metadata } from 'next'
 // store banners only go where installBannerRoute allows them.
 export const metadata: Metadata = {
   robots: { index: false, follow: true },
-  title: 'Settings · Pip',
-  description: 'Text size, sound, notifications and your account.',
+  title: '设置 · Pip',
+  description: '文字大小、音效、通知和账号设置。',
 }
 
 export default function SettingsLayout({ children }: { children: React.ReactNode }) {

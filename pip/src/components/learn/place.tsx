@@ -81,7 +81,7 @@ export function LearnFrame({
     )
   }
   return (
-    <PageShell leading="back" backLabel="Learn" onBack={() => router.push('/game/learn')}>
+    <PageShell leading="back" backLabel="学习" onBack={() => router.push('/game/learn')}>
       {/* Left-aligned with the nav bar, capped at a readable measure. */}
       <article className="w-full max-w-2xl pb-10">
         <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">{title}</h1>

@@ -40,15 +40,15 @@ export function HeroTable() {
       <figure className="relative w-full overflow-hidden rounded-3xl border border-foreground/10 bg-black shadow-2xl shadow-black/60 ring-1 ring-white/5">
         {/* a quiet title bar, so the frame reads as the app rather than a clip */}
         <figcaption className="flex items-center justify-between border-b border-foreground/10 px-4 py-2.5 text-xs text-muted-foreground">
-          <span className="font-medium text-foreground/80">Friends’ Garage</span>
-          <span className="tabular-nums">A real hand, recorded</span>
+          <span className="font-medium text-foreground/80">好友车库</span>
+          <span className="tabular-nums">实战录像</span>
         </figcaption>
         <div className="relative aspect-[12/11] w-full">
           {reducedMotion ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src="/hero-poster.jpg"
-              alt="A hand at the Garage: an ace-high straight wins 78 at showdown"
+              alt="好友车库：A 高顺子在摊牌时赢得 78 筹码"
               width={1200}
               height={1100}
               fetchPriority="high"
@@ -65,7 +65,7 @@ export function HeroTable() {
               loop
               playsInline
               preload="auto"
-              aria-label="Gameplay: an ace-high straight wins at showdown at the Garage"
+              aria-label="实战录像：A 高顺子在好友车库摊牌获胜"
             >
               <source src="/hero.webm" type="video/webm" />
               <source src="/hero.mp4" type="video/mp4" />

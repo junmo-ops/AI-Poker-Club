@@ -31,14 +31,7 @@ export function QrCode({ value, size = 208 }: { value: string; size?: number }) 
       className="mx-auto grid place-items-center rounded-2xl bg-white p-3"
       style={{ width: size + 24, height: size + 24 }}
     >
-      {src && (
-        <img
-          src={src}
-          alt="Scan to load this profile on another device"
-          width={size}
-          height={size}
-        />
-      )}
+      {src && <img src={src} alt="扫码在另一台设备上恢复资料" width={size} height={size} />}
     </div>
   )
 }

@@ -29,10 +29,8 @@ export function SyncRow() {
     <SettingsRow
       icon={RefreshCw}
       tint="blue"
-      label="Sync"
-      hint={
-        dirty ? 'Saving…' : lastSyncedAt ? `Last synced ${when(lastSyncedAt)}.` : 'Not synced yet.'
-      }
+      label="同步"
+      hint={dirty ? '保存中…' : lastSyncedAt ? `上次同步：${when(lastSyncedAt)}。` : '尚未同步。'}
       control={
         <button
           type="button"
@@ -43,7 +41,7 @@ export function SyncRow() {
           disabled={busy}
           className={smallButton}
         >
-          Sync now
+          立即同步
         </button>
       }
     />
@@ -55,7 +53,7 @@ export function PasswordRow() {
   const [changing, setChanging] = useState(false)
   const [changed, setChanged] = useState(false)
   const { hasPassword, busy, clearError } = useSync()
-  const label = hasPassword ? 'Change password' : 'Set a password'
+  const label = hasPassword ? '修改密码' : '设置密码'
 
   if (changing)
     return (
@@ -86,7 +84,7 @@ export function PasswordRow() {
         icon={KeyRound}
         tint="pip"
         label={label}
-        hint={changed ? 'Password saved. You’re still signed in here.' : undefined}
+        hint={changed ? '密码已保存，本机仍保持登录。' : undefined}
         control={<ChevronRight className="size-4 shrink-0 text-muted-foreground" />}
       />
     </button>
@@ -106,12 +104,7 @@ export function SignOutRow() {
       }}
       className={rowButton}
     >
-      <SettingsRow
-        icon={LogOut}
-        tint="plain"
-        label="Sign out"
-        hint="Your profile stays on this device exactly as it is."
-      />
+      <SettingsRow icon={LogOut} tint="plain" label="退出登录" hint="本机资料会完整保留。" />
     </button>
   )
 }
@@ -139,26 +132,24 @@ export function DeleteAccount() {
         }}
         className="flex min-h-11 w-full items-center justify-center text-xs text-muted-foreground/70 underline-offset-2 transition hover:text-foreground hover:underline"
       >
-        Delete my account and synced data
+        删除账号和同步数据
       </button>
     )
 
   return (
     <div className="flex flex-col gap-2 rounded-2xl border border-foreground/10 bg-foreground/[0.03] p-4">
       <p className="text-xs leading-relaxed">
-        This deletes your account and the synced copy of your profile. The profile on this device
-        stays exactly as it is. It cannot be undone.
+        将永久删除账号和云端资料，本机资料会保留。此操作无法撤销。
       </p>
       {/* A web membership is cancelled by delete-account. A store one can't
           be: only the player can cancel it, in the store (Apple 5.1.1(v)). */}
       {storeManage && (
         <p className="text-xs leading-relaxed">
-          Your membership was bought through the store, so deleting the account doesn’t stop it
-          renewing.{' '}
+          你的会员是在应用商店购买的，删除账号不会停止续费。{' '}
           <a href={storeManage.href} className="font-medium underline underline-offset-2">
-            Cancel it there
+            请先到商店取消续订
           </a>{' '}
-          first.
+          。
         </p>
       )}
       <div className="flex flex-wrap gap-2">
@@ -170,7 +161,7 @@ export function DeleteAccount() {
           }}
           className={secondaryButton}
         >
-          Cancel
+          取消
         </button>
         <button
           type="button"
@@ -180,7 +171,7 @@ export function DeleteAccount() {
           }}
           className={cn(secondaryButton, 'text-suit-red')}
         >
-          Delete it
+          确认删除
         </button>
       </div>
     </div>
@@ -223,9 +214,9 @@ function ChangePassword({ onCancel, onSaved }: { onCancel: () => void; onSaved: 
           setNext(e.target.value)
           clearComplaints()
         }}
-        placeholder="New password"
+        placeholder="新密码"
         autoComplete="new-password"
-        aria-label="New password"
+        aria-label="新密码"
         className={field}
       />
       <input
@@ -236,9 +227,9 @@ function ChangePassword({ onCancel, onSaved }: { onCancel: () => void; onSaved: 
           clearComplaints()
         }}
         onKeyDown={(e) => e.key === 'Enter' && void submit()}
-        placeholder="New password again"
+        placeholder="再次输入新密码"
         autoComplete="new-password"
-        aria-label="New password again"
+        aria-label="再次输入新密码"
         className={field}
       />
       <div className="flex flex-wrap gap-2">
@@ -252,7 +243,7 @@ function ChangePassword({ onCancel, onSaved }: { onCancel: () => void; onSaved: 
           disabled={busy}
           className={secondaryButton}
         >
-          Cancel
+          取消
         </button>
         <button
           type="button"
@@ -260,13 +251,13 @@ function ChangePassword({ onCancel, onSaved }: { onCancel: () => void; onSaved: 
           disabled={busy || next.length < 8 || again.length < 8}
           className={secondaryButton}
         >
-          Save it
+          保存
         </button>
       </div>
       <p className="text-xs leading-relaxed text-muted-foreground/70">
-        At least 8 characters. You stay signed in on this device.
+        至少 8 个字符。本机会保持登录。
       </p>
-      {mismatch && <p className="text-xs leading-relaxed text-suit-red">Those two don’t match.</p>}
+      {mismatch && <p className="text-xs leading-relaxed text-suit-red">两次输入的密码不一致。</p>}
       {error && <p className="text-xs leading-relaxed text-suit-red">{error}</p>}
     </div>
   )
@@ -275,9 +266,9 @@ function ChangePassword({ onCancel, onSaved }: { onCancel: () => void; onSaved: 
 /** Rough and human. Nobody needs a timestamp for this. */
 function when(ts: number): string {
   const mins = Math.floor((Date.now() - ts) / 60_000)
-  if (mins < 1) return 'just now'
-  if (mins < 60) return `${mins} min ago`
+  if (mins < 1) return '刚刚'
+  if (mins < 60) return `${mins} 分钟前`
   const hours = Math.floor(mins / 60)
-  if (hours < 24) return `${hours}h ago`
-  return `${Math.floor(hours / 24)}d ago`
+  if (hours < 24) return `${hours} 小时前`
+  return `${Math.floor(hours / 24)} 天前`
 }

@@ -26,19 +26,19 @@ const OPPONENTS: readonly Character[] = CAST.filter(
 export const opponentFor = (drill: Drill): Character => OPPONENTS[drill.seed % OPPONENTS.length]
 
 const STREET: Record<DrillLineStep['street'], string> = {
-  flop: 'the flop',
-  turn: 'the turn',
-  river: 'the river',
+  flop: '翻牌圈',
+  turn: '转牌圈',
+  river: '河牌圈',
 }
 
 /** What they did, as one sentence: "checked the flop, bet 40 into 80 on the turn, …". */
 function lineSentence(line: readonly DrillLineStep[]): string {
   const parts = line.map((step) =>
     step.action === 'check'
-      ? `checked ${STREET[step.street]}`
-      : `bet ${formatChips(step.amount ?? 0)} into ${formatChips(step.potBefore)} on ${STREET[step.street]}`,
+      ? `${STREET[step.street]}过牌`
+      : `${STREET[step.street]}向 ${formatChips(step.potBefore)} 的底池下注 ${formatChips(step.amount ?? 0)}`,
   )
-  return `${parts.slice(0, -1).join(', ')}, and ${parts.at(-1)}`
+  return `${parts.slice(0, -1).join(', ')}，${parts.at(-1)}`
 }
 
 /**
@@ -102,7 +102,7 @@ export function Opponent({
                   {step.street}
                 </span>
                 <span className="text-xs font-semibold tabular-nums">
-                  {step.action === 'check' ? 'Check' : `Bet ${formatChips(step.amount ?? 0)}`}
+                  {step.action === 'check' ? '过牌' : `下注 ${formatChips(step.amount ?? 0)}`}
                 </span>
                 {step.action === 'bet' && (
                   <span
@@ -111,7 +111,7 @@ export function Opponent({
                       facing ? 'text-primary-foreground/70' : 'text-muted-foreground',
                     )}
                   >
-                    into {formatChips(step.potBefore)}
+                    ，原底池为 {formatChips(step.potBefore)}
                   </span>
                 )}
               </motion.li>

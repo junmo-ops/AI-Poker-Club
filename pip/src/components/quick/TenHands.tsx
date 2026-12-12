@@ -59,7 +59,7 @@ export function TenHands() {
 
   if (!ready) return <Splash />
 
-  const options: StartOption[] = [{ label: 'Play', start: sitDown }]
+  const options: StartOption[] = [{ label: '开始游戏', start: sitDown }]
 
   if (!atTable) {
     return (
@@ -69,10 +69,10 @@ export function TenHands() {
           view={view}
           options={options}
           rules={[
-            'Hold’em, six at the table, 1,000 chips each.',
-            'Blinds 10 and 20, and they never go up. The hands deal fast.',
-            'Ten hands, or until your stack is gone.',
-            'The chips are the house’s, so your Roll is never at stake.',
+            '六人德州扑克，每人起始 1,000 筹码。',
+            '盲注固定 10/20，不涨盲，快速发牌。',
+            '打满十手或输光为止。',
+            '临时筹码，不影响你的筹码余额。',
           ]}
         />
       </QuickPage>
@@ -107,9 +107,9 @@ export function TenHands() {
 function Result({ chips }: { chips: number }) {
   const diff = chips - START
   const rows = [
-    ['Started with', formatChips(START)],
-    ['Finished with', formatChips(chips)],
-    [diff >= 0 ? 'Up' : 'Down', formatChips(Math.abs(diff))],
+    ['起始筹码', formatChips(START)],
+    ['最终筹码', formatChips(chips)],
+    [diff >= 0 ? '盈利' : '亏损', formatChips(Math.abs(diff))],
   ]
   return (
     <ul className="divide-y divide-foreground/[0.06] rounded-2xl bg-foreground/[0.03] ring-1 ring-foreground/10">

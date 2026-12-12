@@ -93,11 +93,11 @@ const BRILLIANT_EQUITY = 0.35
 const BRILLIANT_BB = 2
 
 export const MOVE_LABELS: Record<MoveVerdict, string> = {
-  brilliant: 'Brilliant',
-  good: 'Good',
-  standard: 'Standard',
-  mistake: 'Mistake',
-  blunder: 'Blunder',
+  brilliant: '精彩',
+  good: '不错',
+  standard: '常规',
+  mistake: '失误',
+  blunder: '严重失误',
 }
 
 function verdictFor(bb: number, equity: number): MoveVerdict {
@@ -125,7 +125,7 @@ const pct = (n: number) => `${Math.round(n * 100)}%`
 function chipsOf(chips: number, money: (n: number) => string): string | null {
   const size = Math.round(Math.abs(chips))
   if (size < 1) return null
-  return `${money(size)} ${size === 1 ? 'chip' : 'chips'}`
+  return `${money(size)} 筹码`
 }
 
 /**
@@ -201,14 +201,14 @@ export function gradeMove(
     before.hand.community,
   )
   const equity = odds.share[actor.id] ?? 0
-  const about = odds.exact ? '' : 'about '
+  const about = odds.exact ? '' : '约 '
   const chance = `${about}${pct(equity)}`
   // "Your chance to win was 22%." / "Sam's chance to win was 22%."
-  const theirChance = `${mine ? 'Your' : `${actor.name}’s`} chance to win was ${chance}.`
+  const theirChance = `${mine ? '你' : actor.name}的胜率为${chance}。`
   const base = { eventIndex, playerId: actor.id, equity, exact: odds.exact }
 
   if (event.type === 'check') {
-    return { ...base, verdict: 'standard', bb: 0, line: `No chips put in. ${theirChance}` }
+    return { ...base, verdict: 'standard', bb: 0, line: `没有投入筹码。${theirChance}` }
   }
 
   // What it cost to stay in, from the chips already in front of everybody —
@@ -232,7 +232,7 @@ export function gradeMove(
   if (event.type === 'call' || event.type === 'fold') {
     if (toCall === null) return null
     if (toCall <= 0) {
-      return { ...base, verdict: 'standard', bb: 0, line: `Nothing to pay. ${theirChance}` }
+      return { ...base, verdict: 'standard', bb: 0, line: `无需跟注。${theirChance}` }
     }
     // What calling was worth, with every card face up. Chips bet this street
     // past what this call can match are a side pot this seat cannot win, so
@@ -250,14 +250,14 @@ export function gradeMove(
         ? `${theirChance}${chipsLine(
             gained,
             money,
-            (c) => `That was enough to call. On average, calling here wins ${c}.`,
-            (c) => `That was too low to call. On average, calling here loses ${c}.`,
+            (c) => `值得跟注，平均能赢 ${c}。`,
+            (c) => `跟注不划算，平均会输 ${c}。`,
           )}`
         : `${theirChance}${chipsLine(
             gained,
             money,
-            (c) => `That was too low to call, so folding saved ${c} on average.`,
-            (c) => `That was enough to call. On average, folding here gives up ${c}.`,
+            (c) => `胜率不足，弃牌平均省下 ${c}。`,
+            (c) => `值得跟注，弃牌平均损失 ${c}。`,
           )}`
     return { ...base, verdict: verdictFor(asBb, equity), bb: asBb, line }
   }
@@ -275,12 +275,12 @@ export function gradeMove(
   const asBb = gained / bb
   const head = folds
     ? equity < 0.5
-      ? `Everyone folded, so ${mine ? 'you' : actor.name} took the pot with the worse hand. ${theirChance}`
-      : `Everyone folded, and ${mine ? 'you' : actor.name} had the best hand anyway. ${theirChance}`
+      ? `其他人都弃牌了，${mine ? '你' : actor.name}用弱牌拿下底池。${theirChance}`
+      : `其他人都弃牌了，${mine ? '你' : actor.name}本来也领先。${theirChance}`
     : equity >= 0.5
-      ? `Called by a worse hand. ${theirChance}`
-      : `Called by a better hand. ${theirChance}`
-  const action = event.type === 'raise' ? 'raise' : 'bet'
+      ? `较弱的牌跟注了。${theirChance}`
+      : `更强的牌跟注了。${theirChance}`
+  const action = event.type === 'raise' ? '加注' : '下注'
   return {
     ...base,
     verdict: verdictFor(asBb, equity),
@@ -288,11 +288,8 @@ export function gradeMove(
     line: `${head}${chipsLine(
       gained,
       money,
-      (c) =>
-        folds
-          ? `The ${action} won ${c} more than a showdown would have.`
-          : `On average, a ${action} here wins ${c}.`,
-      (c) => `On average, a ${action} here loses ${c}.`,
+      (c) => (folds ? `这次${action}比直接摊牌多赢 ${c}。` : `${action}平均能赢 ${c}。`),
+      (c) => `${action}平均会输 ${c}。`,
     )}`,
   }
 }

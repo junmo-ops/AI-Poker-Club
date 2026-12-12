@@ -23,37 +23,37 @@ export function hasPlaceholderName(name: string): boolean {
 // read as a nickname, so nobody mistakes a newcomer for one of the regulars,
 // who all have first names (config/cast).
 const NAME_FIRST = [
-  'Lucky',
-  'Quiet',
-  'Steady',
-  'Bold',
-  'Sunny',
-  'Clever',
-  'Calm',
-  'Brave',
-  'Sly',
-  'Merry',
-  'Swift',
-  'Patient',
+  '幸运',
+  '安静',
+  '稳健',
+  '大胆',
+  '阳光',
+  '机灵',
+  '淡定',
+  '勇敢',
+  '狡猾',
+  '快乐',
+  '敏捷',
+  '耐心',
 ] as const
 const NAME_SECOND = [
-  'Otter',
-  'Heron',
-  'Fox',
-  'Badger',
-  'Owl',
-  'Hare',
-  'Robin',
-  'Moth',
-  'Wren',
-  'Toad',
-  'Seal',
-  'Lynx',
+  '水獭',
+  '白鹭',
+  '狐狸',
+  '小獾',
+  '猫头鹰',
+  '野兔',
+  '知更鸟',
+  '飞蛾',
+  '小雀',
+  '金蟾',
+  '海豹',
+  '猞猁',
 ] as const
 
 /** Every name `suggestName` can give, for the tests. */
 export const SUGGESTED_NAMES: readonly string[] = NAME_FIRST.flatMap((a) =>
-  NAME_SECOND.map((b) => `${a} ${b}`),
+  NAME_SECOND.map((b) => `${a}${b}`),
 )
 
 /** A name to start with, chosen at random. `random` is there for the tests. */

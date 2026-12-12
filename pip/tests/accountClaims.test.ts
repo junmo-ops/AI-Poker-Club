@@ -107,6 +107,8 @@ const NO_ACCOUNT_PHRASING: Record<string, string> = {
   // Not marketing copy.
   'src/app/privacy/page.tsx': 'the legal statement, where it is the correct claim to make',
   'src/components/marketing/Footer.tsx': 'anchor text, which is the target page’s title',
+  'src/components/profile/AccountRow.tsx': 'explains that syncing the local player is optional',
+  'src/components/settings/SyncSection.tsx': 'describes the optional backup in settings',
   'src/components/settings/TransferDialog.tsx':
     'describes the manual-transfer feature you are looking at, not the account',
 
@@ -129,7 +131,7 @@ test('every page that says you need no account is written down', (t) => {
   // no-account line and this test goes green by the page vanishing from the
   // list, that is the bug, not the fix.**
   const HANDWRITTEN =
-    /no account needed|no signup|no sign-up|everything without one|play(?:ing)? without one/i
+    /无需注册|no account needed|no signup|no sign-up|everything without one|play(?:ing)? without one/i
 
   // Comments out first. Four engineering files describe what the app does
   // without an account, correctly, in prose no reader ever sees; the rule is
@@ -156,7 +158,9 @@ test('every place that says "nothing to confirm" is written down', (t) => {
     'src/components/settings/AccountDialog.tsx',
   ]
 
-  const saying = allSources().filter((path) => /nothing to confirm/i.test(read(path)))
+  const saying = allSources().filter((path) =>
+    /nothing to confirm|免费账号，无需确认/i.test(read(path)),
+  )
   t.deepEqual(
     saying.sort(),
     [...CONFIRM_CLAIM].sort(),

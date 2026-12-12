@@ -50,7 +50,7 @@ export function WhatItChargesADraw() {
     >
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <h3 className="text-base font-semibold tracking-tight">What it takes to charge them</h3>
-        <span className="text-xs text-muted-foreground tabular-nums">Pot {POT}</span>
+        <span className="text-xs text-muted-foreground tabular-nums">底池 {POT}</span>
       </div>
 
       <p className="mt-1 text-sm text-muted-foreground">
@@ -70,7 +70,7 @@ export function WhatItChargesADraw() {
 
       <div className="mt-5 flex flex-wrap items-end gap-x-6 gap-y-4">
         <Hand label="They have" codes={draw.hero} />
-        <Hand label="The flop" codes={draw.board} />
+        <Hand label="翻牌" codes={draw.board} />
       </div>
 
       <dl className="mt-5 grid grid-cols-2 gap-4">
@@ -92,7 +92,7 @@ export function WhatItChargesADraw() {
 
       <div className="mt-5 border-t border-foreground/10 pt-4">
         <p className="text-sm leading-relaxed text-muted-foreground">
-          Bet <span className="font-medium text-foreground tabular-nums">{bet}</span> into{' '}
+          下注 <span className="font-medium text-foreground tabular-nums">{bet}</span> ，原底池为{' '}
           <span className="font-medium text-foreground tabular-nums">{POT}</span> and calling with{' '}
           {draw.outs} outs stops paying for one card. Anything smaller and they are right to call,
           which is not the same as saying you should bet bigger: what you charge them after the call

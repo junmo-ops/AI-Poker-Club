@@ -61,10 +61,7 @@ export function DrillIndex() {
   // the whole subtree, the way Tutorial.tsx does it.
   return (
     <MotionConfig reducedMotion="user">
-      <SectionScreen
-        title="Drills"
-        subtitle="Short spots with a right answer. Your rating moves with every one, and there is no limit on how many you play."
-      >
+      <SectionScreen title="训练" subtitle="每道题都有明确答案，并会影响评分。练习不限次数。">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {kinds.map((kind, i) => (
             <DrillTile
@@ -108,7 +105,7 @@ function DrillTile({ kind, gated, delay }: { kind: DrillKind; gated: boolean; de
           // somebody for asking.
           router.push(gated ? membershipForDrill(kind.id) : `/game/drills/${kind.id}`)
         }}
-        aria-label={gated ? `${kind.title} — what the membership is` : undefined}
+        aria-label={gated ? `${kind.title} · 会员说明` : undefined}
         className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-foreground/10 bg-foreground/[0.02] text-left transition hover:border-foreground/25 hover:bg-foreground/[0.05] active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100"
       >
         <div className="@container relative flex w-full items-center justify-center bg-foreground/[0.04] px-4 py-6">
@@ -148,7 +145,7 @@ function DrillTile({ kind, gated, delay }: { kind: DrillKind; gated: boolean; de
           {gated && (
             // The tile's own line, at the body text's size and colour, with no
             // button around it: the whole tile is already the control.
-            <p className="mt-2 text-sm text-muted-foreground">Comes with the membership.</p>
+            <p className="mt-2 text-sm text-muted-foreground">会员专享。</p>
           )}
         </div>
       </button>
@@ -186,8 +183,8 @@ function Difficulty({ kind }: { kind: DrillKind }) {
     <span
       className="flex items-center gap-1 rounded-md bg-black/30 px-1.5 py-1 backdrop-blur-sm"
       role="img"
-      aria-label={`Difficulty ${level} of ${DIFFICULTY_LEVELS}`}
-      title={`Difficulty ${level} of ${DIFFICULTY_LEVELS}`}
+      aria-label={`难度 ${level} / ${DIFFICULTY_LEVELS}`}
+      title={`难度 ${level} / ${DIFFICULTY_LEVELS}`}
     >
       {Array.from({ length: DIFFICULTY_LEVELS }, (_, i) => (
         <span
@@ -246,7 +243,9 @@ function TileBoard({ kind, dim = false }: { kind: DrillKind; dim?: boolean }) {
       {drill.seat && (
         <span className="ml-1.5 rounded-full bg-background px-2 py-0.5 text-2xs font-semibold ring-1 ring-foreground/15">
           {seatById(drill.seat).short}
-          {drill.shove && <span className="text-muted-foreground"> · {drill.shove.stack}bb</span>}
+          {drill.shove && (
+            <span className="text-muted-foreground"> · {drill.shove.stack}大盲注</span>
+          )}
         </span>
       )}
     </span>

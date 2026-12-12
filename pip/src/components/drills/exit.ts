@@ -13,13 +13,13 @@ import { useRouter } from 'next/navigation'
 
 const ORIGINS: Record<string, { href: string; label: string }> = {
   stats: { href: '/stats', label: 'Stats' },
-  report: { href: '/game/report', label: 'Report' },
-  learn: { href: '/learn', label: 'Learn' },
+  report: { href: '/game/report', label: '举报' },
+  learn: { href: '/learn', label: '学习' },
   // The app's own shelf, `/game/learn`, as against the website's above.
-  app: { href: '/game/learn', label: 'Learn' },
+  app: { href: '/game/learn', label: '学习' },
 }
 
-const INDEX = { href: '/game/drills', label: 'Drills' }
+const INDEX = { href: '/game/drills', label: '训练' }
 
 /** The screens that link into a drill and want to be returned to. */
 export type DrillOrigin = 'stats' | 'report' | 'learn' | 'app'

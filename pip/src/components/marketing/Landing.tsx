@@ -118,7 +118,7 @@ function Header() {
           below 16rem of bar (200% text on a phone): the wordmark, Learn and the
           CTA together were wider than the screen, and the CTA lost. */}
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-[min(1.5rem,24px)] md:px-10">
-        <Link href="/" aria-label="Pip home">
+        <Link href="/" aria-label="Pip 首页">
           <Wordmark />
         </Link>
         {/* On a phone this bar is the wordmark, one wayfinding link and the CTA,
@@ -132,37 +132,37 @@ function Header() {
             href="/features"
             className="hidden rounded-full px-3 py-2 text-sm text-muted-foreground transition hover:text-foreground sm:block"
           >
-            Features
+            功能介绍
           </Link>
           <Link
             href="/features#venues"
             className="hidden rounded-full px-3 py-2 text-sm text-muted-foreground transition hover:text-foreground sm:block"
           >
-            Venues
+            牌场
           </Link>
           <Link
             href="/learn"
             className="hidden rounded-full px-3 py-2 text-sm text-muted-foreground transition hover:text-foreground @[16rem]:block"
           >
-            Learn
+            学牌
           </Link>
           <Link
             href="/#membership"
             className="hidden rounded-full px-3 py-2 text-sm text-muted-foreground transition hover:text-foreground sm:block"
           >
-            Membership
+            会员
           </Link>
           <Link
             href="/blog"
             className="hidden rounded-full px-3 py-2 text-sm text-muted-foreground transition hover:text-foreground sm:block"
           >
-            Blog
+            博客
           </Link>
           <a
             href="https://github.com/playpip/pip-web"
             target="_blank"
             rel="noreferrer"
-            aria-label="Pip on GitHub"
+            aria-label="Pip 的 GitHub 仓库"
             className="hidden rounded-full p-2 text-muted-foreground transition hover:bg-foreground/5 hover:text-foreground sm:block"
           >
             <FaGithub className="size-4" />
@@ -193,7 +193,7 @@ function Hero() {
           <div className="rise-in" style={riseDelay(0)}>
             <span className="inline-flex items-center gap-2 rounded-full border border-foreground/10 bg-foreground/[0.03] px-3 py-1 text-xs font-medium text-muted-foreground">
               <Spade className="size-3.5 fill-current text-pip" />
-              Free · No signup · Plays in your browser
+              免费 · 无需注册 · 浏览器畅玩
             </span>
           </div>
 
@@ -201,18 +201,17 @@ function Hero() {
             style={riseDelay(1)}
             className="rise-in mt-6 text-[min(3rem,18cqi)] font-semibold leading-[1.02] tracking-tight text-balance md:text-[min(3.75rem,18cqi)]"
           >
-            Poker without
+            轻松玩
             <br />
-            the casino.
+            德州扑克
           </h1>
 
           <p
             style={riseDelay(2)}
             className="rise-in mt-6 text-lg leading-relaxed text-muted-foreground text-pretty"
           >
-            Texas Hold’em against a cast of AI regulars{ROOMS ? ', or your friends' : ''}. Press
-            Play and you’re dealt in. Learn as you go: your odds sit beside your cards, and Level 1
-            of Webb’s lessons is free.
+            和 AI 常客{ROOMS ? '或好友' : ''}
+            同桌切磋，点一下就能开局。底牌旁可查看胜率，还能跟韦伯免费学完第一级课程。
           </p>
 
           <div style={riseDelay(3)} className="rise-in mt-9 flex flex-wrap items-center gap-3">
@@ -221,7 +220,7 @@ function Hero() {
               href="/features"
               className="rounded-2xl px-5 py-3.5 text-sm font-medium text-muted-foreground transition hover:text-foreground"
             >
-              See the features
+              查看功能
             </Link>
           </div>
 
@@ -260,22 +259,22 @@ const TRUST: { icon: React.ComponentType<{ className?: string }>; title: string;
   [
     {
       icon: ShieldCheck,
-      title: 'No real money',
-      body: 'Play-money chips only. Chips are never for sale.',
+      title: '不涉及真钱',
+      body: '只用虚拟筹码，筹码不出售。',
     },
     {
       // Led with the negative for months, which is us arguing against our own
       // free account in the one place a visitor decides. The promise is
       // unchanged; the offer goes first (#97).
       icon: UserPlus,
-      title: 'Free account, nothing to confirm',
+      title: '免费账号，无需确认',
       // Names Google and Apple only in a build that offers them, as the signup
       // dialog does.
-      body: `${providerNames() ? `${providerNames()}, or an email and a password` : 'An email and a password'}. Your Roll follows you to every device. Or play without one.`,
+      body: `${providerNames() ? `${providerNames()}，或` : ''}使用邮箱和密码注册，跨设备同步筹码。无需注册也能玩。`,
     },
     {
       icon: Sparkles,
-      title: 'No dark patterns',
+      title: '安心游玩',
       // Briefly replaced when member rooms were ruled ranked, on the reasoning
       // that a member reaching a rank sooner made "pay-to-win" false at the
       // edges. Restored (Will, 2026-09-16): pay-to-win means buying an
@@ -285,12 +284,12 @@ const TRUST: { icon: React.ComponentType<{ className?: string }>; title: string;
       // multiplayer (2026-10-11, docs/membership.md rule 3): nobody at a table
       // sees anybody's Roll or rank, everyone sits with the same stack, and the
       // membership changes nothing once the cards are dealt.
-      body: 'No forced pop-ups, no pay-to-win, no nagging. Ever.',
+      body: '不强制弹窗，不靠付费取胜，不反复打扰。',
     },
     {
       icon: FaGithub,
-      title: 'Open source',
-      body: 'The engine and the shuffle are public on GitHub.',
+      title: '开源',
+      body: '游戏引擎和洗牌代码已在 GitHub 公开。',
     },
   ]
 
@@ -443,14 +442,13 @@ function Cast() {
           <Reveal>
             <FeatureIcon icon={Brain} />
             <h2 className="mt-5 text-3xl font-semibold tracking-tight text-balance">
-              A cast you’ll get to know
+              认识牌桌常客
             </h2>
             <p className="mt-3 text-lg leading-relaxed text-muted-foreground text-pretty">
-              The same regulars every time, each with their own style. They value-bet, bluff and
-              fold good hands, and the reads you build on them carry over between sessions.
+              每位常客都有自己的牌风。他们会下价值注、诈唬，也会放下好牌。你对他们的观察会保留到下一局。
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
-              {['Value-bets thin', 'Semi-bluffs', 'Sets traps', 'Career-long reads'].map((t) => (
+              {['薄价值下注', '半诈唬', '设置陷阱', '长期观察'].map((t) => (
                 <span
                   key={t}
                   className="rounded-full border border-foreground/10 bg-foreground/[0.03] px-3 py-1 text-xs font-medium text-muted-foreground"
@@ -501,12 +499,9 @@ function Read() {
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <Reveal>
             <FeatureIcon icon={MessageSquare} />
-            <h2 className="mt-5 text-3xl font-semibold tracking-tight text-balance">
-              A read after every hand
-            </h2>
+            <h2 className="mt-5 text-3xl font-semibold tracking-tight text-balance">牌后点评</h2>
             <p className="mt-3 text-lg leading-relaxed text-muted-foreground text-pretty">
-              When a hand ends, Pip prices your biggest decision: what you needed, what you had, and
-              what it cost or won. It is free, on every hand.
+              遇到关键决策时，Pip 会在这手结束后免费点评，帮你比较跟注门槛、实际胜率和筹码得失。
             </p>
           </Reveal>
 
@@ -516,7 +511,7 @@ function Read() {
           >
             <dl className="space-y-3 text-sm">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                <dt className="w-16 shrink-0 text-muted-foreground">You hold</dt>
+                <dt className="w-16 shrink-0 text-muted-foreground">你的底牌</dt>
                 <dd className="flex gap-1">
                   {hole.map((card) => (
                     <CardChip key={card} card={card} />
@@ -524,7 +519,7 @@ function Read() {
                 </dd>
               </div>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                <dt className="w-16 shrink-0 text-muted-foreground">Board</dt>
+                <dt className="w-16 shrink-0 text-muted-foreground">公共牌</dt>
                 <dd className="flex flex-wrap gap-1">
                   {board.map((card) => (
                     <CardChip key={card} card={card} />
@@ -533,7 +528,7 @@ function Read() {
               </div>
             </dl>
             <p className="mt-4 text-sm text-muted-foreground">
-              {villain} bets {bet} into {pot} on the river. You call.
+              河牌圈，{villain}向 {pot} 的底池下注 {bet}，你选择跟注。
             </p>
             <p className="mt-5 rounded-2xl bg-foreground/[0.06] px-4 py-3.5 text-base leading-relaxed text-pretty">
               {text}
@@ -583,7 +578,7 @@ function Features() {
         <div className="@container mt-12 grid grid-cols-1 gap-4 md:grid-cols-2">
           <FeatureCard
             icon={CalendarDays}
-            title="The Daily Deal"
+            title="每日挑战"
             body="One tournament a day. Everyone gets the same cards, and the regulars play harder the higher your rank."
           >
             <DailyShareMock />
@@ -829,7 +824,7 @@ function Multiplayer() {
               onClick={() => sound.play('tap')}
               className="inline-flex items-center gap-1.5 rounded-2xl px-5 py-3.5 text-sm font-medium text-muted-foreground transition hover:text-foreground"
             >
-              The membership
+              会员
               <ArrowRight className="size-3.5" />
             </Link>
           </Reveal>
@@ -991,12 +986,12 @@ function GuideShowpiece({ webb }: { webb?: Character }) {
 // the Chip Shop, two drills, the odds calculator and the Roll on every device
 // are free too, and were listed here until 2026-12-06.
 const FREE_FOREVER = [
-  'The ten-venue ladder',
-  'The Rail’s cash games',
-  'The Daily Deal',
-  'The read on every hand',
-  'Level 1 of Lessons with Webb',
-  'Every written guide',
+  '十场晋级赛',
+  '常规桌',
+  '每日挑战',
+  '牌后点评',
+  '韦伯的第一级课程',
+  '全部图文指南',
 ]
 
 // The member column leads with these and counts the rest. Still read through
@@ -1014,17 +1009,17 @@ function Membership() {
     >
       <div className="mx-auto w-full max-w-6xl px-6 py-24 md:px-10 md:py-28">
         <SectionHeading
-          eyebrow="Free, and the membership"
-          title="The game is free. The membership adds to it."
-          body={`The ladder, the Rail, the Daily and the freeroll are free for good. The membership adds ${features.some((f) => f.id === 'multiplayer') ? 'multiplayer with your friends, ' : ''}the side tables, other games, the rest of Webb’s lessons and drills, reports on your play${features.some((f) => f.id === 'avatar') ? ', and a face you build feature by feature' : ''}.`}
+          eyebrow="免费与会员"
+          title="免费开局，会员可体验更多玩法。"
+          body={`晋级赛、常规桌、每日挑战和免费赛永久免费。会员另享${features.some((f) => f.id === 'multiplayer') ? '好友同桌、' : ''}特色牌桌、更多课程和训练、个人报告${features.some((f) => f.id === 'avatar') ? '和自定义头像' : ''}。`}
         />
 
         <div className="@container mt-12 grid grid-cols-1 gap-4 md:grid-cols-2">
           <Reveal className="flex min-w-0 flex-col rounded-3xl border border-foreground/10 bg-background p-5 @[20rem]:p-7">
             <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
-              Free, for good
+              永久免费
             </p>
-            <p className="mt-3 text-2xl font-semibold tracking-tight">Nothing to pay</p>
+            <p className="mt-3 text-2xl font-semibold tracking-tight">无需付费</p>
             <ul className="mt-6 space-y-2.5">
               {FREE_FOREVER.map((item) => (
                 <li key={item} className="flex items-start gap-2.5 text-sm">
@@ -1042,14 +1037,12 @@ function Membership() {
             className="flex min-w-0 flex-col rounded-3xl border border-pip/30 bg-background p-5 @[20rem]:p-7"
             delay={0.05}
           >
-            <p className="text-xs font-medium uppercase tracking-[0.2em] text-pip">
-              The membership
-            </p>
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-pip">会员</p>
             <p className="mt-3 text-2xl font-semibold tracking-tight">
               {MEMBERSHIP_PRICE.monthly}
               <span className="text-base font-normal text-muted-foreground">
                 {' '}
-                a month, or {MEMBERSHIP_PRICE.annual} a year
+                / 月，或 {MEMBERSHIP_PRICE.annual} / 年
               </span>
             </p>
             <ul className="mt-6 space-y-2.5">
@@ -1062,7 +1055,7 @@ function Membership() {
               {rest > 0 && (
                 <li className="flex items-start gap-2.5 text-sm text-muted-foreground">
                   <Check className="mt-0.5 size-4 shrink-0 text-pip/50" />
-                  And {rest} more
+                  另有 {rest} 项权益
                 </li>
               )}
             </ul>
@@ -1072,16 +1065,16 @@ function Membership() {
                 onClick={() => sound.play('tap')}
                 className="group inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 rounded-2xl bg-foreground/[0.06] px-[min(1.5rem,24px)] py-3.5 text-center text-base font-semibold transition hover:bg-foreground/10 active:scale-[0.98]"
               >
-                See the membership
+                查看会员权益
                 <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
               </Link>
-              <span className="text-sm text-muted-foreground">Cancel any time.</span>
+              <span className="text-sm text-muted-foreground">随时可以取消。</span>
             </div>
           </Reveal>
         </div>
 
         <p className="mt-6 max-w-2xl text-sm text-muted-foreground text-pretty">
-          {MEMBERSHIP_PROMISES[1]} Nothing at the table ever mentions it.
+          {MEMBERSHIP_PROMISES[1]} 牌桌上不会出现会员推销。
         </p>
       </div>
     </section>
@@ -1100,12 +1093,12 @@ function FinalCta() {
       <div className="mx-auto flex w-full max-w-6xl flex-col items-center px-6 py-28 text-center md:px-10 md:py-36">
         <Reveal>
           <h2 className="max-w-2xl text-4xl font-semibold tracking-tight text-balance md:text-6xl">
-            Pull up a chair.
+            入座吧。
           </h2>
         </Reveal>
         <Reveal delay={0.05}>
           <p className="mt-5 max-w-lg text-lg text-muted-foreground text-pretty">
-            Press Play and you’re dealt in at Friends’ Garage. The whole ladder is free.
+            从好友车库开始，整条晋级之路免费开放。
           </p>
         </Reveal>
         <Reveal className="mt-9 flex flex-wrap items-center justify-center gap-3" delay={0.1}>
@@ -1118,7 +1111,7 @@ function FinalCta() {
             onClick={() => sound.play('tap')}
             className="rounded-2xl px-5 py-3.5 text-sm font-medium text-muted-foreground transition hover:text-foreground"
           >
-            Create a free account
+            免费注册
           </Link>
         </Reveal>
       </div>
@@ -1141,13 +1134,13 @@ function SignInLink() {
   if (!syncConfigured() || (hydrated && created)) return null
   return (
     <p style={riseDelay(4)} className="rise-in mt-4 text-sm text-muted-foreground">
-      Already have an account?{' '}
+      已有账号？{' '}
       <Link
         href="/game?account=signin"
         onClick={() => sound.play('tap')}
         className="font-medium text-foreground underline-offset-2 transition hover:text-pip hover:underline"
       >
-        Sign in
+        登录
       </Link>
     </p>
   )

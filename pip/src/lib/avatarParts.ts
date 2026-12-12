@@ -72,15 +72,15 @@ export const AVATAR_PARTS: readonly {
   label: string
   values: readonly string[]
 }[] = [
-  { part: 'hair', label: 'Hair', values: VALUES.hair },
-  { part: 'eyes', label: 'Eyes', values: VALUES.eyes },
-  { part: 'brows', label: 'Brows', values: VALUES.brows },
-  { part: 'lips', label: 'Mouth', values: VALUES.lips },
-  { part: 'nose', label: 'Nose', values: VALUES.nose },
-  { part: 'glasses', label: 'Glasses', values: VALUES.glasses },
-  { part: 'beard', label: 'Beard', values: VALUES.beard },
-  { part: 'body', label: 'Top', values: VALUES.body },
-  { part: 'gesture', label: 'Hands', values: VALUES.gesture },
+  { part: 'hair', label: '发型', values: VALUES.hair },
+  { part: 'eyes', label: '眼睛', values: VALUES.eyes },
+  { part: 'brows', label: '眉毛', values: VALUES.brows },
+  { part: 'lips', label: '嘴型', values: VALUES.lips },
+  { part: 'nose', label: '鼻子', values: VALUES.nose },
+  { part: 'glasses', label: '眼镜', values: VALUES.glasses },
+  { part: 'beard', label: '胡须', values: VALUES.beard },
+  { part: 'body', label: '上衣', values: VALUES.body },
+  { part: 'gesture', label: '手势', values: VALUES.gesture },
 ]
 
 export function isOptionalPart(part: AvatarPart): boolean {

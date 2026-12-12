@@ -12,6 +12,7 @@
 // rated — for that one hand and nothing else. The reel is still here for links
 // that only carry what the table showed.
 
+import { pokerTerm } from '@/lib/pokerText'
 import { useMemo } from 'react'
 import Link from 'next/link'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -60,7 +61,7 @@ export default function HandPage() {
 function sessionOf({ record, decisions, venueName }: SharedHand): ReviewSession {
   return {
     venueId: 'shared',
-    venueName: venueName ?? 'Shared hand',
+    venueName: venueName ?? '分享手牌',
     accent: '',
     cash: false,
     startedAt: 0,
@@ -92,7 +93,7 @@ function Replay({ record }: { record: HandRecord }) {
     <Shell>
       <div className="mx-auto flex w-full max-w-md flex-1 flex-col">
         <p className="text-center text-2xs uppercase tracking-[0.25em] text-muted-foreground/60 tabular-nums">
-          Hand #{record.handNo} · Blinds {money(record.smallBlind)}/{money(record.bigBlind)}
+          第{record.handNo} 手 · 盲注 {money(record.smallBlind)}/{money(record.bigBlind)}
         </p>
 
         <OutcomeHeadline outcome={outcome} finished={finished} />
@@ -103,7 +104,7 @@ function Replay({ record }: { record: HandRecord }) {
             community.map((card, i) => <CardTag key={i} index={i} card={card} size="sm" />)
           ) : (
             <span className="text-2xs uppercase tracking-[0.3em] text-muted-foreground/40">
-              Pre-flop
+              翻牌前
             </span>
           )}
         </div>
@@ -145,7 +146,7 @@ function Replay({ record }: { record: HandRecord }) {
         {total > 0 && (
           <details className="group mt-6 rounded-2xl bg-foreground/[0.03]">
             <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-2xs uppercase tracking-[0.2em] text-muted-foreground/70 transition hover:text-foreground">
-              Play-by-play
+              行动记录
               <ChevronRight className="size-4 transition group-open:rotate-90" />
             </summary>
             <div className="px-4 pb-4">
@@ -155,7 +156,7 @@ function Replay({ record }: { record: HandRecord }) {
         )}
       </div>
 
-      <StickyCta eyebrow="Think you'd have played it differently?" />
+      <StickyCta eyebrow="换作你，会怎么打？" />
     </Shell>
   )
 }
@@ -175,7 +176,8 @@ function OutcomeHeadline({ outcome, finished }: { outcome: Outcome | null; finis
             {outcome.kind === 'win' ? (
               <>
                 <h1 className="text-2xl font-semibold tracking-tight">
-                  {outcome.winner} wins{' '}
+                  {outcome.winner.replaceAll(' & ', '、')}
+                  {outcome.winner.includes(' & ') ? '平分底池' : '赢得'}{' '}
                   <CountUp
                     value={outcome.amount}
                     duration={0.9}
@@ -184,7 +186,9 @@ function OutcomeHeadline({ outcome, finished }: { outcome: Outcome | null; finis
                   />
                 </h1>
                 {outcome.detail && (
-                  <p className="mt-1 text-sm text-muted-foreground">with {outcome.detail}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    牌型： {pokerTerm(outcome.detail)}
+                  </p>
                 )}
               </>
             ) : (
@@ -199,7 +203,7 @@ function OutcomeHeadline({ outcome, finished }: { outcome: Outcome | null; finis
             exit={{ opacity: 0 }}
             className="text-2xs uppercase tracking-[0.3em] text-muted-foreground/50"
           >
-            Shared hand
+            分享手牌
           </motion.span>
         )}
       </AnimatePresence>
@@ -220,11 +224,9 @@ function StickyCta({ eyebrow }: { eyebrow: string }) {
           onClick={() => sound.play('tap')}
           className="w-full rounded-2xl bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-black/10 transition hover:bg-primary/90 active:scale-[0.99] dark:shadow-black/40"
         >
-          Play your first hand — free
+          免费开局
         </Link>
-        <p className="text-2xs text-muted-foreground/70">
-          Free · Runs in your browser · Open source
-        </p>
+        <p className="text-2xs text-muted-foreground/70">免费 · 浏览器畅玩 · 开源</p>
       </div>
     </div>
   )
@@ -234,16 +236,16 @@ function InvalidLink() {
   return (
     <Shell>
       <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
-        <p className="text-lg font-medium">This link doesn’t hold a hand.</p>
+        <p className="text-lg font-medium">链接中没有有效的手牌。</p>
         <p className="max-w-xs text-sm text-muted-foreground">
-          Hands are shared straight from the table — ask for a fresh link, or deal your own.
+          请对方从牌桌重新分享链接，或自己开一局。
         </p>
         <Link
           href="/"
           onClick={() => sound.play('tap')}
           className="mt-1 rounded-2xl bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90 active:scale-[0.98]"
         >
-          Play Pip — free, in your browser
+          免费畅玩 Pip
         </Link>
       </div>
     </Shell>
@@ -261,7 +263,7 @@ function Shell({ children }: { children: React.ReactNode }) {
             href="/"
             className="text-xl font-semibold lowercase tracking-tight text-muted-foreground transition hover:text-foreground"
           >
-            pip
+            Pip
           </Link>
         </div>
         {children}

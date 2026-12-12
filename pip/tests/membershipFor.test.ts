@@ -193,8 +193,8 @@ test('a tap on a members-only shop item names it, and the page reads it back', (
     t.is(tappedFeature(search(href))?.id, 'cosmetics', item.id)
     t.is(tappedShopItem(search(href))?.id, item.id, item.id)
     const line = tappedShopLine(item, formatChips)
-    t.is(line.match(/membership/gi)?.length, item.price > 0 ? 2 : 1, `${item.id}: ${line}`)
-    if (item.price > 0) t.true(line.includes(`${formatChips(item.price)} chips`), line)
+    t.is(line.match(/会员/g)?.length, item.price > 0 ? 2 : 1, `${item.id}: ${line}`)
+    if (item.price > 0) t.true(line.includes(`${formatChips(item.price)} 筹码`), line)
     t.notRegex(line, /\$|\.\.|\s{2}/, `${item.id}: ${line}`)
   }
   const open = SHOP_ITEMS.find((item) => !item.membersOnly)
@@ -323,8 +323,8 @@ test('a tap on a twist names its family, and the page reads it back', (t) => {
     }
   }
   t.deepEqual(familyTableNames(SIDE_SHELF.find((f) => f.id === 'deep') ?? twists[0]), [
-    'Deep Stack',
-    'The Study',
+    '深筹码',
+    '书房',
   ])
   for (const family of SIDE_SHELF.filter((f) => f.section === 'games')) {
     t.is(membershipForFamily(family), membershipFor(family.id), family.id)
@@ -342,7 +342,7 @@ test('a tap on a twist names its family, and the page reads it back', (t) => {
 test('the page reads back what the tap sent, and nothing else', (t) => {
   const search = (href: string) => new URL(href, 'https://playpip.io').search
   t.is(tappedFeature(search(membershipFor('omaha')))?.id, 'omaha')
-  t.is(tappedFeature(search(membershipFor('lessons')))?.title, 'Lessons with Webb')
+  t.is(tappedFeature(search(membershipFor('lessons')))?.title, '跟韦伯学牌')
   t.is(tappedFeature(''), null)
   t.is(tappedFeature('?for=nonsense'), null)
   // Shipped only in a build with a room server, so never advertised without

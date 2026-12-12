@@ -32,6 +32,7 @@
  *   ship by accident.
  */
 
+import { pokerTerm } from '@/lib/pokerText'
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -87,7 +88,7 @@ export function CoachReport() {
     // thing on a sub-screen that should never need thinking about. `/stats` is
     // the fallback for a cold open (a shared link, a restored tab), because it
     // is where the link into here lives.
-    <PageShell leading="back" backLabel="Back" onBack={() => backOr(router, '/stats')}>
+    <PageShell leading="back" backLabel="返回" onBack={() => backOr(router, '/stats')}>
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
@@ -95,18 +96,15 @@ export function CoachReport() {
         className="flex flex-1 flex-col"
       >
         <header className="mb-6">
-          <p className="text-2xs uppercase tracking-[0.2em] text-muted-foreground">
-            Every hand you have played
-          </p>
-          <h1 className="mt-1 text-3xl font-semibold tracking-tight md:text-4xl">Your report</h1>
+          <p className="text-2xs uppercase tracking-[0.2em] text-muted-foreground">历次手牌</p>
+          <h1 className="mt-1 text-3xl font-semibold tracking-tight md:text-4xl">个人报告</h1>
           <p className="mt-1.5 max-w-2xl text-muted-foreground">
-            Nothing here is a simulation of you — each line is a ratio of two things that were
-            counted, and each one shows the sample it came from.{' '}
+            所有比例均来自你的实际记录，旁边标有样本量。{' '}
             <Link
               href="/game/review"
               className="underline underline-offset-4 hover:text-foreground"
             >
-              Or review your last session, hand by hand
+              也可逐手复盘上一局
             </Link>
             .
           </p>
@@ -123,7 +121,7 @@ export function CoachReport() {
           <Locked hands={tendencies.handsDealt} used={free.state === 'used'} />
         ) : read.waitingFor ? (
           <Card>
-            <p className="font-medium">Not yet</p>
+            <p className="font-medium">暂时没有</p>
             <p className="mt-2 text-sm text-muted-foreground">{read.waitingFor}</p>
           </Card>
         ) : (
@@ -170,7 +168,7 @@ function FreeBanner() {
         href={membershipFor('coaching')}
         className="text-muted-foreground underline underline-offset-2 hover:text-foreground"
       >
-        What the membership is
+        会员介绍
       </Link>
     </div>
   )
@@ -180,17 +178,17 @@ function Locked({ hands, used }: { hands: number; used: boolean }) {
   return (
     <Card>
       <p className="flex items-center gap-2 font-medium">
-        <Lock className="size-4" /> Your report comes with the membership.
+        <Lock className="size-4" /> 个人报告为会员专享。
       </p>
       <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-        {used ? FREE_REPORT_COPY.used : FREE_REPORT_COPY.offer} You have played{' '}
-        <span className="font-semibold text-foreground tabular-nums">{hands}</span>. The read on
-        each hand as you finish it stays free and always will.{' '}
+        {used ? FREE_REPORT_COPY.used : FREE_REPORT_COPY.offer} 你已玩了{' '}
+        <span className="font-semibold text-foreground tabular-nums">{hands}</span>
+        。每手结束时的点评始终免费。{' '}
         <Link
           href={membershipFor('coaching')}
           className="underline underline-offset-2 hover:text-foreground"
         >
-          What the membership is
+          会员介绍
         </Link>
         .
       </p>
@@ -222,25 +220,20 @@ function Report({
       {/* the hero figure — the one number the whole screen is about */}
       <Reveal className="lg:col-span-2">
         <Card className="h-full">
-          <CardLabel>It is costing you</CardLabel>
+          <CardLabel>每百手损失</CardLabel>
           {read.cost ? (
             <>
               <p className="mt-2 text-5xl font-semibold tracking-tight tabular-nums">
                 {read.cost.bbPer100.toFixed(1)}
-                <span className="ml-1.5 text-base font-medium text-muted-foreground">
-                  big blinds per 100 hands
-                </span>
+                <span className="ml-1.5 text-base font-medium text-muted-foreground">个大盲注</span>
               </p>
               <p className="mt-2 text-sm text-muted-foreground">
-                At the calls and folds the pot put a price on. A big blind is the table's own unit
-                of money — counting in them is what lets a hand at Friends' Garage and a hand at The
-                Main Event mean the same thing here.
+                统计需付费跟注或弃牌的决策。用大盲注作单位，不同级别的牌局也能直接比较。
               </p>
             </>
           ) : (
             <p className="mt-3 text-sm text-muted-foreground">
-              Not enough priced decisions yet. A call or a fold counts once the pot has charged you
-              for it, so this fills up as you play — nothing you can do to hurry it.
+              跟注或弃牌样本还不够，多玩几手就能看到分析。
             </p>
           )}
         </Card>
@@ -251,10 +244,10 @@ function Report({
       <Reveal className="lg:col-span-4" delay={0.06}>
         <Card className="flex h-full flex-col">
           <div className="flex items-baseline justify-between gap-4">
-            <CardLabel>Calls and folds</CardLabel>
+            <CardLabel>跟注与弃牌</CardLabel>
             {read.cost && (
               <p className="text-xs text-muted-foreground/70 tabular-nums">
-                {read.cost.right + read.cost.wrong} spots the price settled
+                {read.cost.right + read.cost.wrong} 次可评估的决策
               </p>
             )}
           </div>
@@ -263,16 +256,14 @@ function Report({
               <SplitBar right={read.cost.right} wrong={read.cost.wrong} unknown={read.cost.close} />
             </div>
           ) : (
-            <p className="mt-3 text-sm text-muted-foreground">
-              Nothing to split yet — play a few more hands.
-            </p>
+            <p className="mt-3 text-sm text-muted-foreground">再玩几手就有数据了。</p>
           )}
         </Card>
       </Reveal>
 
       {read.streets.length > 0 && (
         <>
-          <SectionHeading title="Where it goes" aside="Big blinds per 100 hands" />
+          <SectionHeading title="损失分布" aside="Big blinds per 100 hands" />
           <Reveal className="lg:col-span-6">
             <Card>
               {/* The sentence first, the chart under it. Somebody who reads one
@@ -282,11 +273,11 @@ function Report({
               <p className="text-lg font-semibold">
                 {read.streets[0].bbPer100 >= 0.05 ? (
                   <>
-                    The most goes on the{' '}
-                    <span className="text-suit-red">{read.streets[0].street}</span>.
+                    损失最多的是{' '}
+                    <span className="text-suit-red">{pokerTerm(read.streets[0].street)}</span>.
                   </>
                 ) : (
-                  'Next to nothing has gone on any street.'
+                  '各轮几乎没有损失。'
                 )}
               </p>
               <StreetCosts streets={read.streets} />
@@ -295,7 +286,7 @@ function Report({
         </>
       )}
 
-      <SectionHeading title="What is costing you" />
+      <SectionHeading title="主要失分点" />
 
       {read.leaks.length > 0 ? (
         read.leaks.map((leak, i) => (
@@ -306,9 +297,7 @@ function Report({
       ) : (
         <Reveal className="lg:col-span-6">
           <Card>
-            <p className="text-sm text-muted-foreground">
-              Nothing in your numbers is far enough out to name. That is a good report.
-            </p>
+            <p className="text-sm text-muted-foreground">各项数据都在合理范围内，打得不错。</p>
           </Card>
         </Reveal>
       )}
@@ -316,7 +305,7 @@ function Report({
       {/* which way it is going — the verdict in words, the graph as evidence */}
       {rollHistory.length >= 2 && (
         <>
-          <SectionHeading title="Which way it is going" />
+          <SectionHeading title="近期趋势" />
           <Reveal className="lg:col-span-6">
             <RollCard points={rollHistory} accent={accent} />
           </Reveal>
@@ -327,7 +316,7 @@ function Report({
 
       {read.strengths.length > 0 && (
         <>
-          <SectionHeading title="What is working" />
+          <SectionHeading title="优势所在" />
           {/* The same meters, quieter. A strength is a number in the band, and
               showing it on the band is the only way that reads as anything
               other than a pat on the head. */}
@@ -342,7 +331,7 @@ function Report({
                 )}
                 {/* A strength a pack trains keeps the way in: sound selection
                     is a thing to hold on to, and the pack is where it is kept. */}
-                <PracticeLink id={s.id} label="Keep it sharp" />
+                <PracticeLink id={s.id} label="巩固优势" />
               </Card>
             </Reveal>
           ))}
@@ -352,9 +341,8 @@ function Report({
       {/* The small print, and it stays small print: what is measured, what is
           deliberately not, and in what unit. */}
       <p className="px-1 text-xs text-muted-foreground/80 lg:col-span-6">
-        Drawn from {read.hands?.toLocaleString()} hands. Only calls and folds are graded — what
-        makes a bet good is whether they fold, and that is a guess rather than a number. Measured in
-        big blinds, so a hand at the Garage and a hand at the Main Event count the same.
+        统计了 {read.hands?.toLocaleString()}{' '}
+        手牌。只给跟注与弃牌评分，因为下注是否有利也取决于对手会不会弃牌。统一以大盲注为单位。
       </p>
     </div>
   )
@@ -402,7 +390,7 @@ const PRACTICE: Record<string, string> = {
 }
 
 /** "Practise this", under a finding a pack trains, or nothing. */
-function PracticeLink({ id, label = 'Practise this' }: { id: string; label?: string }) {
+function PracticeLink({ id, label = '针对性练习' }: { id: string; label?: string }) {
   const practice = DRILL_KINDS.find((k) => k.id === PRACTICE[id])
   if (!practice) return null
   return (
@@ -452,7 +440,7 @@ function LeakCard({ leak }: { leak: Leak }) {
             onClick={() => setOpen(true)}
             className="mt-4 inline-flex items-center gap-1.5 self-start text-sm text-muted-foreground underline underline-offset-4 transition hover:text-foreground"
           >
-            See the {hands.length === 1 ? 'hand' : `${hands.length} hands`}
+            查看 {hands.length === 1 ? '1 手' : `${hands.length} 手`}
             <ArrowRight className="size-3.5" />
           </button>
           <EvidenceDialog open={open} onOpenChange={setOpen} title={leak.title} hands={hands} />
@@ -482,7 +470,7 @@ function DrillsSummary({ accent }: { accent: string }) {
 
   return (
     <>
-      <SectionHeading title="Your drills" aside="Rating over spots answered" />
+      <SectionHeading title="我的训练" aside="Rating over spots answered" />
       <Reveal className="lg:col-span-6">
         <Card className="p-2 sm:p-3">
           <ul className="grid gap-1 md:grid-cols-2">
@@ -555,11 +543,7 @@ function RollCard({ points, accent }: { points: RollPoint[]; accent: string }) {
 
   const trend = rollTrend(shown)
   const line =
-    trend === 'up'
-      ? 'Your Roll is heading up.'
-      : trend === 'down'
-        ? 'Your Roll is heading down.'
-        : 'Your Roll is holding about level.'
+    trend === 'up' ? '筹码在增加。' : trend === 'down' ? '筹码在减少。' : '筹码基本持平。'
 
   return (
     <Card>
@@ -567,7 +551,7 @@ function RollCard({ points, accent }: { points: RollPoint[]; accent: string }) {
         <div>
           <p className="text-lg font-semibold">{line}</p>
           <p className="mt-0.5 text-xs text-muted-foreground tabular-nums">
-            {shown.length} {shown.length === 1 ? 'result' : 'results'} · Roll now{' '}
+            {shown.length} {shown.length === 1 ? 'result' : 'results'} · 当前筹码{' '}
             {money(points[points.length - 1].roll)}
           </p>
         </div>
@@ -585,7 +569,7 @@ function RollCard({ points, accent }: { points: RollPoint[]; accent: string }) {
         />
       ) : (
         <div className="flex h-40 items-center justify-center rounded-xl bg-foreground/[0.03]">
-          <p className="text-sm text-muted-foreground">Nothing recorded in this span.</p>
+          <p className="text-sm text-muted-foreground">这段时间还没有记录。</p>
         </div>
       )}
     </Card>

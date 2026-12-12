@@ -33,11 +33,11 @@ export function YourFinding() {
   return (
     <div className="mt-6 w-full max-w-xl rounded-2xl border border-foreground/10 bg-foreground/[0.04] p-4">
       <p className="text-2xs font-medium uppercase tracking-wider text-muted-foreground">
-        From your report
+        来自你的分析报告
       </p>
       <p className="mt-1 text-base font-semibold">{teaser.title}</p>
       <p className="mt-0.5 text-sm text-muted-foreground">
-        Counted over {teaser.sample.toLocaleString('en-GB')} {teaser.unit}.
+        统计范围 {teaser.sample.toLocaleString('en-GB')} {teaser.unit}.
         {(teaser.more > 0 || teaser.costBb100 !== null) && ` ${heldBack(teaser)}`}
       </p>
     </div>

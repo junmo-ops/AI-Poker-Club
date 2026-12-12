@@ -21,7 +21,7 @@ import { cn } from '@/lib/utils'
 
 /** A score as the game writes it: "412", or "1,280 chips". */
 export function formatScore(game: QuickGame, score: number): string {
-  return game.unit === 'chips' ? `${formatChips(score)} chips` : formatChips(score)
+  return game.unit === 'chips' ? `${formatChips(score)} 筹码` : formatChips(score)
 }
 
 /**
@@ -42,7 +42,7 @@ export function QuickPage({
     <PageShell
       leading="back"
       settings="sheet"
-      backLabel="Side Tables"
+      backLabel="特色牌桌"
       title={<span className="text-sm font-semibold">{game.title}</span>}
       onBack={onBack ?? (() => router.push('/game/side'))}
     >
@@ -95,7 +95,7 @@ export function QuickIntro({
             {view.best !== null && (
               <p className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium tabular-nums">
                 <Star className="size-3.5 fill-pip text-pip" />
-                Best {formatScore(game, view.best)}
+                最佳 {formatScore(game, view.best)}
               </p>
             )}
           </div>
@@ -142,7 +142,7 @@ function StartButtons({
               : 'bg-primary text-primary-foreground shadow-lg shadow-black/20 hover:bg-primary/90',
           )}
         >
-          {!view.member && !option.secondary ? `${option.label} free` : option.label}
+          {!view.member && !option.secondary ? `${option.label} 免费` : option.label}
           {!option.secondary && <ChevronRight className="size-4" />}
         </button>
       ))}
@@ -207,12 +207,12 @@ export function QuickEnd({
                 className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-primary/15 px-3 py-1 text-sm font-semibold"
               >
                 <Star className="size-3.5 fill-pip text-pip" />
-                New best
+                刷新纪录
               </motion.span>
             ) : (
               <span className="mt-1 inline-flex items-center gap-1.5 text-sm tabular-nums text-muted-foreground">
                 <Star className="size-3.5 fill-pip text-pip" />
-                Best {formatScore(game, best)}
+                最佳 {formatScore(game, best)}
               </span>
             ))}
         </div>
@@ -223,7 +223,7 @@ export function QuickEnd({
               game={game}
               view={view}
               options={again.map((o, i) =>
-                i === 0 ? { ...o, label: view.member ? 'Play again' : o.label } : o,
+                i === 0 ? { ...o, label: view.member ? '再玩一次' : o.label } : o,
               )}
             />
           </div>
@@ -238,7 +238,7 @@ export function QuickEnd({
           className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-2xl py-3 text-sm font-medium text-muted-foreground transition hover:text-foreground"
         >
           <ChevronLeft className="size-4" />
-          Back to the side tables
+          返回特色牌桌
         </button>
       </div>
       {view.ready && !view.canPlay && <LimitCard kind="round" narrow />}
@@ -280,7 +280,7 @@ function ScoreCount({ value, unit }: { value: number; unit?: QuickGame['unit'] }
       <span className="text-6xl font-semibold tabular-nums tracking-tight">
         {formatChips(shown)}
       </span>
-      {unit === 'chips' && <span className="text-lg text-muted-foreground">chips</span>}
+      {unit === 'chips' && <span className="text-lg text-muted-foreground">筹码</span>}
     </span>
   )
 }

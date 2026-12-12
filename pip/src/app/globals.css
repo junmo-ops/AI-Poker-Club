@@ -453,3 +453,14 @@ html[data-pip-app] [data-shell] > main {
 html[data-pip-app] [data-shell="tight"] > main {
   padding-top: 1.75rem;
 }
+
+/* Chinese glyphs already occupy a full em. Keep compact labels together and
+   let the browser avoid isolated punctuation on narrow portrait screens. */
+:lang(zh-CN) :is(.tracking-wider, .tracking-widest, .uppercase) {
+  letter-spacing: 0.035em;
+}
+
+:lang(zh-CN) :is(p, h1, h2, h3) {
+  line-break: strict;
+  text-wrap: pretty;
+}

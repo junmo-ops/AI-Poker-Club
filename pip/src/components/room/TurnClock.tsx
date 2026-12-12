@@ -46,7 +46,7 @@ export function TurnClock({
       height={SIZE}
       viewBox={`0 0 ${SIZE} ${SIZE}`}
       role="img"
-      aria-label={slow ? `${timeLeft(left)} left` : `${seconds} seconds left`}
+      aria-label={slow ? `还剩 ${timeLeft(left)}` : `剩余 ${seconds} 秒`}
       className={cn('-rotate-90', !slow && seconds <= 3 && 'animate-pulse')}
     >
       <circle

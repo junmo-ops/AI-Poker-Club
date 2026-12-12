@@ -53,7 +53,7 @@ function Hidden({ size, back }: { size: CardSize; back: CardBackDesign }) {
       >
         ?
       </span>
-      <span className="sr-only">Mystery card, face down until the river</span>
+      <span className="sr-only">神秘底牌，河牌时揭晓</span>
     </div>
   )
 }

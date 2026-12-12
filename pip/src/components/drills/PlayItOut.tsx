@@ -66,12 +66,8 @@ export const PLAY_IT_OUT_RECORD = 'pot-odds:play-it-out'
 
 /** What the switch calls it, and what the small print says settles it. */
 export const PLAY_IT_OUT_MODE = {
-  label: 'Play it out',
-  gradedBy:
-    `Settled by running the hand out ${ITERATIONS.toLocaleString('en-GB')} times against the ` +
-    'hands they keep betting, so every number here says "about". This mode keeps its own ' +
-    'rating: same question, but the hand you are up against is a range rather than two cards ' +
-    'you can see.',
+  label: '打完这手',
+  gradedBy: `按对手持续下注的范围模拟 ${ITERATIONS.toLocaleString('en-GB')} 次，结果为估算值。本模式单独评分。`,
 }
 
 /** The board a finished hand shows. Backs stand in for the cards still to come. */
@@ -79,9 +75,9 @@ const BOARD_CARDS = 5
 
 /** What each street is called when the button offers to show it. */
 const STREET_LABEL: Record<StreetId, string> = {
-  flop: 'the flop',
-  turn: 'the turn',
-  river: 'the river',
+  flop: '翻牌圈',
+  turn: '转牌圈',
+  river: '河牌圈',
 }
 
 /**
@@ -292,24 +288,22 @@ function Hand({
               {grade !== null ? (
                 <TalkLine tone={grade.correct ? 'right' : 'wrong'}>
                   {grade.explanation}
-                  {picked === 'fold' && ' You fold, and that is the hand.'}
+                  {picked === 'fold' && '你已弃牌，本手结束。'}
                 </TalkLine>
               ) : drill === null ? (
                 // A street nobody could be asked about. Saying why is the whole
                 // difference between a hand playing out and a question missing:
                 // no bet this pot could make is a fair question here, so there
                 // is nothing to answer and the hand moves on.
-                <TalkLine>
-                  No bet they could make here is a close question. They check it through.
-                </TalkLine>
+                <TalkLine>没有值得下注的情况，双方过牌。</TalkLine>
               ) : (
-                <TalkLine>Call or fold?</TalkLine>
+                <TalkLine>跟注还是弃牌？</TalkLine>
               )}
             </>
           }
           hero={
             <Holding
-              label="You"
+              label="你"
               detail={street.detail}
               cards={hand.hole}
               size="hero"
@@ -323,7 +317,7 @@ function Hand({
       <ActionBar>
         {grade !== null || drill === null ? (
           <NextButton
-            label={step === 'over' ? 'Next hand' : `See ${STREET_LABEL[hand.streets[step].street]}`}
+            label={step === 'over' ? '下一手' : `查看${STREET_LABEL[hand.streets[step].street]}`}
             onClick={onward}
           />
         ) : (

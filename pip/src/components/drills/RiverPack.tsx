@@ -53,10 +53,10 @@ import { PackProgress, PackSummary } from './pack'
 
 /** What the end of a pack says, from every one right down to not many. */
 const RIVER_LINES = [
-  'Every one. The river is less of a stranger than it was.',
-  'Most of them. The ones you missed are worth a second look.',
-  'Some of them. This is the hard street; that is why it has a pack.',
-  'Not many this time. The lesson is one tap away, and so is another ten.',
+  '全部答对！河牌圈不再陌生了。',
+  '大部分答对了，错题值得再看一遍。',
+  '答对了一部分。河牌圈很难，多练几次就好。',
+  '这次答对的不多，可以先看课程，再练十题。',
 ] as const
 
 /**
@@ -289,7 +289,7 @@ function Spot({
               ) : (
                 <TalkLine>
                   {allowed
-                    ? `${opponent.name} bets ${formatChips(stakes?.toCall ?? 0)}. Call or fold?`
+                    ? `${opponent.name}下注 ${formatChips(stakes?.toCall ?? 0)}。跟注还是弃牌？`
                     : kind.question}
                 </TalkLine>
               )}
@@ -298,7 +298,7 @@ function Spot({
           hero={
             hero && (
               <Holding
-                label="You"
+                label="你"
                 detail={hero.detail}
                 cards={hero.cards}
                 size="hero"
@@ -319,15 +319,15 @@ function Spot({
           />
         ) : grade ? (
           <NextButton
-            label={last ? 'See how you did' : `Next spot · ${answered + 1} of ${PACK_SIZE}`}
+            label={last ? '查看成绩' : `下一题 · ${answered + 1} / ${PACK_SIZE}`}
             onClick={onward}
           />
         ) : (
           <div className="grid grid-cols-2 gap-2">
-            <Answer label="Fold" shortcut="1" state="open" onPick={() => pick('fold')} />
+            <Answer label="弃牌" shortcut="1" state="open" onPick={() => pick('fold')} />
             <Answer
-              label={`Call ${formatChips(stakes?.toCall ?? 0)}`}
-              spoken={`Call ${formatChips(stakes?.toCall ?? 0)} chips`}
+              label={`跟注 ${formatChips(stakes?.toCall ?? 0)}`}
+              spoken={`跟注 ${formatChips(stakes?.toCall ?? 0)} 筹码`}
               shortcut="2"
               state="open"
               onPick={() => pick('call')}
@@ -370,7 +370,7 @@ function Verdict({
     >
       <div className="flex items-center gap-2">
         <PlayerAvatar spec={character.avatar} size={20} />
-        <span className="text-xs font-medium">What {character.name} bets like this</span>
+        <span className="text-xs font-medium">哪些牌 {character.name} 这样下注</span>
       </div>
       <div className="mt-1">
         <RangeStrip
@@ -382,11 +382,11 @@ function Verdict({
         />
       </div>
       <p className="mt-2 text-xs leading-snug text-muted-foreground">
-        {capitalise(range.weakestValue)} or better ({formatChips(range.value)}{' '}
+        {capitalise(range.weakestValue)} 或更强（{formatChips(range.value)}{' '}
         {range.value === 1 ? 'hand' : 'hands'})
         {bluffs > 0
-          ? `, and about ${bluffs} ${bluffs === 1 ? 'hand' : 'hands'} that missed.`
-          : ', and almost nothing that missed.'}
+          ? `，另有约 ${bluffs} ${bluffs === 1 ? 'hand' : 'hands'} 未成牌。`
+          : '，几乎没有未成牌。'}
       </p>
     </motion.div>
   )

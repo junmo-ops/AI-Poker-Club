@@ -40,8 +40,8 @@ export function ChallengeCard({ challenge, delay = 0 }: { challenge: Challenge; 
       // Cleared the band, so this one is a rematch — said plainly, because a
       // face you have already beaten reappearing without a word reads as the
       // game losing track.
-      badge={rematch ? 'Rematch' : undefined}
-      subtitle={`Heads-up · ${money(venue.prize)} to win`}
+      badge={rematch ? '再来一局' : undefined}
+      subtitle={`单挑 · 赢取 ${money(venue.prize)}`}
       onClick={() => {
         sound.play('tap')
         router.push(tablePagePath(venue, 'home'))

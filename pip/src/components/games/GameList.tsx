@@ -81,7 +81,7 @@ export function GameList({
   }
   if (games === undefined) {
     if (failed) {
-      return <p className="py-6 text-center text-sm text-muted-foreground">Couldn’t reach Pip.</p>
+      return <p className="py-6 text-center text-sm text-muted-foreground">无法连接 Pip。</p>
     }
     return (
       <div className="flex flex-col gap-2" aria-busy>
@@ -150,7 +150,7 @@ export function GameList({
           className="mx-auto flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition hover:bg-foreground/[0.06] hover:text-foreground disabled:opacity-60"
         >
           {loading && <Loader2 className="size-4 animate-spin" />}
-          More games
+          更多牌局
         </button>
       )}
     </div>
@@ -174,7 +174,7 @@ function GameRowLink({ game }: { game: GameRow }) {
       <span className="min-w-0 flex-1">
         <span className="block truncate text-sm font-medium">{game.title}</span>
         <span className="block text-xs text-muted-foreground tabular-nums">
-          {when(game.startedAt)} · {game.hands === 1 ? '1 hand' : `${game.hands} hands`}
+          {when(game.startedAt)} · {game.hands === 1 ? '1 hand' : `${game.hands} 手`}
         </span>
       </span>
       <span
@@ -201,9 +201,9 @@ function when(at: number): string {
   const day = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime()
   const days = Math.round((day(now) - day(d)) / 86_400_000)
   if (days === 0) {
-    return `Today ${d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`
+    return `今天 ${d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`
   }
-  if (days === 1) return 'Yesterday'
+  if (days === 1) return '昨天'
   return d.toLocaleDateString('en-GB', {
     day: 'numeric',
     month: 'short',

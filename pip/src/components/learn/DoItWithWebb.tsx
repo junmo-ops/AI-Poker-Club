@@ -56,7 +56,7 @@ export function DoItWithWebb({ lesson: id }: { lesson: LessonId }) {
           {gated && (
             <span className="mt-1.5 flex items-center gap-1.5 text-sm text-muted-foreground">
               <Lock className="size-3.5" />
-              Comes with the membership.
+              会员专享。
             </span>
           )}
         </span>

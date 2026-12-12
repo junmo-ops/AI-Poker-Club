@@ -8,8 +8,8 @@ import { APP_BANNER } from '@/config/site'
 export const metadata: Metadata = {
   ...APP_BANNER,
   robots: { index: false, follow: true },
-  title: 'Your stats · Pip',
-  description: 'Your own lifetime numbers, kept in your browser.',
+  title: '战绩 · Pip',
+  description: '保存在浏览器中的个人战绩。',
 }
 
 export default function StatsLayout({ children }: { children: React.ReactNode }) {

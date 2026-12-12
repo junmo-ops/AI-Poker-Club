@@ -1,0 +1,161 @@
+{
+  "width": 390,
+  "hand": 2,
+  "errors": [],
+  "rows": [
+    {
+      "seat": "ai0",
+      "hand": 1,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 380,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai1",
+      "hand": 1,
+      "street": "preflop",
+      "action": "check",
+      "source": "classic",
+      "profile": null,
+      "ms": 0,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai1",
+      "hand": 1,
+      "street": "flop",
+      "action": "check",
+      "source": "classic",
+      "profile": null,
+      "ms": 0,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai1",
+      "hand": 1,
+      "street": "turn",
+      "action": "check",
+      "source": "classic",
+      "profile": null,
+      "ms": 0,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai1",
+      "hand": 1,
+      "street": "river",
+      "action": "check",
+      "source": "classic",
+      "profile": null,
+      "ms": 0,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai1",
+      "hand": 2,
+      "street": "preflop",
+      "action": "call",
+      "source": "classic",
+      "profile": null,
+      "ms": 0,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 2,
+      "street": "preflop",
+      "action": "check",
+      "source": "llm",
+      "profile": "A",
+      "ms": 636,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai1",
+      "hand": 2,
+      "street": "flop",
+      "action": "check",
+      "source": "classic",
+      "profile": null,
+      "ms": 0,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 2,
+      "street": "flop",
+      "action": "bet",
+      "source": "llm",
+      "profile": "A",
+      "ms": 232,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai1",
+      "hand": 2,
+      "street": "flop",
+      "action": "call",
+      "source": "classic",
+      "profile": null,
+      "ms": 0,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai1",
+      "hand": 2,
+      "street": "turn",
+      "action": "check",
+      "source": "classic",
+      "profile": null,
+      "ms": 0,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 2,
+      "street": "turn",
+      "action": "bet",
+      "source": "llm",
+      "profile": "A",
+      "ms": 679,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai1",
+      "hand": 2,
+      "street": "turn",
+      "action": "fold",
+      "source": "classic",
+      "profile": null,
+      "ms": 0,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 2,
+      "street": "river",
+      "action": "bet",
+      "source": "llm",
+      "profile": "A",
+      "ms": 580,
+      "reason": null,
+      "degraded": false
+    }
+  ]
+}

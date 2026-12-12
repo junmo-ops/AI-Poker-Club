@@ -28,7 +28,7 @@ export function PackProgress({
       <div className="mx-auto flex w-full max-w-2xl items-center gap-3 px-4 pt-1">
         <ol
           className="flex flex-1 gap-1"
-          aria-label={`Spot ${Math.min(results.length + 1, PACK_SIZE)} of ${PACK_SIZE}`}
+          aria-label={`第 ${Math.min(results.length + 1, PACK_SIZE)} / ${PACK_SIZE} 题`}
         >
           {Array.from({ length: PACK_SIZE }, (_, i) => {
             const answered = results[i]
@@ -60,7 +60,7 @@ export function PackProgress({
           className="flex shrink-0 items-center gap-1 rounded-full px-2 py-1 text-xs font-medium text-muted-foreground transition hover:bg-foreground/[0.05] hover:text-foreground"
         >
           <BookOpen className="size-3.5" />
-          Lesson
+          课程
         </button>
       </div>
     </MotionConfig>
@@ -119,7 +119,7 @@ export function PackSummary({
           </p>
           <p className="text-6xl font-semibold tabular-nums tracking-tight">
             {right}
-            <span className="text-muted-foreground"> of {results.length}</span>
+            <span className="text-muted-foreground"> / {results.length}</span>
           </p>
           <ol className="flex gap-1.5" aria-hidden>
             {results.map((correct, i) => (
@@ -137,7 +137,7 @@ export function PackSummary({
           </ol>
           <p className="max-w-xs text-sm text-muted-foreground">{line}</p>
           <p className="text-sm tabular-nums">
-            Rating {rating}
+            评分 {rating}
             {delta !== 0 && (
               <span
                 className={cn('ml-1.5', delta > 0 ? 'text-emerald-500' : 'text-muted-foreground')}
@@ -149,7 +149,7 @@ export function PackSummary({
           </p>
         </motion.div>
         <div className="flex w-full max-w-sm flex-col gap-2">
-          <NextButton label="Another ten" onClick={onAgain} />
+          <NextButton label="再来十题" onClick={onAgain} />
           <div className="flex flex-wrap justify-center gap-x-4 text-sm">
             <button
               type="button"
@@ -163,7 +163,7 @@ export function PackSummary({
               onClick={exit.leave}
               className="px-2 py-2 font-medium text-muted-foreground transition hover:text-foreground"
             >
-              Back to {exit.label.toLowerCase()}
+              返回 {exit.label.toLowerCase()}
             </button>
           </div>
         </div>

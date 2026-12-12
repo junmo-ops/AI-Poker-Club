@@ -29,10 +29,9 @@ export function SyncConflictDialog() {
     <Dialog open={Boolean(conflict)}>
       <DialogContent className="sm:max-w-sm" showCloseButton={false}>
         <DialogHeader>
-          <DialogTitle>Two devices, two Rolls</DialogTitle>
+          <DialogTitle>两台设备的筹码不同</DialogTitle>
           <DialogDescription>
-            You played on another device since this one last synced. Pick which Roll to keep.
-            Awards, purchases and records from both are kept either way.
+            上次同步后，你在另一台设备上玩过。请选择保留哪边的筹码。两边的成就、购买和记录都会保留。
           </DialogDescription>
         </DialogHeader>
 
@@ -48,7 +47,7 @@ export function SyncConflictDialog() {
             ).map((side) => (
               <Choice
                 key={side}
-                label={side === 'local' ? "Keep this device's" : "Use the account's"}
+                label={side === 'local' ? '保留本机筹码' : '使用账号筹码'}
                 roll={money(conflict[side].roll)}
                 hands={conflict[side].handsPlayed}
                 onPick={() => {
@@ -84,7 +83,7 @@ function Choice({
       <span className="text-right">
         <span className="block text-base font-semibold tabular-nums">{roll}</span>
         <span className="block text-xs tabular-nums text-muted-foreground">
-          {hands.toLocaleString()} hands
+          {hands.toLocaleString()} 手
         </span>
       </span>
     </button>

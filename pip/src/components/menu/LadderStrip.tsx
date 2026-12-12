@@ -47,10 +47,10 @@ export function LadderStrip({ delay = 0 }: { delay?: number }) {
   const accent = avatar ? accentFromSwatch(avatar.backgroundColor) : 'var(--color-pip)'
 
   const line = !next
-    ? `Cleared — all ${VENUES.length} taken down.`
+    ? `已通关，赢下全部 ${VENUES.length} 关！`
     : next.affordable
-      ? `Next: ${next.venue.name} · buy-in ${money(next.venue.buyIn)}`
-      : `Next: ${next.venue.name} · need ${money(next.venue.buyIn)}`
+      ? `下一关：${next.venue.name} · 买入 ${money(next.venue.buyIn)}`
+      : `下一关：${next.venue.name} · 还需 ${money(next.venue.buyIn)}`
 
   return (
     <motion.div
@@ -65,9 +65,9 @@ export function LadderStrip({ delay = 0 }: { delay?: number }) {
         className="group flex w-full flex-col gap-2.5 rounded-2xl border border-foreground/10 bg-foreground/[0.02] p-3 transition hover:border-foreground/25 hover:bg-foreground/[0.05] active:scale-[0.99] md:gap-3 md:p-4"
       >
         <span className="flex items-baseline justify-between gap-3">
-          <span className="font-semibold">The Ladder</span>
+          <span className="font-semibold">晋级之路</span>
           <span className="text-sm tabular-nums text-muted-foreground">
-            {won} of {VENUES.length} won
+            {won} / {VENUES.length} 已赢
           </span>
         </span>
 

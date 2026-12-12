@@ -57,10 +57,10 @@ const OPPONENTS: readonly Character[] = (() => {
 })()
 
 const BET_LINES = [
-  'Every one. You got paid, and you did not pay anybody off.',
-  'Most of them. The ones you missed are worth a second look.',
-  'Some of them. Betting for value is counting the other seat’s hands.',
-  'Not many this time. The lesson is one tap away, and so is another ten.',
+  '全部答对！该赢的你都赢到了。',
+  '大部分答对了，错题值得再看一遍。',
+  '答对了一部分。下价值注前先数一数对手可能的组合。',
+  '这次答对的不多，可以先看课程，再练十题。',
 ] as const
 
 const betPlan = () => planPack<'bet' | 'check'>('bet', 'check', Math.random)
@@ -270,12 +270,12 @@ function Spot({
             <>
               <Board cards={drill.board} slots={5} dim={!allowed} />
               <div className="flex items-baseline justify-center gap-2 px-2">
-                <span className="sr-only">{`Pot ${formatChips(pot)} chips.`}</span>
+                <span className="sr-only">{`底池 ${formatChips(pot)} 筹码。`}</span>
                 <span
                   aria-hidden
                   className="text-2xs uppercase tracking-[0.2em] text-muted-foreground"
                 >
-                  Pot
+                  底池
                 </span>
                 <span aria-hidden className="text-xl font-semibold tabular-nums">
                   {formatChips(pot)}
@@ -286,7 +286,7 @@ function Spot({
               ) : (
                 <TalkLine>
                   {allowed
-                    ? `${opponent.name} checks to you. Bet ${formatChips(bet)}, or check it back?`
+                    ? `${opponent.name}过牌。下注 ${formatChips(bet)}，还是随后过牌？`
                     : kind.question}
                 </TalkLine>
               )}
@@ -295,7 +295,7 @@ function Spot({
           hero={
             hero && (
               <Holding
-                label="You"
+                label="你"
                 detail={hero.detail}
                 cards={hero.cards}
                 size="hero"
@@ -316,15 +316,15 @@ function Spot({
           />
         ) : grade ? (
           <NextButton
-            label={last ? 'See how you did' : `Next spot · ${answered + 1} of ${PACK_SIZE}`}
+            label={last ? '查看成绩' : `下一题 · ${answered + 1} / ${PACK_SIZE}`}
             onClick={onward}
           />
         ) : (
           <div className="grid grid-cols-2 gap-2">
-            <Answer label="Check" shortcut="1" state="open" onPick={() => pick('check')} />
+            <Answer label="过牌" shortcut="1" state="open" onPick={() => pick('check')} />
             <Answer
-              label={`Bet ${formatChips(bet)}`}
-              spoken={`Bet ${formatChips(bet)} chips`}
+              label={`下注 ${formatChips(bet)}`}
+              spoken={`下注 ${formatChips(bet)} 筹码`}
               shortcut="2"
               state="open"
               onPick={() => pick('bet')}
@@ -341,21 +341,21 @@ function Spot({
 }
 
 const STREET: Record<DrillLineStep['street'], string> = {
-  flop: 'the flop',
-  turn: 'the turn',
-  river: 'the river',
+  flop: '翻牌圈',
+  turn: '转牌圈',
+  river: '河牌圈',
 }
 
 /** "You bet 40 on the flop and they called, the turn went check-check, and they checked the river." */
 function lineSentence(name: string, line: readonly DrillLineStep[]): string {
   const parts = line.map((step) =>
     step.street === 'river'
-      ? `${name} checked the river to you`
+      ? `河牌圈${name}过牌`
       : step.action === 'bet'
-        ? `you bet ${formatChips(step.amount ?? 0)} on ${STREET[step.street]} and ${name} called`
-        : `${STREET[step.street]} was checked through`,
+        ? `${STREET[step.street]}你下注 ${formatChips(step.amount ?? 0)}，${name}跟注`
+        : `${STREET[step.street]}双方过牌`,
   )
-  return `${parts.slice(0, -1).join(', ')}, and ${parts.at(-1)}.`
+  return `${parts.slice(0, -1).join(', ')}，${parts.at(-1)}。`
 }
 
 /**
@@ -414,13 +414,13 @@ export function BetOpponent({
               </span>
               <span className="text-xs font-semibold tabular-nums">
                 {facing
-                  ? 'Checks to you'
+                  ? '对手过牌'
                   : step.action === 'bet'
-                    ? `You bet ${formatChips(step.amount ?? 0)}`
-                    : 'Check, check'}
+                    ? `你下注 ${formatChips(step.amount ?? 0)}`
+                    : '双方过牌'}
               </span>
               {!facing && step.action === 'bet' && (
-                <span className="text-3xs text-muted-foreground">called</span>
+                <span className="text-3xs text-muted-foreground">跟注</span>
               )}
             </motion.li>
           )
@@ -448,7 +448,7 @@ function Verdict({ character, drill }: { character: Character; drill: Drill }) {
       <div className="flex items-center gap-2">
         <PlayerAvatar spec={character.avatar} size={20} />
         <span className="text-xs font-medium">
-          What {character.name} calls {formatChips(calling.bet)} with
+          哪些牌 {character.name} 跟注 {formatChips(calling.bet)} 牌型：
         </span>
       </div>
       <div className="mt-1">
@@ -479,10 +479,10 @@ function Verdict({ character, drill }: { character: Character; drill: Drill }) {
                 <span className="font-medium">{group.label}</span>
                 <span className="tabular-nums">
                   {tone === 'win'
-                    ? `${all}, you beat all`
+                    ? `${all}，你全部领先`
                     : tone === 'lose'
-                      ? `${all}, all beat you`
-                      : `you beat ${beaten} of ${all}`}
+                      ? `${all}，你全部落后`
+                      : `共 ${all} 手，你能赢 ${beaten} 手`}
                 </span>
               </motion.li>
             )

@@ -165,8 +165,8 @@ export function isNotable(hand: ReviewHand, index: number): boolean {
 export function waitingSessionLine(session: ReviewSession | null): string | null {
   if (!session || session.hands.length === 0) return null
   const count = session.hands.length
-  const hands = `${count} ${count === 1 ? 'hand' : 'hands'}`
+  const hands = `${count} 手`
   const picked = highlightsOf(session, PICKED_HIGHLIGHTS).length
-  const second = picked > 0 ? `, ${picked} worth a second look` : ''
-  return `Your last session at ${session.venueName}: ${hands}${second}.`
+  const second = picked > 0 ? `，其中 ${picked} 手值得回顾` : ''
+  return `上一局 · ${session.venueName}：${hands}${second}。`
 }

@@ -48,7 +48,7 @@ export function NotificationsGroup() {
   const emails = useEmailRows()
   if (!signedIn || (!rooms && !emails)) return null
   return (
-    <SettingsGroup label="Notifications">
+    <SettingsGroup label="通知">
       {rooms ? <RoomSwitches emails={emails} /> : <EmailRows />}
     </SettingsGroup>
   )
@@ -64,7 +64,7 @@ function RoomSwitches({ emails }: { emails: boolean }) {
     let live = true
     void fetchNotifySettings().then((got) => {
       if (!live) return
-      if (!got) return setProblem('Couldn’t load these. Try again when you’re online.')
+      if (!got) return setProblem('无法加载，请联网后重试。')
       setPrefs({ ...got.prefs, tz: deviceTimeZone() })
     })
     return () => {
@@ -76,7 +76,7 @@ function RoomSwitches({ emails }: { emails: boolean }) {
     const next = { ...(prefs ?? { ...DEFAULT_PREFS, tz: deviceTimeZone() }), ...patch }
     setPrefs(next)
     setProblem(null)
-    if (!(await saveNotifyPrefs(next))) setProblem('Couldn’t save that. Try again.')
+    if (!(await saveNotifyPrefs(next))) setProblem('保存失败，请重试。')
   }
 
   const flipPush = async () => {
@@ -84,8 +84,7 @@ function RoomSwitches({ emails }: { emails: boolean }) {
     if (prefs?.push) return save({ push: false })
     // Turning it on asks this device too: it is the tap a browser needs.
     const result = await enablePush()
-    if (result === 'denied')
-      setProblem('Notifications are blocked for Pip in this browser’s settings.')
+    if (result === 'denied') setProblem('浏览器已禁止 Pip 发送通知。')
     await save({ push: true })
   }
 
@@ -97,11 +96,11 @@ function RoomSwitches({ emails }: { emails: boolean }) {
       <SwitchRow
         icon={Bell}
         tint="coral"
-        label="Push notifications"
+        label="推送通知"
         hint={
           support === 'install'
-            ? 'On iPhone, add Pip to your Home Screen to get these.'
-            : 'On every device you’ve allowed.'
+            ? '在 iPhone 上请先将 Pip 添加到主屏幕。'
+            : '在所有已授权设备上接收。'
         }
         checked={prefs?.push ?? false}
         disabled={!prefs || support === 'none' || support === 'install'}
@@ -110,11 +109,11 @@ function RoomSwitches({ emails }: { emails: boolean }) {
       {/* What is pushed, each under the main switch, set in under its label. */}
       {(
         [
-          ['friends', 'Friends', 'Requests, challenges, invites, and tables they open.'],
-          ['tables', 'Open tables', 'When anyone opens a table. One every 3 hours at most.'],
-          ['slow', 'Slow games', 'When it’s your move.'],
-          ['rating', 'Leaderboard', 'When someone passes you on the Pip Rating.'],
-          ['streak', 'Streak', 'When your streak is about to end.'],
+          ['friends', '好友', '好友申请、挑战、邀请和好友开桌。'],
+          ['tables', '公开桌', '有人开桌时提醒，每 3 小时最多一次。'],
+          ['slow', '慢速对局', '轮到你时提醒。'],
+          ['rating', '排行榜', '有人在 Pip 评分上超过你时提醒。'],
+          ['streak', '连玩', '连玩即将中断时提醒。'],
         ] as const
       ).map(([key, label, hint]) => (
         <div key={key} className="@[16rem]:pl-11">
@@ -133,8 +132,8 @@ function RoomSwitches({ emails }: { emails: boolean }) {
       <SwitchRow
         icon={Mail}
         tint="blue"
-        label="Slow game emails"
-        hint="When a move is still waiting. One at most every 12 hours."
+        label="慢速对局邮件"
+        hint="尚未行动时提醒，每 12 小时最多一次。"
         checked={prefs?.email ?? false}
         disabled={!prefs}
         onChange={() => {
@@ -143,16 +142,11 @@ function RoomSwitches({ emails }: { emails: boolean }) {
         }}
       />
       {emails && <EmailRows />}
-      <SettingsRow
-        icon={Moon}
-        tint="pip"
-        label="Quiet hours"
-        hint="Slow game clocks stop and nothing is sent."
-      >
+      <SettingsRow icon={Moon} tint="pip" label="免打扰时段" hint="暂停慢速对局计时，不发送通知。">
         <div className="mt-3 flex flex-wrap items-center gap-2 text-sm @[16rem]:pl-11">
           <input
             type="time"
-            aria-label="Quiet hours start"
+            aria-label="开始时间"
             value={toClock(prefs?.quietFrom ?? DEFAULT_PREFS.quietFrom)}
             disabled={!prefs}
             onChange={(e) => {
@@ -161,10 +155,10 @@ function RoomSwitches({ emails }: { emails: boolean }) {
             }}
             className={clock}
           />
-          <span className="text-muted-foreground">to</span>
+          <span className="text-muted-foreground">至</span>
           <input
             type="time"
-            aria-label="Quiet hours end"
+            aria-label="结束时间"
             value={toClock(prefs?.quietTo ?? DEFAULT_PREFS.quietTo)}
             disabled={!prefs}
             onChange={(e) => {

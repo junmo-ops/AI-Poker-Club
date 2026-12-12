@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   // them.
   ...contentSocial({
     path: '/membership',
-    title: 'Pip Membership',
+    title: 'Pip 会员',
     description: DESCRIPTION,
     type: 'website',
   }),

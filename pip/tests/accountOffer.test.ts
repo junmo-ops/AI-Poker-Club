@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 // The account is now offered on the lobby, the end-of-run overlay and the
 // AppBar (#97, technology#97). That is prominence, and the line between
 // prominence and nagging is the whole reason the change was allowed: the
-// landing page ships "No forced pop-ups, no pay-to-win, no nagging. Ever."
+// landing page ships "不强制弹窗，不靠付费取胜，不反复打扰。"
 //
 // docs/sync.md writes that line down. Nothing enforced it, and a document is
 // not a gate: the next person to make the offer "work harder" reaches for a
@@ -72,9 +72,7 @@ const allSources = (): string[] => {
 //    pinned here too because it is the one most likely to drift next.
 test('the landing page still promises no pop-ups and no nagging', (t) => {
   t.true(
-    read('src/components/marketing/Landing.tsx').includes(
-      'No forced pop-ups, no pay-to-win, no nagging. Ever.',
-    ),
+    read('src/components/marketing/Landing.tsx').includes('不强制弹窗，不靠付费取胜，不反复打扰。'),
     'Landing.tsx no longer carries the promise the account offer is written against',
   )
 })

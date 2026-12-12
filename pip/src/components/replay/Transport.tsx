@@ -31,7 +31,7 @@ export function Transport({
           <button
             key={i}
             type="button"
-            aria-label={`Jump to move ${i + 1}`}
+            aria-label={`跳至第 ${i + 1} 步`}
             onClick={() => seek(i + 1)}
             className={cn(
               'group relative h-1.5 flex-1 rounded-full transition-colors',
@@ -48,14 +48,14 @@ export function Transport({
       </div>
 
       <div className="flex items-center gap-2.5">
-        <StepButton onClick={() => seek(step - 1)} disabled={step === 0} aria-label="Back">
+        <StepButton onClick={() => seek(step - 1)} disabled={step === 0} aria-label="返回">
           <ChevronLeft className="size-4" />
         </StepButton>
 
         <button
           type="button"
           onClick={toggle}
-          aria-label={finished ? 'Replay' : playing ? 'Pause' : 'Play'}
+          aria-label={finished ? '回放' : playing ? '暂停' : '开始游戏'}
           className="flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-black/10 transition hover:bg-primary/90 active:scale-95 dark:shadow-black/40"
         >
           {finished ? (
@@ -67,7 +67,7 @@ export function Transport({
           )}
         </button>
 
-        <StepButton onClick={() => seek(step + 1)} disabled={finished} aria-label="Next">
+        <StepButton onClick={() => seek(step + 1)} disabled={finished} aria-label="下一步">
           <ChevronRight className="size-4" />
         </StepButton>
       </div>

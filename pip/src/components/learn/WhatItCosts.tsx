@@ -42,7 +42,7 @@ export function WhatItCosts() {
     >
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <h3 className="text-base font-semibold tracking-tight">What it costs to call</h3>
-        <span className="text-xs text-muted-foreground tabular-nums">Pot {POT}</span>
+        <span className="text-xs text-muted-foreground tabular-nums">底池 {POT}</span>
       </div>
 
       <p className="mt-1 text-sm text-muted-foreground">

@@ -52,10 +52,10 @@ export function CourseShelf() {
   return (
     <section aria-labelledby="lessons-with-webb" className="mt-12">
       <h2 id="lessons-with-webb" className="text-xl font-semibold tracking-tight sm:text-2xl">
-        Lessons with Webb
+        跟韦伯学牌
       </h2>
       <p className="mt-1 text-md text-muted-foreground">
-        Read it, then play it at the table, a level at a time. Level 1 and every guide are free.
+        先读再练，循序渐进。第一级课程和全部指南免费。
       </p>
       {/* A path, not a grid: five steps on one rail, each with a single grouped
           list. The first version was a card per level holding a card per item,
@@ -118,7 +118,7 @@ function Level({ level, last }: { level: CourseLevel; last: boolean }) {
         <h3
           className={cn('text-lg font-semibold tracking-tight', empty && 'text-muted-foreground')}
         >
-          <span className="sr-only">Level {level.level}: </span>
+          <span className="sr-only">级别 {level.level}: </span>
           {level.title}
         </h3>
         {!empty && (
@@ -130,7 +130,7 @@ function Level({ level, last }: { level: CourseLevel; last: boolean }) {
                 : 'bg-foreground/[0.06] text-muted-foreground',
             )}
           >
-            {free ? 'Free' : 'Members'}
+            {free ? '免费' : '会员'}
           </span>
         )}
       </div>
@@ -148,7 +148,7 @@ function Level({ level, last }: { level: CourseLevel; last: boolean }) {
 
       {planned.length > 0 && (
         <p className="mt-3 text-sm text-muted-foreground/80">
-          <span className="font-medium">Not built yet:</span> {planned.join(' · ')}
+          <span className="font-medium">敬请期待：</span> {planned.join(' · ')}
         </p>
       )}
     </li>
@@ -164,6 +164,18 @@ const itemKey = (item: CourseItem) =>
         ? `guide:${item.slug}`
         : // A lesson and its drill can share an id (pot-odds), so the kind leads.
           `${item.kind}:${item.id}`
+
+// Keep the public guides' search metadata independent of the in-game shelf.
+const guideCards: Record<string, [string, string]> = {
+  'hand-rankings': ['牌型大小', '从皇家同花顺到高牌，了解十种牌型、平局判定和出现概率。'],
+  'how-to-play-texas-holdem': ['德州扑克怎么玩', '从下盲注到摊牌，逐步了解完整的一手牌。'],
+  'starting-hands': ['起手牌选择', '查看不同位置值得开池的底牌组合。'],
+  'pot-odds': ['计算底池赔率', '用跟注成本和底池大小判断是否值得继续。'],
+  position: ['牌桌位置', '认识六人桌的行动顺序和位置优势。'],
+  'bet-sizing': ['下注尺度', '根据底池大小和目的选择下注额。'],
+  'how-often-do-you-flop-a-set': ['翻牌中三条有多难？', '看看口袋对子在翻牌圈升级的概率。'],
+  'three-pair-in-texas-holdem': ['三对怎么算？', '从七张牌中挑出最强的五张。'],
+}
 
 /** What a row on the shelf says and where it goes, before the membership is asked. */
 function rowFor(
@@ -184,9 +196,9 @@ function rowFor(
     if (!guide) throw new Error(`No guide ${item.slug}`)
     const answer = guide.kind === 'answer'
     return {
-      label: answer ? 'Quick answer' : 'Guide',
-      title: guide.title,
-      blurb: guide.description,
+      label: answer ? '快速解答' : '指南',
+      title: guideCards[guide.slug]?.[0] ?? guide.title,
+      blurb: guideCards[guide.slug]?.[1] ?? guide.description,
       href: guideHref(guide.slug, inApp),
       icon: answer ? CircleHelp : FileText,
       paid: false,
@@ -195,9 +207,9 @@ function rowFor(
   }
   if (item.kind === 'tour') {
     return {
-      label: 'Tour',
-      title: 'Learn poker in three minutes',
-      blurb: 'The order of play and what beats what, in eight short pages.',
+      label: '入门',
+      title: '三分钟学会德州扑克',
+      blurb: '八页看懂行动顺序和牌型大小。',
       href: inApp ? '/game/learn/tour' : '/tutorial?from=learn',
       icon: BookOpen,
       paid: false,
@@ -207,7 +219,7 @@ function rowFor(
   if (item.kind === 'lesson') {
     const lesson = lessonById(item.id)
     return {
-      label: 'Lesson',
+      label: '课程',
       title: lesson.title,
       blurb: lesson.blurb,
       href: `/game/lessons/${lesson.id}`,
@@ -218,7 +230,7 @@ function rowFor(
   }
   const kind = drillKind(item.id)
   return {
-    label: 'Practice',
+    label: '练习',
     title: kind.title,
     blurb: kind.blurb,
     href: drillHref(kind.id, inApp ? 'app' : 'learn'),
@@ -257,7 +269,7 @@ function Item({ item }: { item: Exclude<CourseItem, { kind: 'planned' }> }) {
           : row.href
       }
       onClick={() => sound.play('tap')}
-      aria-label={gated ? `${row.title} — what the membership is` : undefined}
+      aria-label={gated ? `${row.title} · 会员说明` : undefined}
       className="group flex items-center gap-3.5 px-4 py-3.5 transition hover:bg-foreground/[0.03] active:bg-foreground/[0.06] motion-reduce:transition-none"
     >
       <span
@@ -285,19 +297,19 @@ function Item({ item }: { item: Exclude<CourseItem, { kind: 'planned' }> }) {
         <span className="mt-0.5 flex items-center gap-2 text-sm text-muted-foreground">
           {item.kind === 'tour' && (
             <span className="shrink-0 rounded-full bg-foreground/[0.07] px-2 py-0.5 text-2xs font-medium">
-              Start here
+              从这里开始
             </span>
           )}
           {item.kind === 'guide' && (
             // Reading is free on every level, including the members' ones, and
             // the row says so where a padlock would otherwise be expected.
             <span className="shrink-0 rounded-full bg-emerald-500/15 px-2 py-0.5 text-2xs font-medium text-emerald-600 dark:text-emerald-400">
-              Free
+              免费
             </span>
           )}
           <span className="min-w-0 truncate">
             {row.label}
-            {gated ? ' · Members' : <span className="hidden sm:inline"> · {row.blurb}</span>}
+            {gated ? ' · 会员' : <span className="hidden sm:inline"> · {row.blurb}</span>}
           </span>
         </span>
       </span>

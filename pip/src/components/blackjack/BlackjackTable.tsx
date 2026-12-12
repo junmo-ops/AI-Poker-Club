@@ -164,7 +164,7 @@ export function BlackjackTable({
       <AppBar
         className="z-20"
         leading="back"
-        backLabel="Cash out"
+        backLabel="兑现离桌"
         showWordmark={false}
         onBack={() => {
           sound.play('tap')
@@ -173,12 +173,12 @@ export function BlackjackTable({
         title={
           <>
             <span className="text-sm font-medium text-muted-foreground">
-              Blackjack · {rules.name}
+              二十一点 · {rules.name}
             </span>
             <span className="text-2xs tabular-nums text-muted-foreground/60">
-              {rules.decks === 1 ? 'Single deck' : `${rules.decks} decks`} ·{' '}
+              {rules.decks === 1 ? '单副牌' : `${rules.decks} 副牌`} ·{' '}
               {rules.blackjackPays === 1.5 ? '3:2' : '6:5'} · {rules.hitsSoft17 ? 'hits' : 'stands'}{' '}
-              soft 17
+              软 17 点
             </span>
           </>
         }
@@ -205,7 +205,7 @@ export function BlackjackTable({
           <span className="flex h-[18px] items-center justify-center">
             {game.dealer.length > 0 && settled && (
               <span className="rounded-full bg-foreground/10 px-2 py-0.5 text-3xs font-medium tabular-nums">
-                {dealerValue.bust ? 'Bust' : dealerValue.total}
+                {dealerValue.bust ? '爆牌' : dealerValue.total}
               </span>
             )}
           </span>
@@ -233,10 +233,10 @@ export function BlackjackTable({
               className="text-base font-medium"
             >
               {net > 0
-                ? `You take ${money(net)}`
+                ? `你赢得 ${money(net)}`
                 : net < 0
-                  ? `${money(-net)} to the house`
-                  : 'Push. Nobody moved.'}
+                  ? `庄家赢得 ${money(-net)}`
+                  : '平局，筹码退回。'}
             </motion.span>
           ) : (
             <motion.span
@@ -247,7 +247,7 @@ export function BlackjackTable({
               className="flex items-baseline gap-2"
             >
               <span className="text-2xs uppercase tracking-[0.2em] text-muted-foreground">
-                On the table
+                桌上筹码
               </span>
               <CountUp
                 value={staked}
@@ -266,7 +266,7 @@ export function BlackjackTable({
             <HeroHand hand={game.hand} size={cardSize} />
           ) : (
             <span className="self-center text-sm text-muted-foreground">
-              Pick a bet and Vic will deal.
+              选好下注额，维克就发牌。
             </span>
           )}
         </div>
@@ -290,15 +290,15 @@ export function BlackjackTable({
                 disabled={!opts.canHit}
                 tone="primary"
               >
-                Hit
+                要牌
               </Action>
               <Action onClick={() => play(stand(game, rng), 'check')} disabled={!opts.canStand}>
-                Stand
+                停牌
               </Action>
             </div>
           ) : broke ? (
             <p className="flex h-[56px] items-center justify-center text-center text-sm text-muted-foreground">
-              That is the stack gone. There is no top-up at this table.
+              筹码已用完，本桌不能追加。
             </p>
           ) : (
             // The flex row is not decoration: `Action` is `flex-1`, copied from
@@ -306,7 +306,7 @@ export function BlackjackTable({
             // it collapses to a pill the width of the word.
             <div className="flex items-stretch gap-2">
               <Action tone="primary" onClick={openSizer}>
-                Deal
+                发牌
               </Action>
             </div>
           )}
@@ -342,12 +342,12 @@ export function BlackjackTable({
       <Dialog open={sizerOpen} onOpenChange={setSizerOpen}>
         <DialogContent className="sm:max-w-xs">
           <DialogHeader>
-            <DialogTitle>Your bet</DialogTitle>
+            <DialogTitle>下注额</DialogTitle>
           </DialogHeader>
 
           <div className="flex flex-col gap-4 pt-1">
             <div className="text-center text-4xl font-semibold tabular-nums">
-              {bet >= game.stack ? 'Everything' : money(bet)}
+              {bet >= game.stack ? '全部' : money(bet)}
             </div>
 
             <input
@@ -357,10 +357,10 @@ export function BlackjackTable({
               step={minBet}
               value={bet}
               onChange={(e) => setBet(Number(e.target.value))}
-              aria-label="Bet size"
+              aria-label="下注额"
               // Without this the slider reads out a bare chip count. Say what
               // the big number above it says.
-              aria-valuetext={bet >= game.stack ? 'Everything' : money(bet)}
+              aria-valuetext={bet >= game.stack ? '全部' : money(bet)}
               className="w-full accent-foreground"
             />
 
@@ -384,7 +384,7 @@ export function BlackjackTable({
                 }}
                 className="flex-1 rounded-xl bg-foreground/5 py-2 text-sm font-medium transition hover:bg-foreground/10"
               >
-                All
+                全部
               </button>
             </div>
 
@@ -392,11 +392,11 @@ export function BlackjackTable({
               onClick={confirmBet}
               className="w-full rounded-2xl bg-primary py-3.5 font-semibold text-primary-foreground transition hover:bg-primary/90 active:scale-[0.98]"
             >
-              Deal — {bet >= game.stack ? money(game.stack) : money(bet)}
+              发牌 — {bet >= game.stack ? money(game.stack) : money(bet)}
             </button>
 
             <p className="text-center text-xs leading-relaxed text-muted-foreground">
-              Table minimum {money(minBet)}. The house keeps about {rules.edgePercent}% of it.
+              最低下注 {money(minBet)}，庄家优势约为 {rules.edgePercent}%。
             </p>
           </div>
         </DialogContent>
@@ -446,7 +446,7 @@ function HeroHand({ hand, size }: { hand: BlackjackHand; size: CardSize }) {
         ))}
       </div>
       <span className="text-xs tabular-nums text-muted-foreground">
-        {value.bust ? 'Bust' : value.soft ? `Soft ${value.total}` : value.total}
+        {value.bust ? '爆牌' : value.soft ? `软 ${value.total} 点` : value.total}
         {hand.outcome && ` · ${OUTCOME_WORDS[hand.outcome]}`}
       </span>
       <span className="rounded-full bg-foreground/10 px-2 py-0.5 text-3xs font-medium tabular-nums">
@@ -457,11 +457,11 @@ function HeroHand({ hand, size }: { hand: BlackjackHand; size: CardSize }) {
 }
 
 const OUTCOME_WORDS: Record<string, string> = {
-  blackjack: 'Blackjack',
-  win: 'Won',
-  push: 'Push',
-  lose: 'Lost',
-  surrender: 'Gave up',
+  blackjack: '二十一点',
+  win: '赢',
+  push: '平',
+  lose: '输',
+  surrender: '放弃',
 }
 
 /**

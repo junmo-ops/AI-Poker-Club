@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   alternates: contentAlternates('/tutorial'),
   ...contentSocial({
     path: '/tutorial',
-    title: 'Learn poker in three minutes',
+    title: '三分钟学会德州扑克',
     description: DESCRIPTION,
     type: 'website',
   }),

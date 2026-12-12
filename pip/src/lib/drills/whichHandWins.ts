@@ -1,4 +1,5 @@
-import { RANKS, type Card, type Rank, mulberry32, rankName, shuffledDeck } from '@/lib/poker/cards'
+import { pokerTerm } from '../pokerText'
+import { RANKS, type Card, type Rank, mulberry32, shuffledDeck } from '@/lib/poker/cards'
 import { type EvaluatedHand, bestFive, determineWinners, handPhrase } from '@/lib/poker/handEval'
 import { type SettledBy, spotDifficulty } from './rating'
 import { type DrillChoice, type Generated, accept, reject } from './types'
@@ -66,8 +67,8 @@ const MADE_CARDS: Record<string, number> = {
   'Straight Flush': 5,
 }
 
-/** For a label or the start of a sentence: "a flush" -> "A flush". */
-const capitalise = (phrase: string): string => phrase[0].toUpperCase() + phrase.slice(1)
+/** Render tens as on the card face. */
+const rankText = (rank: Rank): string => (rank === 'T' ? '10' : rank)
 
 /**
  * Generate the spot at `seed`, or say why it was thrown away.
@@ -98,9 +99,9 @@ export function generateWhichHandWins(seed: number): Generated {
   // On a split both hands are winners and the split button is the answer, so
   // all three are marked: the reveal shows what happened, not what was typed.
   const choices: DrillChoice[] = [
-    hand('a', 'Hand A', a, evalA, split || answer === 'a'),
-    hand('b', 'Hand B', b, evalB, split || answer === 'b'),
-    { id: SPLIT, label: 'They split it', cards: [], winning: split },
+    hand('a', '甲方', a, evalA, split || answer === 'a'),
+    hand('b', '乙方', b, evalB, split || answer === 'b'),
+    { id: SPLIT, label: '平分底池', cards: [], winning: split },
   ]
 
   return accept({
@@ -147,7 +148,7 @@ function hand(
     label,
     cards,
     winning,
-    ...(phrase ? { detail: capitalise(phrase) } : {}),
+    ...(phrase ? { detail: pokerTerm(phrase) } : {}),
     plays: bestFive(evaluated),
   }
 }
@@ -178,18 +179,18 @@ function explain(
   if (answer === SPLIT) {
     if (phraseA !== phraseB) return null
     return {
-      explanation: `${capitalise(shared(phraseA))}, and neither is higher, so the pot is split.`,
+      explanation: `${shared(phraseA)}，牌力相同，平分底池。`,
       settledBy: 'split',
     }
   }
 
   const won = answer === 'a'
-  const label = won ? 'Hand A' : 'Hand B'
+  const label = won ? '甲方' : '乙方'
   const [winner, loser] = won ? [evalA, evalB] : [evalB, evalA]
   const [winnerPhrase, loserPhrase] = won ? [phraseA, phraseB] : [phraseB, phraseA]
   if (winnerPhrase !== loserPhrase) {
     return {
-      explanation: `${label} takes it: ${winnerPhrase} beats ${loserPhrase}.`,
+      explanation: `${label}获胜：${pokerTerm(winnerPhrase)}大于${pokerTerm(loserPhrase)}。`,
       settledBy: 'category',
     }
   }
@@ -199,14 +200,14 @@ function explain(
   // Past the made cards, the two hands are the same hand and a kicker settles
   // it. Before them, the hands themselves differ.
   const kicker = decided.index >= (MADE_CARDS[winner.name] ?? 5)
-  const verb = kicker ? 'outkicks' : 'outranks'
+  const comparison = kicker ? '踢脚' : '点数'
   return {
-    explanation: `${label} takes it: ${shared(winnerPhrase)}, and the ${rankName(decided.won)} ${verb} the ${rankName(decided.lost)}.`,
+    explanation: `${label}获胜：${shared(winnerPhrase)}，${comparison} ${rankText(decided.won)} 高于 ${rankText(decided.lost)}。`,
     settledBy: kicker ? 'kicker' : 'rank',
   }
 }
 
 /** "both make a flush", or the readable form of both making nothing. */
 function shared(phrase: string): string {
-  return phrase === 'high card' ? 'neither hand makes a pair' : `both make ${phrase}`
+  return phrase === 'high card' ? '双方都是高牌' : `双方都是${pokerTerm(phrase)}`
 }

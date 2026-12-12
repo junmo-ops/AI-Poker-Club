@@ -7,6 +7,7 @@
 // lib/homeNumber). Whichever is not big sits in the quiet row beside the streak.
 // A build without the rating has only the Roll, and nothing to swap.
 
+import { pokerTerm } from '@/lib/pokerText'
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { CountUp } from '@/components/CountUp'
@@ -84,7 +85,7 @@ export function HomeNumber({ accent }: { accent: string }) {
     // Holds the line's height until the store is read.
     <span className={cn(BIG, 'invisible')}>0</span>
   ) : decisions === 0 ? (
-    <span className={cn(BIG, 'text-muted-foreground')}>Unrated</span>
+    <span className={cn(BIG, 'text-muted-foreground')}>暂无评级</span>
   ) : (
     <>
       <CountUp
@@ -99,7 +100,7 @@ export function HomeNumber({ accent }: { accent: string }) {
   const rollBig = (
     <>
       <CountUp value={roll} format={money} className={cn(BIG, 'tabular-nums')} />
-      <span className="text-lg font-medium text-muted-foreground">chips</span>
+      <span className="text-lg font-medium text-muted-foreground">筹码</span>
       {rollDelta !== 0 && <RollToday delta={rollDelta} money={money} />}
     </>
   )
@@ -132,8 +133,8 @@ export function HomeNumber({ accent }: { accent: string }) {
                 type="button"
                 aria-label={
                   face === 'rating'
-                    ? 'Showing your Pip Rating. Show your Roll instead'
-                    : 'Showing your Roll. Show your Pip Rating instead'
+                    ? '当前显示 Pip 评分，切换为筹码'
+                    : '当前显示筹码，切换为 Pip 评分'
                 }
                 disabled={!ready}
                 onClick={swap}
@@ -160,24 +161,24 @@ export function HomeNumber({ accent }: { accent: string }) {
                   <>
                     {decisions > 0 && (
                       <span className="mr-1.5 rounded-full bg-foreground/[0.06] px-2 py-0.5 text-2xs">
-                        Provisional
+                        暂定
                       </span>
                     )}
                     <span className="tabular-nums">
-                      {decisions} of {PROVISIONAL_DECISIONS} hands to your rating
+                      {decisions} / {PROVISIONAL_DECISIONS} 手后获得评分
                     </span>
                   </>
                 ) : (
                   <>
-                    <span className="font-medium text-foreground">{bandFor(value)}</span>
+                    <span className="font-medium text-foreground">{pokerTerm(bandFor(value))}</span>
                     {nextBand && (
                       <span className="tabular-nums">
                         {' · '}
-                        {toNext.toLocaleString('en-GB')} to {nextBand.name}
+                        再得 {toNext.toLocaleString('en-GB')} 分升至{pokerTerm(nextBand.name)}
                       </span>
                     )}
                     {peak && (
-                      <span className="tabular-nums"> · Peak {peak.toLocaleString('en-GB')}</span>
+                      <span className="tabular-nums"> · 最高 {peak.toLocaleString('en-GB')}</span>
                     )}
                   </>
                 )}
@@ -185,8 +186,10 @@ export function HomeNumber({ accent }: { accent: string }) {
             ) : (
               // The Roll's own title and best, the way the rating has its band and peak.
               <p className="mt-0.5 text-sm text-muted-foreground">
-                <span className="font-medium text-foreground">{rankFor(peakRoll).name}</span>
-                {peakRoll > roll && <span className="tabular-nums"> · Peak {money(peakRoll)}</span>}
+                <span className="font-medium text-foreground">
+                  {pokerTerm(rankFor(peakRoll).name)}
+                </span>
+                {peakRoll > roll && <span className="tabular-nums"> · 最高 {money(peakRoll)}</span>}
               </p>
             )}
 
@@ -225,7 +228,7 @@ export function HomeNumber({ accent }: { accent: string }) {
               className="inline-flex min-h-11 flex-wrap items-center gap-x-1.5 text-sm whitespace-nowrap [grid-area:1/1]"
             >
               <span className="font-semibold tabular-nums">{money(roll)}</span>
-              <span className="text-muted-foreground">chips</span>
+              <span className="text-muted-foreground">筹码</span>
               {rollDelta !== 0 && <RollToday delta={rollDelta} money={money} />}
             </motion.span>
             <motion.button
@@ -239,9 +242,9 @@ export function HomeNumber({ accent }: { accent: string }) {
               inert={shown !== 'roll'}
               className="-ml-1 inline-flex min-h-11 touch-manipulation flex-wrap items-center gap-x-1.5 rounded-full px-1 text-left text-sm whitespace-nowrap select-none [grid-area:1/1]"
             >
-              <span className="text-muted-foreground">Pip Rating</span>
+              <span className="text-muted-foreground">Pip 评分</span>
               <span className="font-semibold tabular-nums">
-                {decisions === 0 ? 'Unrated' : value.toLocaleString('en-GB')}
+                {decisions === 0 ? '暂无评级' : value.toLocaleString('en-GB')}
               </span>
               {!provisional && ratingDelta !== 0 && <RatingToday delta={ratingDelta} />}
             </motion.button>
@@ -265,7 +268,7 @@ function RatingToday({ delta }: { delta: number }) {
       )}
     >
       {delta > 0 ? '▲' : '▼'}
-      {Math.abs(delta)} today
+      {Math.abs(delta)} 今天
     </span>
   )
 }
@@ -280,7 +283,7 @@ function RollToday({ delta, money }: { delta: number; money: (n: number) => stri
       )}
     >
       {delta > 0 ? '+' : '−'}
-      {money(Math.abs(delta))} today
+      {money(Math.abs(delta))} 今天
     </span>
   )
 }

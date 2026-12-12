@@ -22,7 +22,7 @@ export interface PlayStyle {
   /** Enough sample to name an archetype? */
   ready: boolean
   key: StyleKey
-  /** Archetype name, e.g. "The Shark". */
+  /** Archetype name, e.g. "鲨鱼". */
   name: string
   /** One-line description in Pip's voice. */
   blurb: string
@@ -35,20 +35,20 @@ const AGGRO_SPLIT = 0.5
 
 const ARCHETYPES: Record<StyleKey, { name: string; blurb: string }> = {
   shark: {
-    name: 'The Shark',
-    blurb: 'Tight and aggressive — selective, then lethal when you commit.',
+    name: '鲨鱼',
+    blurb: '紧凶型，入池谨慎，一出手就很有威胁。',
   },
   maniac: {
-    name: 'The Maniac',
-    blurb: 'Loose and aggressive — relentless pressure from every seat.',
+    name: '狂人',
+    blurb: '松凶型，无论在哪个位置都能持续施压。',
   },
   rock: {
-    name: 'The Rock',
-    blurb: 'Tight and patient — you wait for the goods and let others hang themselves.',
+    name: '磐石',
+    blurb: '紧弱型，耐心等好牌，让对手自己犯错。',
   },
   station: {
-    name: 'The Station',
-    blurb: 'Loose and easygoing — you love a flop and hate to fold.',
+    name: '跟注站',
+    blurb: '松弱型，喜欢看翻牌，很少轻易弃牌。',
   },
 }
 

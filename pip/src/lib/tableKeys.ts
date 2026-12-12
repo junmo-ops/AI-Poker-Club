@@ -35,15 +35,15 @@ export const SIZER_PRESET_KEYS = ['1', '2', '3', '4'] as const
 
 /** The list `?` opens. `tests/tableKeys.test.ts` holds it to the code below. */
 export const KEY_LIST: readonly { keys: readonly string[]; does: string }[] = [
-  { keys: ['F'], does: 'Fold' },
-  { keys: ['C'], does: 'Call / Check' },
-  { keys: ['Space', 'X'], does: 'Check' },
-  { keys: ['R'], does: 'Bet / Raise' },
-  { keys: SIZER_PRESET_KEYS, does: '½ · ¾ · Pot · Max' },
-  { keys: ['Enter'], does: 'Confirm' },
-  { keys: ['Space'], does: 'Next hand' },
-  { keys: ['Esc'], does: 'Close' },
-  { keys: ['?'], does: 'This list' },
+  { keys: ['F'], does: '弃牌' },
+  { keys: ['C'], does: '跟注 / 过牌' },
+  { keys: ['Space', 'X'], does: '过牌' },
+  { keys: ['R'], does: '下注 / 加注' },
+  { keys: SIZER_PRESET_KEYS, does: '半池 · ¾ 池 · 满池 · 最大' },
+  { keys: ['Enter'], does: '确认' },
+  { keys: ['Space'], does: '下一手' },
+  { keys: ['Esc'], does: '关闭' },
+  { keys: ['?'], does: '快捷键列表' },
 ]
 
 const ignored = (e: KeyPress) =>

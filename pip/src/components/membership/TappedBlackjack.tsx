@@ -22,7 +22,7 @@ export function TappedBlackjack() {
             <span className="flex items-baseline justify-between gap-3">
               <span className="font-semibold">{house.name}</span>
               <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
-                {house.edgePercent}% to the house
+                {house.edgePercent}% 庄家优势
               </span>
             </span>
             <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">

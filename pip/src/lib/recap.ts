@@ -31,6 +31,7 @@
  * by accident: a trend needs a second run, and there is nowhere to put one.
  */
 
+import { pokerTerm } from './pokerText'
 import { handPhrase } from './poker/handEval'
 import { derivePlayStyle } from './playStyle'
 import type { SeatStats } from './reads'
@@ -113,9 +114,9 @@ const MIN_GAP = 0.1
 export function buildRecap(s: RunSummary): Recap {
   return {
     stats: [
-      { label: 'Finish', value: s.place === 1 ? 'Won it' : `${ordinal(s.place)} of ${s.seats}` },
-      { label: 'Hands', value: String(s.hands) },
-      { label: 'Roll', value: signedChips(s.rollDelta) },
+      { label: '名次', value: s.place === 1 ? '冠军' : `第 ${s.place} 名（共 ${s.seats} 人）` },
+      { label: '手数', value: String(s.hands) },
+      { label: '筹码变动', value: signedChips(s.rollDelta) },
     ],
     lines: [highlight(s), style(s), ...career(s)].filter((l): l is RecapLine => l !== null),
   }
@@ -132,11 +133,11 @@ export function buildRecap(s: RunSummary): Recap {
 function highlight(s: RunSummary): RecapLine | null {
   if (s.biggestPot <= 0) return null
   const made = s.bigPotHand ? handPhrase(s.bigPotHand) : null
-  const won = made ? `, won with ${made}` : ''
-  const took = s.bigPotKos.length > 0 ? ` It took ${nameList(s.bigPotKos)} out.` : ''
+  const won = made ? `（${pokerTerm(made.replace(/^a /, ''))}）` : ''
+  const took = s.bigPotKos.length > 0 ? `这手淘汰了${nameList(s.bigPotKos)}。` : ''
   return {
     id: 'highlight',
-    text: `Your biggest pot was ${formatChips(s.biggestPot)} chips${won}.${took}`,
+    text: `你赢下的最大底池为 ${formatChips(s.biggestPot)} 筹码${won}。${took}`,
   }
 }
 
@@ -170,36 +171,36 @@ function style(s: RunSummary): RecapLine | null {
     return {
       id: 'style',
       text:
-        `You raised rather than called ${pct(run.aggression)} of the time this run, ` +
-        `${aggroGap > 0 ? 'more' : 'less'} aggressive than your usual ${pct(usual.aggression)}.`,
+        `本局加注占比为 ${pct(run.aggression)}，` +
+        `${aggroGap > 0 ? '高于' : '低于'}平时的 ${pct(usual.aggression)}。`,
     }
   }
   if (comparable && Math.abs(looseGap) >= MIN_GAP) {
     return {
       id: 'style',
       text:
-        `You played ${pct(run.looseness)} of your hands this run, ` +
-        `${looseGap > 0 ? 'looser' : 'tighter'} than your usual ${pct(usual.looseness)}.`,
+        `本局入池率为 ${pct(run.looseness)}，` +
+        `${looseGap > 0 ? '高于' : '低于'}平时的 ${pct(usual.looseness)}。`,
     }
   }
-  return { id: 'style', text: `You played ${pct(run.looseness)} of your hands this run.` }
+  return { id: 'style', text: `本局入池率为 ${pct(run.looseness)}。` }
 }
 
 /** Career context, and only where it actually moved. */
 function career(s: RunSummary): RecapLine[] {
   const lines: RecapLine[] = []
   if (s.newPeak) {
-    lines.push({ id: 'peak', text: `A new best Roll: ${formatChips(s.peakRoll)} chips.` })
+    lines.push({ id: 'peak', text: `筹码新高：${formatChips(s.peakRoll)}。` })
   }
   if (s.bestFinishBefore !== null && s.place < s.bestFinishBefore) {
-    lines.push({ id: 'venue', text: `Your best finish at ${s.venueName} yet.` })
+    lines.push({ id: 'venue', text: `刷新了你在${s.venueName}的最佳名次。` })
   }
   const before = derivePlayStyle(s.lifetimeBefore)
   const after = derivePlayStyle(s.lifetimeAfter)
   if (before.ready && after.ready && before.key !== after.key) {
     lines.push({
       id: 'archetype',
-      text: `Across everything you’ve played, you now read as ${after.name}.`,
+      text: `综合历次表现，你目前的牌风是「${after.name}」。`,
     })
   }
   return lines
@@ -217,7 +218,7 @@ function signedChips(delta: number): string {
 /** "Frank", "Frank and Vivienne", "Frank, Vivienne and Marta". */
 function nameList(names: string[]): string {
   if (names.length <= 1) return names[0] ?? ''
-  return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
+  return `${names.slice(0, -1).join('、')}和${names[names.length - 1]}`
 }
 
 /** "1st", "2nd", "23rd". Shared with the end-of-tournament overlay. */

@@ -28,7 +28,7 @@ const rowButton =
   'block w-full text-left transition hover:bg-foreground/[0.04] active:bg-foreground/[0.06] disabled:opacity-60'
 
 function endsOn(periodEnd: number | null): string {
-  if (!periodEnd) return 'the end of the period'
+  if (!periodEnd) return '本期结束'
   return new Date(periodEnd).toLocaleDateString(undefined, {
     day: 'numeric',
     month: 'long',
@@ -65,13 +65,13 @@ export function MembershipSection() {
 
   const summary = member
     ? lifetime
-      ? 'You’re a member for life. Thank you for backing Pip.'
+      ? '你已是终身会员，感谢支持 Pip。'
       : cancelAtPeriodEnd
-        ? `Cancelled. You stay a member until ${endsOn(periodEnd)}, and nothing more is charged.`
-        : `You’re a member. It renews on ${endsOn(periodEnd)}.`
+        ? `已取消续订，会员有效至 ${endsOn(periodEnd)}，之后不会再扣费。`
+        : `你已是会员，下次续费日期为 ${endsOn(periodEnd)}。`
     : failed
-      ? 'Your last payment didn’t go through, so the membership is paused until it does.'
-      : 'The side tables, the other games, the drills that price a hand and the lessons past Level 1.'
+      ? '上次付款失败，会员已暂停，付款成功后恢复。'
+      : '解锁特色牌桌、其他玩法、赔率训练和进阶课程。'
   const chevron = <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
   const row = (label: string) => (
     <SettingsRow
@@ -84,7 +84,7 @@ export function MembershipSection() {
   )
 
   return (
-    <SettingsGroup label="Membership">
+    <SettingsGroup label="会员">
       {/* In the store app, a membership bought there is managed in the store.
           One bought on the web gets no button: the portal is Stripe's, and the
           stores reject a link out to other billing. */}
@@ -94,23 +94,23 @@ export function MembershipSection() {
             {row(storeManage.label)}
           </a>
         ) : (
-          <SettingsRow icon={Star} tint="streak" label="Member" hint={summary} />
+          <SettingsRow icon={Star} tint="streak" label="会员" hint={summary} />
         )
       ) : hasBilling ? (
         <button type="button" disabled={busy} onClick={() => void manage()} className={rowButton}>
-          {row(failed ? 'Update payment details' : 'Manage')}
+          {row(failed ? '更新付款信息' : '管理')}
         </button>
       ) : (
         <Link href="/membership" onClick={() => sound.play('tap')} className={rowButton}>
-          {row('What the membership is')}
+          {row('会员介绍')}
         </Link>
       )}
 
       {error && (
         <p className="px-4 py-3 text-xs leading-relaxed text-suit-red">
           {error === 'unavailable'
-            ? 'Couldn’t reach Stripe just now. Try again in a moment.'
-            : 'Couldn’t open the portal. Sign out and back in, then try again.'}
+            ? '暂时无法连接 Stripe，请稍后再试。'
+            : '无法进入管理页面，请重新登录后再试。'}
         </p>
       )}
     </SettingsGroup>

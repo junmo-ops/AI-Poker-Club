@@ -102,14 +102,14 @@ export function Tutorial({ inApp = false }: { inApp?: boolean }) {
             href="/"
             className="text-xl font-semibold lowercase tracking-tight text-muted-foreground transition hover:text-foreground"
           >
-            pip
+            Pip
           </Link>
           <div className="flex items-center gap-1">
             <button
               onClick={leave}
               className="rounded-full px-3 py-2 text-sm text-muted-foreground transition hover:text-foreground"
             >
-              Skip
+              跳过
             </button>
           </div>
         </div>
@@ -159,14 +159,14 @@ export function Tutorial({ inApp = false }: { inApp?: boolean }) {
                       onClick={() => sound.play('call')}
                       className="rounded-2xl bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90 active:scale-[0.98]"
                     >
-                      Next: What have you got?
+                      下一步：看看你是什么牌型
                     </Link>
                     <Link
                       href={home}
                       onClick={() => sound.play('tap')}
                       className="px-3 py-1.5 text-sm font-medium text-muted-foreground transition hover:text-foreground"
                     >
-                      Back to Learn
+                      返回学习中心
                     </Link>
                   </div>
                 ) : (
@@ -180,7 +180,7 @@ export function Tutorial({ inApp = false }: { inApp?: boolean }) {
                     }}
                     className="rounded-2xl bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90 active:scale-[0.98]"
                   >
-                    Take a seat
+                    入座开局
                   </button>
                 )}
               </motion.div>
@@ -196,7 +196,7 @@ export function Tutorial({ inApp = false }: { inApp?: boolean }) {
               <button
                 key={l.id}
                 onClick={() => goTo(i)}
-                aria-label={`Page ${i + 1} — ${l.title}`}
+                aria-label={`第 ${i + 1} 页 · ${l.title}`}
                 aria-current={i === page || undefined}
                 className={cn(
                   'size-2 rounded-full transition',
@@ -228,7 +228,7 @@ function ArrowButton({
     <button
       onClick={onClick}
       disabled={disabled}
-      aria-label={dir === 'left' ? 'Previous page' : 'Next page'}
+      aria-label={dir === 'left' ? '上一页' : '下一页'}
       className="hidden size-9 items-center justify-center rounded-full border border-foreground/10 bg-foreground/[0.03] text-muted-foreground transition hover:bg-foreground/10 hover:text-foreground active:scale-90 disabled:opacity-30 sm:flex"
     >
       <Icon className="size-4" />

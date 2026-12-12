@@ -91,7 +91,7 @@ export function FeltStage({
           </AnimatePresence>
         </div>
         <div className="flex items-baseline gap-2 rounded-full bg-table-shade/45 px-3 py-0.5">
-          <span className="text-2xs uppercase tracking-[0.2em] text-muted-foreground">Pot</span>
+          <span className="text-2xs uppercase tracking-[0.2em] text-muted-foreground">底池</span>
           <CountUp
             value={pot}
             format={money}

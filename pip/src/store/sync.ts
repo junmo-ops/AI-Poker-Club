@@ -346,7 +346,7 @@ export const useSync = create<SyncState>()((set, get) => ({
       .maybeSingle<ProfileRow>()
 
     if (error) {
-      set({ busy: false, error: 'Could not reach sync. Your progress is safe on this device.' })
+      set({ busy: false, error: '暂时无法同步，游戏进度仍保留在本机。' })
       return
     }
 
@@ -373,7 +373,7 @@ export const useSync = create<SyncState>()((set, get) => ({
       case 'too-new':
         set({
           busy: false,
-          error: 'Your account has progress from a newer version of Pip. Update, then sync.',
+          error: '账号进度来自更新的版本，请更新 Pip 后再同步。',
         })
         return
 
@@ -501,7 +501,7 @@ export const useSync = create<SyncState>()((set, get) => ({
       restoreNotify: (kept) => saveNotifyPrefs(kept.prefs),
     })
     if (!deleted) {
-      set({ busy: false, error: 'Could not delete right now. Try again in a moment.' })
+      set({ busy: false, error: '暂时无法删除，请稍后再试。' })
       return false
     }
 

@@ -74,19 +74,18 @@ export interface DrillKind extends MembersOnly {
 export const DRILL_KINDS: DrillKind[] = [
   {
     id: 'whats-your-hand',
-    title: 'What have you got?',
-    blurb: 'Your two cards, a finished board. Name the hand you are holding.',
-    question: 'What have you got?',
-    gradedBy: 'Settled by the same code that reads a hand at showdown.',
+    title: '你是什么牌型？',
+    blurb: '两张底牌和完整的公共牌，判断自己有什么牌型。',
+    question: '你是什么牌型？',
+    gradedBy: '按牌桌摊牌规则判断。',
     boardCards: 5,
   },
   {
     id: 'which-five-play',
-    title: 'Which five play?',
-    blurb: 'Seven cards are yours to use and only five of them count. Tap the five.',
-    question: 'Tap the five cards that play.',
-    gradedBy:
-      'Settled by ranking all twenty-one ways to take five from seven, so any set that ties the best hand is right.',
+    title: '哪五张牌？',
+    blurb: '七张牌里只有五张参与比较，点出最佳组合。',
+    question: '选出组成最佳牌型的五张牌。',
+    gradedBy: '比较全部 21 种组合，与最佳组合并列也算对。',
     boardCards: 5,
     membersOnly: true,
   },
@@ -106,50 +105,45 @@ export const DRILL_KINDS: DrillKind[] = [
   // commit that registers it, as rule #8 requires.
   {
     id: 'open-or-fold',
-    title: 'Open or fold',
-    blurb: 'It folds round to you. Your seat, your two cards, a hundred big blinds: raise or fold?',
-    question: 'It folds to you. Raise or fold?',
-    gradedBy:
-      'Settled by the starting-hand chart the free guides teach, seat by seat, so the answer here is the answer there.',
+    title: '开池还是弃牌',
+    blurb: '前面都弃牌了。你有 100 个大盲注，该加注还是弃牌？',
+    question: '轮到你开池，加注还是弃牌？',
+    gradedBy: '按入门指南中各位置的起手牌表判断。',
     boardCards: 0,
     membersOnly: true,
   },
   {
     id: 'which-hand-wins',
-    title: 'Which hand wins?',
-    blurb: 'Two hands, a finished board, one question. Harder spots are worth more.',
-    question: 'Which hand takes it?',
-    gradedBy: 'Settled by the same code that settles a showdown at the table, card by card.',
+    title: '谁赢了？',
+    blurb: '两手底牌和完整的公共牌。题目越难，分值越高。',
+    question: '哪手牌获胜？',
+    gradedBy: '按实战摊牌规则逐张比较。',
     boardCards: 5,
   },
   {
     id: 'count-your-outs',
-    title: 'Count your outs',
-    blurb: 'Both hands face up on the turn, one card to come. How many of them win it for you?',
-    question: 'How many cards left win it for you?',
-    gradedBy:
-      'Settled by dealing all 44 cards you cannot see, one at a time, and reading the showdown.',
+    title: '数补牌',
+    blurb: '转牌圈，两手牌都已亮明。还有多少张河牌能让你赢？',
+    question: '还有几张牌能让你赢？',
+    gradedBy: '逐一发出剩下的 44 张牌，比较摊牌结果。',
     boardCards: 4,
     membersOnly: true,
   },
   {
     id: 'pot-odds',
-    title: 'Pot odds',
-    blurb:
-      'They have bet the turn. Both hands are face up, one card is to come: is the price right?',
-    question: 'Call or fold?',
-    gradedBy:
-      'Settled by dealing all 44 cards you cannot see and holding what gets there against what the pot is charging.',
+    title: '底池赔率',
+    blurb: '对手在转牌圈下注，两手牌都已亮明。只剩一张河牌，值得跟注吗？',
+    question: '跟注还是弃牌？',
+    gradedBy: '遍历 44 张未知牌，用胜率和跟注所需的最低胜率比较。',
     boardCards: 4,
     membersOnly: true,
   },
   {
     id: 'hand-strength',
-    title: 'Who gets there?',
-    blurb: 'Two hands face up on the flop, two cards still to come. Which one wins it more often?',
-    question: 'Which hand is the favourite?',
-    gradedBy:
-      'Settled by dealing every pair of cards that could still come, all 990 of them, and reading each showdown.',
+    title: '谁更有胜算？',
+    blurb: '翻牌圈双方亮牌，还要发两张牌。谁的胜率更高？',
+    question: '哪手牌胜率更高？',
+    gradedBy: '枚举 990 种可能的转牌和河牌组合，逐一比较。',
     boardCards: 3,
     membersOnly: true,
   },
@@ -166,11 +160,10 @@ export const DRILL_KINDS: DrillKind[] = [
   // Sits after the flop kind: preflop, but with arithmetic in it.
   {
     id: 'shove-or-fold',
-    title: 'Shove or fold',
-    blurb: 'A tournament, a short stack, and it folds to you. All in, or let it go?',
-    question: 'It folds to you. All in or fold?',
-    gradedBy:
-      'Settled by what the shove wins: the blinds when everybody folds, against your share when somebody calls, with the Nash calling ranges for your seat and stack.',
+    title: '全下还是弃牌',
+    blurb: '锦标赛中筹码所剩不多，前面都弃牌了。要全下吗？',
+    question: '轮到你开池，全下还是弃牌？',
+    gradedBy: '按位置和筹码深度对应的纳什跟注范围，综合对手弃牌时赢得的盲注与被跟注后的底池份额。',
     boardCards: 0,
     membersOnly: true,
   },
@@ -185,12 +178,10 @@ export const DRILL_KINDS: DrillKind[] = [
   // measured against is always a half, where a call has a price to work out.
   {
     id: 'bet-or-check',
-    title: 'Bet or check',
-    blurb:
-      'It is checked to you on the river. Work out what calls, and bet if you beat most of it.',
-    question: 'It is checked to you. Bet or check?',
-    gradedBy:
-      'Settled by counting every hand that calls this size against yours, and only asked when the answer is the same however wide they call.',
+    title: '下注还是过牌',
+    blurb: '河牌圈对手过牌。想想哪些牌会跟注，能赢过其中多数就下注。',
+    question: '对手过牌了，你下注还是过牌？',
+    gradedBy: '比较会跟注的各种牌，只出答案不受跟注范围宽窄影响的题。',
     boardCards: 5,
     membersOnly: true,
   },
@@ -210,11 +201,10 @@ export const DRILL_KINDS: DrillKind[] = [
   // here in the commit that registers it, as rule #8 requires.
   {
     id: 'calling-the-river',
-    title: 'Calling the river',
-    blurb: 'They have bet the river. Work out what bets like this, weigh the price, call or fold.',
-    question: 'They have bet the river. Call or fold?',
-    gradedBy:
-      'Settled by counting every hand that bets like this against yours, and only asked when the answer is the same however often they bluff.',
+    title: '河牌跟注',
+    blurb: '对手在河牌圈下注。判断对手范围，权衡赔率，跟注还是弃牌？',
+    question: '对手在河牌圈下注，跟注还是弃牌？',
+    gradedBy: '比较可能这样下注的所有牌，只出答案不随诈唬频率变化的题。',
     boardCards: 5,
     membersOnly: true,
   },

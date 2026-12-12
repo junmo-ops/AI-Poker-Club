@@ -102,24 +102,20 @@ function SessionReview({ ready }: { ready: boolean }) {
 
   if (!member) {
     return (
-      <SectionScreen
-        title="Session review"
-        subtitle="Every hand of the session you just played, back on the felt, with what the price says about the calls you made."
-      >
+      <SectionScreen title="本局复盘" subtitle="逐手回顾本局，根据底池赔率分析你的跟注。">
         <div className="rounded-2xl border border-foreground/10 bg-foreground/[0.03] p-5">
           {settled ? (
             <>
               <p className="flex items-center gap-2 font-medium">
-                <Lock className="size-4" /> Session review comes with the membership.
+                <Lock className="size-4" /> 本局复盘为会员专享。
               </p>
               <p className="mt-2 text-sm text-muted-foreground">
-                The read on each hand as you finish it stays free and always will — this is the same
-                arithmetic, kept for the whole session and laid out hand by hand.{' '}
+                每手结束时的点评始终免费。复盘会用同样的方法分析整局，逐手展示。{' '}
                 <Link
                   href={membershipFor('review')}
                   className="underline underline-offset-2 hover:text-foreground"
                 >
-                  What the membership is
+                  会员介绍
                 </Link>
                 .
               </p>
@@ -128,7 +124,7 @@ function SessionReview({ ready }: { ready: boolean }) {
             // Only ever seen by somebody with an account, for as long as their
             // row takes. A member must not be told this is not theirs before
             // anybody has asked, so the sentence claims nothing either way.
-            <p className="text-sm text-muted-foreground">Checking your membership…</p>
+            <p className="text-sm text-muted-foreground">正在确认会员状态…</p>
           )}
         </div>
       </SectionScreen>
@@ -137,26 +133,23 @@ function SessionReview({ ready }: { ready: boolean }) {
 
   if (!session || session.hands.length === 0) {
     return (
-      <SectionScreen
-        title="Session review"
-        subtitle="Every hand of the session you just played, back on the felt."
-      >
+      <SectionScreen title="本局复盘" subtitle="逐手回看刚才的牌局。">
         <div className="rounded-2xl border border-foreground/10 bg-foreground/[0.03] p-5">
           <p className="font-medium">
             {room && ((slowGame && !roomView) || (!slowGame && !listFresh))
-              ? 'Fetching the hands…'
-              : 'Nothing to review yet'}
+              ? '正在获取手牌…'
+              : '暂无复盘'}
           </p>
           <p className="mt-2 text-sm text-muted-foreground">
             {room
-              ? 'Hands from a multiplayer game are kept on this device as they finish. Once one has been played to the end here, it shows up.'
-              : 'Play a few hands on the ladder, at the Rail or in the Daily, and this fills up. One session is kept at a time — the next table you sit down at replaces it.'}
+              ? '多人牌局中，每手结束后会保存在本机，完整打完一手即可查看。'
+              : '在晋级赛、常规桌或每日挑战中玩几手即可查看。只保留最近一局，进入新牌桌后会替换。'}
           </p>
           <Link
             href={room ? '/game/multiplayer' : '/game'}
             className="mt-3 inline-block text-sm underline underline-offset-4 hover:text-foreground"
           >
-            {room ? 'Back to multiplayer' : 'Find a table'}
+            {room ? '返回多人游戏' : '寻找牌桌'}
           </Link>
         </div>
       </SectionScreen>
@@ -206,22 +199,22 @@ function GameReview({ id }: { id: string }) {
     opened.session.hands.length === 0
   ) {
     return (
-      <SectionScreen title="Game">
+      <SectionScreen title="牌局">
         <div className="rounded-2xl border border-foreground/10 bg-foreground/[0.03] p-5">
           <p className="text-sm text-muted-foreground">
             {!signedIn
-              ? 'Sign in to see games.'
+              ? '登录后可查看牌局。'
               : opened === 'offline'
-                ? 'Couldn’t reach Pip. Try again later.'
+                ? '无法连接 Pip，请稍后重试。'
                 : opened === null
-                  ? 'That game isn’t here.'
-                  : 'No hands in this game yet.'}
+                  ? '找不到这局游戏。'
+                  : '这局还没有手牌。'}
           </p>
           <Link
             href="/game/games"
             className="mt-3 inline-block text-sm underline underline-offset-4 hover:text-foreground"
           >
-            Game history
+            牌局记录
           </Link>
         </div>
       </SectionScreen>

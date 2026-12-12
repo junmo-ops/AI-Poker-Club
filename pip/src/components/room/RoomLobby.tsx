@@ -130,8 +130,8 @@ export function RoomLobby({
   const share = async () => {
     sound.play('tap')
     const text = slow
-      ? `Play a slow game with me on Pip: room ${view.code}.`
-      : `Pull up a chair: room ${view.code} on Pip.`
+      ? `来 Pip 和我玩慢速局，房间码 ${view.code}。`
+      : `来 Pip 一起打牌，房间码 ${view.code}。`
     if (navigator.share) {
       try {
         await navigator.share({ title: 'Pip', text, url: link })
@@ -156,7 +156,7 @@ export function RoomLobby({
         <AppBar
           className="z-20"
           leading="back"
-          backLabel={slow ? 'Back' : 'Leave'}
+          backLabel={slow ? '返回' : '离开'}
           showWordmark={false}
           onBack={onLeave}
           actions={
@@ -164,7 +164,7 @@ export function RoomLobby({
               {live && !isMobile && <MediaControls bar />}
               {slow && onLeaveGame && (
                 <AppBarAction
-                  label="Leave this game"
+                  label="退出本局"
                   onClick={() => {
                     sound.play('tap')
                     onLeaveGame()
@@ -183,8 +183,8 @@ export function RoomLobby({
             isMobile ? undefined : (
               <span className="text-sm font-medium text-muted-foreground">
                 {host
-                  ? `${host.id === view.you ? 'Your' : `${host.name}’s`} ${slow ? 'slow game' : 'room'}`
-                  : 'A room'}
+                  ? `${host.id === view.you ? '你的' : `${host.name}’s`} ${slow ? '慢速局' : 'room'}`
+                  : '房间'}
               </span>
             )
           }
@@ -204,12 +204,12 @@ export function RoomLobby({
             style={g.board}
           >
             <span className="text-2xs uppercase tracking-[0.25em] text-muted-foreground">
-              {codeCopied ? 'Copied' : view.listed ? 'Open table' : 'Room code'}
+              {codeCopied ? '已复制' : view.listed ? '公开桌' : '房间码'}
             </span>
             <motion.button
               whileTap={{ scale: 0.96 }}
               onClick={() => void copyCode()}
-              aria-label={`Copy room code ${view.code}`}
+              aria-label={`复制房间码 ${view.code}`}
               className="rounded-xl px-2 font-mono text-3xl font-semibold tracking-[0.3em] transition hover:bg-foreground/5 md:text-5xl"
             >
               {view.code}
@@ -223,7 +223,7 @@ export function RoomLobby({
                   }}
                   className="inline-flex items-center gap-2 rounded-full bg-table-shade/70 px-4 py-2 text-sm font-medium ring-1 ring-foreground/10 transition hover:bg-table-shade active:scale-[0.97]"
                 >
-                  <Users className="size-4" /> Invite friends
+                  <Users className="size-4" /> 邀请好友
                 </button>
               )}
               <button
@@ -232,15 +232,15 @@ export function RoomLobby({
               >
                 {copied ? (
                   <>
-                    <Check className="size-4" /> Link copied
+                    <Check className="size-4" /> 链接已复制
                   </>
                 ) : typeof navigator !== 'undefined' && 'share' in navigator ? (
                   <>
-                    <Share2 className="size-4" /> {hasFriendsList ? 'Share link' : 'Invite friends'}
+                    <Share2 className="size-4" /> {hasFriendsList ? '分享链接' : '邀请好友'}
                   </>
                 ) : (
                   <>
-                    <Copy className="size-4" /> Copy invite link
+                    <Copy className="size-4" /> 复制邀请链接
                   </>
                 )}
               </button>
@@ -274,7 +274,7 @@ export function RoomLobby({
                             sound.play('tap')
                             setSheet(seat)
                           }}
-                          aria-label={`About ${seat.name}`}
+                          aria-label={`查看${seat.name}的资料`}
                           className="block rounded-full"
                         >
                           {faceFor(seat, size)}
@@ -287,7 +287,7 @@ export function RoomLobby({
                           sound.play('tap')
                           removeBot(seat.id)
                         }}
-                        aria-label={`Send ${seat.name} home`}
+                        aria-label={`移出${seat.name}`}
                         className="absolute -right-1 -top-1 grid size-5 place-items-center rounded-full bg-table-shade text-muted-foreground ring-1 ring-foreground/15 transition hover:text-foreground"
                       >
                         <X className="size-3" />
@@ -316,10 +316,10 @@ export function RoomLobby({
                         {seat.bot
                           ? 'Regular'
                           : seat.host
-                            ? 'Host'
+                            ? '房主'
                             : slow || seat.connected
-                              ? 'Here'
-                              : 'Away'}
+                              ? '在线'
+                              : '暂离'}
                         {seat.rating !== undefined && (
                           <span className="tabular-nums text-foreground/80">
                             {' · '}
@@ -335,7 +335,7 @@ export function RoomLobby({
                     className="grid place-items-center rounded-full border-2 border-dashed border-table-line/25 bg-table-shade/20 text-2xs text-muted-foreground/60"
                     style={{ width: size, height: size }}
                   >
-                    Empty
+                    空位
                   </div>
                 )}
               </div>
@@ -364,7 +364,7 @@ export function RoomLobby({
               <div className="text-left">
                 <p className="text-sm font-semibold">{me.name}</p>
                 <p className="text-2xs text-muted-foreground">
-                  {view.settings.forRoll ? `${money(view.buyIn)} buy-in` : 'For fun'}
+                  {view.settings.forRoll ? `买入 ${money(view.buyIn)}` : '休闲局'}
                 </p>
               </div>
               {/* On a phone, camera and mic sit beside you, by your thumb. */}
@@ -391,7 +391,7 @@ export function RoomLobby({
                   disabled={full}
                   className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-foreground/[0.08] py-4 text-base font-semibold transition hover:bg-foreground/[0.14] active:scale-[0.97] disabled:opacity-40"
                 >
-                  <Plus className="size-4" /> Add a regular
+                  <Plus className="size-4" /> 添加常客
                 </button>
               )}
               <button
@@ -402,12 +402,12 @@ export function RoomLobby({
                 disabled={!canDeal}
                 className="flex-1 rounded-2xl bg-primary py-4 text-base font-semibold text-primary-foreground transition hover:bg-primary/90 active:scale-[0.97] disabled:opacity-40"
               >
-                Deal
+                发牌
               </button>
             </div>
           ) : (
             <p className="w-full rounded-2xl bg-foreground/[0.04] px-4 py-3 text-center text-sm text-muted-foreground">
-              {host ? `Waiting for ${host.name} to deal.` : 'Waiting for the deal.'}
+              {host ? `等待${host.name}发牌。` : '等待发牌。'}
             </p>
           )}
         </div>
@@ -434,7 +434,7 @@ export function RoomLobby({
               key={big}
               video={bigVideo}
               voice={voiceOf(big)}
-              name={big === view.you ? 'You' : (view.players.find((p) => p.id === big)?.name ?? '')}
+              name={big === view.you ? '你' : (view.players.find((p) => p.id === big)?.name ?? '')}
               mirrored={big === view.you}
               onClose={() => setBig(null)}
             />

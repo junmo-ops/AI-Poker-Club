@@ -10,11 +10,11 @@ export function styleFor(ai: AiProfile): string {
   const loose = ai.tightness <= 0.28
   const aggressive = ai.aggression >= 0.55
   const passive = ai.aggression <= 0.35
-  if (tight && aggressive) return 'Tight & aggressive'
-  if (loose && aggressive) return 'Loose & aggressive'
-  if (tight && passive) return 'Tight & cautious'
-  if (loose && passive) return 'Loose & passive'
-  return 'Balanced'
+  if (tight && aggressive) return '紧凶型'
+  if (loose && aggressive) return '松凶型'
+  if (tight && passive) return '紧弱型'
+  if (loose && passive) return '松弱型'
+  return '均衡型'
 }
 
 /**
@@ -34,7 +34,7 @@ export function difficultyOf(ai: AiProfile): string {
   return DIFFICULTY_WORDS[difficultyRank(ai) - 1]
 }
 
-const DIFFICULTY_WORDS = ['Easy', 'Standard', 'Hard', 'Very hard', 'Extra hard'] as const
+const DIFFICULTY_WORDS = ['简单', '标准', '困难', '很难', '极难'] as const
 
 /** The same scale as a number, 1–5, for a meter to fill. */
 export function difficultyRank(ai: AiProfile): number {

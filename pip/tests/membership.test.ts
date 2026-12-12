@@ -92,9 +92,9 @@ test('checkout is closed until Stripe is configured', (t) => {
 // so that removing one is a test edit somebody has to justify.
 test('the two promises are still made', (t) => {
   t.is(MEMBERSHIP_PROMISES.length, 2)
-  t.regex(MEMBERSHIP_PROMISES[0], /free/i)
-  t.regex(MEMBERSHIP_PROMISES[1], /nothing you can buy changes a hand/i)
-  t.regex(HOW_TO_CANCEL, /cancel/i)
+  t.regex(MEMBERSHIP_PROMISES[0], /永久免费/)
+  t.regex(MEMBERSHIP_PROMISES[1], /付费不会改变牌局/)
+  t.regex(HOW_TO_CANCEL, /取消订阅/)
 })
 
 // The gate itself. One line, and the only thing worth pinning is the direction
@@ -111,8 +111,8 @@ test('the gate lets everyone through unless something says otherwise', (t) => {
 // The daily free game is written once and the page says it from there.
 test('the page says one member game a day is free', async (t) => {
   const { DAILY_FREE_GAME } = await import('@/config/membership')
-  t.regex(DAILY_FREE_GAME, /^One member game a day is free without joining/)
-  t.regex(DAILY_FREE_GAME, /midnight UTC/, 'it does not say when it comes back')
+  t.regex(DAILY_FREE_GAME, /^每天可免费体验一场会员牌局/)
+  t.regex(DAILY_FREE_GAME, /UTC 零点/, 'it does not say when it comes back')
   const { readFileSync } = await import('node:fs')
   const page = readFileSync(
     new URL('../src/components/membership/MembershipScreen.tsx', import.meta.url),
@@ -123,5 +123,5 @@ test('the page says one member game a day is free', async (t) => {
   t.true(questions.includes('DAILY_FREE_GAME'), 'the page does not mention the daily free game')
   // And the copy on the cards agrees with the page about how many.
   const { TASTE_COPY } = await import('@/lib/membership/taste')
-  t.regex(TASTE_COPY.note, /One member game a day is free/)
+  t.regex(TASTE_COPY.note, /每天可免费体验一场会员牌局/)
 })

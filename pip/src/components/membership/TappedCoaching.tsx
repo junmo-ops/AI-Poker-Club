@@ -8,6 +8,7 @@
 // Loaded on its own (`next/dynamic` in TappedFor), so the report's code
 // reaches the browser only for somebody who tapped this padlock.
 
+import { pokerTerm } from '@/lib/pokerText'
 import { BandMeter } from '@/components/profile/BandMeter'
 import { StreetCosts } from '@/components/profile/StreetCosts'
 import { coachingSample } from '@/lib/membership/coachingSample'
@@ -33,7 +34,7 @@ export function TappedCoaching() {
       {read.streets.length > 0 && (
         <div className="mt-4">
           <p className="text-sm font-medium">
-            The most goes on the <span className="text-suit-red">{read.streets[0].street}</span>.
+            损失最多的是 <span className="text-suit-red">{pokerTerm(read.streets[0].street)}</span>.
           </p>
           <StreetCosts streets={read.streets} />
         </div>

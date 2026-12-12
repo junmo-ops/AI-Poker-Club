@@ -44,17 +44,17 @@ export function usePublicDraft(name: string) {
 
   const h = normaliseHandle(handle)
   const handleProblem = !handleShapeOk(h)
-    ? 'A handle is 3 to 20 letters, numbers or underscores.'
+    ? '用户名需由 3 至 20 位英文字母、数字或下划线组成。'
     : !textOk(h)
-      ? 'Pick a different handle.'
+      ? '请换一个用户名。'
       : null
   const bioProblem =
     bio.length > BIO_MAX
-      ? `Your bio can be ${BIO_MAX} characters at most.`
+      ? `个人简介最多 ${BIO_MAX} 个字符。`
       : !textOk(bio)
-        ? 'Your bio has a word Pip won’t show.'
+        ? '简介中含有不允许展示的词。'
         : bioHasLink(bio)
-          ? 'Links can’t go in a bio.'
+          ? '简介不能包含链接。'
           : null
 
   /** Publish, with the name and face being saved alongside. Resolves to a problem, or null. */
@@ -132,8 +132,8 @@ export function PublicFields({ draft }: { draft: PublicDraft }) {
         className="flex w-full items-center gap-3 rounded-2xl bg-foreground/[0.06] px-4 py-3 text-left transition hover:bg-foreground/[0.1]"
       >
         <span className="min-w-0 flex-1">
-          <span className="block font-medium">Choose a handle</span>
-          <span className="block text-xs text-muted-foreground">So friends can find you.</span>
+          <span className="block font-medium">选择用户名</span>
+          <span className="block text-xs text-muted-foreground">方便好友找到你。</span>
         </span>
         <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
       </button>
@@ -154,7 +154,7 @@ export function PublicFields({ draft }: { draft: PublicDraft }) {
   return (
     <div className="flex flex-col gap-4">
       <label className="flex flex-col gap-1.5">
-        <span className="text-sm font-medium">Handle</span>
+        <span className="text-sm font-medium">用户名</span>
         <span className="flex items-center rounded-xl border border-foreground/15 bg-foreground/[0.03] focus-within:border-foreground/40">
           <span className="pl-3 text-muted-foreground">@</span>
           <input
@@ -174,7 +174,7 @@ export function PublicFields({ draft }: { draft: PublicDraft }) {
 
       <label className="flex flex-col gap-1.5">
         <span className="flex items-baseline justify-between gap-2 text-sm font-medium">
-          Bio
+          简介
           <span
             className={cn(
               'text-xs font-normal tabular-nums text-muted-foreground',
@@ -194,7 +194,7 @@ export function PublicFields({ draft }: { draft: PublicDraft }) {
       </label>
 
       <section className="flex flex-col gap-2">
-        <h3 className="text-sm font-medium">Show on your profile</h3>
+        <h3 className="text-sm font-medium">在主页展示</h3>
         <ul className="@container divide-y divide-foreground/[0.07] overflow-hidden rounded-2xl border border-foreground/10 bg-foreground/[0.03]">
           {SHOWABLE.map((s) => {
             const v = previewOf(s.label)
@@ -204,10 +204,10 @@ export function PublicFields({ draft }: { draft: PublicDraft }) {
                   <span className="block text-sm font-medium">{s.label}</span>
                   <span className="block text-xs text-muted-foreground">
                     {s.key === 'games'
-                      ? 'Every game you play, to replay'
+                      ? '公开全部牌局供回放'
                       : v
                         ? `${v.value}${v.detail ? ` ${v.detail}` : ''}`
-                        : 'Not enough hands yet'}
+                        : '手数不足'}
                   </span>
                 </span>
                 <Switch
@@ -220,13 +220,11 @@ export function PublicFields({ draft }: { draft: PublicDraft }) {
           })}
           <li className="flex items-center gap-3 px-4 py-3">
             <span className="min-w-0 flex-1 hyphens-auto break-words">
-              <span className="block text-sm font-medium">Appear in search</span>
-              <span className="block text-xs text-muted-foreground">
-                Friends can always see you.
-              </span>
+              <span className="block text-sm font-medium">允许被搜索</span>
+              <span className="block text-xs text-muted-foreground">好友始终能看到你。</span>
             </span>
             <Switch
-              label="Appear in search"
+              label="允许被搜索"
               checked={draft.searchable}
               onChange={() => {
                 sound.play('tap')
@@ -237,10 +235,10 @@ export function PublicFields({ draft }: { draft: PublicDraft }) {
           {member && (
             <li className="flex items-center gap-3 px-4 py-3">
               <span className="min-w-0 flex-1 hyphens-auto break-words">
-                <span className="block text-sm font-medium">Member badge</span>
+                <span className="block text-sm font-medium">会员徽章</span>
               </span>
               <Switch
-                label="Member badge"
+                label="会员徽章"
                 checked={draft.showMember}
                 onChange={() => {
                   sound.play('tap')

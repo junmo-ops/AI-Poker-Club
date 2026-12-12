@@ -70,18 +70,18 @@ export type ParsedBackup =
 export function validateEnvelope(parsed: unknown): ParsedBackup {
   const env = parsed as Partial<BackupEnvelope>
   if (env?.app !== 'pip' || typeof env.profile !== 'object' || env.profile === null) {
-    return { ok: false, error: 'That doesn’t look like a Pip backup.' }
+    return { ok: false, error: '这不是有效的 Pip 备份。' }
   }
   const { version, state } = env.profile as { version?: unknown; state?: unknown }
   if (typeof version !== 'number' || version > PERSIST_VERSION) {
-    return { ok: false, error: 'That backup is from a newer version of Pip — update first.' }
+    return { ok: false, error: '请先更新 Pip，备份来自更新的版本。' }
   }
   if (typeof state !== 'object' || state === null) {
-    return { ok: false, error: 'That backup is missing its profile data.' }
+    return { ok: false, error: '备份缺少个人资料。' }
   }
   const s = state as Record<string, unknown>
   if (s.created !== true || typeof s.name !== 'string' || typeof s.roll !== 'number') {
-    return { ok: false, error: 'That backup is incomplete or damaged.' }
+    return { ok: false, error: '备份不完整或已损坏。' }
   }
 
   return {
@@ -103,7 +103,7 @@ export async function readBackup(file: File): Promise<ParsedBackup> {
   try {
     parsed = JSON.parse(await file.text())
   } catch {
-    return { ok: false, error: 'That file isn’t valid JSON.' }
+    return { ok: false, error: '文件不是有效的 JSON。' }
   }
   return validateEnvelope(parsed)
 }

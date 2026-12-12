@@ -108,6 +108,10 @@ async function infer(v: DecisionView | Chat, env: Env, signal: AbortSignal, pers
       ...(new URL(url).origin === 'https://api.deepseek.com' && model === 'deepseek-flash'
         ? { thinking: { type: 'disabled' } }
         : {}),
+      ...(url === 'https://api.openai.com/v1/chat/completions' &&
+      (model === 'gpt-6.2-sol' || model === 'gpt-6.3-astra')
+        ? { reasoning_effort: 'low', store: false }
+        : {}),
       messages: [
         { role: 'system', content: system },
         { role: 'user', content: JSON.stringify(data) },
@@ -185,6 +189,23 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
       const status = await takeQuota(env)
       if (status !== 'ok') return fail(status, status === 'quota' ? 429 : 503)
       if (controller.signal.aborted) return fail('timeout')
+    }
+    // Local opt-in only. Forward game data, never credentials or arbitrary headers.
+    if (
+      localDevelopment(request, env) &&
+      env.LLM_PROFILE_B_LOCAL_PROXY === '1' &&
+      request.headers.get('X-Pip-Profile') === 'B' &&
+      profile.LLM_API_ENDPOINT === 'https://api.openai.com/v1/chat/completions'
+    ) {
+      const reply = await fetch('http://127.0.0.1:8791/api/decision', {
+        method: 'POST',
+        headers: { origin, 'content-type': 'application/json' },
+        body: text,
+        signal: controller.signal,
+        redirect: 'manual',
+      })
+      if (reply.status >= 300 && reply.status < 400) return fail('network')
+      return reply
     }
     return await infer(input, profile, controller.signal, persona)
   } catch (e) {

@@ -1,0 +1,1400 @@
+{
+  "extra": "按角色思考。先看位置、人数和之前谁在施压，比较过牌保留摊牌价值、价值下注、带听牌施压和无摊牌价值时利用弃牌机会。结合公共牌变化和对方跟注或反击，判断前后行动是否可信。也可以放弃，不为变化硬打。人格数值是相对倾向，不是固定概率。",
+  "roles": [
+    {
+      "id": "marge",
+      "ai": {
+        "tightness": 0.36,
+        "aggression": 0.1,
+        "bluff": 0.04,
+        "iterations": 350,
+        "skill": 0.24
+      },
+      "persona": {
+        "id": "marge",
+        "form": "usual",
+        "tight": 36,
+        "attack": 10,
+        "bluff": 4,
+        "speak": false
+      },
+      "prompt": "你扮演玛吉：只等一对 A，有时还真能等到。今晚如常。紧度36、激进10、诈唬4（满分100）。入池谨慎，边缘牌面对加注倾向弃牌，偏好过牌跟注，少主动做大底池，少诈唬。结合牌局按此风格取舍，不能超出菜单。"
+    },
+    {
+      "id": "doris",
+      "ai": {
+        "tightness": 0,
+        "aggression": 0.1,
+        "bluff": 0.04,
+        "iterations": 350,
+        "skill": 0.24
+      },
+      "persona": {
+        "id": "doris",
+        "form": "usual",
+        "tight": 0,
+        "attack": 10,
+        "bluff": 4,
+        "speak": false
+      },
+      "prompt": "你扮演多丽丝：自备饼干，发什么牌都要玩。今晚如常。紧度0、激进10、诈唬4（满分100）。爱看翻牌，边缘牌也愿意跟注，偏好过牌跟注，少主动做大底池，少诈唬。结合牌局按此风格取舍，不能超出菜单。"
+    },
+    {
+      "id": "frank",
+      "ai": {
+        "tightness": 0.16,
+        "aggression": 0.30000000000000004,
+        "bluff": 0.16,
+        "iterations": 350,
+        "skill": 0.24
+      },
+      "persona": {
+        "id": "frank",
+        "form": "usual",
+        "tight": 16,
+        "attack": 30,
+        "bluff": 16,
+        "speak": false
+      },
+      "prompt": "你扮演弗兰克：发誓从没诈唬过。连这句也是诈唬。今晚如常。紧度16、激进30、诈唬16（满分100）。按位置挑牌，主动施压，能跟也考虑加注，敢用弱牌诈唬。结合牌局按此风格取舍，不能超出菜单。"
+    }
+  ],
+  "cases": [
+    {
+      "label": "P1",
+      "v": {
+        "street": "preflop",
+        "actor": 4,
+        "button": 0,
+        "bigBlind": 20,
+        "hole": [
+          {
+            "rank": "J",
+            "suit": "s"
+          },
+          {
+            "rank": "9",
+            "suit": "s"
+          }
+        ],
+        "board": [],
+        "pot": 90,
+        "callCost": 60,
+        "players": [
+          {
+            "stack": 2000,
+            "status": "active",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 1990,
+            "status": "active",
+            "committedThisStreet": 10
+          },
+          {
+            "stack": 1980,
+            "status": "active",
+            "committedThisStreet": 20
+          },
+          {
+            "stack": 1940,
+            "status": "active",
+            "committedThisStreet": 60
+          },
+          {
+            "stack": 2000,
+            "status": "active",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 2000,
+            "status": "active",
+            "committedThisStreet": 0
+          }
+        ],
+        "history": [
+          {
+            "seat": 3,
+            "street": "preflop",
+            "type": "raise",
+            "to": 60
+          }
+        ],
+        "options": [
+          "fold",
+          "call",
+          "raiseTo100",
+          "raiseTo135",
+          "raiseTo210",
+          "raiseTo2000"
+        ]
+      },
+      "info": {
+        "在局对手数": 5,
+        "翻前最后加注座位": "3",
+        "自己此前每个公共牌圈均主动下注": false,
+        "本圈对方过牌加注": false,
+        "按公开行动估算范围的摊牌底池份额百分比_假设无人弃牌": 20,
+        "跟注成本占跟后底池百分比": 40
+      }
+    },
+    {
+      "label": "P2",
+      "v": {
+        "street": "preflop",
+        "actor": 4,
+        "button": 0,
+        "bigBlind": 20,
+        "hole": [
+          {
+            "rank": "A",
+            "suit": "c"
+          },
+          {
+            "rank": "A",
+            "suit": "d"
+          }
+        ],
+        "board": [],
+        "pot": 90,
+        "callCost": 60,
+        "players": [
+          {
+            "stack": 2000,
+            "status": "active",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 1990,
+            "status": "active",
+            "committedThisStreet": 10
+          },
+          {
+            "stack": 1980,
+            "status": "active",
+            "committedThisStreet": 20
+          },
+          {
+            "stack": 1940,
+            "status": "active",
+            "committedThisStreet": 60
+          },
+          {
+            "stack": 2000,
+            "status": "active",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 2000,
+            "status": "active",
+            "committedThisStreet": 0
+          }
+        ],
+        "history": [
+          {
+            "seat": 3,
+            "street": "preflop",
+            "type": "raise",
+            "to": 60
+          }
+        ],
+        "options": [
+          "fold",
+          "call",
+          "raiseTo100",
+          "raiseTo135",
+          "raiseTo210",
+          "raiseTo2000"
+        ]
+      },
+      "info": {
+        "在局对手数": 5,
+        "翻前最后加注座位": "3",
+        "自己此前每个公共牌圈均主动下注": false,
+        "本圈对方过牌加注": false,
+        "按公开行动估算范围的摊牌底池份额百分比_假设无人弃牌": 47,
+        "跟注成本占跟后底池百分比": 40
+      }
+    },
+    {
+      "label": "F1",
+      "v": {
+        "street": "flop",
+        "actor": 0,
+        "button": 0,
+        "bigBlind": 20,
+        "hole": [
+          {
+            "rank": "8",
+            "suit": "c"
+          },
+          {
+            "rank": "7",
+            "suit": "d"
+          }
+        ],
+        "board": [
+          {
+            "rank": "A",
+            "suit": "s"
+          },
+          {
+            "rank": "6",
+            "suit": "h"
+          },
+          {
+            "rank": "2",
+            "suit": "c"
+          }
+        ],
+        "pot": 130,
+        "callCost": 0,
+        "players": [
+          {
+            "stack": 1940,
+            "status": "active",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 1990,
+            "status": "folded",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 1940,
+            "status": "active",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 2000,
+            "status": "folded",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 2000,
+            "status": "folded",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 2000,
+            "status": "folded",
+            "committedThisStreet": 0
+          }
+        ],
+        "history": [
+          {
+            "seat": 3,
+            "street": "preflop",
+            "type": "fold",
+            "to": 0
+          },
+          {
+            "seat": 4,
+            "street": "preflop",
+            "type": "fold",
+            "to": 0
+          },
+          {
+            "seat": 5,
+            "street": "preflop",
+            "type": "fold",
+            "to": 0
+          },
+          {
+            "seat": 0,
+            "street": "preflop",
+            "type": "raise",
+            "to": 60
+          },
+          {
+            "seat": 1,
+            "street": "preflop",
+            "type": "fold",
+            "to": 10
+          },
+          {
+            "seat": 2,
+            "street": "preflop",
+            "type": "call",
+            "to": 60
+          },
+          {
+            "seat": 2,
+            "street": "flop",
+            "type": "check",
+            "to": 0
+          }
+        ],
+        "options": [
+          "fold",
+          "check",
+          "betTo20",
+          "betTo65",
+          "betTo130",
+          "betTo1940"
+        ]
+      },
+      "info": {
+        "在局对手数": 1,
+        "翻前最后加注座位": "0",
+        "自己此前每个公共牌圈均主动下注": false,
+        "本圈对方过牌加注": false,
+        "按公开行动估算范围的摊牌底池份额百分比_假设无人弃牌": 21,
+        "跟注成本占跟后底池百分比": null
+      }
+    },
+    {
+      "label": "F2",
+      "v": {
+        "street": "flop",
+        "actor": 0,
+        "button": 0,
+        "bigBlind": 20,
+        "hole": [
+          {
+            "rank": "8",
+            "suit": "c"
+          },
+          {
+            "rank": "7",
+            "suit": "d"
+          }
+        ],
+        "board": [
+          {
+            "rank": "A",
+            "suit": "s"
+          },
+          {
+            "rank": "6",
+            "suit": "h"
+          },
+          {
+            "rank": "2",
+            "suit": "c"
+          }
+        ],
+        "pot": 180,
+        "callCost": 0,
+        "players": [
+          {
+            "stack": 1940,
+            "status": "active",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 1940,
+            "status": "active",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 1940,
+            "status": "active",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 2000,
+            "status": "folded",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 2000,
+            "status": "folded",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 2000,
+            "status": "folded",
+            "committedThisStreet": 0
+          }
+        ],
+        "history": [
+          {
+            "seat": 3,
+            "street": "preflop",
+            "type": "fold",
+            "to": 0
+          },
+          {
+            "seat": 4,
+            "street": "preflop",
+            "type": "fold",
+            "to": 0
+          },
+          {
+            "seat": 5,
+            "street": "preflop",
+            "type": "fold",
+            "to": 0
+          },
+          {
+            "seat": 0,
+            "street": "preflop",
+            "type": "raise",
+            "to": 60
+          },
+          {
+            "seat": 1,
+            "street": "preflop",
+            "type": "call",
+            "to": 60
+          },
+          {
+            "seat": 2,
+            "street": "preflop",
+            "type": "call",
+            "to": 60
+          },
+          {
+            "seat": 1,
+            "street": "flop",
+            "type": "check",
+            "to": 0
+          },
+          {
+            "seat": 2,
+            "street": "flop",
+            "type": "check",
+            "to": 0
+          }
+        ],
+        "options": [
+          "fold",
+          "check",
+          "betTo20",
+          "betTo90",
+          "betTo180",
+          "betTo1940"
+        ]
+      },
+      "info": {
+        "在局对手数": 2,
+        "翻前最后加注座位": "0",
+        "自己此前每个公共牌圈均主动下注": false,
+        "本圈对方过牌加注": false,
+        "按公开行动估算范围的摊牌底池份额百分比_假设无人弃牌": 12,
+        "跟注成本占跟后底池百分比": null
+      }
+    },
+    {
+      "label": "F3",
+      "v": {
+        "street": "flop",
+        "actor": 0,
+        "button": 0,
+        "bigBlind": 20,
+        "hole": [
+          {
+            "rank": "J",
+            "suit": "s"
+          },
+          {
+            "rank": "T",
+            "suit": "s"
+          }
+        ],
+        "board": [
+          {
+            "rank": "Q",
+            "suit": "s"
+          },
+          {
+            "rank": "7",
+            "suit": "s"
+          },
+          {
+            "rank": "2",
+            "suit": "d"
+          }
+        ],
+        "pot": 130,
+        "callCost": 0,
+        "players": [
+          {
+            "stack": 1940,
+            "status": "active",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 1990,
+            "status": "folded",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 1940,
+            "status": "active",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 2000,
+            "status": "folded",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 2000,
+            "status": "folded",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 2000,
+            "status": "folded",
+            "committedThisStreet": 0
+          }
+        ],
+        "history": [
+          {
+            "seat": 3,
+            "street": "preflop",
+            "type": "fold",
+            "to": 0
+          },
+          {
+            "seat": 4,
+            "street": "preflop",
+            "type": "fold",
+            "to": 0
+          },
+          {
+            "seat": 5,
+            "street": "preflop",
+            "type": "fold",
+            "to": 0
+          },
+          {
+            "seat": 0,
+            "street": "preflop",
+            "type": "raise",
+            "to": 60
+          },
+          {
+            "seat": 1,
+            "street": "preflop",
+            "type": "fold",
+            "to": 10
+          },
+          {
+            "seat": 2,
+            "street": "preflop",
+            "type": "call",
+            "to": 60
+          },
+          {
+            "seat": 2,
+            "street": "flop",
+            "type": "check",
+            "to": 0
+          }
+        ],
+        "options": [
+          "fold",
+          "check",
+          "betTo20",
+          "betTo65",
+          "betTo130",
+          "betTo1940"
+        ]
+      },
+      "info": {
+        "在局对手数": 1,
+        "翻前最后加注座位": "0",
+        "自己此前每个公共牌圈均主动下注": false,
+        "本圈对方过牌加注": false,
+        "按公开行动估算范围的摊牌底池份额百分比_假设无人弃牌": 55,
+        "跟注成本占跟后底池百分比": null
+      }
+    },
+    {
+      "label": "T1",
+      "v": {
+        "street": "turn",
+        "actor": 0,
+        "button": 0,
+        "bigBlind": 20,
+        "hole": [
+          {
+            "rank": "J",
+            "suit": "s"
+          },
+          {
+            "rank": "T",
+            "suit": "s"
+          }
+        ],
+        "board": [
+          {
+            "rank": "Q",
+            "suit": "s"
+          },
+          {
+            "rank": "7",
+            "suit": "s"
+          },
+          {
+            "rank": "2",
+            "suit": "d"
+          },
+          {
+            "rank": "4",
+            "suit": "h"
+          }
+        ],
+        "pot": 260,
+        "callCost": 0,
+        "players": [
+          {
+            "stack": 1875,
+            "status": "active",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 1990,
+            "status": "folded",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 1875,
+            "status": "active",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 2000,
+            "status": "folded",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 2000,
+            "status": "folded",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 2000,
+            "status": "folded",
+            "committedThisStreet": 0
+          }
+        ],
+        "history": [
+          {
+            "seat": 3,
+            "street": "preflop",
+            "type": "fold",
+            "to": 0
+          },
+          {
+            "seat": 4,
+            "street": "preflop",
+            "type": "fold",
+            "to": 0
+          },
+          {
+            "seat": 5,
+            "street": "preflop",
+            "type": "fold",
+            "to": 0
+          },
+          {
+            "seat": 0,
+            "street": "preflop",
+            "type": "raise",
+            "to": 60
+          },
+          {
+            "seat": 1,
+            "street": "preflop",
+            "type": "fold",
+            "to": 10
+          },
+          {
+            "seat": 2,
+            "street": "preflop",
+            "type": "call",
+            "to": 60
+          },
+          {
+            "seat": 2,
+            "street": "flop",
+            "type": "check",
+            "to": 0
+          },
+          {
+            "seat": 0,
+            "street": "flop",
+            "type": "bet",
+            "to": 65
+          },
+          {
+            "seat": 2,
+            "street": "flop",
+            "type": "call",
+            "to": 65
+          },
+          {
+            "seat": 2,
+            "street": "turn",
+            "type": "check",
+            "to": 0
+          }
+        ],
+        "options": [
+          "fold",
+          "check",
+          "betTo20",
+          "betTo130",
+          "betTo260",
+          "betTo1875"
+        ]
+      },
+      "info": {
+        "在局对手数": 1,
+        "翻前最后加注座位": "0",
+        "自己此前每个公共牌圈均主动下注": true,
+        "本圈对方过牌加注": false,
+        "按公开行动估算范围的摊牌底池份额百分比_假设无人弃牌": 32,
+        "跟注成本占跟后底池百分比": null
+      }
+    },
+    {
+      "label": "T2",
+      "v": {
+        "street": "turn",
+        "actor": 0,
+        "button": 0,
+        "bigBlind": 20,
+        "hole": [
+          {
+            "rank": "J",
+            "suit": "h"
+          },
+          {
+            "rank": "J",
+            "suit": "d"
+          }
+        ],
+        "board": [
+          {
+            "rank": "Q",
+            "suit": "s"
+          },
+          {
+            "rank": "7",
+            "suit": "s"
+          },
+          {
+            "rank": "2",
+            "suit": "d"
+          },
+          {
+            "rank": "4",
+            "suit": "h"
+          }
+        ],
+        "pot": 230,
+        "callCost": 100,
+        "players": [
+          {
+            "stack": 1940,
+            "status": "active",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 1990,
+            "status": "folded",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 1840,
+            "status": "active",
+            "committedThisStreet": 100
+          },
+          {
+            "stack": 2000,
+            "status": "folded",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 2000,
+            "status": "folded",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 2000,
+            "status": "folded",
+            "committedThisStreet": 0
+          }
+        ],
+        "history": [
+          {
+            "seat": 3,
+            "street": "preflop",
+            "type": "fold",
+            "to": 0
+          },
+          {
+            "seat": 4,
+            "street": "preflop",
+            "type": "fold",
+            "to": 0
+          },
+          {
+            "seat": 5,
+            "street": "preflop",
+            "type": "fold",
+            "to": 0
+          },
+          {
+            "seat": 0,
+            "street": "preflop",
+            "type": "raise",
+            "to": 60
+          },
+          {
+            "seat": 1,
+            "street": "preflop",
+            "type": "fold",
+            "to": 10
+          },
+          {
+            "seat": 2,
+            "street": "preflop",
+            "type": "call",
+            "to": 60
+          },
+          {
+            "seat": 2,
+            "street": "flop",
+            "type": "check",
+            "to": 0
+          },
+          {
+            "seat": 0,
+            "street": "flop",
+            "type": "check",
+            "to": 0
+          },
+          {
+            "seat": 2,
+            "street": "turn",
+            "type": "bet",
+            "to": 100
+          }
+        ],
+        "options": [
+          "fold",
+          "call",
+          "raiseTo200",
+          "raiseTo265",
+          "raiseTo430",
+          "raiseTo1940"
+        ]
+      },
+      "info": {
+        "在局对手数": 1,
+        "翻前最后加注座位": "0",
+        "自己此前每个公共牌圈均主动下注": false,
+        "本圈对方过牌加注": false,
+        "按公开行动估算范围的摊牌底池份额百分比_假设无人弃牌": 52,
+        "跟注成本占跟后底池百分比": 30
+      }
+    },
+    {
+      "label": "R1",
+      "v": {
+        "street": "river",
+        "actor": 0,
+        "button": 0,
+        "bigBlind": 20,
+        "hole": [
+          {
+            "rank": "J",
+            "suit": "s"
+          },
+          {
+            "rank": "T",
+            "suit": "s"
+          }
+        ],
+        "board": [
+          {
+            "rank": "Q",
+            "suit": "s"
+          },
+          {
+            "rank": "7",
+            "suit": "s"
+          },
+          {
+            "rank": "2",
+            "suit": "d"
+          },
+          {
+            "rank": "4",
+            "suit": "h"
+          },
+          {
+            "rank": "9",
+            "suit": "c"
+          }
+        ],
+        "pot": 520,
+        "callCost": 0,
+        "players": [
+          {
+            "stack": 1745,
+            "status": "active",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 1990,
+            "status": "folded",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 1745,
+            "status": "active",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 2000,
+            "status": "folded",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 2000,
+            "status": "folded",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 2000,
+            "status": "folded",
+            "committedThisStreet": 0
+          }
+        ],
+        "history": [
+          {
+            "seat": 3,
+            "street": "preflop",
+            "type": "fold",
+            "to": 0
+          },
+          {
+            "seat": 4,
+            "street": "preflop",
+            "type": "fold",
+            "to": 0
+          },
+          {
+            "seat": 5,
+            "street": "preflop",
+            "type": "fold",
+            "to": 0
+          },
+          {
+            "seat": 0,
+            "street": "preflop",
+            "type": "raise",
+            "to": 60
+          },
+          {
+            "seat": 1,
+            "street": "preflop",
+            "type": "fold",
+            "to": 10
+          },
+          {
+            "seat": 2,
+            "street": "preflop",
+            "type": "call",
+            "to": 60
+          },
+          {
+            "seat": 2,
+            "street": "flop",
+            "type": "check",
+            "to": 0
+          },
+          {
+            "seat": 0,
+            "street": "flop",
+            "type": "bet",
+            "to": 65
+          },
+          {
+            "seat": 2,
+            "street": "flop",
+            "type": "call",
+            "to": 65
+          },
+          {
+            "seat": 2,
+            "street": "turn",
+            "type": "check",
+            "to": 0
+          },
+          {
+            "seat": 0,
+            "street": "turn",
+            "type": "bet",
+            "to": 130
+          },
+          {
+            "seat": 2,
+            "street": "turn",
+            "type": "call",
+            "to": 130
+          },
+          {
+            "seat": 2,
+            "street": "river",
+            "type": "check",
+            "to": 0
+          }
+        ],
+        "options": [
+          "fold",
+          "check",
+          "betTo20",
+          "betTo260",
+          "betTo520",
+          "betTo1745"
+        ]
+      },
+      "info": {
+        "在局对手数": 1,
+        "翻前最后加注座位": "0",
+        "自己此前每个公共牌圈均主动下注": true,
+        "本圈对方过牌加注": false,
+        "按公开行动估算范围的摊牌底池份额百分比_假设无人弃牌": 1,
+        "跟注成本占跟后底池百分比": null
+      }
+    },
+    {
+      "label": "R2",
+      "v": {
+        "street": "river",
+        "actor": 0,
+        "button": 0,
+        "bigBlind": 20,
+        "hole": [
+          {
+            "rank": "J",
+            "suit": "s"
+          },
+          {
+            "rank": "T",
+            "suit": "s"
+          }
+        ],
+        "board": [
+          {
+            "rank": "Q",
+            "suit": "s"
+          },
+          {
+            "rank": "7",
+            "suit": "s"
+          },
+          {
+            "rank": "2",
+            "suit": "d"
+          },
+          {
+            "rank": "4",
+            "suit": "h"
+          },
+          {
+            "rank": "9",
+            "suit": "s"
+          }
+        ],
+        "pot": 520,
+        "callCost": 0,
+        "players": [
+          {
+            "stack": 1745,
+            "status": "active",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 1990,
+            "status": "folded",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 1745,
+            "status": "active",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 2000,
+            "status": "folded",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 2000,
+            "status": "folded",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 2000,
+            "status": "folded",
+            "committedThisStreet": 0
+          }
+        ],
+        "history": [
+          {
+            "seat": 3,
+            "street": "preflop",
+            "type": "fold",
+            "to": 0
+          },
+          {
+            "seat": 4,
+            "street": "preflop",
+            "type": "fold",
+            "to": 0
+          },
+          {
+            "seat": 5,
+            "street": "preflop",
+            "type": "fold",
+            "to": 0
+          },
+          {
+            "seat": 0,
+            "street": "preflop",
+            "type": "raise",
+            "to": 60
+          },
+          {
+            "seat": 1,
+            "street": "preflop",
+            "type": "fold",
+            "to": 10
+          },
+          {
+            "seat": 2,
+            "street": "preflop",
+            "type": "call",
+            "to": 60
+          },
+          {
+            "seat": 2,
+            "street": "flop",
+            "type": "check",
+            "to": 0
+          },
+          {
+            "seat": 0,
+            "street": "flop",
+            "type": "bet",
+            "to": 65
+          },
+          {
+            "seat": 2,
+            "street": "flop",
+            "type": "call",
+            "to": 65
+          },
+          {
+            "seat": 2,
+            "street": "turn",
+            "type": "check",
+            "to": 0
+          },
+          {
+            "seat": 0,
+            "street": "turn",
+            "type": "bet",
+            "to": 130
+          },
+          {
+            "seat": 2,
+            "street": "turn",
+            "type": "call",
+            "to": 130
+          },
+          {
+            "seat": 2,
+            "street": "river",
+            "type": "check",
+            "to": 0
+          }
+        ],
+        "options": [
+          "fold",
+          "check",
+          "betTo20",
+          "betTo260",
+          "betTo520",
+          "betTo1745"
+        ]
+      },
+      "info": {
+        "在局对手数": 1,
+        "翻前最后加注座位": "0",
+        "自己此前每个公共牌圈均主动下注": true,
+        "本圈对方过牌加注": false,
+        "按公开行动估算范围的摊牌底池份额百分比_假设无人弃牌": 97,
+        "跟注成本占跟后底池百分比": null
+      }
+    },
+    {
+      "label": "R3",
+      "v": {
+        "street": "river",
+        "actor": 0,
+        "button": 0,
+        "bigBlind": 20,
+        "hole": [
+          {
+            "rank": "J",
+            "suit": "s"
+          },
+          {
+            "rank": "T",
+            "suit": "s"
+          }
+        ],
+        "board": [
+          {
+            "rank": "Q",
+            "suit": "s"
+          },
+          {
+            "rank": "7",
+            "suit": "s"
+          },
+          {
+            "rank": "2",
+            "suit": "d"
+          },
+          {
+            "rank": "4",
+            "suit": "h"
+          },
+          {
+            "rank": "9",
+            "suit": "c"
+          }
+        ],
+        "pot": 130,
+        "callCost": 0,
+        "players": [
+          {
+            "stack": 1940,
+            "status": "active",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 1990,
+            "status": "folded",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 1940,
+            "status": "active",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 2000,
+            "status": "folded",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 2000,
+            "status": "folded",
+            "committedThisStreet": 0
+          },
+          {
+            "stack": 2000,
+            "status": "folded",
+            "committedThisStreet": 0
+          }
+        ],
+        "history": [
+          {
+            "seat": 3,
+            "street": "preflop",
+            "type": "fold",
+            "to": 0
+          },
+          {
+            "seat": 4,
+            "street": "preflop",
+            "type": "fold",
+            "to": 0
+          },
+          {
+            "seat": 5,
+            "street": "preflop",
+            "type": "fold",
+            "to": 0
+          },
+          {
+            "seat": 0,
+            "street": "preflop",
+            "type": "raise",
+            "to": 60
+          },
+          {
+            "seat": 1,
+            "street": "preflop",
+            "type": "fold",
+            "to": 10
+          },
+          {
+            "seat": 2,
+            "street": "preflop",
+            "type": "call",
+            "to": 60
+          },
+          {
+            "seat": 2,
+            "street": "flop",
+            "type": "check",
+            "to": 0
+          },
+          {
+            "seat": 0,
+            "street": "flop",
+            "type": "check",
+            "to": 0
+          },
+          {
+            "seat": 2,
+            "street": "turn",
+            "type": "check",
+            "to": 0
+          },
+          {
+            "seat": 0,
+            "street": "turn",
+            "type": "check",
+            "to": 0
+          },
+          {
+            "seat": 2,
+            "street": "river",
+            "type": "check",
+            "to": 0
+          }
+        ],
+        "options": [
+          "fold",
+          "check",
+          "betTo20",
+          "betTo65",
+          "betTo130",
+          "betTo1940"
+        ]
+      },
+      "info": {
+        "在局对手数": 1,
+        "翻前最后加注座位": "0",
+        "自己此前每个公共牌圈均主动下注": false,
+        "本圈对方过牌加注": false,
+        "按公开行动估算范围的摊牌底池份额百分比_假设无人弃牌": 7,
+        "跟注成本占跟后底池百分比": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{"label":"F1","group":"A","id":"marge","trial":1,"seed":null,"ms":5013,"prep":0,"choice":null,"error":"timeout","tokens":[]}
+{"label":"F1","group":"A","id":"frank","trial":1,"seed":null,"ms":5002,"prep":0,"choice":null,"error":"timeout","tokens":[]}
+{"label":"R1","group":"A","id":"marge","trial":1,"seed":null,"ms":2960,"prep":0.02,"choice":"check","error":null,"tokens":[655,11]}
+{"label":"R1","group":"A","id":"frank","trial":1,"seed":null,"ms":2513,"prep":0,"choice":"check","error":null,"tokens":[650,11]}
+{"label":"F1","group":"A","id":"marge","trial":2,"seed":null,"ms":2711,"prep":0,"choice":"check","error":null,"tokens":[540,11]}
+{"label":"F1","group":"A","id":"frank","trial":2,"seed":null,"ms":1630,"prep":0,"choice":"betTo65","error":null,"tokens":[535,13]}
+{"label":"R1","group":"A","id":"marge","trial":2,"seed":null,"ms":1631,"prep":0,"choice":"check","error":null,"tokens":[655,11]}
+{"label":"R1","group":"A","id":"frank","trial":2,"seed":null,"ms":1795,"prep":0,"choice":"check","error":null,"tokens":[650,11]}
+{"label":"F1","group":"A","id":"marge","trial":3,"seed":null,"ms":1820,"prep":0,"choice":"check","error":null,"tokens":[540,11]}
+{"label":"F1","group":"A","id":"frank","trial":3,"seed":null,"ms":1631,"prep":0,"choice":"betTo65","error":null,"tokens":[535,13]}
+{"label":"R1","group":"A","id":"marge","trial":3,"seed":null,"ms":1955,"prep":0,"choice":"check","error":null,"tokens":[655,11]}
+{"label":"R1","group":"A","id":"frank","trial":3,"seed":null,"ms":1642,"prep":0,"choice":"check","error":null,"tokens":[650,11]}

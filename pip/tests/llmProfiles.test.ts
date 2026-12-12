@@ -114,3 +114,43 @@ test.serial('unknown, missing and timed out profiles never borrow another model'
   t.is(fast.source, 'llm')
   t.deepEqual(calls, [env.LLM_PROFILE_B_API_ENDPOINT, env.LLM_PROFILE_A_API_ENDPOINT])
 })
+
+test.serial(
+  'Astra uses the local relay only on opt-in and never forwards credentials to it',
+  async (t) => {
+    const endpoint = 'https://api.openai.com/v1/chat/completions'
+    const askAstra = (proxy: string) =>
+      onRequestPost({
+        request: new Request(`${origin}/api/decision`, {
+          method: 'POST',
+          headers: { origin, 'content-type': 'application/json', 'x-pip-profile': 'B' },
+          body: JSON.stringify(view(h)),
+        }),
+        env: {
+          ...env,
+          LLM_PROFILE_B_MODEL: 'gpt-6.3-astra',
+          LLM_PROFILE_B_API_ENDPOINT: endpoint,
+          LLM_PROFILE_B_LOCAL_PROXY: proxy,
+          LLM_PROFILE_B_FORMAT: 'json_schema',
+        },
+      })
+    globalThis.fetch = async (url, init) => {
+      t.is(url, endpoint)
+      const body = JSON.parse(String(init?.body))
+      t.is(body.model, 'gpt-6.3-astra')
+      t.is(body.reasoning_effort, 'low')
+      t.is(body.store, false)
+      t.is(body.response_format.type, 'json_schema')
+      return answer('call')
+    }
+    t.is((await askAstra('0')).status, 200)
+    globalThis.fetch = async (url, init) => {
+      t.is(url, 'http://127.0.0.1:8791/api/decision')
+      t.false(new Headers(init?.headers).has('authorization'))
+      t.deepEqual(JSON.parse(String(init?.body)), view(h))
+      t.is(init?.redirect, 'manual')
+      return Response.redirect('https://example.invalid')
+    }
+    t.is((await askAstra('1')).status, 502)
+  },
+)

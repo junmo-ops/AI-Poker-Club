@@ -62,3 +62,17 @@ npm test
 | Texas Hold'em Agents | [1c7a4cd](https://github.com/Pangolin112/Texas_Holdem_Agents/tree/1c7a4cd3e8cce845bd28affebf3df451a58aaa88) | 人格、记忆和降级机制调研、[MIT 许可](t00/licenses/Texas_Holdem_Agents.txt) |
 
 三个版本均固定到调研时的提交。运行验证无需克隆上游仓库。后续更新 Pip 快照时，请同步更新版本链接并重新运行测试。
+
+## 本机使用 OpenAI GPT-6.3 Astra
+
+在自由 AI 牌桌的自定义座位中选择 OpenAI GPT-6.3 Astra。默认模型仍为 DeepSeek。服务端在 `pip/.dev.vars` 配置 B 档，使用 `gpt-6.3-astra`、`https://api.openai.com/v1/chat/completions` 和 `json_schema`。密钥仅填入本地的 `LLM_PROFILE_B_API_KEY`。
+
+当前 Mac 依赖本机 HTTPS 代理。重启时先确保 7890 端口的代理正在运行，再从项目根目录分别在三个终端运行以下命令，已运行的服务无需重复启动。第一条需要支持 `--use-env-proxy` 的 Node 24。
+
+```sh
+cd pip && HTTPS_PROXY=http://127.0.0.1:7890 node --env-file=.dev.vars --use-env-proxy --import tsx scripts/openai-local.cjs
+cd pip && node_modules/.bin/wrangler pages dev out --ip 127.0.0.1 --port 8788
+node t03/lan.cjs
+```
+
+仅本地代理模式设置 `LLM_PROFILE_B_LOCAL_PROXY=1`。直连环境和生产环境省略该项及第一条命令。修改本地密钥后重启转接和 Pages 进程。局域网免访问码，仅在可信网络开启，模型请求会消耗账户额度。

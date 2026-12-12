@@ -417,8 +417,9 @@ export function Table() {
     <ActionBar hand={hand} marked={marked} onDrawn={() => setMarked([])} />
   )
 
-  // Table talk lives with the pot, just under it, in the middle of the cloth
-  // where table chatter belongs.
+  // At showdown the result occupies the pot area. Keep talk in the same
+  // flow as the result so wrapped text and awards cannot cover it.
+  const showResult = status === 'handover' && !!message
   const talkLine = (
     <AnimatePresence mode="wait">
       {talk && (
@@ -546,7 +547,7 @@ export function Table() {
               className="absolute z-10 w-[min(26rem,80%)] -translate-x-1/2 text-center"
               style={{ left: g.pot.left, top: `calc(${g.pot.top} + 1.5rem)` }}
             >
-              {talkLine}
+              {!showResult && talkLine}
             </div>
           </div>
 
@@ -689,8 +690,8 @@ export function Table() {
 
           {/* overlays */}
           <AnimatePresence>
-            {status === 'handover' && message && (
-              <Banner key="ho">
+            {showResult && (
+              <Banner key="ho" talk={talkLine}>
                 {/* Three separate things, so three blocks: the result (the bounty
                 belongs to it), the read, and any chips won. Tight inside a
                 block, loose between them. One flat gap ran all three together
@@ -868,7 +869,7 @@ export function Table() {
 
 // --- chrome -----------------------------------------------------------------
 
-function Banner({ children }: { children: React.ReactNode }) {
+function Banner({ children, talk }: { children: React.ReactNode; talk: React.ReactNode }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -877,7 +878,7 @@ function Banner({ children }: { children: React.ReactNode }) {
       // Under the board, not over it: the board is the thing a showdown is
       // about, and the banner used to sit on it. Here it covers the pot (which
       // it states) and the top of your own cards, which you already know.
-      className="pointer-events-none absolute inset-x-0 top-[54%] z-30 flex justify-center px-3"
+      className="pointer-events-none absolute inset-x-0 top-[54%] z-30 flex flex-col items-center gap-2 px-3"
     >
       {/* The gap is between *blocks*, not lines: with a read and a chip win on
           screen the banner is three separate statements and it has to look like
@@ -886,6 +887,7 @@ function Banner({ children }: { children: React.ReactNode }) {
       <span className="flex flex-col items-center max-w-full gap-3 rounded-3xl bg-primary px-4 py-3 text-center text-sm break-words sm:px-6 font-semibold text-primary-foreground shadow-2xl">
         {children}
       </span>
+      <div className="w-full max-w-[26rem] text-center wrap-anywhere">{talk}</div>
     </motion.div>
   )
 }

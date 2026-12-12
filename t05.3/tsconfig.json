@@ -1,0 +1,9 @@
+{
+  "extends": "../pip/tsconfig.json",
+  "compilerOptions": {
+    "incremental": false,
+    "typeRoots": ["../pip/node_modules/@types"],
+    "types": ["node"]
+  },
+  "include": ["compare.ts", "../pip/src/types/pokersolver.d.ts"]
+}

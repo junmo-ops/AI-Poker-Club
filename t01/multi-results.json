@@ -1,0 +1,179 @@
+{
+  "summary": {
+    "completed": 3,
+    "requests": 15,
+    "classic": 0,
+    "fallback": 15,
+    "llm": 0,
+    "seatLlmRate": 0,
+    "meanSuccessMs": null,
+    "errors": []
+  },
+  "rows": [
+    {
+      "seat": "ai0",
+      "hand": 1,
+      "street": "preflop",
+      "action": "fold",
+      "source": "fallback",
+      "profile": "A",
+      "ms": 10,
+      "reason": "unconfigured",
+      "degraded": true
+    },
+    {
+      "seat": "ai1",
+      "hand": 1,
+      "street": "preflop",
+      "action": "raise",
+      "source": "fallback",
+      "profile": "B",
+      "ms": 6,
+      "reason": "unconfigured",
+      "degraded": true
+    },
+    {
+      "seat": "ai1",
+      "hand": 1,
+      "street": "flop",
+      "action": "check",
+      "source": "fallback",
+      "profile": "B",
+      "ms": 7,
+      "reason": "unconfigured",
+      "degraded": true
+    },
+    {
+      "seat": "ai1",
+      "hand": 1,
+      "street": "turn",
+      "action": "check",
+      "source": "fallback",
+      "profile": "B",
+      "ms": 6,
+      "reason": "unconfigured",
+      "degraded": true
+    },
+    {
+      "seat": "ai1",
+      "hand": 1,
+      "street": "river",
+      "action": "check",
+      "source": "fallback",
+      "profile": "B",
+      "ms": 6,
+      "reason": "unconfigured",
+      "degraded": true
+    },
+    {
+      "seat": "ai1",
+      "hand": 2,
+      "street": "preflop",
+      "action": "fold",
+      "source": "fallback",
+      "profile": "B",
+      "ms": 7,
+      "reason": "unconfigured",
+      "degraded": true
+    },
+    {
+      "seat": "ai0",
+      "hand": 2,
+      "street": "preflop",
+      "action": "check",
+      "source": "fallback",
+      "profile": "A",
+      "ms": 6,
+      "reason": "unconfigured",
+      "degraded": true
+    },
+    {
+      "seat": "ai0",
+      "hand": 2,
+      "street": "flop",
+      "action": "bet",
+      "source": "fallback",
+      "profile": "A",
+      "ms": 6,
+      "reason": "unconfigured",
+      "degraded": true
+    },
+    {
+      "seat": "ai0",
+      "hand": 2,
+      "street": "turn",
+      "action": "check",
+      "source": "fallback",
+      "profile": "A",
+      "ms": 7,
+      "reason": "unconfigured",
+      "degraded": true
+    },
+    {
+      "seat": "ai0",
+      "hand": 2,
+      "street": "river",
+      "action": "bet",
+      "source": "fallback",
+      "profile": "A",
+      "ms": 6,
+      "reason": "unconfigured",
+      "degraded": true
+    },
+    {
+      "seat": "ai1",
+      "hand": 3,
+      "street": "preflop",
+      "action": "fold",
+      "source": "fallback",
+      "profile": "B",
+      "ms": 6,
+      "reason": "unconfigured",
+      "degraded": true
+    },
+    {
+      "seat": "ai0",
+      "hand": 3,
+      "street": "preflop",
+      "action": "call",
+      "source": "fallback",
+      "profile": "A",
+      "ms": 6,
+      "reason": "unconfigured",
+      "degraded": true
+    },
+    {
+      "seat": "ai0",
+      "hand": 3,
+      "street": "flop",
+      "action": "bet",
+      "source": "fallback",
+      "profile": "A",
+      "ms": 8,
+      "reason": "unconfigured",
+      "degraded": true
+    },
+    {
+      "seat": "ai0",
+      "hand": 3,
+      "street": "turn",
+      "action": "check",
+      "source": "fallback",
+      "profile": "A",
+      "ms": 6,
+      "reason": "unconfigured",
+      "degraded": true
+    },
+    {
+      "seat": "ai0",
+      "hand": 3,
+      "street": "river",
+      "action": "bet",
+      "source": "fallback",
+      "profile": "A",
+      "ms": 7,
+      "reason": "unconfigured",
+      "degraded": true
+    }
+  ]
+}

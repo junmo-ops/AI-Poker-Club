@@ -87,7 +87,7 @@ test.serial(
   'client rechecks menu, ignores stale replies, handles abort, offline and timeout',
   async (t) => {
     const c = new AbortController()
-    const run = (ms = 2000) => requestMove(h, c.signal, () => true, ms)
+    const run = (ms = 2000) => requestMove(h, c.signal, () => true, 'DEFAULT', ms)
     globalThis.fetch = async () => Response.json({ choice: 'call' })
     const result = await run()
     t.is(result.source, 'llm')

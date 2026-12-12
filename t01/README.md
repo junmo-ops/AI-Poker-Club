@@ -1,5 +1,7 @@
 # T01 · 单座位模型接入与验收
 
+后续版本已支持[按座位分配多个模型](multi-model.md)。本页保留原单座位配置及验收记录。
+
 完整应用在 [pip/](../pip/)。上游 [playpip/pip-web 1.69.6](https://github.com/playpip/pip-web/tree/b95a25a2952c1cb31cb6700c88710e5708e5e893) 的 1,089 个文件在本地基线提交 `6059b77` 中单独保存。其 pip 子树与上游根树同为 `1b7b71efd8b9df8e5157cdfae65eba9b3d7101ba`。保留 [MIT 许可](../pip/LICENSE) 和 [T00 依据](../t00/README.md)。原版自带可选的同步和多人组件，以下步骤无需账号、Supabase 服务、Python 或另一套引擎。
 
 ## 启动

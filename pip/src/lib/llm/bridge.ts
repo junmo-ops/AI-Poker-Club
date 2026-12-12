@@ -46,6 +46,7 @@ export function view(h: HandState) {
 
 export type DecisionView = ReturnType<typeof view>
 type Decision = {
+  profile: string
   action: Action | null
   source: 'llm' | 'fallback' | 'cancelled'
   reason: string | null
@@ -56,6 +57,7 @@ export async function requestMove(
   h: HandState,
   cancel: AbortSignal,
   current: () => boolean,
+  profile = 'DEFAULT',
   timeout = 6000,
 ): Promise<Decision> {
   const start = performance.now()
@@ -67,12 +69,14 @@ export async function requestMove(
   const stale = () => cancel.aborted || !current()
   const failed = (reason: string): Decision => ({
     source: 'fallback',
+    profile,
     action: null,
     ms: elapsed(),
     reason,
   })
   const cancelled = (): Decision => ({
     source: 'cancelled',
+    profile,
     action: null,
     ms: elapsed(),
     reason: 'stale',
@@ -81,7 +85,7 @@ export async function requestMove(
     if (stale()) return cancelled()
     const response = await fetch('/api/decision', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'X-Pip-Profile': profile },
       signal: request.signal,
       body: JSON.stringify(view(h)),
       cache: 'no-store',
@@ -104,7 +108,7 @@ export async function requestMove(
         ? menu(h).get(body.choice)
         : null
     if (!action) return failed('illegal_choice')
-    return { action, ms: elapsed(), source: 'llm', reason: null }
+    return { profile, action, ms: elapsed(), source: 'llm', reason: null }
   } catch (error) {
     if (stale()) return cancelled()
     return failed(
@@ -136,6 +140,7 @@ export function logMove(
       street,
       action: action?.type ?? null,
       source,
+      profile: decision?.profile ?? null,
       ms: decision?.ms ?? 0,
       reason: decision?.reason ?? null,
       degraded: source === 'fallback',

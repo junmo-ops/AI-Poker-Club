@@ -1,0 +1,116 @@
+import test from 'ava'
+import { seatProfiles } from '@/lib/llm/seats'
+import { view, requestMove } from '@/lib/llm/bridge'
+import { startHand, applyAction } from '@/lib/poker/engine'
+import { mulberry32 } from '@/lib/poker/cards'
+import { onRequestPost } from '../functions/api/decision'
+
+const env = {
+  LLM_PROFILE_A_API_ENDPOINT: 'https://one.invalid/chat',
+  LLM_PROFILE_A_MODEL: 'first',
+  LLM_PROFILE_A_API_KEY: 'key-one',
+  LLM_PROFILE_B_API_ENDPOINT: 'https://two.invalid/chat',
+  LLM_PROFILE_B_MODEL: 'second',
+  LLM_PROFILE_B_API_KEY: 'key-two',
+  LLM_PROFILE_B_FORMAT: 'json_object',
+  LLM_PROFILE_B_TIMEOUT_MS: '100',
+  LLM_PROFILE_C_MODEL: 'partial',
+  LLM_PROFILE_C_API_ENDPOINT: 'https://three.invalid/chat',
+  LLM_API_KEY: 'default-should-stay-private',
+}
+const h = startHand({
+  seats: ['ai0', 'hero', 'ai1'].map((id) => ({ id, name: id, stack: 100 })),
+  buttonIndex: 0,
+  smallBlind: 1,
+  bigBlind: 2,
+  rng: mulberry32(71),
+})
+const origin = 'http://127.0.0.1:8788'
+const original = globalThis.fetch
+test.afterEach.always(() => {
+  globalThis.fetch = original
+})
+
+test.serial(
+  'stable seat selection supports legacy, sharing, mixed classic and ambiguous entries',
+  (t) => {
+    t.deepEqual([...seatProfiles()], [])
+    t.deepEqual([...seatProfiles('', 'ai0')], [['ai0', 'DEFAULT']])
+    t.deepEqual(
+      [...seatProfiles('ai0=A, ai1=B, ai3=A', 'ai2')],
+      [
+        ['ai0', 'A'],
+        ['ai1', 'B'],
+        ['ai3', 'A'],
+      ],
+    )
+    t.deepEqual([...seatProfiles('ai0=A,ai0=B,ai1=B,hero=A,ai2=https://invalid')], [['ai1', 'B']])
+  },
+)
+
+// Only the upstream HTTP response is synthetic. Exercise both ends of the Pages route.
+function transport(provider: typeof fetch) {
+  globalThis.fetch = async (url, init) => {
+    if (url !== '/api/decision') return provider(url, init)
+    const headers = new Headers(init?.headers)
+    headers.set('origin', origin)
+    return onRequestPost({ request: new Request(origin + url, { ...init, headers }), env })
+  }
+}
+const ask = (hand: typeof h, profile: string) =>
+  requestMove(hand, new AbortController().signal, () => true, profile)
+const answer = (choice: string) =>
+  Response.json({ choices: [{ message: { content: JSON.stringify({ choice }) } }] })
+
+test.serial(
+  'two profiles in one hand use independent credentials, formats and hole cards',
+  async (t) => {
+    const seen: string[] = []
+    transport(async (url, init) => {
+      const body = JSON.parse(String(init?.body))
+      const first = body.model === 'first'
+      const endpoint = first ? env.LLM_PROFILE_A_API_ENDPOINT : env.LLM_PROFILE_B_API_ENDPOINT
+      t.is(url, endpoint)
+      t.is(
+        new Headers(init?.headers).get('authorization'),
+        first ? 'Bearer key-one' : 'Bearer key-two',
+      )
+      t.is(body.response_format.type, first ? 'json_schema' : 'json_object')
+      const hand = first ? h : bb
+      const sent = JSON.parse(body.messages[1].content)
+      t.deepEqual(sent, view(hand))
+      t.deepEqual(sent.hole, hand.players[hand.toActIndex].hole)
+      seen.push(body.model)
+      return answer(first ? 'call' : 'check')
+    })
+    const a = await ask(h, 'A')
+    t.is(a.source, 'llm')
+    const bb = applyAction(applyAction(h, a.action!), { type: 'call' })
+    const b = await ask(bb, 'B')
+    t.is(b.source, 'llm')
+    t.is(applyAction(bb, b.action!).street, 'flop')
+    t.deepEqual(seen, ['first', 'second'])
+  },
+)
+
+test.serial('unknown, missing and timed out profiles never borrow another model', async (t) => {
+  const calls: string[] = []
+  transport(async (url, init) => {
+    calls.push(String(url))
+    if (url === env.LLM_PROFILE_B_API_ENDPOINT)
+      return new Promise((_, reject) =>
+        init?.signal?.addEventListener('abort', () => reject(Error())),
+      )
+    return answer('call')
+  })
+  for (const id of ['UNKNOWN', 'C', 'bad/path']) {
+    const failed = await ask(h, id)
+    t.is(failed.source, 'fallback')
+    t.is(failed.profile, id)
+  }
+  t.deepEqual(calls, [])
+  const [slow, fast] = await Promise.all([ask(h, 'B'), ask(h, 'A')])
+  t.is(slow.reason, 'timeout')
+  t.is(fast.source, 'llm')
+  t.deepEqual(calls, [env.LLM_PROFILE_B_API_ENDPOINT, env.LLM_PROFILE_A_API_ENDPOINT])
+})

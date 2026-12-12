@@ -2,6 +2,17 @@
 const { chromium } = require("playwright");
 const fs = require("node:fs");
 const assert = require("node:assert/strict");
+const profiles = new Map(
+	(process.env.PIP_SEATS || "")
+		.split(",")
+		.filter(Boolean)
+		.map((pair) => pair.split("=")),
+);
+const seats = profiles.size
+	? [...profiles.keys()]
+	: [process.env.PIP_SEAT || "ai0"];
+const output = process.env.PIP_OUTPUT || __dirname;
+fs.mkdirSync(output, { recursive: true });
 const origin = process.env.PIP_ORIGIN || "http://127.0.0.1:8788";
 async function run() {
 	const browser = await chromium.launch({ channel: "chrome", headless: true });
@@ -60,11 +71,11 @@ async function run() {
 			if ((await action.isVisible()) && (await action.isEnabled())) {
 				await page.waitForTimeout(1100);
 				if (!postflop && /\b(flop|turn|river)\b/i.test(text)) {
-					await page.screenshot({ path: __dirname + "/postflop.png" });
+					await page.screenshot({ path: output + "/postflop.png" });
 					postflop = true;
 				}
 				if (!captured && rows.length) {
-					await page.screenshot({ path: __dirname + "/portrait.png" });
+					await page.screenshot({ path: output + "/portrait.png" });
 					captured = true;
 				}
 				const cost = Number((await action.innerText()).match(/\d+/)?.[0] || 0);
@@ -99,13 +110,26 @@ async function run() {
 		assert.equal(requests, decisions.length);
 		assert(
 			decisions.length > 0 &&
-				decisions.every((r) => r.seat === (process.env.PIP_SEAT || "ai0")),
+				decisions.every(
+					(r) =>
+						seats.includes(r.seat) &&
+						(!profiles.size || profiles.get(r.seat) === r.profile),
+				),
 		);
-		assert(summary.classic > 0);
+		if (seats.length === 1) assert(summary.classic > 0);
+		for (const seat of seats)
+			assert(
+				decisions.some((r) => r.seat === seat),
+				"No request for " + seat,
+			);
 		if (process.env.REQUIRE_LLM === "1")
-			assert(success.length > 0, "No accepted LLM decision");
+			for (const seat of seats)
+				assert(
+					success.some((r) => r.seat === seat),
+					"No accepted LLM decision for " + seat,
+				);
 		fs.writeFileSync(
-			__dirname + "/mobile-results.json",
+			output + "/mobile-results.json",
 			JSON.stringify({ summary, rows }, null, 2) + "\n",
 		);
 	} finally {

@@ -5,6 +5,7 @@
 
 'use client'
 
+import { seatProfiles } from '@/lib/llm/seats'
 import { requestMove, logMove } from '@/lib/llm/bridge'
 import { create } from 'zustand'
 import type { AvatarSpec } from '@/lib/avatar'
@@ -237,7 +238,7 @@ interface GameState {
   leave: () => void
 }
 
-const modelSeat = process.env.NEXT_PUBLIC_LLM_SEAT
+const models = seatProfiles(process.env.NEXT_PUBLIC_LLM_SEATS, process.env.NEXT_PUBLIC_LLM_SEAT)
 let pending: AbortController | null = null
 let turnTimer: ReturnType<typeof setTimeout> | null = null
 /** The pause between spectated hands, so leaving the table can cancel it. */
@@ -768,8 +769,9 @@ export const useGame = create<GameState>((set, get) => {
       // betting policy. Everything after this — the sound, the history, the
       // snapshot — is identical, because to the rest of the loop a discard is
       // just another action somebody took.
+      const model = models.get(toAct.id)
       const useModel =
-        modelSeat === toAct.id &&
+        model &&
         heroLive &&
         !venue.daily &&
         !quick &&
@@ -777,7 +779,7 @@ export const useGame = create<GameState>((set, get) => {
         cur.variant === 'holdem' &&
         get().status === 'playing'
       const index = get().handIndex
-      const result = useModel ? await requestMove(cur, turn.signal, current) : undefined
+      const result = useModel ? await requestMove(cur, turn.signal, current, model) : undefined
       if (!current() || result?.source === 'cancelled') {
         if (result)
           logMove(toAct.id, index, cur.street, null, {
@@ -1517,7 +1519,7 @@ export const useGame = create<GameState>((set, get) => {
     },
 
     pauseAI: (paused) => {
-      if (!modelSeat || get().status !== 'playing' || !get().aiThinkingId) return
+      if (!models.size || get().status !== 'playing' || !get().aiThinkingId) return
       if (paused) clearTimers()
       else if (!pending) progress()
     },

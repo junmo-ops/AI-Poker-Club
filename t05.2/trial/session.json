@@ -1,0 +1,2538 @@
+{
+  "done": 5,
+  "actions": [
+    {
+      "seat": "ai2",
+      "hand": 1,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 283,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai3",
+      "hand": 1,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 531,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai4",
+      "hand": 1,
+      "street": "preflop",
+      "action": "call",
+      "source": "llm",
+      "profile": "A",
+      "ms": 299,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 1,
+      "street": "preflop",
+      "action": "call",
+      "source": "llm",
+      "profile": "A",
+      "ms": 307,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai1",
+      "hand": 1,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 311,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai4",
+      "hand": 1,
+      "street": "preflop",
+      "action": "call",
+      "source": "llm",
+      "profile": "A",
+      "ms": 250,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 1,
+      "street": "preflop",
+      "action": "call",
+      "source": "llm",
+      "profile": "A",
+      "ms": 531,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai4",
+      "hand": 1,
+      "street": "flop",
+      "action": "check",
+      "source": "llm",
+      "profile": "A",
+      "ms": 410,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 1,
+      "street": "flop",
+      "action": "check",
+      "source": "llm",
+      "profile": "A",
+      "ms": 820,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai4",
+      "hand": 1,
+      "street": "turn",
+      "action": "bet",
+      "source": "llm",
+      "profile": "A",
+      "ms": 283,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 1,
+      "street": "turn",
+      "action": "call",
+      "source": "llm",
+      "profile": "A",
+      "ms": 657,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai4",
+      "hand": 1,
+      "street": "river",
+      "action": "check",
+      "source": "llm",
+      "profile": "A",
+      "ms": 582,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 1,
+      "street": "river",
+      "action": "check",
+      "source": "llm",
+      "profile": "A",
+      "ms": 278,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai3",
+      "hand": 2,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 250,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai4",
+      "hand": 2,
+      "street": "preflop",
+      "action": "raise",
+      "source": "llm",
+      "profile": "A",
+      "ms": 427,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 2,
+      "street": "preflop",
+      "action": "call",
+      "source": "llm",
+      "profile": "A",
+      "ms": 526,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai1",
+      "hand": 2,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 250,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai2",
+      "hand": 2,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 270,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai4",
+      "hand": 2,
+      "street": "flop",
+      "action": "bet",
+      "source": "llm",
+      "profile": "A",
+      "ms": 263,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 2,
+      "street": "flop",
+      "action": "call",
+      "source": "llm",
+      "profile": "A",
+      "ms": 247,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai4",
+      "hand": 2,
+      "street": "turn",
+      "action": "bet",
+      "source": "llm",
+      "profile": "A",
+      "ms": 697,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 2,
+      "street": "turn",
+      "action": "call",
+      "source": "llm",
+      "profile": "A",
+      "ms": 303,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai4",
+      "hand": 2,
+      "street": "river",
+      "action": "check",
+      "source": "llm",
+      "profile": "A",
+      "ms": 236,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 2,
+      "street": "river",
+      "action": "check",
+      "source": "llm",
+      "profile": "A",
+      "ms": 440,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai4",
+      "hand": 3,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 539,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 3,
+      "street": "preflop",
+      "action": "call",
+      "source": "llm",
+      "profile": "A",
+      "ms": 526,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai1",
+      "hand": 3,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 204,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai2",
+      "hand": 3,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 285,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai3",
+      "hand": 3,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 626,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 3,
+      "street": "preflop",
+      "action": "call",
+      "source": "llm",
+      "profile": "A",
+      "ms": 378,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 3,
+      "street": "flop",
+      "action": "check",
+      "source": "llm",
+      "profile": "A",
+      "ms": 338,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 3,
+      "street": "turn",
+      "action": "check",
+      "source": "llm",
+      "profile": "A",
+      "ms": 728,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 3,
+      "street": "river",
+      "action": "check",
+      "source": "llm",
+      "profile": "A",
+      "ms": 733,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 4,
+      "street": "preflop",
+      "action": "call",
+      "source": "llm",
+      "profile": "A",
+      "ms": 729,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai1",
+      "hand": 4,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 576,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai2",
+      "hand": 4,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 315,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai3",
+      "hand": 4,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 807,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai4",
+      "hand": 4,
+      "street": "preflop",
+      "action": "check",
+      "source": "llm",
+      "profile": "A",
+      "ms": 661,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai4",
+      "hand": 4,
+      "street": "flop",
+      "action": "check",
+      "source": "llm",
+      "profile": "A",
+      "ms": 786,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 4,
+      "street": "flop",
+      "action": "check",
+      "source": "llm",
+      "profile": "A",
+      "ms": 279,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai4",
+      "hand": 4,
+      "street": "turn",
+      "action": "bet",
+      "source": "llm",
+      "profile": "A",
+      "ms": 333,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 4,
+      "street": "turn",
+      "action": "call",
+      "source": "llm",
+      "profile": "A",
+      "ms": 675,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai4",
+      "hand": 4,
+      "street": "river",
+      "action": "check",
+      "source": "llm",
+      "profile": "A",
+      "ms": 417,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 4,
+      "street": "river",
+      "action": "check",
+      "source": "llm",
+      "profile": "A",
+      "ms": 220,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai1",
+      "hand": 5,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 276,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai2",
+      "hand": 5,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 392,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai3",
+      "hand": 5,
+      "street": "preflop",
+      "action": "fold",
+      "source": "llm",
+      "profile": "A",
+      "ms": 777,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai4",
+      "hand": 5,
+      "street": "preflop",
+      "action": "raise",
+      "source": "llm",
+      "profile": "A",
+      "ms": 328,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 5,
+      "street": "preflop",
+      "action": "call",
+      "source": "llm",
+      "profile": "A",
+      "ms": 309,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai4",
+      "hand": 5,
+      "street": "flop",
+      "action": "bet",
+      "source": "llm",
+      "profile": "A",
+      "ms": 617,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 5,
+      "street": "flop",
+      "action": "call",
+      "source": "llm",
+      "profile": "A",
+      "ms": 410,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai4",
+      "hand": 5,
+      "street": "turn",
+      "action": "bet",
+      "source": "llm",
+      "profile": "A",
+      "ms": 306,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 5,
+      "street": "turn",
+      "action": "call",
+      "source": "llm",
+      "profile": "A",
+      "ms": 255,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai4",
+      "hand": 5,
+      "street": "river",
+      "action": "check",
+      "source": "llm",
+      "profile": "A",
+      "ms": 256,
+      "reason": null,
+      "degraded": false
+    },
+    {
+      "seat": "ai0",
+      "hand": 5,
+      "street": "river",
+      "action": "check",
+      "source": "llm",
+      "profile": "A",
+      "ms": 677,
+      "reason": null,
+      "degraded": false
+    }
+  ],
+  "topics": [
+    {
+      "id": "1-6",
+      "phase": "start",
+      "event": {
+        "事件": "翻牌前主动加注",
+        "当事人": "真人牌友",
+        "对方": null,
+        "本轮共投入大盲数": 2
+      },
+      "street": "preflop",
+      "board": [],
+      "pot": 90
+    },
+    {
+      "id": "1-6",
+      "phase": "request",
+      "name": "多丽丝",
+      "context": {
+        "触发": {
+          "事件": "翻牌前主动加注",
+          "当事人": "真人牌友",
+          "对方": null,
+          "本轮共投入大盲数": 2
+        },
+        "此刻": {
+          "阶段": "翻牌前",
+          "公共牌": [],
+          "底池大盲数": 4.5,
+          "未弃牌人数": 3
+        },
+        "相关往事": [],
+        "发言者": {
+          "姓名": "多丽丝",
+          "处境": "还在局中",
+          "语气": "嘴快爱打趣",
+          "牌桌性格": "喜欢凑热闹"
+        },
+        "本事件对话": []
+      }
+    },
+    {
+      "id": "1-6",
+      "phase": "line",
+      "name": "多丽丝",
+      "line": "哟，这就加上了？急啥呢。",
+      "replyTo": null
+    },
+    {
+      "id": "1-6",
+      "phase": "request",
+      "name": "弗兰克",
+      "context": {
+        "触发": {
+          "事件": "翻牌前主动加注",
+          "当事人": "真人牌友",
+          "对方": null,
+          "本轮共投入大盲数": 2
+        },
+        "此刻": {
+          "阶段": "翻牌前",
+          "公共牌": [],
+          "底池大盲数": 5.5,
+          "未弃牌人数": 3
+        },
+        "相关往事": [],
+        "发言者": {
+          "姓名": "弗兰克",
+          "处境": "还在局中",
+          "语气": "随和，像熟人闲聊",
+          "牌桌性格": "喜欢凑热闹"
+        },
+        "本事件对话": [
+          [
+            "多丽丝",
+            "哟，这就加上了？急啥呢。"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "1-6",
+      "phase": "line",
+      "name": "弗兰克",
+      "line": "哈哈多丽丝嘴下留情，人家想打就打呗。",
+      "replyTo": "多丽丝"
+    },
+    {
+      "id": "1-6",
+      "phase": "end",
+      "reason": "已回应一次"
+    },
+    {
+      "id": "1-8",
+      "phase": "start",
+      "event": {
+        "事件": "至少三人一起看翻牌",
+        "当事人": null,
+        "对方": null
+      },
+      "street": "flop",
+      "board": [
+        "Ks",
+        "7c",
+        "Qs"
+      ],
+      "pot": 130
+    },
+    {
+      "id": "1-8",
+      "phase": "request",
+      "name": "泰德",
+      "context": {
+        "触发": {
+          "事件": "至少三人一起看翻牌",
+          "当事人": null,
+          "对方": null
+        },
+        "此刻": {
+          "阶段": "翻牌圈",
+          "公共牌": [
+            "Ks",
+            "7c",
+            "Qs"
+          ],
+          "底池大盲数": 6.5,
+          "未弃牌人数": 3
+        },
+        "相关往事": [],
+        "发言者": {
+          "姓名": "泰德",
+          "处境": "已弃牌，仍在旁观",
+          "语气": "嘴快爱打趣",
+          "牌桌性格": "喜欢凑热闹"
+        },
+        "本事件对话": []
+      }
+    },
+    {
+      "id": "1-8",
+      "phase": "line",
+      "name": "泰德",
+      "line": "三家凑热闹，这把有看头了。",
+      "replyTo": null
+    },
+    {
+      "id": "1-8",
+      "phase": "end",
+      "reason": "新事件接替"
+    },
+    {
+      "id": "1-11",
+      "phase": "start",
+      "event": {
+        "事件": "公共牌刚出现重复点数",
+        "当事人": null,
+        "对方": null
+      },
+      "street": "turn",
+      "board": [
+        "Ks",
+        "7c",
+        "Qs",
+        "Qd"
+      ],
+      "pot": 130
+    },
+    {
+      "id": "1-11",
+      "phase": "request",
+      "name": "多丽丝",
+      "context": {
+        "触发": {
+          "事件": "公共牌刚出现重复点数",
+          "当事人": null,
+          "对方": null
+        },
+        "此刻": {
+          "阶段": "转牌圈",
+          "公共牌": [
+            "Ks",
+            "7c",
+            "Qs",
+            "Qd"
+          ],
+          "底池大盲数": 6.5,
+          "未弃牌人数": 3
+        },
+        "相关往事": [],
+        "发言者": {
+          "姓名": "多丽丝",
+          "处境": "还在局中",
+          "语气": "嘴快爱打趣",
+          "牌桌性格": "喜欢凑热闹"
+        },
+        "本事件对话": []
+      }
+    },
+    {
+      "id": "1-11",
+      "phase": "end",
+      "reason": "沉默或内容未通过校验"
+    },
+    {
+      "id": "1-13",
+      "phase": "start",
+      "event": {
+        "事件": "翻牌后主动下注施压",
+        "当事人": "弗兰克",
+        "对方": null,
+        "本轮共投入大盲数": 3.3
+      },
+      "street": "turn",
+      "board": [
+        "Ks",
+        "7c",
+        "Qs",
+        "Qd"
+      ],
+      "pot": 195
+    },
+    {
+      "id": "1-13",
+      "phase": "request",
+      "name": "多丽丝",
+      "context": {
+        "触发": {
+          "事件": "翻牌后主动下注施压",
+          "当事人": "弗兰克",
+          "对方": null,
+          "本轮共投入大盲数": 3.3
+        },
+        "此刻": {
+          "阶段": "转牌圈",
+          "公共牌": [
+            "Ks",
+            "7c",
+            "Qs",
+            "Qd"
+          ],
+          "底池大盲数": 9.8,
+          "未弃牌人数": 3
+        },
+        "相关往事": [],
+        "发言者": {
+          "姓名": "多丽丝",
+          "处境": "还在局中",
+          "语气": "嘴快爱打趣",
+          "牌桌性格": "喜欢凑热闹"
+        },
+        "本事件对话": []
+      }
+    },
+    {
+      "id": "1-13",
+      "phase": "line",
+      "name": "多丽丝",
+      "line": "弗兰克，你这手气可真够吓人的。",
+      "replyTo": null
+    },
+    {
+      "id": "1-13",
+      "phase": "end",
+      "reason": "进入下一轮"
+    },
+    {
+      "id": "1-18",
+      "phase": "start",
+      "event": {
+        "事件": "摊牌结算，有当事人时当事人获胜，否则有多个底池",
+        "当事人": "多丽丝",
+        "对方": null,
+        "净赢大盲数": 11
+      },
+      "street": "complete",
+      "board": [
+        "Ks",
+        "7c",
+        "Qs",
+        "Qd",
+        "6d"
+      ],
+      "pot": 325
+    },
+    {
+      "id": "1-18",
+      "phase": "request",
+      "name": "弗兰克",
+      "context": {
+        "触发": {
+          "事件": "摊牌结算，有当事人时当事人获胜，否则有多个底池",
+          "当事人": "多丽丝",
+          "对方": null,
+          "净赢大盲数": 11
+        },
+        "此刻": {
+          "阶段": "本手已结束",
+          "公共牌": [
+            "Ks",
+            "7c",
+            "Qs",
+            "Qd",
+            "6d"
+          ],
+          "底池大盲数": 16.3,
+          "未弃牌人数": 3
+        },
+        "相关往事": [],
+        "发言者": {
+          "姓名": "弗兰克",
+          "处境": "净输",
+          "语气": "随和，像熟人闲聊",
+          "牌桌性格": "喜欢凑热闹"
+        },
+        "本事件对话": []
+      }
+    },
+    {
+      "id": "1-18",
+      "phase": "line",
+      "name": "弗兰克",
+      "line": "多丽丝这手收得漂亮，恭喜恭喜。",
+      "replyTo": null
+    },
+    {
+      "id": "1-18",
+      "phase": "request",
+      "name": "多丽丝",
+      "context": {
+        "触发": {
+          "事件": "摊牌结算，有当事人时当事人获胜，否则有多个底池",
+          "当事人": "多丽丝",
+          "对方": null,
+          "净赢大盲数": 11
+        },
+        "此刻": {
+          "阶段": "本手已结束",
+          "公共牌": [
+            "Ks",
+            "7c",
+            "Qs",
+            "Qd",
+            "6d"
+          ],
+          "底池大盲数": 16.3,
+          "未弃牌人数": 3
+        },
+        "相关往事": [],
+        "发言者": {
+          "姓名": "多丽丝",
+          "处境": "净赢",
+          "语气": "嘴快爱打趣",
+          "牌桌性格": "喜欢凑热闹"
+        },
+        "本事件对话": [
+          [
+            "弗兰克",
+            "多丽丝这手收得漂亮，恭喜恭喜。"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "1-18",
+      "phase": "line",
+      "name": "多丽丝",
+      "line": "哎哟，谢谢啦，今天手气站我这边。",
+      "replyTo": "弗兰克"
+    },
+    {
+      "id": "1-18",
+      "phase": "end",
+      "reason": "已回应一次"
+    },
+    {
+      "id": "2-2",
+      "phase": "start",
+      "event": {
+        "事件": "翻牌前主动加注",
+        "当事人": "弗兰克",
+        "对方": null,
+        "本轮共投入大盲数": 2.3
+      },
+      "street": "preflop",
+      "board": [],
+      "pot": 75
+    },
+    {
+      "id": "2-2",
+      "phase": "request",
+      "name": "玛吉",
+      "context": {
+        "触发": {
+          "事件": "翻牌前主动加注",
+          "当事人": "弗兰克",
+          "对方": null,
+          "本轮共投入大盲数": 2.3
+        },
+        "此刻": {
+          "阶段": "翻牌前",
+          "公共牌": [],
+          "底池大盲数": 3.8,
+          "未弃牌人数": 5
+        },
+        "相关往事": [],
+        "发言者": {
+          "姓名": "玛吉",
+          "处境": "还在局中",
+          "语气": "嘴快爱打趣",
+          "牌桌性格": "谨慎挑剔"
+        },
+        "本事件对话": []
+      }
+    },
+    {
+      "id": "2-2",
+      "phase": "line",
+      "name": "玛吉",
+      "line": "弗兰克，你这加注倒是挺利索。",
+      "replyTo": null
+    },
+    {
+      "id": "2-2",
+      "phase": "request",
+      "name": "弗兰克",
+      "context": {
+        "触发": {
+          "事件": "翻牌前主动加注",
+          "当事人": "弗兰克",
+          "对方": null,
+          "本轮共投入大盲数": 2.3
+        },
+        "此刻": {
+          "阶段": "翻牌前",
+          "公共牌": [],
+          "底池大盲数": 6,
+          "未弃牌人数": 5
+        },
+        "相关往事": [],
+        "发言者": {
+          "姓名": "弗兰克",
+          "处境": "还在局中",
+          "语气": "随和，像熟人闲聊",
+          "牌桌性格": "喜欢凑热闹"
+        },
+        "本事件对话": [
+          [
+            "玛吉",
+            "弗兰克，你这加注倒是挺利索。"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "2-2",
+      "phase": "line",
+      "name": "弗兰克",
+      "line": "凑个热闹嘛，别太当真。",
+      "replyTo": "玛吉"
+    },
+    {
+      "id": "2-2",
+      "phase": "end",
+      "reason": "已回应一次"
+    },
+    {
+      "id": "2-6",
+      "phase": "start",
+      "event": {
+        "事件": "至少三人一起看翻牌",
+        "当事人": null,
+        "对方": null
+      },
+      "street": "flop",
+      "board": [
+        "4h",
+        "3h",
+        "9d"
+      ],
+      "pot": 155
+    },
+    {
+      "id": "2-6",
+      "phase": "request",
+      "name": "多丽丝",
+      "context": {
+        "触发": {
+          "事件": "至少三人一起看翻牌",
+          "当事人": null,
+          "对方": null
+        },
+        "此刻": {
+          "阶段": "翻牌圈",
+          "公共牌": [
+            "4h",
+            "3h",
+            "9d"
+          ],
+          "底池大盲数": 7.8,
+          "未弃牌人数": 3
+        },
+        "相关往事": [
+          {
+            "几手前": 1,
+            "事件": "摊牌结算，有当事人时当事人获胜，否则有多个底池",
+            "当事人": "多丽丝",
+            "对方": null,
+            "净赢大盲数": 11
+          }
+        ],
+        "发言者": {
+          "姓名": "多丽丝",
+          "处境": "还在局中",
+          "语气": "嘴快爱打趣",
+          "牌桌性格": "喜欢凑热闹"
+        },
+        "本事件对话": []
+      }
+    },
+    {
+      "id": "2-6",
+      "phase": "line",
+      "name": "多丽丝",
+      "line": "三家凑一块儿看翻牌，这热闹我爱凑。",
+      "replyTo": null
+    },
+    {
+      "id": "2-6",
+      "phase": "end",
+      "reason": "单句收尾"
+    },
+    {
+      "id": "2-8",
+      "phase": "start",
+      "event": {
+        "事件": "翻牌后主动下注施压",
+        "当事人": "弗兰克",
+        "对方": null,
+        "本轮共投入大盲数": 3.9
+      },
+      "street": "flop",
+      "board": [
+        "4h",
+        "3h",
+        "9d"
+      ],
+      "pot": 233
+    },
+    {
+      "id": "2-8",
+      "phase": "request",
+      "name": "玛吉",
+      "context": {
+        "触发": {
+          "事件": "翻牌后主动下注施压",
+          "当事人": "弗兰克",
+          "对方": null,
+          "本轮共投入大盲数": 3.9
+        },
+        "此刻": {
+          "阶段": "翻牌圈",
+          "公共牌": [
+            "4h",
+            "3h",
+            "9d"
+          ],
+          "底池大盲数": 11.7,
+          "未弃牌人数": 3
+        },
+        "相关往事": [],
+        "发言者": {
+          "姓名": "玛吉",
+          "处境": "已弃牌，仍在旁观",
+          "语气": "嘴快爱打趣",
+          "牌桌性格": "谨慎挑剔"
+        },
+        "本事件对话": []
+      }
+    },
+    {
+      "id": "2-8",
+      "phase": "line",
+      "name": "玛吉",
+      "line": "弗兰克，你这手劲儿可真够足的。",
+      "replyTo": null
+    },
+    {
+      "id": "2-8",
+      "phase": "end",
+      "reason": "新事件接替"
+    },
+    {
+      "id": "2-12",
+      "phase": "start",
+      "event": {
+        "事件": "下重注施压",
+        "当事人": "弗兰克",
+        "对方": null,
+        "本轮共投入大盲数": 9.8
+      },
+      "street": "turn",
+      "board": [
+        "4h",
+        "3h",
+        "9d",
+        "4d"
+      ],
+      "pot": 584
+    },
+    {
+      "id": "2-12",
+      "phase": "request",
+      "name": "多丽丝",
+      "context": {
+        "触发": {
+          "事件": "下重注施压",
+          "当事人": "弗兰克",
+          "对方": null,
+          "本轮共投入大盲数": 9.8
+        },
+        "此刻": {
+          "阶段": "转牌圈",
+          "公共牌": [
+            "4h",
+            "3h",
+            "9d",
+            "4d"
+          ],
+          "底池大盲数": 29.2,
+          "未弃牌人数": 3
+        },
+        "相关往事": [
+          {
+            "几手前": 1,
+            "事件": "摊牌结算，有当事人时当事人获胜，否则有多个底池",
+            "当事人": "多丽丝",
+            "对方": null,
+            "净赢大盲数": 11
+          }
+        ],
+        "发言者": {
+          "姓名": "多丽丝",
+          "处境": "还在局中",
+          "语气": "嘴快爱打趣",
+          "牌桌性格": "喜欢凑热闹"
+        },
+        "本事件对话": []
+      }
+    },
+    {
+      "id": "2-12",
+      "phase": "line",
+      "name": "多丽丝",
+      "line": "弗兰克，你这注下得可真够狠的。",
+      "replyTo": null
+    },
+    {
+      "id": "2-12",
+      "phase": "request",
+      "name": "弗兰克",
+      "context": {
+        "触发": {
+          "事件": "下重注施压",
+          "当事人": "弗兰克",
+          "对方": null,
+          "本轮共投入大盲数": 9.8
+        },
+        "此刻": {
+          "阶段": "转牌圈",
+          "公共牌": [
+            "4h",
+            "3h",
+            "9d",
+            "4d"
+          ],
+          "底池大盲数": 29.2,
+          "未弃牌人数": 3
+        },
+        "相关往事": [],
+        "发言者": {
+          "姓名": "弗兰克",
+          "处境": "还在局中",
+          "语气": "随和，像熟人闲聊",
+          "牌桌性格": "喜欢凑热闹"
+        },
+        "本事件对话": [
+          [
+            "多丽丝",
+            "弗兰克，你这注下得可真够狠的。"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "2-12",
+      "phase": "end",
+      "reason": "沉默或内容未通过校验"
+    },
+    {
+      "id": "2-14",
+      "phase": "start",
+      "event": {
+        "事件": "公共牌新增同花色牌，已有至少三张同花色",
+        "当事人": null,
+        "对方": null
+      },
+      "street": "river",
+      "board": [
+        "4h",
+        "3h",
+        "9d",
+        "4d",
+        "Ad"
+      ],
+      "pot": 974
+    },
+    {
+      "id": "2-14",
+      "phase": "request",
+      "name": "弗兰克",
+      "context": {
+        "触发": {
+          "事件": "公共牌新增同花色牌，已有至少三张同花色",
+          "当事人": null,
+          "对方": null
+        },
+        "此刻": {
+          "阶段": "河牌圈",
+          "公共牌": [
+            "4h",
+            "3h",
+            "9d",
+            "4d",
+            "Ad"
+          ],
+          "底池大盲数": 48.7,
+          "未弃牌人数": 3
+        },
+        "相关往事": [],
+        "发言者": {
+          "姓名": "弗兰克",
+          "处境": "还在局中",
+          "语气": "随和，像熟人闲聊",
+          "牌桌性格": "喜欢凑热闹"
+        },
+        "本事件对话": []
+      }
+    },
+    {
+      "id": "2-14",
+      "phase": "line",
+      "name": "弗兰克",
+      "line": "这牌面有点意思啊。",
+      "replyTo": null
+    },
+    {
+      "id": "2-14",
+      "phase": "request",
+      "name": "多丽丝",
+      "context": {
+        "触发": {
+          "事件": "公共牌新增同花色牌，已有至少三张同花色",
+          "当事人": null,
+          "对方": null
+        },
+        "此刻": {
+          "阶段": "河牌圈",
+          "公共牌": [
+            "4h",
+            "3h",
+            "9d",
+            "4d",
+            "Ad"
+          ],
+          "底池大盲数": 48.7,
+          "未弃牌人数": 3
+        },
+        "相关往事": [
+          {
+            "几手前": 1,
+            "事件": "摊牌结算，有当事人时当事人获胜，否则有多个底池",
+            "当事人": "多丽丝",
+            "对方": null,
+            "净赢大盲数": 11
+          }
+        ],
+        "发言者": {
+          "姓名": "多丽丝",
+          "处境": "还在局中",
+          "语气": "嘴快爱打趣",
+          "牌桌性格": "喜欢凑热闹"
+        },
+        "本事件对话": [
+          [
+            "弗兰克",
+            "这牌面有点意思啊。"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "2-14",
+      "phase": "end",
+      "reason": "请求失败"
+    },
+    {
+      "id": "2-17",
+      "phase": "start",
+      "event": {
+        "事件": "本手赢得一大笔，对方是净损失最多的座位",
+        "当事人": "多丽丝",
+        "对方": "真人牌友",
+        "净赢大盲数": 32.8
+      },
+      "street": "complete",
+      "board": [
+        "4h",
+        "3h",
+        "9d",
+        "4d",
+        "Ad"
+      ],
+      "pot": 974
+    },
+    {
+      "id": "2-17",
+      "phase": "request",
+      "name": "多丽丝",
+      "context": {
+        "触发": {
+          "事件": "本手赢得一大笔，对方是净损失最多的座位",
+          "当事人": "多丽丝",
+          "对方": "真人牌友",
+          "净赢大盲数": 32.8
+        },
+        "此刻": {
+          "阶段": "本手已结束",
+          "公共牌": [
+            "4h",
+            "3h",
+            "9d",
+            "4d",
+            "Ad"
+          ],
+          "底池大盲数": 48.7,
+          "未弃牌人数": 3
+        },
+        "相关往事": [
+          {
+            "几手前": 1,
+            "事件": "摊牌结算，有当事人时当事人获胜，否则有多个底池",
+            "当事人": "多丽丝",
+            "对方": null,
+            "净赢大盲数": 11
+          }
+        ],
+        "发言者": {
+          "姓名": "多丽丝",
+          "处境": "净赢",
+          "语气": "嘴快爱打趣",
+          "牌桌性格": "喜欢凑热闹"
+        },
+        "本事件对话": []
+      }
+    },
+    {
+      "id": "2-17",
+      "phase": "line",
+      "name": "多丽丝",
+      "line": "哎呀，这波我可赚翻了！",
+      "replyTo": null
+    },
+    {
+      "id": "2-17",
+      "phase": "request",
+      "name": "弗兰克",
+      "context": {
+        "触发": {
+          "事件": "本手赢得一大笔，对方是净损失最多的座位",
+          "当事人": "多丽丝",
+          "对方": "真人牌友",
+          "净赢大盲数": 32.8
+        },
+        "此刻": {
+          "阶段": "本手已结束",
+          "公共牌": [
+            "4h",
+            "3h",
+            "9d",
+            "4d",
+            "Ad"
+          ],
+          "底池大盲数": 48.7,
+          "未弃牌人数": 3
+        },
+        "相关往事": [
+          {
+            "几手前": 1,
+            "事件": "摊牌结算，有当事人时当事人获胜，否则有多个底池",
+            "当事人": "多丽丝",
+            "对方": null,
+            "净赢大盲数": 11
+          }
+        ],
+        "发言者": {
+          "姓名": "弗兰克",
+          "处境": "净输",
+          "语气": "随和，像熟人闲聊",
+          "牌桌性格": "喜欢凑热闹"
+        },
+        "本事件对话": [
+          [
+            "多丽丝",
+            "哎呀，这波我可赚翻了！"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "2-17",
+      "phase": "line",
+      "name": "弗兰克",
+      "line": "手气来了挡都挡不住啊。",
+      "replyTo": "多丽丝"
+    },
+    {
+      "id": "2-17",
+      "phase": "end",
+      "reason": "已回应一次"
+    },
+    {
+      "id": "3-4",
+      "phase": "start",
+      "event": {
+        "事件": "翻牌前主动加注",
+        "当事人": "真人牌友",
+        "对方": null,
+        "本轮共投入大盲数": 2
+      },
+      "street": "preflop",
+      "board": [],
+      "pot": 90
+    },
+    {
+      "id": "3-4",
+      "phase": "request",
+      "name": "多丽丝",
+      "context": {
+        "触发": {
+          "事件": "翻牌前主动加注",
+          "当事人": "真人牌友",
+          "对方": null,
+          "本轮共投入大盲数": 2
+        },
+        "此刻": {
+          "阶段": "翻牌前",
+          "公共牌": [],
+          "底池大盲数": 4.5,
+          "未弃牌人数": 4
+        },
+        "相关往事": [
+          {
+            "几手前": 2,
+            "事件": "摊牌结算，有当事人时当事人获胜，否则有多个底池",
+            "当事人": "多丽丝",
+            "对方": null,
+            "净赢大盲数": 11
+          },
+          {
+            "几手前": 1,
+            "事件": "本手赢得一大笔，对方是净损失最多的座位",
+            "当事人": "多丽丝",
+            "对方": "真人牌友",
+            "净赢大盲数": 32.8
+          }
+        ],
+        "发言者": {
+          "姓名": "多丽丝",
+          "处境": "还在局中",
+          "语气": "嘴快爱打趣",
+          "牌桌性格": "喜欢凑热闹"
+        },
+        "本事件对话": []
+      }
+    },
+    {
+      "id": "3-4",
+      "phase": "line",
+      "name": "多丽丝",
+      "line": "哟，手气正旺呢你。",
+      "replyTo": null
+    },
+    {
+      "id": "3-4",
+      "phase": "end",
+      "reason": "单句收尾"
+    },
+    {
+      "id": "3-11",
+      "phase": "start",
+      "event": {
+        "事件": "公共牌刚连成四张",
+        "当事人": null,
+        "对方": null
+      },
+      "street": "river",
+      "board": [
+        "9c",
+        "Jd",
+        "Ah",
+        "8c",
+        "Th"
+      ],
+      "pot": 110
+    },
+    {
+      "id": "3-11",
+      "phase": "request",
+      "name": "多丽丝",
+      "context": {
+        "触发": {
+          "事件": "公共牌刚连成四张",
+          "当事人": null,
+          "对方": null
+        },
+        "此刻": {
+          "阶段": "河牌圈",
+          "公共牌": [
+            "9c",
+            "Jd",
+            "Ah",
+            "8c",
+            "Th"
+          ],
+          "底池大盲数": 5.5,
+          "未弃牌人数": 2
+        },
+        "相关往事": [
+          {
+            "几手前": 2,
+            "事件": "摊牌结算，有当事人时当事人获胜，否则有多个底池",
+            "当事人": "多丽丝",
+            "对方": null,
+            "净赢大盲数": 11
+          },
+          {
+            "几手前": 1,
+            "事件": "本手赢得一大笔，对方是净损失最多的座位",
+            "当事人": "多丽丝",
+            "对方": "真人牌友",
+            "净赢大盲数": 32.8
+          }
+        ],
+        "发言者": {
+          "姓名": "多丽丝",
+          "处境": "还在局中",
+          "语气": "嘴快爱打趣",
+          "牌桌性格": "喜欢凑热闹"
+        },
+        "本事件对话": []
+      }
+    },
+    {
+      "id": "3-11",
+      "phase": "line",
+      "name": "多丽丝",
+      "line": "这牌面连成串了，真会凑热闹。",
+      "replyTo": null
+    },
+    {
+      "id": "3-11",
+      "phase": "end",
+      "reason": "新事件接替"
+    },
+    {
+      "id": "3-13",
+      "phase": "start",
+      "event": {
+        "事件": "摊牌结算，有当事人时当事人获胜，否则有多个底池",
+        "当事人": "真人牌友",
+        "对方": "多丽丝",
+        "净赢大盲数": 3.5
+      },
+      "street": "complete",
+      "board": [
+        "9c",
+        "Jd",
+        "Ah",
+        "8c",
+        "Th"
+      ],
+      "pot": 110
+    },
+    {
+      "id": "3-13",
+      "phase": "request",
+      "name": "泰德",
+      "context": {
+        "触发": {
+          "事件": "摊牌结算，有当事人时当事人获胜，否则有多个底池",
+          "当事人": "真人牌友",
+          "对方": "多丽丝",
+          "净赢大盲数": 3.5
+        },
+        "此刻": {
+          "阶段": "本手已结束",
+          "公共牌": [
+            "9c",
+            "Jd",
+            "Ah",
+            "8c",
+            "Th"
+          ],
+          "底池大盲数": 5.5,
+          "未弃牌人数": 2
+        },
+        "相关往事": [
+          {
+            "几手前": 2,
+            "事件": "摊牌结算，有当事人时当事人获胜，否则有多个底池",
+            "当事人": "多丽丝",
+            "对方": null,
+            "净赢大盲数": 11
+          },
+          {
+            "几手前": 1,
+            "事件": "本手赢得一大笔，对方是净损失最多的座位",
+            "当事人": "多丽丝",
+            "对方": "真人牌友",
+            "净赢大盲数": 32.8
+          }
+        ],
+        "发言者": {
+          "姓名": "泰德",
+          "处境": "净输",
+          "语气": "嘴快爱打趣",
+          "牌桌性格": "喜欢凑热闹"
+        },
+        "本事件对话": []
+      }
+    },
+    {
+      "id": "3-13",
+      "phase": "line",
+      "name": "泰德",
+      "line": "多丽丝这运气也太旺了吧！",
+      "replyTo": null
+    },
+    {
+      "id": "3-13",
+      "phase": "end",
+      "reason": "单句收尾"
+    },
+    {
+      "id": "4-6",
+      "phase": "start",
+      "event": {
+        "事件": "至少三人一起看翻牌",
+        "当事人": null,
+        "对方": null
+      },
+      "street": "flop",
+      "board": [
+        "Kh",
+        "4h",
+        "7s"
+      ],
+      "pot": 70
+    },
+    {
+      "id": "4-6",
+      "phase": "request",
+      "name": "弗兰克",
+      "context": {
+        "触发": {
+          "事件": "至少三人一起看翻牌",
+          "当事人": null,
+          "对方": null
+        },
+        "此刻": {
+          "阶段": "翻牌圈",
+          "公共牌": [
+            "Kh",
+            "4h",
+            "7s"
+          ],
+          "底池大盲数": 3.5,
+          "未弃牌人数": 3
+        },
+        "相关往事": [],
+        "发言者": {
+          "姓名": "弗兰克",
+          "处境": "还在局中",
+          "语气": "随和，像熟人闲聊",
+          "牌桌性格": "喜欢凑热闹"
+        },
+        "本事件对话": []
+      }
+    },
+    {
+      "id": "4-6",
+      "phase": "line",
+      "name": "弗兰克",
+      "line": "哟，都跟进来啦，这翻牌有意思。",
+      "replyTo": null
+    },
+    {
+      "id": "4-6",
+      "phase": "request",
+      "name": "多丽丝",
+      "context": {
+        "触发": {
+          "事件": "至少三人一起看翻牌",
+          "当事人": null,
+          "对方": null
+        },
+        "此刻": {
+          "阶段": "翻牌圈",
+          "公共牌": [
+            "Kh",
+            "4h",
+            "7s"
+          ],
+          "底池大盲数": 3.5,
+          "未弃牌人数": 3
+        },
+        "相关往事": [
+          {
+            "几手前": 2,
+            "事件": "本手赢得一大笔，对方是净损失最多的座位",
+            "当事人": "多丽丝",
+            "对方": "真人牌友",
+            "净赢大盲数": 32.8
+          },
+          {
+            "几手前": 1,
+            "事件": "摊牌结算，有当事人时当事人获胜，否则有多个底池",
+            "当事人": "真人牌友",
+            "对方": "多丽丝",
+            "净赢大盲数": 3.5
+          }
+        ],
+        "发言者": {
+          "姓名": "多丽丝",
+          "处境": "还在局中",
+          "语气": "嘴快爱打趣",
+          "牌桌性格": "喜欢凑热闹"
+        },
+        "本事件对话": [
+          [
+            "弗兰克",
+            "哟，都跟进来啦，这翻牌有意思。"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "4-6",
+      "phase": "end",
+      "reason": "进入下一轮"
+    },
+    {
+      "id": "4-10",
+      "phase": "start",
+      "event": {
+        "事件": "翻牌后主动下注施压",
+        "当事人": "弗兰克",
+        "对方": null,
+        "本轮共投入大盲数": 1.8
+      },
+      "street": "turn",
+      "board": [
+        "Kh",
+        "4h",
+        "7s",
+        "Tc"
+      ],
+      "pot": 105
+    },
+    {
+      "id": "4-10",
+      "phase": "request",
+      "name": "多丽丝",
+      "context": {
+        "触发": {
+          "事件": "翻牌后主动下注施压",
+          "当事人": "弗兰克",
+          "对方": null,
+          "本轮共投入大盲数": 1.8
+        },
+        "此刻": {
+          "阶段": "转牌圈",
+          "公共牌": [
+            "Kh",
+            "4h",
+            "7s",
+            "Tc"
+          ],
+          "底池大盲数": 5.3,
+          "未弃牌人数": 3
+        },
+        "相关往事": [
+          {
+            "几手前": 2,
+            "事件": "本手赢得一大笔，对方是净损失最多的座位",
+            "当事人": "多丽丝",
+            "对方": "真人牌友",
+            "净赢大盲数": 32.8
+          },
+          {
+            "几手前": 1,
+            "事件": "摊牌结算，有当事人时当事人获胜，否则有多个底池",
+            "当事人": "真人牌友",
+            "对方": "多丽丝",
+            "净赢大盲数": 3.5
+          }
+        ],
+        "发言者": {
+          "姓名": "多丽丝",
+          "处境": "还在局中",
+          "语气": "嘴快爱打趣",
+          "牌桌性格": "喜欢凑热闹"
+        },
+        "本事件对话": []
+      }
+    },
+    {
+      "id": "4-10",
+      "phase": "line",
+      "name": "多丽丝",
+      "line": "弗兰克这注下得挺凶啊，我还没走呢。",
+      "replyTo": null
+    },
+    {
+      "id": "4-10",
+      "phase": "end",
+      "reason": "进入下一轮"
+    },
+    {
+      "id": "4-15",
+      "phase": "start",
+      "event": {
+        "事件": "摊牌结算，有当事人时当事人获胜，否则有多个底池",
+        "当事人": "多丽丝",
+        "对方": null,
+        "净赢大盲数": 6
+      },
+      "street": "complete",
+      "board": [
+        "Kh",
+        "4h",
+        "7s",
+        "Tc",
+        "Ad"
+      ],
+      "pot": 175
+    },
+    {
+      "id": "4-15",
+      "phase": "request",
+      "name": "弗兰克",
+      "context": {
+        "触发": {
+          "事件": "摊牌结算，有当事人时当事人获胜，否则有多个底池",
+          "当事人": "多丽丝",
+          "对方": null,
+          "净赢大盲数": 6
+        },
+        "此刻": {
+          "阶段": "本手已结束",
+          "公共牌": [
+            "Kh",
+            "4h",
+            "7s",
+            "Tc",
+            "Ad"
+          ],
+          "底池大盲数": 8.8,
+          "未弃牌人数": 3
+        },
+        "相关往事": [
+          {
+            "几手前": 2,
+            "事件": "本手赢得一大笔，对方是净损失最多的座位",
+            "当事人": "多丽丝",
+            "对方": "真人牌友",
+            "净赢大盲数": 32.8
+          },
+          {
+            "几手前": 1,
+            "事件": "摊牌结算，有当事人时当事人获胜，否则有多个底池",
+            "当事人": "真人牌友",
+            "对方": "多丽丝",
+            "净赢大盲数": 3.5
+          }
+        ],
+        "发言者": {
+          "姓名": "弗兰克",
+          "处境": "净输",
+          "语气": "随和，像熟人闲聊",
+          "牌桌性格": "喜欢凑热闹"
+        },
+        "本事件对话": []
+      }
+    },
+    {
+      "id": "4-15",
+      "phase": "line",
+      "name": "弗兰克",
+      "line": "多丽丝这手可以啊，总算回点血了。",
+      "replyTo": null
+    },
+    {
+      "id": "4-15",
+      "phase": "request",
+      "name": "多丽丝",
+      "context": {
+        "触发": {
+          "事件": "摊牌结算，有当事人时当事人获胜，否则有多个底池",
+          "当事人": "多丽丝",
+          "对方": null,
+          "净赢大盲数": 6
+        },
+        "此刻": {
+          "阶段": "本手已结束",
+          "公共牌": [
+            "Kh",
+            "4h",
+            "7s",
+            "Tc",
+            "Ad"
+          ],
+          "底池大盲数": 8.8,
+          "未弃牌人数": 3
+        },
+        "相关往事": [
+          {
+            "几手前": 2,
+            "事件": "本手赢得一大笔，对方是净损失最多的座位",
+            "当事人": "多丽丝",
+            "对方": "真人牌友",
+            "净赢大盲数": 32.8
+          },
+          {
+            "几手前": 1,
+            "事件": "摊牌结算，有当事人时当事人获胜，否则有多个底池",
+            "当事人": "真人牌友",
+            "对方": "多丽丝",
+            "净赢大盲数": 3.5
+          }
+        ],
+        "发言者": {
+          "姓名": "多丽丝",
+          "处境": "净赢",
+          "语气": "嘴快爱打趣",
+          "牌桌性格": "喜欢凑热闹"
+        },
+        "本事件对话": [
+          [
+            "弗兰克",
+            "多丽丝这手可以啊，总算回点血了。"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "4-15",
+      "phase": "line",
+      "name": "多丽丝",
+      "line": "回血？我这是刚热身呢。",
+      "replyTo": "弗兰克"
+    },
+    {
+      "id": "4-15",
+      "phase": "end",
+      "reason": "已回应一次"
+    },
+    {
+      "id": "5-5",
+      "phase": "start",
+      "event": {
+        "事件": "面对前一位的进攻又加了一次",
+        "当事人": "弗兰克",
+        "对方": "真人牌友",
+        "本轮共投入大盲数": 7
+      },
+      "street": "preflop",
+      "board": [],
+      "pot": 200
+    },
+    {
+      "id": "5-5",
+      "phase": "request",
+      "name": "多丽丝",
+      "context": {
+        "触发": {
+          "事件": "面对前一位的进攻又加了一次",
+          "当事人": "弗兰克",
+          "对方": "真人牌友",
+          "本轮共投入大盲数": 7
+        },
+        "此刻": {
+          "阶段": "翻牌前",
+          "公共牌": [],
+          "底池大盲数": 10,
+          "未弃牌人数": 3
+        },
+        "相关往事": [
+          {
+            "几手前": 2,
+            "事件": "摊牌结算，有当事人时当事人获胜，否则有多个底池",
+            "当事人": "真人牌友",
+            "对方": "多丽丝",
+            "净赢大盲数": 3.5
+          },
+          {
+            "几手前": 1,
+            "事件": "摊牌结算，有当事人时当事人获胜，否则有多个底池",
+            "当事人": "多丽丝",
+            "对方": null,
+            "净赢大盲数": 6
+          }
+        ],
+        "发言者": {
+          "姓名": "多丽丝",
+          "处境": "还在局中",
+          "语气": "嘴快爱打趣",
+          "牌桌性格": "喜欢凑热闹"
+        },
+        "本事件对话": []
+      }
+    },
+    {
+      "id": "5-5",
+      "phase": "line",
+      "name": "多丽丝",
+      "line": "弗兰克，你这是要吓跑我们呀。",
+      "replyTo": null
+    },
+    {
+      "id": "5-5",
+      "phase": "request",
+      "name": "弗兰克",
+      "context": {
+        "触发": {
+          "事件": "面对前一位的进攻又加了一次",
+          "当事人": "弗兰克",
+          "对方": "真人牌友",
+          "本轮共投入大盲数": 7
+        },
+        "此刻": {
+          "阶段": "翻牌前",
+          "公共牌": [],
+          "底池大盲数": 16,
+          "未弃牌人数": 3
+        },
+        "相关往事": [
+          {
+            "几手前": 3,
+            "事件": "本手赢得一大笔，对方是净损失最多的座位",
+            "当事人": "多丽丝",
+            "对方": "真人牌友",
+            "净赢大盲数": 32.8
+          },
+          {
+            "几手前": 2,
+            "事件": "摊牌结算，有当事人时当事人获胜，否则有多个底池",
+            "当事人": "真人牌友",
+            "对方": "多丽丝",
+            "净赢大盲数": 3.5
+          }
+        ],
+        "发言者": {
+          "姓名": "弗兰克",
+          "处境": "还在局中",
+          "语气": "随和，像熟人闲聊",
+          "牌桌性格": "喜欢凑热闹"
+        },
+        "本事件对话": [
+          [
+            "多丽丝",
+            "弗兰克，你这是要吓跑我们呀。"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "5-5",
+      "phase": "line",
+      "name": "弗兰克",
+      "line": "行啊，那我再添点热闹。",
+      "replyTo": "多丽丝"
+    },
+    {
+      "id": "5-5",
+      "phase": "end",
+      "reason": "已回应一次"
+    },
+    {
+      "id": "5-7",
+      "phase": "start",
+      "event": {
+        "事件": "底池刚跨过二十个大盲的门槛",
+        "当事人": null,
+        "对方": null
+      },
+      "street": "flop",
+      "board": [
+        "2c",
+        "9d",
+        "Kd"
+      ],
+      "pot": 420
+    },
+    {
+      "id": "5-7",
+      "phase": "end",
+      "reason": "新事件接替"
+    },
+    {
+      "id": "5-8",
+      "phase": "start",
+      "event": {
+        "事件": "下重注施压",
+        "当事人": "弗兰克",
+        "对方": null,
+        "本轮共投入大盲数": 10.5
+      },
+      "street": "flop",
+      "board": [
+        "2c",
+        "9d",
+        "Kd"
+      ],
+      "pot": 630
+    },
+    {
+      "id": "5-8",
+      "phase": "request",
+      "name": "玛吉",
+      "context": {
+        "触发": {
+          "事件": "下重注施压",
+          "当事人": "弗兰克",
+          "对方": null,
+          "本轮共投入大盲数": 10.5
+        },
+        "此刻": {
+          "阶段": "翻牌圈",
+          "公共牌": [
+            "2c",
+            "9d",
+            "Kd"
+          ],
+          "底池大盲数": 31.5,
+          "未弃牌人数": 3
+        },
+        "相关往事": [],
+        "发言者": {
+          "姓名": "玛吉",
+          "处境": "已弃牌，仍在旁观",
+          "语气": "嘴快爱打趣",
+          "牌桌性格": "谨慎挑剔"
+        },
+        "本事件对话": []
+      }
+    },
+    {
+      "id": "5-8",
+      "phase": "end",
+      "reason": "请求失败"
+    },
+    {
+      "id": "5-10",
+      "phase": "start",
+      "event": {
+        "事件": "公共牌刚出现重复点数",
+        "当事人": null,
+        "对方": null
+      },
+      "street": "turn",
+      "board": [
+        "2c",
+        "9d",
+        "Kd",
+        "9s"
+      ],
+      "pot": 1050
+    },
+    {
+      "id": "5-10",
+      "phase": "request",
+      "name": "弗兰克",
+      "context": {
+        "触发": {
+          "事件": "公共牌刚出现重复点数",
+          "当事人": null,
+          "对方": null
+        },
+        "此刻": {
+          "阶段": "转牌圈",
+          "公共牌": [
+            "2c",
+            "9d",
+            "Kd",
+            "9s"
+          ],
+          "底池大盲数": 52.5,
+          "未弃牌人数": 3
+        },
+        "相关往事": [],
+        "发言者": {
+          "姓名": "弗兰克",
+          "处境": "还在局中",
+          "语气": "随和，像熟人闲聊",
+          "牌桌性格": "喜欢凑热闹"
+        },
+        "本事件对话": []
+      }
+    },
+    {
+      "id": "5-10",
+      "phase": "end",
+      "reason": "沉默或内容未通过校验"
+    },
+    {
+      "id": "5-11",
+      "phase": "start",
+      "event": {
+        "事件": "下重注施压",
+        "当事人": "弗兰克",
+        "对方": null,
+        "本轮共投入大盲数": 26.3
+      },
+      "street": "turn",
+      "board": [
+        "2c",
+        "9d",
+        "Kd",
+        "9s"
+      ],
+      "pot": 1575
+    },
+    {
+      "id": "5-11",
+      "phase": "request",
+      "name": "多丽丝",
+      "context": {
+        "触发": {
+          "事件": "下重注施压",
+          "当事人": "弗兰克",
+          "对方": null,
+          "本轮共投入大盲数": 26.3
+        },
+        "此刻": {
+          "阶段": "转牌圈",
+          "公共牌": [
+            "2c",
+            "9d",
+            "Kd",
+            "9s"
+          ],
+          "底池大盲数": 78.8,
+          "未弃牌人数": 3
+        },
+        "相关往事": [
+          {
+            "几手前": 2,
+            "事件": "摊牌结算，有当事人时当事人获胜，否则有多个底池",
+            "当事人": "真人牌友",
+            "对方": "多丽丝",
+            "净赢大盲数": 3.5
+          },
+          {
+            "几手前": 1,
+            "事件": "摊牌结算，有当事人时当事人获胜，否则有多个底池",
+            "当事人": "多丽丝",
+            "对方": null,
+            "净赢大盲数": 6
+          }
+        ],
+        "发言者": {
+          "姓名": "多丽丝",
+          "处境": "还在局中",
+          "语气": "嘴快爱打趣",
+          "牌桌性格": "喜欢凑热闹"
+        },
+        "本事件对话": []
+      }
+    },
+    {
+      "id": "5-11",
+      "phase": "line",
+      "name": "多丽丝",
+      "line": "弗兰克，你这手笔可真够吓人的。",
+      "replyTo": null
+    },
+    {
+      "id": "5-11",
+      "phase": "request",
+      "name": "弗兰克",
+      "context": {
+        "触发": {
+          "事件": "下重注施压",
+          "当事人": "弗兰克",
+          "对方": null,
+          "本轮共投入大盲数": 26.3
+        },
+        "此刻": {
+          "阶段": "转牌圈",
+          "公共牌": [
+            "2c",
+            "9d",
+            "Kd",
+            "9s"
+          ],
+          "底池大盲数": 105,
+          "未弃牌人数": 3
+        },
+        "相关往事": [],
+        "发言者": {
+          "姓名": "弗兰克",
+          "处境": "还在局中",
+          "语气": "随和，像熟人闲聊",
+          "牌桌性格": "喜欢凑热闹"
+        },
+        "本事件对话": [
+          [
+            "多丽丝",
+            "弗兰克，你这手笔可真够吓人的。"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "5-11",
+      "phase": "line",
+      "name": "弗兰克",
+      "line": "哈哈，别慌，我就凑个热闹。",
+      "replyTo": "多丽丝"
+    },
+    {
+      "id": "5-11",
+      "phase": "end",
+      "reason": "已回应一次"
+    },
+    {
+      "id": "5-16",
+      "phase": "start",
+      "event": {
+        "事件": "本手赢得一大笔，对方是净损失最多的座位",
+        "当事人": "弗兰克",
+        "对方": "多丽丝",
+        "净赢大盲数": 87.5
+      },
+      "street": "complete",
+      "board": [
+        "2c",
+        "9d",
+        "Kd",
+        "9s",
+        "Tc"
+      ],
+      "pot": 2625
+    },
+    {
+      "id": "5-16",
+      "phase": "request",
+      "name": "多丽丝",
+      "context": {
+        "触发": {
+          "事件": "本手赢得一大笔，对方是净损失最多的座位",
+          "当事人": "弗兰克",
+          "对方": "多丽丝",
+          "净赢大盲数": 87.5
+        },
+        "此刻": {
+          "阶段": "本手已结束",
+          "公共牌": [
+            "2c",
+            "9d",
+            "Kd",
+            "9s",
+            "Tc"
+          ],
+          "底池大盲数": 131.3,
+          "未弃牌人数": 3
+        },
+        "相关往事": [
+          {
+            "几手前": 2,
+            "事件": "摊牌结算，有当事人时当事人获胜，否则有多个底池",
+            "当事人": "真人牌友",
+            "对方": "多丽丝",
+            "净赢大盲数": 3.5
+          },
+          {
+            "几手前": 1,
+            "事件": "摊牌结算，有当事人时当事人获胜，否则有多个底池",
+            "当事人": "多丽丝",
+            "对方": null,
+            "净赢大盲数": 6
+          }
+        ],
+        "发言者": {
+          "姓名": "多丽丝",
+          "处境": "净输",
+          "语气": "嘴快爱打趣",
+          "牌桌性格": "喜欢凑热闹"
+        },
+        "本事件对话": []
+      }
+    },
+    {
+      "id": "5-16",
+      "phase": "line",
+      "name": "多丽丝",
+      "line": "弗兰克，你可真会挑时候赢我啊。",
+      "replyTo": null
+    },
+    {
+      "id": "5-16",
+      "phase": "end",
+      "reason": "单句收尾"
+    }
+  ],
+  "requests": 32,
+  "errors": []
+}

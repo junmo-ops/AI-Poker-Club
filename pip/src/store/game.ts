@@ -10,7 +10,8 @@ import { seatProfiles } from '@/lib/llm/seats'
 import { pace, afterFold, talkRate, modelTalkEnabled } from '@/lib/llm/talkPreference'
 import { personaFor, freshTalk, type TalkMemory } from '@/lib/llm/persona'
 import { thinkingMs } from '@/lib/llm/thinking'
-import { publicChat, requestChat, validLine } from '@/lib/llm/chat'
+import { PublicHistory } from '@/lib/llm/tableEvents'
+import { publicChat, requestChat, describeEvent, chatPrompt } from '@/lib/llm/chat'
 import { requestMove, logMove } from '@/lib/llm/bridge'
 import { create } from 'zustand'
 import type { AvatarSpec } from '@/lib/avatar'
@@ -252,10 +253,18 @@ interface GameState {
 
 const models = seatProfiles(process.env.NEXT_PUBLIC_LLM_SEATS, process.env.NEXT_PUBLIC_LLM_SEAT)
 let wakeTurn: (() => void) | null = null
-let chatRequest: AbortController | null = null
-function cancelChat() {
-  chatRequest?.abort()
-  chatRequest = null
+let activeTopic: {
+  id: string
+  controller: AbortController
+  timer: ReturnType<typeof setTimeout> | null
+} | null = null
+function cancelChat(reason = '离桌或切桌') {
+  const topic = activeTopic
+  if (!topic) return
+  activeTopic = null
+  if (topic.timer) clearTimeout(topic.timer)
+  topic.controller.abort()
+  console.info('[pip-chat]', JSON.stringify({ id: topic.id, phase: 'end', reason }))
 }
 let pending: AbortController | null = null
 let turnTimer: ReturnType<typeof setTimeout> | null = null
@@ -618,10 +627,10 @@ function recordStep(prev: HandState, action: Action, next: HandState) {
 export const useGame = create<GameState>((set, get) => {
   let dialogue = freshTalk()
   const speechOn = () => useProfile.getState().tableTalk && modelTalkEnabled()
+  let history = new PublicHistory()
   let nextLine = 0
-  let lineCount = 0
   const speakers = new Map<string, number>()
-  function offerChat(hand: HandState, actorId: string) {
+  function offerChat(before: HandState, hand: HandState, quiet = false) {
     const { venue, seats, handIndex, freePaused, status } = get()
     if (
       !venue ||
@@ -632,30 +641,41 @@ export const useGame = create<GameState>((set, get) => {
       hand.variant !== 'holdem' ||
       hand.mystery ||
       !['playing', 'handover'].includes(status)
-    )
+    ) {
+      cancelChat('当前牌桌不发言')
       return
-    const now = Date.now()
-    const rate = talkRate.read()
-    const rare = rate === 'rare'
-    const often = rate === 'often'
-    if (hand.result && chatRequest) {
-      cancelChat()
-      // A pending, never displayed line should not suppress a result reaction.
-      nextLine = 0
     }
-    if (chatRequest || now < nextLine || lineCount >= (rare ? 1 : often ? 8 : 4)) return
-    if (rare && (dialogue.last === handIndex || dialogue.offered === handIndex)) return
-    const last = hand.actions.at(-1)
-    if (!last) return
-    const interesting = hand.result || last.type === 'bet' || last.type === 'raise'
-    if (!interesting && Math.random() > (rare ? 0.2 : often ? 1 : 0.66)) return
+    if (!venue.free && !models.size) return
+    const ref = (id: string) =>
+      id === HUMAN_ID ? 'hero' : (seats.find((s) => s.id === id)?.characterId ?? null)
+    const event = history.observe(before, hand, handIndex, ref)
+    if (quiet) {
+      cancelChat('加速结算')
+      return
+    }
+    if (event) cancelChat('新事件接替')
+    else if (hand.result || hand.street !== before.street)
+      cancelChat(hand.result ? '本手结算' : '进入下一轮')
+    if (!event) return
+    const rate = talkRate.read()
+    const important = [
+      'shove',
+      'reraise',
+      'swing',
+      'river',
+      'caught',
+      'heavy',
+      'streak',
+      'change',
+    ].includes(event.type)
+    const probability = {
+      rare: important ? 0.5 : 0.16,
+      normal: important ? 0.94 : 0.62,
+      often: important ? 1 : 0.92,
+    }[rate]
+    if (Math.random() >= probability) return
     const candidates = seats.flatMap((seat) => {
-      if (
-        seat.isHuman ||
-        !seat.characterId ||
-        !hand.players.some((p) => p.id === seat.id) ||
-        (speakers.get(seat.id) ?? 0) > now
-      )
+      if (seat.isHuman || !seat.characterId || !hand.players.some((p) => p.id === seat.id))
         return []
       const profile = venue.free
         ? venue.free.profiles[Number(seat.id.slice(2))]
@@ -664,54 +684,93 @@ export const useGame = create<GameState>((set, get) => {
       return profile && persona ? [{ seat, persona, profile }] : []
     })
     if (!candidates.length) return
-    const lastSpeaker = dialogue.recent.at(-1)?.split('：')[0]
-    const others = candidates.filter((c) => c.persona.id !== lastSpeaker)
-    const pool = others.length ? others : candidates
-    const speaker =
-      pool.find((c) => c.seat.id === actorId) ?? pool[Math.floor(Math.random() * pool.length)]
-    const { seat, persona, profile } = speaker
-    const data = publicChat(hand, seat.id, persona, dialogue.recent)
-    if (!data) return
-    dialogue = { ...dialogue, offered: handIndex }
-    if (rare && dialogue.last === handIndex - 1 && Math.random() < 0.5) return
-    const job = new AbortController()
-    chatRequest = job
-    const timeout = setTimeout(() => job.abort(), 3500)
-    nextLine = now + 1300
-    void requestChat(data, profile, job.signal)
-      .then((line) => {
-        const state = get()
-        if (
-          !line ||
-          chatRequest !== job ||
-          job.signal.aborted ||
-          !speechOn() ||
-          state.freePaused ||
-          state.venue !== venue ||
-          state.handIndex !== handIndex ||
-          !state.hand ||
-          state.hand.street !== hand.street ||
-          state.hand.actions.length > hand.actions.length + 1 ||
-          !!hand.result !== !!state.hand.result
-        )
-          return
-        const time = Date.now()
-        nextLine = time + (often ? 2050 : rare ? 5200 : 3750)
-        speakers.set(seat.id, time + (often ? 6000 : 11500))
-        lineCount++
-        lastTalkHand = handIndex
-        dialogue = {
-          last: handIndex,
-          offered: handIndex,
-          recent: [...dialogue.recent, `${persona.id}：${line}`].slice(-8),
-        }
-        set({ spoken: `${characterById(persona.id)!.name}：${line}`, talk: null })
-      })
-      .catch(() => {})
-      .finally(() => {
-        clearTimeout(timeout)
-        if (chatRequest === job) chatRequest = null
-      })
+    const id = `${handIndex}-${hand.actions.length}`
+    const controller = new AbortController()
+    const start = Date.now()
+    const topic = { id, controller, timer: null as ReturnType<typeof setTimeout> | null }
+    activeTopic = topic
+    const trace = (entry: object) => console.info('[pip-chat]', JSON.stringify({ id, ...entry }))
+    trace({
+      phase: 'start',
+      event: describeEvent(event),
+      street: hand.street,
+      board: hand.community.map((c) => c.rank + c.suit),
+      pot: potSize(hand),
+    })
+    const current = () => {
+      const state = get()
+      return (
+        activeTopic === topic &&
+        !controller.signal.aborted &&
+        state.venue === venue &&
+        state.handIndex === handIndex &&
+        state.hand?.street === hand.street &&
+        !state.freePaused &&
+        speechOn() &&
+        Date.now() - start < 10000
+      )
+    }
+    const speak = (previous?: { id: string; line: string }) => {
+      if (activeTopic !== topic) return
+      if (!current()) return cancelChat('话题过期或已关闭')
+      const now = Date.now()
+      const snapshot = get().hand!
+      const pool = candidates.filter(
+        (c) => c.persona.id !== previous?.id && (speakers.get(c.seat.id) ?? 0) <= now,
+      )
+      if (!pool.length) return cancelChat('没有可接话的角色')
+      const live = pool.filter((c) =>
+        snapshot.players.some((p) => p.id === c.seat.id && p.status !== 'folded'),
+      )
+      const available = live.length ? live : pool
+      const observers = available.filter((c) => c.persona.id !== event.actor)
+      const pickFrom = observers.length ? observers : available
+      const speaker =
+        pool.find((c) => c.persona.id === (previous ? event.actor : event.other)) ??
+        pickFrom[Math.floor(Math.random() * pickFrom.length)]
+      const { seat, persona, profile } = speaker
+      const data = publicChat(
+        snapshot,
+        seat.id,
+        persona,
+        event,
+        history.related(handIndex, event, persona.id),
+        previous ? [`${previous.id}：${previous.line}`] : [],
+      )
+      if (!data) return cancelChat('牌局已变化')
+      const name = characterById(persona.id)!.name
+      trace({ phase: 'request', name, context: chatPrompt(data).data })
+      topic.timer = setTimeout(() => cancelChat('对话超时'), 3500)
+      void requestChat(data, profile, controller.signal)
+        .then((line) => {
+          if (activeTopic !== topic) return
+          if (topic.timer) clearTimeout(topic.timer)
+          if (!current() || get().hand!.actions.length > snapshot.actions.length + 1)
+            return cancelChat('响应过期')
+          if (!line) return cancelChat('沉默或内容未通过校验')
+          const time = Date.now()
+          nextLine = time + { rare: 4000, normal: 2800, often: 2150 }[rate]
+          speakers.set(seat.id, time + (rate === 'often' ? 5500 : 9000))
+          lastTalkHand = handIndex
+          dialogue = { last: handIndex, offered: handIndex, recent: [] }
+          set({ spoken: `${name}：${line}`, talk: null })
+          trace({
+            phase: 'line',
+            name,
+            line,
+            replyTo: previous ? characterById(previous.id)?.name : null,
+          })
+          if (previous) return cancelChat('已回应一次')
+          if (rate === 'rare' || Math.random() > (rate === 'often' ? 0.88 : 0.52))
+            return cancelChat('单句收尾')
+          topic.timer = setTimeout(() => speak({ id: persona.id, line }), nextLine - time)
+        })
+        .catch(() => {
+          if (activeTopic === topic) cancelChat('请求失败')
+        })
+    }
+    if (nextLine > Date.now()) topic.timer = setTimeout(() => speak(), nextLine - Date.now())
+    else speak()
   }
   function persistHand(snapshot: TableSnapshot) {
     if (dialogue.offered) snapshot.dialogue = dialogue
@@ -769,8 +828,7 @@ export const useGame = create<GameState>((set, get) => {
   }
 
   function dealHand(buttonSeatId: string) {
-    cancelChat()
-    lineCount = 0
+    cancelChat('开始下一手')
     const configs = liveSeatConfigs()
     const buttonIndex = Math.max(
       0,
@@ -1000,7 +1058,7 @@ export const useGame = create<GameState>((set, get) => {
       } else set({ hand: next })
       saveLiveHand()
       progress()
-      if (!accelerated && !fast() && result?.source === 'llm') offerChat(next, toAct.id)
+      offerChat(cur, next, accelerated || fast())
     }, delay)
   }
 
@@ -1554,7 +1612,7 @@ export const useGame = create<GameState>((set, get) => {
       heroTendencyFlushed = emptySeatStats()
       castFlushed = {}
       nextLine = 0
-      lineCount = 0
+      history = new PublicHistory()
       speakers.clear()
       dialogue = freshTalk()
       lastTalkHand = -TALK_MIN_GAP_HANDS
@@ -1690,7 +1748,7 @@ export const useGame = create<GameState>((set, get) => {
       currentEvents = live ? live.events.slice() : []
       vpipThisHand = new Set(live?.vpip)
       nextLine = 0
-      lineCount = 0
+      history = new PublicHistory()
       speakers.clear()
       const saved = snapshot.dialogue
       dialogue =
@@ -1698,7 +1756,7 @@ export const useGame = create<GameState>((set, get) => {
         Array.isArray(saved.recent) &&
         Number.isSafeInteger(saved.offered) &&
         Number.isSafeInteger(saved.last)
-          ? { ...saved, recent: saved.recent.filter(validLine).slice(-8) }
+          ? { ...saved, recent: [] }
           : freshTalk()
       lastTalkHand = dialogue.last >= 0 ? dialogue.last : -TALK_MIN_GAP_HANDS
       // Resume a Daily under its original day's seed, even across midnight.
@@ -1771,7 +1829,7 @@ export const useGame = create<GameState>((set, get) => {
       )
         return
       const fast = !(fastForward ?? afterFold.read() === 'fast')
-      if (fast) cancelChat()
+      if (fast) cancelChat('主动快进')
       set({ fastForward: fast })
       wakeTurn?.()
     },
@@ -1781,7 +1839,7 @@ export const useGame = create<GameState>((set, get) => {
       get().pauseAI(paused)
     },
     pauseAI: (paused) => {
-      if (paused) cancelChat()
+      if (paused) cancelChat('暂停或离开页面')
       if (get().freePaused && !paused) return
       if ((!models.size && !get().venue?.free) || get().status !== 'playing' || !get().aiThinkingId)
         return
@@ -1800,7 +1858,11 @@ export const useGame = create<GameState>((set, get) => {
       set({ hand: next, heroEquity: null })
       saveLiveHand()
       progress()
-      if (action.type !== 'fold' || afterFold.read() === 'watch') offerChat(next, HUMAN_ID)
+      offerChat(
+        hand,
+        next,
+        !!get().venue?.free && action.type === 'fold' && afterFold.read() !== 'watch',
+      )
     },
 
     nextHand: dealNextHand,

@@ -1,0 +1,31 @@
+Pip 1.69.6 / T01 / 2026-12-12
+v24.14.1
+Baseline
+ GET /welcome 200 in 792ms (next.js: 273ms, application-code: 519ms)
+✓ Compiled successfully in 14.5s
+gen-llms: wrote llms.txt + 54 markdown mirror(s).
+  1978 tests passed
+NEXT_PUBLIC_LLM_SEAT=ai0 pnpm build
+✓ Compiled successfully in 6.8s
+gen-llms: wrote llms.txt + 54 markdown mirror(s).
+pnpm test:all
+Found 6 warnings.
+Found 1 info.
+✅ Format check passed
+✅ Type check passed
+Found 6 warnings.
+Found 1 info.
+✅ Lint check passed
+  ✔ llm › one private hand, anonymous seats and public action history (133ms)
+  ✔ llm › synthetic transport: json_schema
+  ✔ llm › synthetic transport: json_object
+  ✔ llm › illegal reply, provider rejection and invalid JSON never expose raw content
+  ✔ llm › client rechecks menu, ignores stale replies, handles abort, offline and timeout
+  ✔ llmStore › one synthetic decision after snapshot recovery; pause, resume and table switch discard old replies (602ms)
+  1984 tests passed
+✅ AVA tests passed
+✅ Knip check passed
+14 vulnerabilities found
+Severity: 1 low | 13 moderate
+✅ Audit passed
+✅ Everything passes!

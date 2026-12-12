@@ -1,0 +1,6 @@
+# Copy to .dev.vars for local wrangler pages dev only. Never use NEXT_PUBLIC_ for secrets.
+LLM_ORIGIN=http://127.0.0.1:8788
+LLM_API_ENDPOINT=
+LLM_MODEL=
+LLM_API_KEY=
+LLM_FORMAT=json_schema

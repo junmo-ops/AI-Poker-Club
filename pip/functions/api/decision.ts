@@ -1,0 +1,158 @@
+import type { DecisionView } from '../../src/lib/llm/bridge'
+
+interface Env {
+  LLM_API_ENDPOINT?: string
+  LLM_MODEL?: string
+  LLM_API_KEY?: string
+  LLM_FORMAT?: string
+  LLM_ORIGIN?: string
+}
+const prompt =
+  '你在玩无限注德州扑克，目标是提高虚拟筹码期望。根据自己的底牌与公开信息，从 options 选择一项。To 表示本街投入总额。只返回 JSON 对象 {"choice":"选项"}。'
+const json = (body: unknown, status = 200) =>
+  Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
+const fail = (error: string, status = 502) => json({ error }, status)
+const exact = (value: unknown, fields: string) =>
+  value !== null &&
+  typeof value === 'object' &&
+  !Array.isArray(value) &&
+  Object.keys(value).sort().join(' ') === fields
+const chips = (n: number) => Number.isSafeInteger(n) && n >= 0
+const street = (s: string) => ['preflop', 'flop', 'turn', 'river'].includes(s)
+
+// Accept only typed public fields. No player names, arbitrary text, deck, or opponent cards.
+function valid(v: DecisionView) {
+  if (!exact(v, 'actor bigBlind board button callCost history hole options players pot street'))
+    return false
+  const { players, options, hole, board, history } = v
+  if (!Array.isArray(players) || players.length < 2 || players.length > 10) return false
+  const seat = (n: number) => chips(n) && n < players.length
+  return (
+    seat(v.actor) &&
+    seat(v.button) &&
+    street(v.street) &&
+    [v.bigBlind, v.pot, v.callCost].every(chips) &&
+    Array.isArray(hole) &&
+    hole.length === 2 &&
+    Array.isArray(board) &&
+    board.length <= 5 &&
+    [...hole, ...board].every(
+      (c) =>
+        exact(c, 'rank suit') &&
+        typeof c.rank === 'string' &&
+        /^[2-9TJQKA]$/.test(c.rank) &&
+        typeof c.suit === 'string' &&
+        /^[cdhs]$/.test(c.suit),
+    ) &&
+    players.every(
+      (p) =>
+        exact(p, 'committedThisStreet stack status') &&
+        chips(p.stack) &&
+        chips(p.committedThisStreet) &&
+        ['active', 'folded', 'allin', 'out'].includes(p.status),
+    ) &&
+    Array.isArray(history) &&
+    history.length <= 16 &&
+    history.every(
+      (a) =>
+        exact(a, 'seat street to type') &&
+        seat(a.seat) &&
+        street(a.street) &&
+        chips(a.to) &&
+        ['check', 'fold', 'call', 'raise', 'bet'].includes(a.type),
+    ) &&
+    Array.isArray(options) &&
+    options.length > 0 &&
+    options.length <= 6 &&
+    options.every(
+      (o) => typeof o === 'string' && /^(fold|call|check|(raise|bet)To[1-9]\d{0,14})$/.test(o),
+    )
+  )
+}
+
+async function infer(v: DecisionView, env: Env, signal: AbortSignal) {
+  const {
+    LLM_MODEL: model,
+    LLM_API_KEY: key,
+    LLM_API_ENDPOINT: url,
+    LLM_FORMAT: format = 'json_schema',
+  } = env
+  if (
+    !key ||
+    !model ||
+    !url ||
+    !URL.canParse(url) ||
+    new URL(url).protocol !== 'https:' ||
+    !['json_schema', 'json_object'].includes(format)
+  )
+    return fail('unconfigured', 503)
+  const schema = {
+    type: 'object',
+    required: ['choice'],
+    additionalProperties: false,
+    properties: { choice: { type: 'string', enum: v.options } },
+  }
+  const response = await fetch(url, {
+    method: 'POST',
+    redirect: 'error',
+    signal,
+    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model,
+      messages: [
+        { role: 'system', content: prompt },
+        { role: 'user', content: JSON.stringify(v) },
+      ],
+      response_format:
+        format === 'json_object'
+          ? { type: format }
+          : { type: format, json_schema: { name: 'move', strict: true, schema } },
+    }),
+  })
+  if (!response.ok) return fail(`http_${response.status}`)
+  const data = await response.json()
+  const content = data?.choices?.[0]?.message?.content
+  if (data?.error || typeof content !== 'string') return fail('provider_error')
+  const reply = JSON.parse(content)
+  if (!exact(reply, 'choice') || !v.options.includes(reply.choice)) return fail('illegal_choice')
+  return json({ choice: reply.choice })
+}
+
+// Development only. Configure the exact browser origin, never a wildcard.
+let active = 0
+export async function onRequestPost({ request, env }: { request: Request; env: Env }) {
+  const origin = request.headers.get('origin')
+  if (!origin || origin !== (env.LLM_ORIGIN ?? 'http://127.0.0.1:8788')) return fail('origin', 403)
+  if (
+    request.headers.get('content-type') !== 'application/json' ||
+    Number(request.headers.get('content-length')) > 8192
+  )
+    return fail('invalid_request', 400)
+  const text = await request.text()
+  if (text.length > 8192) return fail('invalid_request', 400)
+  let v: DecisionView
+  try {
+    v = JSON.parse(text)
+  } catch {
+    return fail('invalid_request', 400)
+  }
+  if (!valid(v)) return fail('invalid_request', 400)
+  if (active >= 2) return fail('busy', 429)
+  const controller = new AbortController()
+  const stop = () => controller.abort()
+  request.signal.addEventListener('abort', stop, { once: true })
+  const timer = setTimeout(stop, 5000)
+  active++
+  try {
+    if (request.signal.aborted) return fail('network')
+    return await infer(v, env, controller.signal)
+  } catch (e) {
+    return fail(
+      controller.signal.aborted ? 'timeout' : e instanceof SyntaxError ? 'invalid_json' : 'network',
+    )
+  } finally {
+    active--
+    clearTimeout(timer)
+    request.signal.removeEventListener('abort', stop)
+  }
+}

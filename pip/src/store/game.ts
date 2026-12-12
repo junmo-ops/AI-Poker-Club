@@ -5,6 +5,7 @@
 
 'use client'
 
+import { requestMove, logMove } from '@/lib/llm/bridge'
 import { create } from 'zustand'
 import type { AvatarSpec } from '@/lib/avatar'
 import { sound } from '@/lib/sound'
@@ -209,6 +210,7 @@ interface GameState {
   sitDown: (venue: Venue, human: { name: string; avatar: AvatarSpec; member: boolean }) => void
   /** Rebuild an interrupted table from its snapshot (no buy-in taken). */
   resumeTable: (venue: Venue, snapshot: TableSnapshot, member: boolean) => void
+  pauseAI: (paused: boolean) => void
   act: (action: Action) => void
   nextHand: () => void
   /** Cash tables only: buy a fresh stack after busting and deal on. */
@@ -235,6 +237,8 @@ interface GameState {
   leave: () => void
 }
 
+const modelSeat = process.env.NEXT_PUBLIC_LLM_SEAT
+let pending: AbortController | null = null
 let turnTimer: ReturnType<typeof setTimeout> | null = null
 /** The pause between spectated hands, so leaving the table can cancel it. */
 let watchTimer: ReturnType<typeof setTimeout> | null = null
@@ -246,6 +250,8 @@ function clearTimers() {
   turnTimer = null
   if (watchTimer) clearTimeout(watchTimer)
   watchTimer = null
+  pending?.abort()
+  pending = null
 }
 
 // --- table snapshot ----------------------------------------------------------
@@ -746,9 +752,15 @@ export const useGame = create<GameState>((set, get) => {
         : AI_DELAY_FOLDED
 
     set({ aiThinkingId: toAct.id, heroEquity: null })
-    turnTimer = setTimeout(() => {
-      const cur = get().hand
-      if (!cur || isHandComplete(cur)) return
+    pending?.abort()
+    if (turnTimer) clearTimeout(turnTimer)
+    const turn = new AbortController()
+    pending = turn
+    const current = () => pending === turn && get().hand === hand && get().aiThinkingId === toAct.id
+    turnTimer = setTimeout(async () => {
+      if (!current()) return
+      turnTimer = null
+      const cur = hand
       const venue = get().venue!
       const seatAi = get().seats.find((s) => s.id === toAct.id)?.ai
       const rng = dailyAiRng ?? Math.random
@@ -756,12 +768,34 @@ export const useGame = create<GameState>((set, get) => {
       // betting policy. Everything after this — the sound, the history, the
       // snapshot — is identical, because to the rest of the loop a discard is
       // just another action somebody took.
+      const useModel =
+        modelSeat === toAct.id &&
+        heroLive &&
+        !venue.daily &&
+        !quick &&
+        !cur.mystery &&
+        cur.variant === 'holdem' &&
+        get().status === 'playing'
+      const index = get().handIndex
+      const result = useModel ? await requestMove(cur, turn.signal, current) : undefined
+      if (!current() || result?.source === 'cancelled') {
+        if (result)
+          logMove(toAct.id, index, cur.street, null, {
+            ...result,
+            source: 'cancelled',
+            reason: 'stale',
+          })
+        return
+      }
+      pending = null
       const action: Action =
-        cur.street === 'draw'
+        result?.action ??
+        (cur.street === 'draw'
           ? { type: 'draw', discard: decideDiscard(cur.players[cur.toActIndex].hole, rng) }
-          : decideAction(cur, tableAi(seatAi ?? venue.ai, venue), rng, tableReads)
+          : decideAction(cur, tableAi(seatAi ?? venue.ai, venue), rng, tableReads))
       playActionSound(action, cur)
       const next = applyAction(cur, action)
+      logMove(toAct.id, index, cur.street, action, result)
       recordStep(cur, action, next)
       set({ hand: next })
       saveLiveHand()
@@ -1480,6 +1514,12 @@ export const useGame = create<GameState>((set, get) => {
         seatStats: { ...seatStatsLive },
       })
       progress()
+    },
+
+    pauseAI: (paused) => {
+      if (!modelSeat || get().status !== 'playing' || !get().aiThinkingId) return
+      if (paused) clearTimers()
+      else if (!pending) progress()
     },
 
     act: (action) => {

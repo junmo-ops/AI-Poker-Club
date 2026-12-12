@@ -33,6 +33,19 @@ export function PlayClient() {
   const memberChecked = useMembership((s) => s.checked)
 
   useEffect(() => {
+    const pause = () => useGame.getState().pauseAI(true)
+    const resume = () => useGame.getState().pauseAI(false)
+    window.addEventListener('pagehide', pause)
+    window.addEventListener('pageshow', resume)
+    if (useGame.getState().venue?.id === venueId) resume()
+    return () => {
+      window.removeEventListener('pagehide', pause)
+      window.removeEventListener('pageshow', resume)
+      pause()
+    }
+  }, [venueId])
+
+  useEffect(() => {
     // Nothing about a member room can be decided yet, so decide nothing — and
     // in particular do not mark this venue started, or the re-run that arrives
     // with the answer will return before it can seat anybody. Every other table

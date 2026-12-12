@@ -1,6 +1,7 @@
 import { type Chat, validChat, chatPrompt, cleanLine } from '../../src/lib/llm/chat'
 import { takeQuota } from '../../src/lib/llm/quota'
 import { type Persona, rolePrompt, validPersona } from '../../src/lib/llm/persona'
+import type { Assist } from '../../src/lib/llm/analysis'
 import type { DecisionView } from '../../src/lib/llm/bridge'
 
 import {
@@ -72,7 +73,13 @@ function valid(v: DecisionView) {
   )
 }
 
-async function infer(v: DecisionView | Chat, env: Env, signal: AbortSignal, persona?: Persona) {
+async function infer(
+  v: DecisionView | Chat,
+  env: Env,
+  signal: AbortSignal,
+  persona?: Persona,
+  assist?: Assist,
+) {
   const {
     LLM_MODEL: model,
     LLM_API_KEY: key,
@@ -85,8 +92,11 @@ async function infer(v: DecisionView | Chat, env: Env, signal: AbortSignal, pers
     ? chatPrompt(v)
     : {
         system:
-          prompt + (persona ? rolePrompt(persona) : '') + '只返回 JSON 对象 {"choice":"选项"}。',
-        data: v,
+          prompt +
+          (persona ? rolePrompt(persona, !!assist) : '') +
+          '只返回 JSON 对象 {"choice":"选项"}。',
+        data:
+          assist?.share == null ? v : { ...v, 假设无人再弃牌的预计底池份额百分比: assist.share },
       }
   const schema = {
     type: 'object',
@@ -152,7 +162,7 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
     return fail('invalid_request', 400)
   const text = await request.text()
   if (text.length > 8192) return fail('invalid_request', 400)
-  let payload: (DecisionView & { persona?: Persona }) | Chat
+  let payload: (DecisionView & { persona?: Persona; assist?: Assist }) | Chat
   try {
     payload = JSON.parse(text)
   } catch {
@@ -161,12 +171,25 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
   if (!payload || typeof payload !== 'object' || Array.isArray(payload))
     return fail('invalid_request', 400)
   const { persona } = payload
+  let assist: Assist | undefined
   let input: DecisionView | Chat
   if ('kind' in payload) {
     if (!validChat(payload)) return fail('invalid_request', 400)
     input = payload
   } else {
-    const { persona: role, ...v } = payload
+    const { persona: role, assist: estimate, ...v } = payload
+    if (estimate !== undefined) {
+      if (
+        !exact(estimate, 'share') ||
+        (estimate.share !== null &&
+          (v.street === 'preflop' ||
+            !Number.isInteger(estimate.share) ||
+            estimate.share < 0 ||
+            estimate.share > 100))
+      )
+        return fail('invalid_request', 400)
+      assist = estimate
+    }
     if ((role !== undefined && !validPersona(role)) || !valid(v))
       return fail('invalid_request', 400)
     input = v
@@ -207,7 +230,7 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
       if (reply.status >= 300 && reply.status < 400) return fail('network')
       return reply
     }
-    return await infer(input, profile, controller.signal, persona)
+    return await infer(input, profile, controller.signal, persona, assist)
   } catch (e) {
     return fail(
       controller.signal.aborted ? 'timeout' : e instanceof SyntaxError ? 'invalid_json' : 'network',

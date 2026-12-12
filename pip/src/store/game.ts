@@ -7,7 +7,7 @@
 
 import { saveFree } from '@/lib/freeSave'
 import { seatProfiles } from '@/lib/llm/seats'
-import { pace, afterFold, talkRate, modelTalkEnabled } from '@/lib/llm/talkPreference'
+import { pace, afterFold, decisionMode, talkRate, modelTalkEnabled } from '@/lib/llm/talkPreference'
 import { personaFor, freshTalk, type TalkMemory } from '@/lib/llm/persona'
 import { thinkingMs } from '@/lib/llm/thinking'
 import { PublicHistory } from '@/lib/llm/tableEvents'
@@ -988,7 +988,15 @@ export const useGame = create<GameState>((set, get) => {
       const index = get().handIndex
       const persona = useModel ? personaFor(actor, false) : undefined
       const result = useModel
-        ? await requestMove(cur, turn.signal, current, model, undefined, persona)
+        ? await requestMove(
+            cur,
+            turn.signal,
+            current,
+            model,
+            undefined,
+            persona,
+            venue.free && decisionMode.read() === 'assisted' ? tableReads : undefined,
+          )
         : undefined
       if (!current() || result?.source === 'cancelled') {
         if (result)

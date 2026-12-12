@@ -1,3 +1,5 @@
+import { assistance, type Assist } from './analysis'
+import type { TableMemory } from '../poker/ai/memory'
 import type { Persona } from './persona'
 import { legalActions, potSize, presetRaiseTo, type HandState, type Action } from '../poker/engine'
 
@@ -61,6 +63,7 @@ export async function requestMove(
   profile = 'DEFAULT',
   timeout = 6000,
   persona?: Persona,
+  reads?: TableMemory,
 ): Promise<Decision> {
   const start = performance.now()
   const request = new AbortController()
@@ -86,11 +89,20 @@ export async function requestMove(
   try {
     if (stale()) return cancelled()
     const context = view(h)
+    let assist: Assist | undefined
+    if (reads) {
+      try {
+        assist = assistance(h, reads)
+      } catch {
+        // Optional analysis must never force a fallback to the traditional policy.
+        assist = { share: null }
+      }
+    }
     const response = await fetch('/api/decision', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Pip-Profile': profile },
       signal: request.signal,
-      body: JSON.stringify({ ...context, persona }),
+      body: JSON.stringify({ ...context, persona, assist }),
       cache: 'no-store',
       redirect: 'error',
     })

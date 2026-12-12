@@ -48,10 +48,27 @@ const habits: Record<Habit, string> = {
   overbettor: '常超池下注',
   checkRaiser: '偏好过牌加注',
 }
-export function rolePrompt(p: Persona) {
+export function rolePrompt(p: Persona, flexible = false) {
   const ch = characterById(p.id)!
   const tight = ch.delta?.tightness ?? 0
   const attack = ch.delta?.aggression ?? 0
+  if (flexible) {
+    const style = [
+      tight >= 0.1 || p.tight >= 50
+        ? '起手牌挑得严，边缘牌更在意跟注成本'
+        : tight <= -0.1 || p.tight <= 10
+          ? '喜欢看翻牌，有潜力的边缘牌也愿意付点代价'
+          : '看重位置',
+      attack >= 0.1 || p.attack >= 55
+        ? '喜欢用听牌持续施压，也会根据反击收手'
+        : p.attack <= 25
+          ? '听牌时喜欢便宜看牌，成牌后愿意争取价值'
+          : '攻守均衡',
+      p.bluff >= 12 ? '敢用没摊牌价值的牌争底池' : '诈唬更挑时机',
+      ch.habit && habits[ch.habit],
+    ].filter(Boolean)
+    return `你扮演${ch.name}，今晚${{ quiet: '收敛', usual: '如常', loud: '张扬' }[p.form]}。风格倾向（非概率）：紧度${p.tight}、激进${p.attack}、诈唬${p.bluff}。${style.join('，')}。按位置、牌面变化和对手反应灵活取舍，估算不含弃牌收益。只从菜单选择。`
+  }
   const style = [
     tight >= 0.1 || p.tight >= 50
       ? '入池谨慎，边缘牌面对加注倾向弃牌'

@@ -58,3 +58,4 @@ function preference<const T extends readonly string[]>(
 export const pace = preference('pace', ['quick', 'standard', 'immersive'], 'standard')
 export const afterFold = preference('afterFold', ['watch', 'fast', 'classic'], 'watch')
 export const talkRate = preference('talkRate', ['rare', 'normal', 'often'], 'normal')
+export const decisionMode = preference('decisionMode', ['assisted', 'original'], 'assisted')

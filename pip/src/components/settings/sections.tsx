@@ -7,6 +7,7 @@ import { Segmented } from '@/components/ui/segmented'
 import {
   pace,
   afterFold,
+  decisionMode,
   talkRate,
   modelTalkEnabled,
   setModelTalk,
@@ -64,6 +65,12 @@ export function TableGroup() {
   return (
     <SettingsGroup label="牌桌设置">
       <PreferenceRow title="游戏节奏" pref={pace} labels={['快速', '标准', '沉浸']} />
+      <PreferenceRow
+        title="自由桌模型决策"
+        pref={decisionMode}
+        labels={['新版', '原版']}
+        hint={['翻牌后参考牌力估算，牌风随局面调整', '沿用原有角色描述，不提供牌力估算']}
+      />
       <PreferenceRow
         title="自由桌弃牌后"
         pref={afterFold}

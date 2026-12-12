@@ -1,3 +1,5 @@
+export const MAX_DECISION_MS = 30_000
+
 export interface Env {
   ACCESS_ISSUER?: string
   ACCESS_AUD?: string
@@ -33,7 +35,7 @@ export function resolveProfile(name: string, env: Env): Env | null {
 
 export function configured(p: Env) {
   const url = p.LLM_API_ENDPOINT
-  const timeout = Number(p.LLM_TIMEOUT_MS ?? 5000)
+  const timeout = Number(p.LLM_TIMEOUT_MS ?? MAX_DECISION_MS)
   return !!(
     p.LLM_MODEL?.trim() &&
     p.LLM_API_KEY?.trim() &&
@@ -43,7 +45,7 @@ export function configured(p: Env) {
     ['json_schema', 'json_object'].includes(p.LLM_FORMAT ?? 'json_schema') &&
     Number.isInteger(timeout) &&
     timeout >= 100 &&
-    timeout <= 5000
+    timeout <= MAX_DECISION_MS
   )
 }
 

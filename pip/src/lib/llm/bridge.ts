@@ -1,5 +1,7 @@
 import { assistance, type Assist } from './analysis'
 import type { TableMemory } from '../poker/ai/memory'
+import type { PublicModel } from '../../config/freeTable'
+import { MAX_DECISION_MS } from './serverProfiles'
 import type { Persona } from './persona'
 import { legalActions, potSize, presetRaiseTo, type HandState, type Action } from '../poker/engine'
 
@@ -48,7 +50,10 @@ export function view(h: HandState) {
 }
 
 export type DecisionView = ReturnType<typeof view>
+type Attempt = { profile: string; ms: number; reason: string | null }
 type Decision = {
+  attempts?: Attempt[]
+  backup?: string
   profile: string
   action: Action | null
   source: 'llm' | 'fallback' | 'cancelled'
@@ -61,7 +66,7 @@ export async function requestMove(
   cancel: AbortSignal,
   current: () => boolean,
   profile = 'DEFAULT',
-  timeout = 6000,
+  timeout = MAX_DECISION_MS + 1000,
   persona?: Persona,
   reads?: TableMemory,
 ): Promise<Decision> {
@@ -140,6 +145,86 @@ export async function requestMove(
   }
 }
 
+// Discover alternatives only after a failure. Every attempt goes through the
+// same authenticated, quota-counted route and rechecks the original action menu.
+async function alternatives(signal: AbortSignal): Promise<PublicModel[]> {
+  const controller = new AbortController()
+  const stop = () => controller.abort()
+  signal.addEventListener('abort', stop, { once: true })
+  const timer = setTimeout(stop, 4000)
+  try {
+    const r = await fetch('/api/models', {
+      signal: controller.signal,
+      cache: 'no-store',
+      redirect: 'error',
+    })
+    if (!r.ok) return []
+    const list = (await r.json()).models
+    if (!Array.isArray(list) || controller.signal.aborted) return []
+    return list.filter(
+      (m) =>
+        typeof m?.id === 'string' &&
+        /^[A-Z][A-Z0-9_]{0,31}$/.test(m.id) &&
+        typeof m.name === 'string' &&
+        m.name.length <= 32,
+    )
+  } catch {
+    return []
+  } finally {
+    clearTimeout(timer)
+    signal.removeEventListener('abort', stop)
+  }
+}
+
+export async function requestSeatMove(
+  h: HandState,
+  cancel: AbortSignal,
+  current: () => boolean,
+  primary: string,
+  persona?: Persona,
+  reads?: TableMemory,
+): Promise<Decision> {
+  const start = performance.now()
+  const attempts: Attempt[] = []
+  const queue: PublicModel[] = [{ id: primary, name: '' }]
+  const tried = new Set<string>()
+  const stale = () => cancel.aborted || !current()
+  const elapsed = () => Math.round(performance.now() - start)
+  const cancelled = (): Decision => ({
+    source: 'cancelled',
+    reason: 'stale',
+    action: null,
+    profile: primary,
+    attempts,
+    ms: elapsed(),
+  })
+  let reason: string | null = null
+  for (const { id, name } of queue) {
+    if (tried.has(id)) continue
+    if (stale()) return cancelled()
+    tried.add(id)
+    const result = await requestMove(h, cancel, current, id, undefined, persona, reads)
+    attempts.push({ profile: id, ms: result.ms, reason: result.reason })
+    if (stale() || result.source === 'cancelled') return cancelled()
+    if (result.action)
+      return {
+        ...result,
+        attempts,
+        ms: elapsed(),
+        backup: id === primary ? undefined : name || id,
+      }
+    reason = result.reason
+    // Auth, invalid game data and shared limits apply to the whole route.
+    if (['origin', 'invalid_request', 'quota', 'busy'].includes(reason ?? '')) break
+    if (id === primary) {
+      const others = await alternatives(cancel)
+      if (stale()) return cancelled()
+      queue.push(...others)
+    }
+  }
+  return { source: 'fallback', action: null, profile: primary, reason, attempts, ms: elapsed() }
+}
+
 export function logMove(
   seat: string,
   hand: number,
@@ -158,6 +243,7 @@ export function logMove(
       action: action?.type ?? null,
       source,
       profile: decision?.profile ?? null,
+      attempts: decision?.attempts,
       ms: decision?.ms ?? 0,
       reason: decision?.reason ?? null,
       ...(accelerated ? { accelerated } : {}),

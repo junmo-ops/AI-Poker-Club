@@ -83,7 +83,7 @@ export function PlayerDialog({
             上次行动 ·{' '}
             {seat.lastMove.source === 'classic'
               ? '传统 AI'
-              : `${seat.lastMove.source === 'llm' ? '模型决策' : '降级为传统 AI'} · ${seat.lastMove.ms} 毫秒`}
+              : `${seat.lastMove.backup ? `备用模型 ${seat.lastMove.backup}` : seat.lastMove.source === 'llm' ? '模型决策' : '降级为传统 AI'} · ${seat.lastMove.ms} 毫秒`}
           </p>
         )}
         {/* The spectator's view: what they are holding and what it is worth

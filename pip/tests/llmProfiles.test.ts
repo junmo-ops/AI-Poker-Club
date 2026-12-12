@@ -1,6 +1,6 @@
 import test from 'ava'
 import { seatProfiles } from '@/lib/llm/seats'
-import { view, requestMove } from '@/lib/llm/bridge'
+import { view, requestMove, requestSeatMove } from '@/lib/llm/bridge'
 import { startHand, applyAction } from '@/lib/poker/engine'
 import { mulberry32 } from '@/lib/poker/cards'
 import { onRequestPost } from '../functions/api/decision'
@@ -152,5 +152,149 @@ test.serial(
       return Response.redirect('https://example.invalid')
     }
     t.is((await askAstra('1')).status, 502)
+  },
+)
+
+const catalog = () =>
+  Response.json({
+    models: [
+      { id: 'A', name: '甲' },
+      { id: 'B', name: '乙' },
+      { id: 'A', name: '甲' },
+      { id: 'C', name: '丙' },
+    ],
+  })
+const seat = (signal = new AbortController().signal) => requestSeatMove(h, signal, () => true, 'B')
+test.serial(
+  'a timed out seat tries another profile once, then prefers its own on the next turn',
+  async (t) => {
+    const ids: string[] = []
+    let firstBody: string | undefined
+    globalThis.fetch = async (url, init) => {
+      if (url === '/api/models') return catalog()
+      ids.push(new Headers(init?.headers).get('x-pip-profile')!)
+      firstBody ??= String(init?.body)
+      t.is(String(init?.body), firstBody)
+      if (ids.length === 1) return Response.json({ error: 'timeout' }, { status: 502 })
+      return Response.json({ choice: 'call' })
+    }
+    const a = await seat()
+    t.is(a.source, 'llm')
+    t.is(a.profile, 'A')
+    t.is(a.backup, '甲')
+    t.deepEqual(
+      a.attempts?.map((r) => r.reason),
+      ['timeout', null],
+    )
+    t.is(applyAction(h, a.action!).actions.length, h.actions.length + 1)
+    const next = await seat()
+    t.is(next.profile, 'B')
+    t.is(next.backup, undefined)
+    t.deepEqual(ids, ['B', 'A', 'B'])
+  },
+)
+
+test.serial(
+  'network, illegal menu choice and upstream failure exhaust distinct models before classic',
+  async (t) => {
+    globalThis.fetch = async (url, init) => {
+      if (url === '/api/models') return catalog()
+      switch (new Headers(init?.headers).get('x-pip-profile')) {
+        case 'B':
+          throw Error('network')
+        case 'A':
+          return Response.json({ choice: 'check' })
+        default:
+          return Response.json({ error: 'http_429' }, { status: 502 })
+      }
+    }
+    const result = await seat()
+    t.is(result.source, 'fallback')
+    t.is(result.action, null)
+    t.deepEqual(
+      result.attempts?.map((a) => [a.profile, a.reason]),
+      [
+        ['B', 'network'],
+        ['A', 'illegal_choice'],
+        ['C', 'http_429'],
+      ],
+    )
+  },
+)
+
+test.serial('shared quota and cancelled turns never continue failover', async (t) => {
+  let calls = 0
+  globalThis.fetch = async () => {
+    calls++
+    return Response.json({ error: 'quota' }, { status: 429 })
+  }
+  t.is((await seat()).reason, 'quota')
+  t.is(calls, 1)
+  for (const stopAt of ['catalog', 'backup']) {
+    const controller = new AbortController()
+    const tried: string[] = []
+    globalThis.fetch = async (url, init) => {
+      if (url === '/api/models') {
+        if (stopAt === 'catalog') controller.abort()
+        return catalog()
+      }
+      const id = new Headers(init?.headers).get('x-pip-profile')!
+      tried.push(id)
+      if (id === 'B') return Response.json({ error: 'timeout' }, { status: 502 })
+      controller.abort()
+      return Response.json({ choice: 'call' })
+    }
+    const result = await seat(controller.signal)
+    t.is(result.source, 'cancelled')
+    t.is(result.action, null)
+    t.deepEqual(tried, stopAt === 'catalog' ? ['B'] : ['B', 'A'])
+  }
+})
+
+test.serial(
+  '30s server deadline, client headroom and a fresh budget reservation per provider',
+  async (t) => {
+    const deadlines: number[] = []
+    const real = globalThis.setTimeout
+    globalThis.setTimeout = ((fn: () => void, ms: number) => {
+      deadlines.push(ms)
+      return real(fn, ms)
+    }) as unknown as typeof setTimeout
+    let reservations = 0
+    const configured = {
+      ...env,
+      LLM_PROFILE_B_TIMEOUT_MS: '30000',
+      MODEL_BUDGET: {
+        prepare: () => ({
+          bind: () => ({
+            first: async () => {
+              reservations++
+              return {}
+            },
+          }),
+        }),
+      },
+    }
+    try {
+      globalThis.fetch = async (url, init) => {
+        if (url === '/api/models') return catalog()
+        if (url === '/api/decision') {
+          const headers = new Headers(init?.headers)
+          headers.set('origin', origin)
+          return onRequestPost({
+            request: new Request(origin + url, { ...init, headers }),
+            env: configured,
+          })
+        }
+        if (url === env.LLM_PROFILE_B_API_ENDPOINT) return new Response('', { status: 503 })
+        return answer('call')
+      }
+      t.is((await seat()).backup, '甲')
+      t.is(reservations, 2)
+      t.is(deadlines.filter((n) => n === 30000).length, 2)
+      t.is(deadlines.filter((n) => n === 31000).length, 2)
+    } finally {
+      globalThis.setTimeout = real
+    }
   },
 )

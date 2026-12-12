@@ -51,7 +51,7 @@ pnpm exec wrangler d1 execute poker-budget --remote --file ../t05/quota.sql
 | LLM_PROFILE_A_API_KEY | 仅在控制台以 Secret 保存，建议新建生产专用密钥，轮换曾在聊天中发送的旧密钥 |
 | LLM_PROFILE_A_LABEL | DeepSeek |
 | LLM_PROFILE_A_FORMAT | `json_object`，也支持供应商兼容的 `json_schema` |
-| LLM_PROFILE_A_TIMEOUT_MS | 5000，可取 100 至 5000 |
+| LLM_PROFILE_A_TIMEOUT_MS | 30000，可取 100 至 30000，每个模型单独计时 |
 
 继续增加模型时用 B、C 等替换 A。客户端只能获得公开别名和展示名。不要将密钥写到 NEXT_PUBLIC_*、源码、命令行参数或浏览器。生产密钥需要与本地开发隔离。
 

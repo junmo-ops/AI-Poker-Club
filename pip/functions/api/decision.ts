@@ -7,6 +7,7 @@ import type { DecisionView } from '../../src/lib/llm/bridge'
 import {
   type Env,
   resolveProfile,
+  MAX_DECISION_MS,
   configured,
   localDevelopment,
 } from '../../src/lib/llm/serverProfiles'
@@ -196,9 +197,9 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
   }
   const profile = resolveProfile(request.headers.get('X-Pip-Profile') ?? 'DEFAULT', env)
   if (!profile) return fail('invalid_request', 400)
-  const deadline = Number(profile.LLM_TIMEOUT_MS ?? 5000)
-  if (!Number.isInteger(deadline) || deadline < 100 || deadline > 5000)
-    return fail('unconfigured', 503)
+  if (!configured(profile)) return fail('unconfigured', 503)
+  const limit = Number(profile.LLM_TIMEOUT_MS ?? MAX_DECISION_MS)
+  const deadline = 'kind' in input ? Math.min(limit, 5000) : limit
   if (active >= ('kind' in input ? 1 : 2)) return fail('busy', 429)
   const controller = new AbortController()
   const stop = () => controller.abort()
@@ -207,7 +208,6 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
   active++
   try {
     if (request.signal.aborted) return fail('network')
-    if (!configured(profile)) return fail('unconfigured', 503)
     if (!localDevelopment(request, env) || env.MODEL_BUDGET) {
       const status = await takeQuota(env)
       if (status !== 'ok') return fail(status, status === 'quota' ? 429 : 503)
@@ -227,10 +227,12 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
         signal: controller.signal,
         redirect: 'manual',
       })
+      if (controller.signal.aborted) return fail('timeout')
       if (reply.status >= 300 && reply.status < 400) return fail('network')
       return reply
     }
-    return await infer(input, profile, controller.signal, persona, assist)
+    const result = await infer(input, profile, controller.signal, persona, assist)
+    return controller.signal.aborted ? fail('timeout') : result
   } catch (e) {
     return fail(
       controller.signal.aborted ? 'timeout' : e instanceof SyntaxError ? 'invalid_json' : 'network',

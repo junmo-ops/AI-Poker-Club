@@ -12,7 +12,7 @@ import { personaFor, freshTalk, type TalkMemory } from '@/lib/llm/persona'
 import { thinkingMs } from '@/lib/llm/thinking'
 import { PublicHistory } from '@/lib/llm/tableEvents'
 import { publicChat, requestChat, describeEvent, chatPrompt } from '@/lib/llm/chat'
-import { requestMove, logMove } from '@/lib/llm/bridge'
+import { requestSeatMove, logMove } from '@/lib/llm/bridge'
 import { create } from 'zustand'
 import type { AvatarSpec } from '@/lib/avatar'
 import { sound } from '@/lib/sound'
@@ -101,7 +101,7 @@ export interface SeatMeta {
   bio?: string
   bankroll?: number
   /** Last submitted free-table action, never the model request or cards. */
-  lastMove?: { source: 'classic' | 'llm' | 'fallback'; ms: number }
+  lastMove?: { source: 'classic' | 'llm' | 'fallback'; ms: number; backup?: string }
   /** Which cast character sits here (see config/cast.ts). */
   characterId?: string
   /** This seat's AI profile: the venue's, nudged by the character. */
@@ -988,12 +988,11 @@ export const useGame = create<GameState>((set, get) => {
       const index = get().handIndex
       const persona = useModel ? personaFor(actor, false) : undefined
       const result = useModel
-        ? await requestMove(
+        ? await requestSeatMove(
             cur,
             turn.signal,
             current,
             model,
-            undefined,
             persona,
             venue.free && decisionMode.read() === 'assisted' ? tableReads : undefined,
           )
@@ -1053,7 +1052,9 @@ export const useGame = create<GameState>((set, get) => {
         set({
           hand: next,
           seats: get().seats.map((s) =>
-            s.id === toAct.id ? { ...s, lastMove: { source, ms: result?.ms ?? 0 } } : s,
+            s.id === toAct.id
+              ? { ...s, lastMove: { source, ms: result?.ms ?? 0, backup: result?.backup } }
+              : s,
           ),
           freeNotice: accelerated
             ? '已弃牌 · 传统 AI 加速结算'
@@ -1061,7 +1062,9 @@ export const useGame = create<GameState>((set, get) => {
               ? result?.reason === 'quota'
                 ? '模型调用已达限额，本次由传统 AI 代打'
                 : '模型调用失败，本次由传统 AI 代打'
-              : null,
+              : result?.backup
+                ? `本次由备用模型 ${result.backup} 决策`
+                : null,
         })
       } else set({ hand: next })
       saveLiveHand()

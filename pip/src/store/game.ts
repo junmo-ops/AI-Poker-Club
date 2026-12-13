@@ -5,6 +5,7 @@
 
 'use client'
 
+import { remember, token, hints, recall, onMemoryReset } from '@/lib/llm/longMemory'
 import { saveFree } from '@/lib/freeSave'
 import { seatProfiles } from '@/lib/llm/seats'
 import { pace, afterFold, decisionMode, talkRate, modelTalkEnabled } from '@/lib/llm/talkPreference'
@@ -320,6 +321,7 @@ export interface LiveHand {
 }
 
 export interface TableSnapshot {
+  memoryHand?: string
   venueId: string
   /** Stacks as of the coming (re-)deal. */
   seats: SeatMeta[]
@@ -570,8 +572,19 @@ let mysteryFlipped = true
 
 const statsFor = (id: string): SeatStats => (seatStatsLive[id] ??= emptySeatStats())
 
+function tableTempo(hand: HandState) {
+  const folded = hand.players.some((p) => p.id === HUMAN_ID && p.status === 'folded')
+  const fast =
+    folded &&
+    (afterFold.read() === 'classic' ||
+      (useGame.getState().fastForward ?? afterFold.read() === 'fast'))
+  return fast || pace.read() === 'quick' ? 0 : pace.read() === 'immersive' ? 1.5 : 1
+}
+
 /** Record one action (and any board cards it dealt) into the running timeline. */
 function recordStep(prev: HandState, action: Action, next: HandState) {
+  if (next.community.length > prev.community.length)
+    sound.board(prev.community.length, next.community.length, tableTempo(next))
   const actor = prev.players[prev.toActIndex]
   if (actor) {
     observeAction(tableReads, prev, action)
@@ -627,6 +640,18 @@ function recordStep(prev: HandState, action: Action, next: HandState) {
 export const useGame = create<GameState>((set, get) => {
   let dialogue = freshTalk()
   const speechOn = () => useProfile.getState().tableTalk && modelTalkEnabled()
+  let memoryHand = ''
+  let informed: AbortController | undefined
+  onMemoryReset(() => {
+    if (!get().venue?.free) return
+    cancelChat('记忆设置变化')
+    if (informed && pending === informed) {
+      informed = undefined
+      pending.abort()
+      pending = null
+      if (!get().freePaused && get().status === 'playing') progress()
+    }
+  })
   let history = new PublicHistory()
   let nextLine = 0
   const speakers = new Map<string, number>()
@@ -738,6 +763,8 @@ export const useGame = create<GameState>((set, get) => {
         previous ? [`${previous.id}：${previous.line}`] : [],
       )
       if (!data) return cancelChat('牌局已变化')
+      if (venue.free && !previous && !data.history.length)
+        data.recollection = recall(persona.id, event)
       const name = characterById(persona.id)!.name
       trace({ phase: 'request', name, context: chatPrompt(data).data })
       topic.timer = setTimeout(() => cancelChat('对话超时'), 3500)
@@ -776,7 +803,7 @@ export const useGame = create<GameState>((set, get) => {
     if (dialogue.offered) snapshot.dialogue = dialogue
     const spec = get().venue?.free
     if (!spec) return saveTableSnapshot(snapshot)
-    if (!saveFree({ spec, snapshot: { ...snapshot, start: handStart } }))
+    if (!saveFree({ spec, snapshot: { ...snapshot, memoryHand, start: handStart } }))
       set({ freeNotice: '本机存储不足，最新进度未保存' })
   }
 
@@ -835,6 +862,7 @@ export const useGame = create<GameState>((set, get) => {
       configs.findIndex((c) => c.id === buttonSeatId),
     )
     const { venue, handIndex } = get()
+    if (venue?.free) memoryHand = token()
     const blinds =
       venue!.escalation === false
         ? { smallBlind: venue!.smallBlind, bigBlind: venue!.bigBlind, level: 0 }
@@ -856,7 +884,7 @@ export const useGame = create<GameState>((set, get) => {
     mysteryFlipped = false
     // The opponents get their own stream off the same per-hand seed as the deck.
     armDailyHand(handIndex)
-    sound.play('deal')
+    sound.play('deal', { fast: pace.read() === 'quick' })
     // Engagement — someone actually started playing. Once per tab session so a
     // busy session doesn't drown the signal; anonymous.
     trackOnce('first-hand')
@@ -987,6 +1015,11 @@ export const useGame = create<GameState>((set, get) => {
         get().status === 'playing'
       const index = get().handIndex
       const persona = useModel ? personaFor(actor, false) : undefined
+      const longReads =
+        venue.free && persona && decisionMode.read() === 'assisted'
+          ? hints(cur, get().seats, persona.id)
+          : undefined
+      informed = longReads ? turn : undefined
       const result = useModel
         ? await requestSeatMove(
             cur,
@@ -995,6 +1028,7 @@ export const useGame = create<GameState>((set, get) => {
             model,
             persona,
             venue.free && decisionMode.read() === 'assisted' ? tableReads : undefined,
+            longReads,
           )
         : undefined
       if (!current() || result?.source === 'cancelled') {
@@ -1043,7 +1077,7 @@ export const useGame = create<GameState>((set, get) => {
         }
       }
       pending = null
-      playActionSound(action, cur)
+      playActionSound(action, cur, accelerated || fast())
       const next = applyAction(cur, action)
       logMove(toAct.id, index, cur.street, action, result, accelerated)
       recordStep(cur, action, next)
@@ -1114,7 +1148,13 @@ export const useGame = create<GameState>((set, get) => {
     // account's open review, ratings, stats, rewards or escrow.
     if (venue.free) {
       const won = (result?.payouts[HUMAN_ID] ?? 0) > 0
-      if (result) sound.play(won ? 'win' : result.showdown ? 'lose' : 'tap')
+      if (result)
+        sound.play(won ? 'win' : result.showdown ? 'lose' : 'tap', {
+          settle: true,
+          bb: potSize(hand) / hand.bigBlind,
+          fast: tableTempo(hand) === 0,
+        })
+      remember(hand, seats, venue.free.profiles, memoryHand)
       finishCashHand(hand, nextSeats, stackById, won, potSize(hand))
       return
     }
@@ -1613,6 +1653,7 @@ export const useGame = create<GameState>((set, get) => {
     score: null,
 
     sitDown: (venue, human) => {
+      sound.table(!!venue.free)
       clearTimers()
       watchOver = false
       const stack = venue.startingStack ?? venue.buyIn
@@ -1742,6 +1783,7 @@ export const useGame = create<GameState>((set, get) => {
     },
 
     resumeTable: (venue, snapshot, member) => {
+      sound.table(!!venue.free)
       clearTimers()
       watchOver = false
       const live = snapshot.live
@@ -1803,6 +1845,7 @@ export const useGame = create<GameState>((set, get) => {
       // another venue, or none) starts over, because appending this run's hands
       // to another table's session would be the one way this feature could lie.
       if (venue.free) {
+        memoryHand = snapshot.memoryHand ?? token()
         if (snapshot.start) handStart = snapshot.start
       } else if (reviewableVenue(venue)) {
         const open = loadReview()
@@ -1846,6 +1889,7 @@ export const useGame = create<GameState>((set, get) => {
     },
     pauseFree: (paused) => {
       if (!get().venue?.free) return
+      sound.pause(paused)
       set({ freePaused: paused })
       get().pauseAI(paused)
     },
@@ -1939,6 +1983,7 @@ export const useGame = create<GameState>((set, get) => {
     },
 
     leave: () => {
+      sound.table(false)
       clearTimers()
       if (!get().venue?.free) clearTableSnapshot()
       armDaily(null)
@@ -2024,7 +2069,7 @@ function buzz(cue: Buzz) {
   if (useProfile.getState().haptics) haptics.fire(cue)
 }
 
-function playActionSound(action: Action, hand: HandState) {
+function playActionSound(action: Action, hand: HandState, fast = false) {
   // Cards going away and coming back has its own cue; `action.type` is not a
   // sound name for this one because "draw" is the only action that is not
   // about chips.
@@ -2035,9 +2080,18 @@ function playActionSound(action: Action, hand: HandState) {
   const legal = legalActions(hand)
   if (action.type === 'raise' || action.type === 'bet') {
     const allIn = legal && action.amount === legal.maxRaiseTo
-    sound.play(allIn ? 'allin' : action.type === 'bet' ? 'bet' : 'raise')
+    const added = (action.amount ?? 0) - hand.players[hand.toActIndex].committedThisStreet
+    sound.play(allIn ? 'allin' : action.type === 'bet' ? 'bet' : 'raise', {
+      bb: added / hand.bigBlind,
+      fast,
+    })
   } else {
-    sound.play(action.type)
+    const cost = action.type === 'call' ? (legal?.callAmount ?? 0) : 0
+    sound.play(action.type, {
+      bb: cost / hand.bigBlind,
+      allInCall: cost > 0 && cost === hand.players[hand.toActIndex].stack,
+      fast,
+    })
   }
 }
 

@@ -50,6 +50,7 @@ self.addEventListener('activate', (event) => {
 })
 
 const CACHE_FIRST = [
+  /^\/audio\/club\//,
   /^\/_next\/static\//,
   /^\/icons\//,
   /^\/venues\//,

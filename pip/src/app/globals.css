@@ -470,3 +470,48 @@ html[data-pip-app] [data-shell="tight"] > main {
     padding-top: env(safe-area-inset-top);
   }
 }
+
+/* Free table: printed edges and diffuse reflections, all anchored to the felt. */
+[data-club] .table-rail::before,
+[data-club] .table-cloth::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+[data-club] .table-rail::before {
+  background: linear-gradient(128deg, var(--color-table-line) -95%, transparent 38%, var(--color-table-shade) 87%);
+  box-shadow: inset 0 2px 2px color-mix(in oklab, var(--color-table-line) 19%, transparent),
+    inset 0 -5px 7px var(--color-table-shade);
+}
+[data-club] .table-cloth::before {
+  background: url("/club-grain.svg") repeat, radial-gradient(ellipse at 40% 24%, color-mix(in oklab, var(--color-table-line) 18%, transparent), transparent 68%);
+  mix-blend-mode: soft-light;
+  opacity: .66;
+}
+[data-club] .table-cloth::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: inherit;
+  border: 1px dashed color-mix(in oklab, var(--color-table-line) 13%, transparent);
+}
+[data-club] .table-chip {
+  background: linear-gradient(162deg, color-mix(in oklab, var(--color-table-line) 33%, transparent), transparent 49%, color-mix(in oklab, var(--color-table-shade) 32%, transparent)),
+    repeating-conic-gradient(from var(--rim), var(--chip) 0deg 28deg, var(--color-chip-stripe) 28deg 33deg, var(--chip) 33deg 36deg, var(--color-chip-stripe) 36deg 45deg);
+  box-shadow: inset 0 .7px .3px color-mix(in oklab, var(--color-table-line) 45%, transparent),
+    0 1.5px 0 color-mix(in oklab,var(--chip) 78%,var(--color-table-shade)),
+    0 2.8px 0 color-mix(in oklab,var(--chip) 44%,var(--color-table-shade)),
+    1px 4px 4px color-mix(in oklab,var(--color-table-shade) 65%,transparent);
+}
+[data-club] .table-chip::after {
+  background: radial-gradient(ellipse at 38% 22%, color-mix(in oklab, var(--chip) 78%,var(--color-table-line)), var(--chip) 68%);
+  outline: .6px solid color-mix(in oklab,var(--color-table-shade) 35%,transparent);
+}
+[data-club] .bg-cardface {
+  background-image: linear-gradient(135deg,var(--color-cardface),color-mix(in oklab,var(--color-cardface) 97%,var(--color-table-line)) 55%,color-mix(in oklab,var(--color-cardface) 92%,var(--color-table-shade)));
+  box-shadow: 0 1.5px 0 color-mix(in oklab,var(--color-cardface) 72%,var(--color-table-shade)),
+    1px 4px 6px color-mix(in oklab,var(--color-table-shade) 42%,transparent),
+    2px 9px 15px color-mix(in oklab,var(--color-table-shade) 18%,transparent);
+}

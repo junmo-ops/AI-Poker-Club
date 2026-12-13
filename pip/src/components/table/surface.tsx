@@ -91,7 +91,7 @@ export function TableFelt({
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute rounded-[50%]"
+      className="table-rail pointer-events-none absolute rounded-[50%]"
       style={{
         left: `${g.cx - g.rx}%`,
         top: `${g.cy - g.ry}%`,
@@ -104,7 +104,7 @@ export function TableFelt({
       }}
     >
       <div
-        className={cn('absolute rounded-[50%]', compact ? 'inset-2.5' : 'inset-4')}
+        className={cn('table-cloth absolute rounded-[50%]', compact ? 'inset-2.5' : 'inset-4')}
         style={{
           background: `radial-gradient(75% 60% at 50% 30%, color-mix(in oklab, ${cloth} 84%, var(--color-table-line)), ${cloth} 55%, color-mix(in oklab, ${cloth} 50%, var(--color-table-shade)) 100%)`,
           boxShadow:
@@ -176,7 +176,13 @@ export function ChipStack({
           <span
             key={i}
             className="table-chip"
-            style={{ bottom: 2 + i * 3, ['--chip' as string]: color } as React.CSSProperties}
+            style={
+              {
+                bottom: 2 + i * 3,
+                ['--chip' as string]: color,
+                ['--rim' as string]: `${8 + ((i * 13) % 37)}deg`,
+              } as React.CSSProperties
+            }
           />
         ))}
       </span>
@@ -228,8 +234,8 @@ export function BoardCard({
   return (
     <motion.div
       style={{ perspective: 900 }}
-      initial={{ opacity: 0, y: -26, scale: 0.9 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
+      initial={{ opacity: 0, y: -22, rotate: -2, scale: 0.94 }}
+      animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
       transition={
         tempo === 0 ? { duration: 0 } : { type: 'spring', stiffness: 320, damping: 26, delay }
       }

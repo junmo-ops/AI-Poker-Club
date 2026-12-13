@@ -48,7 +48,7 @@ export function FeltStage({
   // What has already gone into the middle. The rest is still in front of seats.
   const collected = pot - inFront
   const settled = hand.result !== null
-  const spring = calm ? { duration: 0 } : ({ type: 'spring', stiffness: 260, damping: 28 } as const)
+  const spring = calm ? { duration: 0 } : ({ type: 'spring', stiffness: 240, damping: 26 } as const)
 
   return (
     <>
@@ -158,11 +158,17 @@ export function FeltStage({
               key={`win-${handIndex}-${id}`}
               className="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-1/2"
               initial={{ left: g.pot.left, top: g.pot.top, opacity: 0 }}
-              animate={{ left: to.left, top: to.top, opacity: [0, 1, 1, 0] }}
+              animate={{
+                left: to.left,
+                top: to.top,
+                opacity: [0, 1, 1, 0],
+                scale: calm ? 1 : [1, 1.06, 1],
+              }}
               transition={
                 calm
                   ? { duration: 0 }
                   : {
+                      scale: { duration: 0.75, delay: 0.5 },
                       left: { duration: 0.75, delay: 0.5, ease: [0.3, 0, 0.2, 1] },
                       top: { duration: 0.75, delay: 0.5, ease: [0.3, 0, 0.2, 1] },
                       opacity: { duration: 1.4, delay: 0.35, times: [0, 0.1, 0.8, 1] },

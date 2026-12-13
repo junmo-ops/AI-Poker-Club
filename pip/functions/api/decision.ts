@@ -1,3 +1,13 @@
+import {
+  type Summary,
+  validSummary,
+  summaryPrompt,
+  summarySchema,
+  accepted,
+  type ReadHint,
+  validHints,
+  describeHint,
+} from '../../src/lib/llm/impression'
 import { type Chat, validChat, chatPrompt, cleanLine } from '../../src/lib/llm/chat'
 import { takeQuota } from '../../src/lib/llm/quota'
 import { type Persona, rolePrompt, validPersona } from '../../src/lib/llm/persona'
@@ -75,11 +85,12 @@ function valid(v: DecisionView) {
 }
 
 async function infer(
-  v: DecisionView | Chat,
+  v: DecisionView | Chat | Summary,
   env: Env,
   signal: AbortSignal,
   persona?: Persona,
   assist?: Assist,
+  hints?: ReadHint[],
 ) {
   const {
     LLM_MODEL: model,
@@ -88,25 +99,34 @@ async function infer(
     LLM_FORMAT: format = 'json_schema',
   } = env
   if (!configured(env) || !key || !model || !url) return fail('unconfigured', 503)
-  const chat = 'kind' in v
-  const { system, data } = chat
-    ? chatPrompt(v)
+  const options = 'options' in v ? v.options : []
+  const summary = 'kind' in v && v.kind === 'impression'
+  const chat = 'kind' in v && v.kind === 'chat'
+  const { system, data } = summary
+    ? summaryPrompt(v)
+    : chat
+      ? chatPrompt(v)
+      : {
+          system:
+            prompt +
+            (hints
+              ? '同桌记录按座位编号。以本手和客观次数为先，感受仅为猜测，避免按旧印象机械行动。'
+              : '') +
+            (persona ? rolePrompt(persona, !!assist) : '') +
+            '只返回 JSON 对象 {"choice":"选项"}。',
+          data:
+            assist?.share == null ? v : { ...v, 假设无人再弃牌的预计底池份额百分比: assist.share },
+        }
+  const schema = summary
+    ? summarySchema
     : {
-        system:
-          prompt +
-          (persona ? rolePrompt(persona, !!assist) : '') +
-          '只返回 JSON 对象 {"choice":"选项"}。',
-        data:
-          assist?.share == null ? v : { ...v, 假设无人再弃牌的预计底池份额百分比: assist.share },
+        type: 'object',
+        required: [chat ? 'say' : 'choice'],
+        additionalProperties: false,
+        properties: chat
+          ? { say: { type: 'string' } }
+          : { choice: { type: 'string', enum: options } },
       }
-  const schema = {
-    type: 'object',
-    required: [chat ? 'say' : 'choice'],
-    additionalProperties: false,
-    properties: chat
-      ? { say: { type: 'string' } }
-      : { choice: { type: 'string', enum: v.options } },
-  }
   const response = await fetch(url, {
     method: 'POST',
     // Workers supports manual redirects. Reject 3xx below without forwarding the key.
@@ -125,7 +145,10 @@ async function infer(
         : {}),
       messages: [
         { role: 'system', content: system },
-        { role: 'user', content: JSON.stringify(data) },
+        {
+          role: 'user',
+          content: JSON.stringify(hints ? { ...data, 同桌记录: hints.map(describeHint) } : data),
+        },
       ],
       response_format:
         format === 'json_object'
@@ -138,8 +161,9 @@ async function infer(
   const content = provider?.choices?.[0]?.message?.content
   if (provider?.error || typeof content !== 'string') return fail('provider_error')
   const reply = JSON.parse(content)
+  if (summary) return accepted(v, reply) ? json(reply) : fail('invalid_summary')
   if (chat) return json({ say: exact(reply, 'say') ? (cleanLine(reply.say) ?? '') : '' })
-  if ((!exact(reply, 'choice') && !exact(reply, 'choice say')) || !v.options.includes(reply.choice))
+  if ((!exact(reply, 'choice') && !exact(reply, 'choice say')) || !options.includes(reply.choice))
     return fail('illegal_choice')
   const result = json({ choice: reply.choice })
   // Only numeric billing counters, never the provider payload.
@@ -163,7 +187,10 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
     return fail('invalid_request', 400)
   const text = await request.text()
   if (text.length > 8192) return fail('invalid_request', 400)
-  let payload: (DecisionView & { persona?: Persona; assist?: Assist }) | Chat
+  let payload:
+    | (DecisionView & { persona?: Persona; assist?: Assist; hints?: ReadHint[] })
+    | Chat
+    | Summary
   try {
     payload = JSON.parse(text)
   } catch {
@@ -173,12 +200,14 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
     return fail('invalid_request', 400)
   const { persona } = payload
   let assist: Assist | undefined
-  let input: DecisionView | Chat
+  let hints: ReadHint[] | undefined
+  let input: DecisionView | Chat | Summary
   if ('kind' in payload) {
-    if (!validChat(payload)) return fail('invalid_request', 400)
+    if (payload.kind === 'impression' ? !validSummary(payload) : !validChat(payload))
+      return fail('invalid_request', 400)
     input = payload
   } else {
-    const { persona: role, assist: estimate, ...v } = payload
+    const { persona: role, assist: estimate, hints: extra, ...v } = payload
     if (estimate !== undefined) {
       if (
         !exact(estimate, 'share') ||
@@ -193,13 +222,26 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
     }
     if ((role !== undefined && !validPersona(role)) || !valid(v))
       return fail('invalid_request', 400)
+    if (extra !== undefined) {
+      if (
+        !assist ||
+        !role ||
+        !validHints(extra, v.actor, v.players.length) ||
+        extra.some(
+          (x) => v.players[x.seat].status === 'folded' || v.players[x.seat].status === 'out',
+        )
+      )
+        return fail('invalid_request', 400)
+      hints = extra
+    }
     input = v
   }
   const profile = resolveProfile(request.headers.get('X-Pip-Profile') ?? 'DEFAULT', env)
   if (!profile) return fail('invalid_request', 400)
   if (!configured(profile)) return fail('unconfigured', 503)
   const limit = Number(profile.LLM_TIMEOUT_MS ?? MAX_DECISION_MS)
-  const deadline = 'kind' in input ? Math.min(limit, 5000) : limit
+  const deadline =
+    'kind' in input ? Math.min(limit, input.kind === 'impression' ? 11500 : 5000) : limit
   if (active >= ('kind' in input ? 1 : 2)) return fail('busy', 429)
   const controller = new AbortController()
   const stop = () => controller.abort()
@@ -231,7 +273,7 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
       if (reply.status >= 300 && reply.status < 400) return fail('network')
       return reply
     }
-    const result = await infer(input, profile, controller.signal, persona, assist)
+    const result = await infer(input, profile, controller.signal, persona, assist, hints)
     return controller.signal.aborted ? fail('timeout') : result
   } catch (e) {
     return fail(

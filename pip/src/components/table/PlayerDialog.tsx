@@ -1,5 +1,6 @@
 'use client'
 
+import { MemoryCard } from '@/components/settings/Memory'
 import {
   Dialog,
   DialogContent,
@@ -85,6 +86,9 @@ export function PlayerDialog({
               ? '传统 AI'
               : `${seat.lastMove.backup ? `备用模型 ${seat.lastMove.backup}` : seat.lastMove.source === 'llm' ? '模型决策' : '降级为传统 AI'} · ${seat.lastMove.ms} 毫秒`}
           </p>
+        )}
+        {free && seat.characterId && open && (
+          <MemoryCard key={seat.characterId} id={seat.characterId} name={seat.name} />
         )}
         {/* The spectator's view: what they are holding and what it is worth
             right now. Absent entirely at a live table. */}

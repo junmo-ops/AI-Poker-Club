@@ -1,9 +1,6 @@
-// Clean, minimal SFX synthesised with the Web Audio API — no asset files to
-// source or bundle, and every cue is a short tactile blip in keeping with the
-// anti-casino aesthetic. The `play(cue)` interface is deliberately generic so
-// real samples (via Howler) can be swapped in later without touching callers.
-
 'use client'
+
+import { ClubAudio, type Preview, type Timing } from './clubAudio'
 
 export type Cue =
   | 'deal'
@@ -86,14 +83,96 @@ class SoundEngine {
   private listener: ((cue: Cue) => void) | null = null
   private watching = false
 
+  private club?: ClubAudio
+  private free = false
+  private paused = false
+  private real = true
+  private roomLevel = 0.18
+  private hidden = false
+
+  boot() {
+    try {
+      const value = JSON.parse(localStorage.getItem('pip.tableAudio') ?? '{}')
+      this.muted = value.muted === true
+      this.real = value.real !== false
+      if (typeof value.volume === 'number') this.volume = Math.min(1, Math.max(0, value.volume))
+      if (typeof value.room === 'number') this.roomLevel = Math.min(1, Math.max(0, value.room))
+    } catch {}
+    this.watch()
+  }
+  settings() {
+    return { muted: this.muted, real: this.real, volume: this.volume, room: this.roomLevel }
+  }
+  private save() {
+    try {
+      localStorage.setItem('pip.tableAudio', JSON.stringify(this.settings()))
+    } catch {}
+    this.sync()
+  }
+  setReal(value: boolean) {
+    this.real = value
+    this.club?.clear()
+    this.save()
+  }
+  setRoom(value: number) {
+    this.roomLevel = Math.min(1, Math.max(0, value))
+    this.save()
+  }
+  table(enabled: boolean) {
+    if (this.free === enabled && !this.paused) return
+    this.free = enabled
+    this.paused = false
+    this.club?.clear()
+    this.sync()
+  }
+  pause(value: boolean) {
+    this.paused = value
+    if (value) this.club?.clear()
+    this.sync()
+  }
+  private samples() {
+    const ctx = this.context()
+    if (!ctx) return
+    if (!this.club) {
+      this.club = new ClubAudio(ctx)
+      this.club.levels(this.volume, this.roomLevel)
+      this.club.preload()
+    }
+    return this.club
+  }
+  private sync() {
+    try {
+      const on = this.free && this.real && !this.muted && !this.paused && !this.hidden
+      if (on) this.samples()
+      this.club?.levels(this.muted ? 0 : this.volume, this.roomLevel)
+      this.club?.room(on && this.roomLevel > 0)
+    } catch {}
+  }
+  board(from: number, to: number, tempo: number) {
+    if (!this.free || !this.real || this.hidden || this.muted || this.paused || to <= from) return
+    try {
+      this.samples()?.board(from, to, tempo)
+    } catch {}
+  }
+  preview(cue: Preview) {
+    if (this.muted || this.hidden) return
+    try {
+      const samples = this.samples()
+      samples?.clear()
+      samples?.play(cue, { bb: cue === 'settle' ? 24 : 0 }, true)
+    } catch {}
+  }
   setMuted(muted: boolean) {
     this.muted = muted
+    if (muted) this.club?.clear()
+    this.save()
   }
   isMuted() {
     return this.muted
   }
   setVolume(v: number) {
     this.volume = Math.max(0, Math.min(1, v))
+    this.save()
   }
   /**
    * Swap the pack. Takes effect on the next cue and never on a playing one:
@@ -133,23 +212,43 @@ class SoundEngine {
     this.watching = true
     const revive = () => {
       const ctx = this.ctx
-      if (!ctx || ctx.state === 'running') return
+      if (this.hidden || this.muted) return
+      if (!ctx) {
+        try {
+          this.samples()
+          this.sync()
+        } catch {}
+        return
+      }
+      if (ctx.state === 'running') return
+      this.club?.clear()
+      this.club?.room(false)
+      this.club = undefined
       void ctx.close().catch(() => {})
       this.ctx = null
       this.lastPlayed = {}
       // Created inside the tap, so iOS lets it run.
-      void this.context()
-        ?.resume()
-        .catch(() => {})
+      try {
+        this.samples()
+        this.sync()
+      } catch {}
     }
     for (const type of ['pointerdown', 'touchend', 'keydown'] as const) {
       window.addEventListener(type, revive, { capture: true, passive: true })
     }
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && this.ctx?.state !== 'running') {
-        void this.ctx?.resume().catch(() => {})
-      }
+    const visibility = () => {
+      this.hidden = document.visibilityState === 'hidden'
+      if (this.hidden) this.club?.clear()
+      else if (this.ctx?.state !== 'running') void this.ctx?.resume().catch(() => {})
+      this.sync()
+    }
+    document.addEventListener('visibilitychange', visibility)
+    window.addEventListener('pagehide', () => {
+      this.hidden = true
+      this.club?.clear()
+      this.sync()
     })
+    window.addEventListener('pageshow', visibility)
   }
 
   /**
@@ -161,9 +260,19 @@ class SoundEngine {
     this.listener = listener
   }
 
-  play(cue: Cue) {
+  play(cue: Cue, timing: Timing = {}) {
     this.listener?.(cue)
-    if (this.muted) return
+    if (this.muted || this.hidden) return
+    try {
+      if (this.free && this.real) {
+        if (!this.paused) this.samples()?.play(cue, timing)
+        return
+      }
+      this.synth(cue)
+    } catch {}
+  }
+  private synth(cue: Cue) {
+    if (!this.volume) return
     const ctx = this.context()
     if (!ctx) return
 

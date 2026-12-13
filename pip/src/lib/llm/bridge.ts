@@ -1,3 +1,4 @@
+import type { ReadHint } from './impression'
 import { assistance, type Assist } from './analysis'
 import type { TableMemory } from '../poker/ai/memory'
 import type { PublicModel } from '../../config/freeTable'
@@ -69,6 +70,7 @@ export async function requestMove(
   timeout = MAX_DECISION_MS + 1000,
   persona?: Persona,
   reads?: TableMemory,
+  hints?: ReadHint[],
 ): Promise<Decision> {
   const start = performance.now()
   const request = new AbortController()
@@ -107,7 +109,7 @@ export async function requestMove(
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Pip-Profile': profile },
       signal: request.signal,
-      body: JSON.stringify({ ...context, persona, assist }),
+      body: JSON.stringify({ ...context, persona, assist, hints }),
       cache: 'no-store',
       redirect: 'error',
     })
@@ -183,6 +185,7 @@ export async function requestSeatMove(
   primary: string,
   persona?: Persona,
   reads?: TableMemory,
+  hints?: ReadHint[],
 ): Promise<Decision> {
   const start = performance.now()
   const attempts: Attempt[] = []
@@ -203,7 +206,7 @@ export async function requestSeatMove(
     if (tried.has(id)) continue
     if (stale()) return cancelled()
     tried.add(id)
-    const result = await requestMove(h, cancel, current, id, undefined, persona, reads)
+    const result = await requestMove(h, cancel, current, id, undefined, persona, reads, hints)
     attempts.push({ profile: id, ms: result.ms, reason: result.reason })
     if (stale() || result.source === 'cancelled') return cancelled()
     if (result.action)

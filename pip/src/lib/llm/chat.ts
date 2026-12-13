@@ -1,3 +1,4 @@
+import { type Encounter, memories, reactions } from './impression'
 import { characterById } from '../../config/cast'
 import type { HandState } from '../poker/engine'
 import type { Persona } from './persona'
@@ -35,6 +36,7 @@ const events = {
 }
 export type Chat = {
   kind: 'chat'
+  recollection?: { kind: Encounter; reaction: number | null }
   event: Fact
   street: keyof typeof streets
   board: string[]
@@ -86,7 +88,17 @@ function validEvent(e: Fact) {
 }
 export function validChat(v: Chat) {
   return (
-    exact(v, 'board event history kind persona potBB recent remaining result street') &&
+    (v.recollection === undefined
+      ? exact(v, 'board event history kind persona potBB recent remaining result street')
+      : exact(
+          v,
+          'board event history kind persona potBB recent recollection remaining result street',
+        ) &&
+        exact(v.recollection, 'kind reaction') &&
+        typeof v.recollection.kind === 'string' &&
+        Object.hasOwn(memories, v.recollection.kind) &&
+        (v.recollection.reaction === null ||
+          (Number.isInteger(v.recollection.reaction) && !!reactions[v.recollection.reaction]))) &&
     v.kind === 'chat' &&
     validPersona(v.persona) &&
     validEvent(v.event) &&
@@ -171,6 +183,14 @@ ${focus}
     system,
     data: {
       触发: describeEvent(v.event),
+      ...(v.recollection
+        ? {
+            与本次行动者的旧事: memories[v.recollection.kind],
+            个人猜测:
+              v.recollection.reaction === null ? undefined : reactions[v.recollection.reaction],
+            提醒: '只可轻提旧事，不确定具体哪手。感受不是事实，不推断动机。',
+          }
+        : {}),
       此刻: {
         阶段: streets[v.street],
         公共牌: v.board,

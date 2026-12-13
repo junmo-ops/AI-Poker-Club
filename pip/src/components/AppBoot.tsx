@@ -42,6 +42,7 @@ export function AppBoot() {
     // cost is that somebody whose membership lapsed keeps hearing the pack
     // they chose until they pick another, and taking a sound away from
     // somebody mid-session is worse than that.
+    sound.boot()
     sound.setPack(soundPackById(profile.soundPack))
 
     // Haptics follow sound: every cue that plays fires its matching buzz, so

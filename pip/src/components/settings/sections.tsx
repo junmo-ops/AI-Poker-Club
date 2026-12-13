@@ -2,7 +2,9 @@
 
 // The settings themselves, as grouped rows. The page (/settings) and the sheet
 // that opens over a table both draw these, so there is one of each switch.
+import { MemorySettings } from './Memory'
 
+import { ClubSound } from './ClubSound'
 import { Segmented } from '@/components/ui/segmented'
 import {
   pace,
@@ -52,9 +54,14 @@ export function DisplayGroup() {
 
 /** What you hear and feel. */
 export function SoundGroup() {
+  return useHydrated() ? <SoundControls /> : null
+}
+function SoundControls() {
+  const [muted, setMuted] = useState(sound.isMuted())
   return (
     <SettingsGroup label="声音与振动">
-      <SoundRow />
+      <SoundRow muted={muted} setMuted={setMuted} />
+      <ClubSound muted={muted} />
       <HapticsRow />
     </SettingsGroup>
   )
@@ -89,6 +96,7 @@ export function TableGroup() {
         labels={['偶尔', '适中', '频繁']}
         hint={['偶尔搭句话，约一两手一次', '完整一手约聊两到四句', '更爱接话，完整一手约四到八句']}
       />
+      <MemorySettings />
       <HandCoachingRow />
     </SettingsGroup>
   )
@@ -180,8 +188,7 @@ function TextSizeRow() {
 }
 
 /** The card snaps, chip clinks and taps — global mute, was a top-bar button. */
-function SoundRow() {
-  const [muted, setMuted] = useState(sound.isMuted())
+function SoundRow({ muted, setMuted }: { muted: boolean; setMuted: (value: boolean) => void }) {
   return (
     <SwitchRow
       icon={Volume2}

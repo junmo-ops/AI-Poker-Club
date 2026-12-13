@@ -131,6 +131,12 @@ export function Table() {
   const hasHistory = useGame((s) => s.lastHand !== null)
   const spectatorEquity = useGame((s) => s.spectatorEquity)
   const handIndex = useGame((s) => s.handIndex)
+  const free = !!venue?.free
+  useEffect(() => {
+    if (!free) return
+    sound.table(true)
+    return () => sound.table(false)
+  }, [free])
   // The table finish in play is the cloth. Absent, the plain table: graphite
   // lit in the venue's colour (see `TableFelt`).
   const finish = tableFinishById(useProfile((s) => s.tableFinish))
@@ -480,7 +486,11 @@ export function Table() {
   return (
     <TableStyleContext.Provider value={tableStyle}>
       <MotionConfig reducedMotion={speed === 'quick' ? 'always' : 'user'}>
-        <div data-felt className="relative isolate flex h-dvh w-full flex-col overflow-hidden">
+        <div
+          data-felt
+          data-club={free || undefined}
+          className="relative isolate flex h-dvh w-full flex-col overflow-hidden"
+        >
           <TableRoom venueId={venue.id} accent={venue.accent} />
 
           {/* top bar — the shared AppBar; back confirms via the leave dialog */}

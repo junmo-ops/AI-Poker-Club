@@ -5,6 +5,7 @@
 
 'use client'
 
+import { freeOpponents } from '@/config/freeTable'
 import { remember, token, hints, recall, onMemoryReset } from '@/lib/llm/longMemory'
 import { saveFree } from '@/lib/freeSave'
 import { seatProfiles } from '@/lib/llm/seats'
@@ -91,6 +92,7 @@ import { notePlayedThisWeek } from '@/lib/returning'
 import { useProfile } from './profile'
 
 export interface SeatMeta {
+  social?: boolean
   id: string
   name: string
   avatar: AvatarSpec
@@ -1680,13 +1682,16 @@ export const useGame = create<GameState>((set, get) => {
       // than handed over by the card, so a deep link or a reload seats the
       // same face the home screen offered (see lib/challenge).
       const challenger = challengerFor(venue, useProfile.getState())
-      const cast = challenger
-        ? [challenger]
-        : draftCast(
-            venue,
-            aiCount,
-            dailyBase !== null ? mulberry32(dailyBase ^ 0x9e3779b9) : undefined,
-          )
+      const guests = venue.free ? freeOpponents(venue) : undefined
+      const cast =
+        guests?.map((g) => g.ch) ??
+        (challenger
+          ? [challenger]
+          : draftCast(
+              venue,
+              aiCount,
+              dailyBase !== null ? mulberry32(dailyBase ^ 0x9e3779b9) : undefined,
+            ))
       // Tonight's forms, one per seat in seat order, off their own stream so
       // the deal and the AI's draws are untouched. The Daily's comes off the
       // day's seed, so everyone meets the same Frank. A first game and a
@@ -1694,18 +1699,19 @@ export const useGame = create<GameState>((set, get) => {
       const formRng = dailyBase !== null ? dailyFormRng(dailyBase) : Math.random
       const steady = venue.welcome === true || challenger !== null
       const aiSeats: SeatMeta[] = cast.map((ch, i) => {
-        const form: Form = steady ? 'usual' : formFor(formRng)
-        const ai = profileFor(venue, ch, form)
+        const form: Form = guests?.[i].form ?? (steady ? 'usual' : formFor(formRng))
+        const ai = guests?.[i].ai ?? profileFor(venue, ch, form)
         return {
           id: `ai${i}`,
           name: ch.name,
           avatar: ch.avatar,
           isHuman: false,
           stack,
-          style: styleFor(ai),
+          style: guests?.[i].style ?? styleFor(ai),
           bio: ch.bio,
           bankroll: randomBankroll(venue),
           characterId: ch.id,
+          ...(guests?.[i].social ? { social: true } : {}),
           ai,
           form,
         }

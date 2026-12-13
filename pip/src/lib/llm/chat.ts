@@ -2,7 +2,7 @@ import { type Encounter, memories, reactions } from './impression'
 import { characterById } from '../../config/cast'
 import type { HandState } from '../poker/engine'
 import type { Persona } from './persona'
-import { validPersona } from './persona'
+import { validPersona, motivation } from './persona'
 
 import type { Fact, Past } from './tableEvents'
 import { potSize } from '../poker/engine'
@@ -200,6 +200,17 @@ ${focus}
       相关往事: v.history.map((x) => ({ 几手前: x.ago, ...describeEvent(x.event) })),
       发言者: {
         姓名: ch.name,
+        ...(p.social && ch.leisure
+          ? {
+              今天来意: motivation[ch.leisure.motive],
+              经验: {
+                new: '新手，口语直白',
+                casual: '休闲牌友',
+                regular: '普通常客',
+                expert: '资深牌手',
+              }[ch.leisure.level],
+            }
+          : {}),
         处境: {
           won: '净赢',
           lost: '净输',

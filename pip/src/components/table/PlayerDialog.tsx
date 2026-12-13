@@ -11,7 +11,8 @@ import {
 import { PlayerAvatar } from '@/components/PlayerAvatar'
 import { PlayingCard } from '@/components/PlayingCard'
 import type { Card } from '@/lib/poker/cards'
-import type { FreeSpec } from '@/config/freeTable'
+import { characterById } from '@/config/cast'
+import { levels, motives, type FreeSpec } from '@/config/freeTable'
 import type { SeatMeta } from '@/store/game'
 import { useProfile } from '@/store/profile'
 import { deriveReads, READS_MIN_HANDS, type SeatStats } from '@/lib/reads'
@@ -45,6 +46,8 @@ export function PlayerDialog({
   equity?: number | null
   free?: FreeSpec
 }) {
+  const leisure =
+    seat?.social && seat.characterId ? characterById(seat.characterId)?.leisure : undefined
   const money = useMoney()
   const record = useProfile((s) =>
     seat?.characterId ? s.castRecords[seat.characterId] : undefined,
@@ -63,7 +66,13 @@ export function PlayerDialog({
         <DialogHeader className="items-center text-center">
           <PlayerAvatar spec={seat.avatar} size={88} />
           <DialogTitle>{seat.name}</DialogTitle>
-          {seat.style && <DialogDescription>{seat.style}</DialogDescription>}
+          {seat.style && (
+            <DialogDescription>
+              {leisure && `${levels[leisure.level]} · `}
+              {seat.style}
+              {leisure && ` · ${motives[leisure.motive]}`}
+            </DialogDescription>
+          )}
         </DialogHeader>
 
         {seat.bio && (

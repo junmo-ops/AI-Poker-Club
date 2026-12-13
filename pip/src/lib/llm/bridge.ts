@@ -1,3 +1,4 @@
+import { characterById } from '../../config/cast'
 import type { ReadHint } from './impression'
 import { assistance, type Assist } from './analysis'
 import type { TableMemory } from '../poker/ai/memory'
@@ -99,7 +100,9 @@ export async function requestMove(
     let assist: Assist | undefined
     if (reads) {
       try {
-        assist = assistance(h, reads)
+        const experience = persona?.social ? characterById(persona.id)?.leisure?.level : undefined
+        assist =
+          experience === 'new' || experience === 'casual' ? { share: null } : assistance(h, reads)
       } catch {
         // Optional analysis must never force a fallback to the traditional policy.
         assist = { share: null }

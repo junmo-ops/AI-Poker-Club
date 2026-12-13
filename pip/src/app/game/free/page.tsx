@@ -6,9 +6,17 @@ import { useRouter } from 'next/navigation'
 import { ChevronDown } from 'lucide-react'
 import { SectionScreen } from '@/components/menu/SectionScreen'
 import { useRequireProfile } from '@/components/menu/useRequireProfile'
+import { PlayerAvatar } from '@/components/PlayerAvatar'
 import { Splash } from '@/components/Splash'
 import { Segmented } from '@/components/ui/segmented'
 import {
+  tables,
+  levels,
+  motives,
+  freeVenue,
+  freeOpponents,
+  drawGuests,
+  type Atmosphere,
   sizes,
   blinds,
   depths,
@@ -52,9 +60,19 @@ const modes = ['全部模型', '传统 AI', '自定义']
 function Builder({ models }: { models: PublicModel[] }) {
   const router = useRouter()
   const [saved] = useState(loadFree)
-  const [spec, set] = useState<FreeSpec>(() => saved?.spec ?? defaultSpec(models))
+  const [spec, set] = useState<FreeSpec>(() => {
+    const base = saved?.spec ?? defaultSpec(models)
+    const atmosphere = base.atmosphere ?? 'club'
+    return { ...base, atmosphere, lineup: drawGuests(atmosphere, base.seats - 1) }
+  })
   const [error, setError] = useState('')
   const { seats, bb, depth, mode, profiles } = spec
+  const atmosphere = spec.atmosphere ?? 'club'
+  // A temporarily empty model picker is valid while editing the lineup.
+  const guests = freeOpponents(freeVenue({ ...spec, mode: 'custom' }))
+  function choose(value: Atmosphere) {
+    set({ ...spec, atmosphere: value, lineup: drawGuests(value, seats - 1) })
+  }
   const first = models[0]?.id ?? null
   const current = mode === 'all' ? 0 : mode === 'classic' ? 1 : 2
   const missing = profiles.some((id) => id !== null && !models.some((m) => m.id === id))
@@ -131,6 +149,7 @@ function Builder({ models }: { models: PublicModel[] }) {
               set({
                 ...spec,
                 seats: n,
+                lineup: drawGuests(atmosphere, n - 1),
                 profiles: Array.from({ length: n - 1 }, (_, i) =>
                   i < profiles.length
                     ? profiles[i]
@@ -159,6 +178,62 @@ function Builder({ models }: { models: PublicModel[] }) {
           />
         </Row>
       </div>
+      <section className="space-y-3">
+        <div className="flex items-center justify-between text-sm font-medium">
+          牌桌风格
+          <button
+            type="button"
+            className="min-h-9 rounded-xl bg-foreground/[0.06] px-3 text-xs aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+            aria-pressed={atmosphere === 'legacy'}
+            onClick={() => choose('legacy')}
+          >
+            原有策略
+          </button>
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          {(['friends', 'club', 'competitive', 'masters'] as const).map((value) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={value === atmosphere}
+              onClick={() => choose(value)}
+              className="min-h-11 rounded-xl bg-foreground/[0.06] text-sm font-medium aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+            >
+              {tables[value]}
+            </button>
+          ))}
+        </div>
+        <div className="rounded-2xl border border-foreground/10 px-3 py-1">
+          <div className="flex items-center justify-between text-xs text-muted-foreground">
+            <span>本桌对手 · {seats - 1} 人</span>
+            <button
+              className="min-h-10 px-1 font-medium text-foreground"
+              type="button"
+              onClick={() => choose(atmosphere)}
+            >
+              换一批
+            </button>
+          </div>
+          {guests.map(({ ch, style, social }, i) => (
+            <div
+              key={ch.id}
+              className="flex items-center gap-x-2 border-t border-foreground/5 py-2 text-xs"
+            >
+              <span className="text-muted-foreground">{i + 1}</span>
+              <PlayerAvatar spec={ch.avatar} size={26} />
+              <span className="mr-auto text-sm font-medium">{ch.name}</span>
+              <div className="flex shrink-0 items-center gap-x-2 max-[370px]:flex-col max-[370px]:items-end">
+                <span>
+                  {social && ch.leisure ? levels[ch.leisure.level] : '原版'} · {style}
+                </span>
+                {social && ch.leisure && (
+                  <span className="text-muted-foreground">{motives[ch.leisure.motive]}</span>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
       <Row
         title="AI 对手"
         hint={mode === 'all' ? '全部使用大模型' : mode === 'classic' ? '本地决策' : '逐座位设置'}

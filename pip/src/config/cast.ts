@@ -50,7 +50,10 @@ export interface CharacterLines {
   loud?: readonly string[]
 }
 
+export type Experience = 'new' | 'casual' | 'regular' | 'expert'
+export type Motive = 'fun' | 'company' | 'curious' | 'compete'
 export interface Character {
+  leisure?: { level: Experience; motive: Motive }
   id: string
   name: string
   /** One line, venue-tagline register: short, dry, affectionate. */
@@ -81,6 +84,7 @@ export const CAST: readonly Character[] = [
   // --- the low tables: the Garage, the Pub, the Pool Hall and friends -------
   {
     id: 'doris',
+    leisure: { level: 'new', motive: 'company' },
     name: '多丽丝',
     bio: '自备饼干，发什么牌都要玩。',
     avatar: av('doris', 'ffd5dc'),
@@ -96,6 +100,7 @@ export const CAST: readonly Character[] = [
   },
   {
     id: 'frank',
+    leisure: { level: 'new', motive: 'fun' },
     name: '弗兰克',
     bio: '发誓从没诈唬过。连这句也是诈唬。',
     avatar: av('frank', 'b6e3f4'),
@@ -113,6 +118,7 @@ export const CAST: readonly Character[] = [
   },
   {
     id: 'marge',
+    leisure: { level: 'casual', motive: 'curious' },
     name: '玛吉',
     bio: '只等一对 A，有时还真能等到。',
     avatar: av('marge', 'd1f4d0'),
@@ -128,6 +134,7 @@ export const CAST: readonly Character[] = [
   },
   {
     id: 'benny',
+    leisure: { level: 'new', motive: 'curious' },
     name: '本尼',
     bio: '教学视频全看了，懂了一部分。',
     avatar: av('benny', 'f4e7b6'),
@@ -143,6 +150,7 @@ export const CAST: readonly Character[] = [
   },
   {
     id: 'priya',
+    leisure: { level: 'regular', motive: 'compete' },
     name: '普丽娅',
     bio: '一小时说三个字，字字当真。',
     avatar: av('priya', 'c0aede'),
@@ -158,6 +166,7 @@ export const CAST: readonly Character[] = [
   },
   {
     id: 'gus',
+    leisure: { level: 'casual', motive: 'compete' },
     name: '格斯',
     bio: '这里是他的车库。他可不想输给你。',
     avatar: av('gus', 'ffdfbf'),
@@ -172,6 +181,7 @@ export const CAST: readonly Character[] = [
   },
   {
     id: 'sofia',
+    leisure: { level: 'regular', motive: 'fun' },
     name: '索菲娅',
     bio: '打台球的间隙来两手，两张桌上都很准。',
     avatar: av('sofia', 'b6e3f4'),
@@ -186,6 +196,7 @@ export const CAST: readonly Character[] = [
   },
   {
     id: 'ted',
+    leisure: { level: 'casual', motive: 'company' },
     name: '泰德',
     bio: '吧台有他的专座，真刻着名字。',
     avatar: av('ted', 'd1f4d0'),
@@ -200,6 +211,7 @@ export const CAST: readonly Character[] = [
   },
   {
     id: 'astrid',
+    leisure: { level: 'casual', motive: 'fun' },
     name: '阿斯特丽德',
     bio: '第四杯咖啡了。管用吗？也许吧。',
     avatar: av('astrid', 'c0aede'),
@@ -216,6 +228,7 @@ export const CAST: readonly Character[] = [
   // --- the mid tables: the Card Room up the Riverboat ------------------------
   {
     id: 'vivienne',
+    leisure: { level: 'regular', motive: 'compete' },
     name: '薇薇安',
     bio: '打位置像下国际象棋，开局就有讲究。',
     avatar: av('vivienne', 'c0aede'),
@@ -232,6 +245,7 @@ export const CAST: readonly Character[] = [
   },
   {
     id: 'carlos',
+    leisure: { level: 'regular', motive: 'company' },
     name: '卡洛斯',
     bio: '市中心每位荷官，他都叫得出名字。',
     avatar: av('carlos', 'ffdfbf'),
@@ -245,6 +259,7 @@ export const CAST: readonly Character[] = [
   },
   {
     id: 'jun',
+    leisure: { level: 'regular', motive: 'compete' },
     name: '阿俊',
     bio: '在码头上班，桌上桌下都拿赏金。',
     avatar: av('jun', 'b6e3f4'),
@@ -264,6 +279,7 @@ export const CAST: readonly Character[] = [
   },
   {
     id: 'mo',
+    leisure: { level: 'regular', motive: 'fun' },
     name: '老莫',
     bio: '翻牌跟，转牌打，输了怪河牌。',
     avatar: av('mo', 'd1f4d0'),
@@ -280,6 +296,7 @@ export const CAST: readonly Character[] = [
   },
   {
     id: 'elaine',
+    leisure: { level: 'regular', motive: 'compete' },
     name: '伊莱恩',
     bio: '拆车厂老板，最拿手的是拆你的筹码。',
     avatar: av('elaine', 'ffd5dc'),
@@ -294,6 +311,7 @@ export const CAST: readonly Character[] = [
   },
   {
     id: 'dmitri',
+    leisure: { level: 'regular', motive: 'curious' },
     name: '德米特里',
     bio: '能算到四轮之后，偶尔算的是另一手牌。',
     avatar: av('dmitri', 'f4e7b6'),
@@ -310,6 +328,7 @@ export const CAST: readonly Character[] = [
   },
   {
     id: 'rosa',
+    leisure: { level: 'casual', motive: 'curious' },
     name: '罗莎',
     bio: '翻牌跟，转牌跟，你诈唬她也跟。',
     avatar: av('rosa', 'ffd5dc'),
@@ -328,6 +347,7 @@ export const CAST: readonly Character[] = [
   // --- the high tables: the Penthouse to the Main Event ----------------------
   {
     id: 'laurent',
+    leisure: { level: 'expert', motive: 'curious' },
     name: '洛朗',
     bio: '家底深厚，耐心更深。',
     avatar: av('laurent', 'b6e3f4'),
@@ -342,6 +362,7 @@ export const CAST: readonly Character[] = [
   },
   {
     id: 'ingrid',
+    leisure: { level: 'expert', motive: 'compete' },
     name: '英格丽',
     bio: '在蒙特卡洛赢过两次冠军，又输回去一次。',
     avatar: av('ingrid', 'ffdfbf'),
@@ -355,6 +376,7 @@ export const CAST: readonly Character[] = [
   },
   {
     id: 'webb',
+    leisure: { level: 'expert', motive: 'curious' },
     name: '韦伯',
     bio: '他写了本扑克书，其他职业玩家负责写书评。',
     avatar: av('webb', 'd1f4d0'),
@@ -370,6 +392,7 @@ export const CAST: readonly Character[] = [
   },
   {
     id: 'kenji',
+    leisure: { level: 'expert', motive: 'compete' },
     name: '健二',
     bio: '三条金手链，第三条睡觉也戴着。',
     avatar: av('kenji', 'f4e7b6'),
@@ -385,6 +408,7 @@ export const CAST: readonly Character[] = [
   },
   {
     id: 'celeste',
+    leisure: { level: 'expert', motive: 'compete' },
     name: '塞莱斯特',
     bio: '你在决赛桌见过她。她没见过你。',
     avatar: av('celeste', 'c0aede'),
@@ -399,6 +423,7 @@ export const CAST: readonly Character[] = [
   },
   {
     id: 'sal',
+    leisure: { level: 'expert', motive: 'fun' },
     name: '大萨尔',
     bio: '大底池全凭直觉，偏偏直觉很准。',
     avatar: av('sal', 'ffdfbf'),
@@ -416,6 +441,7 @@ export const CAST: readonly Character[] = [
   // the whole character, so the bio names it.
   {
     id: 'noor',
+    leisure: { level: 'expert', motive: 'curious' },
     name: '半池努尔',
     bio: '下注从不超过半池，次数却比别人多一倍。',
     avatar: av('noor', 'd1f4d0'),
@@ -430,6 +456,7 @@ export const CAST: readonly Character[] = [
   },
   {
     id: 'lucan',
+    leisure: { level: 'expert', motive: 'fun' },
     name: '卢坎',
     bio: '别人加注他从不平跟，大概以为那样犯规。',
     avatar: av('lucan', 'b6e3f4'),
@@ -444,6 +471,7 @@ export const CAST: readonly Character[] = [
   },
   {
     id: 'zofia',
+    leisure: { level: 'expert', motive: 'compete' },
     name: '佐菲娅',
     bio: '你刚看透她，她已经知道了。',
     avatar: av('zofia', 'ffd5dc'),
@@ -459,6 +487,7 @@ export const CAST: readonly Character[] = [
   },
   {
     id: 'thabo',
+    leisure: { level: 'expert', motive: 'compete' },
     name: '大筹码塔博',
     bio: '一出手就超过底池，人如其名。',
     avatar: av('thabo', 'f4e7b6'),

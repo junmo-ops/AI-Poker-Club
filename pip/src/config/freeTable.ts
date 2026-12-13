@@ -1,3 +1,14 @@
+import {
+  CAST,
+  characterById,
+  draftCast,
+  formFor,
+  profileFor,
+  type Form,
+  type Experience,
+  type Character,
+} from './cast'
+import { styleFor } from './opponents'
 import { RING_TABLES, type Venue } from './venues'
 
 export const FREE_ID = 'free'
@@ -5,7 +16,32 @@ export const sizes = [2, 3, 4, 6]
 export const blinds = [10, 20, 50]
 export const depths = [50, 100, 200]
 export type PublicModel = { id: string; name: string }
+export const tables = {
+  friends: '朋友聚会',
+  club: '休闲俱乐部',
+  competitive: '竞技牌桌',
+  masters: '高手对决',
+  legacy: '原有策略',
+}
+export type Atmosphere = keyof typeof tables
+export const levels = { new: '新手', casual: '休闲', regular: '普通', expert: '资深' }
+export const motives = {
+  fun: '找乐子',
+  company: '交朋友',
+  curious: '好奇尝试',
+  compete: '切磋牌技',
+}
+const skills = { new: 0.2, casual: 0.4, regular: 0.68, expert: 0.96 }
+const mixes: Record<Exclude<Atmosphere, 'legacy'>, Experience[]> = {
+  friends: ['new', 'casual', 'new', 'casual', 'new'],
+  club: ['casual', 'new', 'regular', 'casual', 'casual'],
+  competitive: ['regular', 'expert', 'regular', 'casual', 'expert'],
+  masters: ['expert', 'expert', 'expert', 'expert', 'expert'],
+}
+type Guest = { id: string; form: Form }
 export type FreeSpec = {
+  atmosphere?: Atmosphere
+  lineup?: Guest[]
   seats: number
   bb: number
   depth: number
@@ -16,6 +52,7 @@ export type FreeSpec = {
 export function defaultSpec(models: PublicModel[]): FreeSpec {
   const first = models[0]?.id ?? null
   return {
+    atmosphere: 'club',
     seats: 6,
     bb: 20,
     depth: 100,
@@ -27,6 +64,23 @@ export function validSpec(s: FreeSpec): boolean {
   return (
     !!s &&
     sizes.includes(s.seats) &&
+    (s.atmosphere === undefined ||
+      (typeof s.atmosphere === 'string' && Object.hasOwn(tables, s.atmosphere))) &&
+    (s.lineup === undefined ||
+      (Array.isArray(s.lineup) &&
+        s.lineup.length === s.seats - 1 &&
+        s.lineup.every((g, i) => {
+          const ch = g && characterById(g.id)
+          return (
+            ch &&
+            !ch.only &&
+            ['usual', 'loud', 'quiet'].includes(g.form) &&
+            (!s.atmosphere ||
+              s.atmosphere === 'legacy' ||
+              ch.leisure?.level === mixes[s.atmosphere][i])
+          )
+        }) &&
+        new Set(s.lineup.map((g) => g.id)).size === s.lineup.length)) &&
     blinds.includes(s.bb) &&
     depths.includes(s.depth) &&
     Array.isArray(s.profiles) &&
@@ -53,4 +107,53 @@ export function freeVenue(spec: FreeSpec): Venue {
     startingStack: spec.bb * spec.depth,
     buyIn: 0,
   }
+}
+
+export function drawGuests(
+  atmosphere: Atmosphere,
+  n: number,
+  rng: () => number = Math.random,
+): Guest[] {
+  const picked: Character[] = []
+  if (atmosphere === 'legacy') picked.push(...draftCast(RING_TABLES[0], n, rng))
+  else
+    for (const level of mixes[atmosphere].slice(0, n)) {
+      const pool = CAST.filter((c) => !c.only && c.leisure?.level === level && !picked.includes(c))
+      picked.push(pool[Math.floor(rng() * pool.length)])
+    }
+  return picked.map((ch) => ({ id: ch.id, form: formFor(rng) }))
+}
+export function freeOpponents(venue: Venue) {
+  const spec = venue.free!
+  const atmosphere = spec.atmosphere ?? 'legacy'
+  return (spec.lineup ?? drawGuests(atmosphere, spec.seats - 1)).map(({ id, form }) => {
+    const ch = characterById(id)!
+    const social = atmosphere !== 'legacy' && !!ch.leisure
+    const base = social
+      ? {
+          ...venue,
+          ai: {
+            ...venue.ai,
+            tightness: 0.33,
+            aggression: 0.44,
+            bluff: 0.09,
+            skill: skills[ch.leisure!.level],
+          },
+        }
+      : venue
+    const ai = profileFor(base, ch, form)
+    const style =
+      social && styleFor(ai) === '均衡型'
+        ? ai.tightness >= 0.42
+          ? '谨慎挑牌'
+          : ai.tightness <= 0.28
+            ? '宽松入池'
+            : ai.aggression >= 0.55
+              ? '主动施压'
+              : ai.aggression <= 0.35
+                ? '偏爱跟注'
+                : '均衡型'
+        : styleFor(ai)
+    return { ch, form, ai, style, social }
+  })
 }

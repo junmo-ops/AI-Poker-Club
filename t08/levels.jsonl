@@ -1,0 +1,4 @@
+{"seed":34,"atmosphere":"friends","model":"gpt-6.2-sol","actions":[["frank","fold","new"]]}
+{"seed":34,"atmosphere":"club","model":"gpt-6.2-sol","actions":[["ted","call","casual"]]}
+{"seed":34,"atmosphere":"competitive","model":"gpt-6.2-sol","actions":[["carlos","fold","regular"]]}
+{"seed":34,"atmosphere":"masters","model":"gpt-6.2-sol","actions":[["celeste","fold","expert"]]}

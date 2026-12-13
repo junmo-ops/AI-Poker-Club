@@ -108,7 +108,9 @@ async function infer(
       ? chatPrompt(v)
       : {
           system:
-            prompt +
+            (persona?.social
+              ? '无限注德州扑克，虚拟筹码。按角色自身经验与动机玩。只根据自己的底牌与公开信息从 options 选一项。To 表示本街投入总额。'
+              : prompt) +
             (hints
               ? '同桌记录按座位编号。以本手和客观次数为先，感受仅为猜测，避免按旧印象机械行动。'
               : '') +

@@ -1,0 +1,618 @@
+﻿组,文件,路由模板,其他组或保留区的直接引用方（含测试类型）,建议
+A,functions/_shared.ts,,tests/mirrorCanonical.test.ts,先解除引用
+A,functions/blog/[slug].ts,,,复核非导入引用后退役或归档
+A,functions/blog/index.ts,,,复核非导入引用后退役或归档
+A,functions/credits.ts,,,复核非导入引用后退役或归档
+A,functions/daily.ts,,,复核非导入引用后退役或归档
+A,functions/features.ts,,,复核非导入引用后退役或归档
+A,functions/index.ts,,,复核非导入引用后退役或归档
+A,functions/learn/[slug].ts,,,复核非导入引用后退役或归档
+A,functions/learn/index.ts,,,复核非导入引用后退役或归档
+A,functions/membership.ts,,,复核非导入引用后退役或归档
+A,functions/play-poker-free-no-signup.ts,,,复核非导入引用后退役或归档
+A,functions/poker-odds-calculator.ts,,,复核非导入引用后退役或归档
+A,functions/privacy.ts,,,复核非导入引用后退役或归档
+A,functions/support.ts,,,复核非导入引用后退役或归档
+A,functions/terms.ts,,,复核非导入引用后退役或归档
+A,public/badges/app-store.svg,,,复核非导入引用后退役或归档
+A,public/hero-poster.jpg,,,复核非导入引用后退役或归档
+A,public/hero.mp4,,,复核非导入引用后退役或归档
+A,public/hero.webm,,,复核非导入引用后退役或归档
+A,public/learn/bet-sizing-hero.png,,,复核非导入引用后退役或归档
+A,public/learn/hand-rankings-chart.png,,,复核非导入引用后退役或归档
+A,public/learn/hand-rankings-hero.png,,,复核非导入引用后退役或归档
+A,public/learn/how-to-play-texas-holdem-hero.png,,,复核非导入引用后退役或归档
+A,public/learn/position-hero.png,,,复核非导入引用后退役或归档
+A,public/learn/pot-odds-hero.png,,,复核非导入引用后退役或归档
+A,public/learn/starting-hands-chart.png,,,复核非导入引用后退役或归档
+A,public/learn/starting-hands-hero.png,,,复核非导入引用后退役或归档
+A,public/screenshots/desktop-1-table.png,,,复核非导入引用后退役或归档
+A,public/screenshots/desktop-2-opponent.png,,,复核非导入引用后退役或归档
+A,public/screenshots/desktop-3-venues.png,,,复核非导入引用后退役或归档
+A,public/screenshots/phone-1-table.png,,,复核非导入引用后退役或归档
+A,public/screenshots/phone-2-opponent.png,,,复核非导入引用后退役或归档
+A,public/screenshots/phone-3-venues.png,,,复核非导入引用后退役或归档
+A,public/screenshots/phone-4-home.png,,,复核非导入引用后退役或归档
+A,public/screenshots/phone-5-cash.png,,,复核非导入引用后退役或归档
+A,scripts/feed-full-text.mjs,,tests/feedFullText.test.ts,先解除引用
+A,scripts/gen-credits.mjs,,,复核非导入引用后退役或归档
+A,scripts/gen-llms.mjs,,,复核非导入引用后退役或归档
+A,src/app/blog/a-beginner-beat-the-main-event/page.tsx,/blog/a-beginner-beat-the-main-event,,复核非导入引用后退役或归档
+A,src/app/blog/agent-readable/page.tsx,/blog/agent-readable,,复核非导入引用后退役或归档
+A,src/app/blog/august-what-shipped/page.tsx,/blog/august-what-shipped,,复核非导入引用后退役或归档
+A,src/app/blog/blackjack-house-edge-hit-or-stand/page.tsx,/blog/blackjack-house-edge-hit-or-stand,,复核非导入引用后退役或归档
+A,src/app/blog/calling-a-river-bet/page.tsx,/blog/calling-a-river-bet,,复核非导入引用后退役或归档
+A,src/app/blog/changelog/page.tsx,/blog/changelog,,复核非导入引用后退役或归档
+A,src/app/blog/cloudflare-pages-dev-duplicate/page.tsx,/blog/cloudflare-pages-dev-duplicate,,复核非导入引用后退役或归档
+A,src/app/blog/deal-me-in/page.tsx,/blog/deal-me-in,,复核非导入引用后退役或归档
+A,src/app/blog/deep-stack-set-mining/page.tsx,/blog/deep-stack-set-mining,,复核非导入引用后退役或归档
+A,src/app/blog/five-card-draw-what-a-draw-gives-away/page.tsx,/blog/five-card-draw-what-a-draw-gives-away,,复核非导入引用后退役或归档
+A,src/app/blog/grading-a-bluff/page.tsx,/blog/grading-a-bluff,,复核非导入引用后退役或归档
+A,src/app/blog/how-accurate-is-a-poker-equity-calculator/page.tsx,/blog/how-accurate-is-a-poker-equity-calculator,,复核非导入引用后退役或归档
+A,src/app/blog/how-often-both-your-cards-play/page.tsx,/blog/how-often-both-your-cards-play,,复核非导入引用后退役或归档
+A,src/app/blog/landing-page-mockups/page.tsx,/blog/landing-page-mockups,,复核非导入引用后退役或归档
+A,src/app/blog/launch-week/page.tsx,/blog/launch-week,,复核非导入引用后退役或归档
+A,src/app/blog/layout.tsx,,,复核非导入引用后退役或归档
+A,src/app/blog/omaha-exactly-two/page.tsx,/blog/omaha-exactly-two,,复核非导入引用后退役或归档
+A,src/app/blog/omaha-hi-lo-how-often-a-low/page.tsx,/blog/omaha-hi-lo-how-often-a-low,,复核非导入引用后退役或归档
+A,src/app/blog/page.tsx,/blog,,复核非导入引用后退役或归档
+A,src/app/blog/pip-has-a-membership/page.tsx,/blog/pip-has-a-membership,,复核非导入引用后退役或归档
+A,src/app/blog/pip-is-live/page.tsx,/blog/pip-is-live,,复核非导入引用后退役或归档
+A,src/app/blog/pip-rating-grades-decisions/page.tsx,/blog/pip-rating-grades-decisions,,复核非导入引用后退役或归档
+A,src/app/blog/poker-night-with-friends-online/page.tsx,/blog/poker-night-with-friends-online,,复核非导入引用后退役或归档
+A,src/app/blog/poker-solitaire-every-puzzle-solvable/page.tsx,/blog/poker-solitaire-every-puzzle-solvable,,复核非导入引用后退役或归档
+A,src/app/blog/pokersolver-undocumented/page.tsx,/blog/pokersolver-undocumented,,复核非导入引用后退役或归档
+A,src/app/blog/pot-limit-omaha-max-bet/page.tsx,/blog/pot-limit-omaha-max-bet,,复核非导入引用后退役或归档
+A,src/app/blog/short-deck-flush-beats-full-house/page.tsx,/blog/short-deck-flush-beats-full-house,,复核非导入引用后退役或归档
+A,src/app/blog/short-stack-pot-odds/page.tsx,/blog/short-stack-pot-odds,,复核非导入引用后退役或归档
+A,src/app/blog/sign-in-with-google-and-apple/page.tsx,/blog/sign-in-with-google-and-apple,,复核非导入引用后退役或归档
+A,src/app/blog/sitemap-is-not-noindex/page.tsx,/blog/sitemap-is-not-noindex,,复核非导入引用后退役或归档
+A,src/app/blog/the-regulars-table/page.tsx,/blog/the-regulars-table,,复核非导入引用后退役或归档
+A,src/app/blog/turn-based-poker-with-friends/page.tsx,/blog/turn-based-poker-with-friends,,复核非导入引用后退役或归档
+A,src/app/blog/two-devices-two-chip-counts/page.tsx,/blog/two-devices-two-chip-counts,,复核非导入引用后退役或归档
+A,src/app/blog/verify-todays-deal/page.tsx,/blog/verify-todays-deal,,复核非导入引用后退役或归档
+A,src/app/blog/what-we-got-wrong/page.tsx,/blog/what-we-got-wrong,,复核非导入引用后退役或归档
+A,src/app/blog/your-cards-stay-on-the-server/page.tsx,/blog/your-cards-stay-on-the-server,,复核非导入引用后退役或归档
+A,src/app/features/page.tsx,/features,,复核非导入引用后退役或归档
+A,src/app/learn/bet-sizing/page.tsx,/learn/bet-sizing,src/app/game/learn/[slug]/page.tsx,先解除引用
+A,src/app/learn/hand-rankings/page.tsx,/learn/hand-rankings,src/app/game/learn/[slug]/page.tsx,先解除引用
+A,src/app/learn/how-often-do-you-flop-a-set/page.tsx,/learn/how-often-do-you-flop-a-set,src/app/game/learn/[slug]/page.tsx,先解除引用
+A,src/app/learn/how-to-play-texas-holdem/page.tsx,/learn/how-to-play-texas-holdem,src/app/game/learn/[slug]/page.tsx,先解除引用
+A,src/app/learn/layout.tsx,,,复核非导入引用后退役或归档
+A,src/app/learn/page.tsx,/learn,,复核非导入引用后退役或归档
+A,src/app/learn/position/page.tsx,/learn/position,src/app/game/learn/[slug]/page.tsx,先解除引用
+A,src/app/learn/pot-odds/page.tsx,/learn/pot-odds,src/app/game/learn/[slug]/page.tsx,先解除引用
+A,src/app/learn/starting-hands/page.tsx,/learn/starting-hands,src/app/game/learn/[slug]/page.tsx,先解除引用
+A,src/app/learn/three-pair-in-texas-holdem/page.tsx,/learn/three-pair-in-texas-holdem,src/app/game/learn/[slug]/page.tsx,先解除引用
+A,src/app/play-poker-free-no-signup/page.tsx,/play-poker-free-no-signup,,复核非导入引用后退役或归档
+A,src/app/rss.xml/route.ts,/rss.xml,,复核非导入引用后退役或归档
+A,src/components/marketing/AppStoreBadge.tsx,,,复核非导入引用后退役或归档
+A,src/components/marketing/BackButton.tsx,,,复核非导入引用后退役或归档
+A,src/components/marketing/Footer.tsx,,,复核非导入引用后退役或归档
+A,src/components/marketing/HeroTable.tsx,,src/components/room/RoomScreen.tsx,先解除引用
+A,src/components/marketing/Landing.tsx,,src/app/page.tsx,先解除引用
+A,src/components/marketing/LegalPage.tsx,,src/app/credits/page.tsx | src/app/daily/page.tsx | src/app/membership/page.tsx | src/app/membership/welcome/page.tsx | src/app/poker-odds-calculator/page.tsx | src/app/privacy/page.tsx | src/app/support/page.tsx | src/app/terms/page.tsx | src/components/learn/place.tsx,先解除引用
+A,src/components/marketing/OddsCalculator.tsx,,src/app/poker-odds-calculator/page.tsx,先解除引用
+A,src/components/marketing/PlayButton.tsx,,src/components/room/RoomScreen.tsx,先解除引用
+A,src/components/marketing/PlayCta.tsx,,src/app/daily/page.tsx | src/components/learn/Guide.tsx,先解除引用
+A,src/components/marketing/TodaysDeal.tsx,,src/app/daily/page.tsx,先解除引用
+A,src/components/marketing/Wordmark.tsx,,src/app/not-found.tsx,先解除引用
+A,src/config/aliasNoindex.ts,,tests/headers.test.ts,先解除引用
+A,src/config/blog.ts,,src/app/sitemap.ts | tests/blog.test.ts | tests/blogClaims.test.ts | tests/changelog.test.ts | tests/corrections.test.ts | tests/feedFullText.test.ts | tests/potLimit.test.ts | tests/rss.test.ts,先解除引用
+A,src/config/changelog.ts,,tests/changelog.test.ts,先解除引用
+A,src/config/landingMocks.ts,,tests/landingMocks.test.ts,先解除引用
+A,src/data/contributors.json,,src/app/credits/page.tsx,先解除引用
+B,src/app/game/drills/[kind]/page.tsx,/game/drills/[kind],,复核非导入引用后退役或归档
+B,src/app/game/drills/page.tsx,/game/drills,,复核非导入引用后退役或归档
+B,src/app/game/learn/[slug]/page.tsx,/game/learn/[slug],,复核非导入引用后退役或归档
+B,src/app/game/learn/page.tsx,/game/learn,,复核非导入引用后退役或归档
+B,src/app/game/learn/tour/page.tsx,/game/learn/tour,,复核非导入引用后退役或归档
+B,src/app/game/lessons/[lesson]/page.tsx,/game/lessons/[lesson],,复核非导入引用后退役或归档
+B,src/app/poker-odds-calculator/page.tsx,/poker-odds-calculator,,复核非导入引用后退役或归档
+B,src/app/tutorial/page.tsx,/tutorial,,复核非导入引用后退役或归档
+B,src/components/drills/BetLesson.tsx,,,复核非导入引用后退役或归档
+B,src/components/drills/BetPack.tsx,,src/components/membership/TappedDrillSpot.tsx,先解除引用
+B,src/components/drills/CardLesson.tsx,,,复核非导入引用后退役或归档
+B,src/components/drills/DrillIndex.tsx,,,复核非导入引用后退役或归档
+B,src/components/drills/DrillRunner.tsx,,,复核非导入引用后退役或归档
+B,src/components/drills/OpenPack.tsx,,src/components/membership/TappedDrillSpot.tsx,先解除引用
+B,src/components/drills/PickFive.tsx,,,复核非导入引用后退役或归档
+B,src/components/drills/PlayItOut.tsx,,,复核非导入引用后退役或归档
+B,src/components/drills/RiverLesson.tsx,,,复核非导入引用后退役或归档
+B,src/components/drills/RiverPack.tsx,,,复核非导入引用后退役或归档
+B,src/components/drills/ShoveLesson.tsx,,,复核非导入引用后退役或归档
+B,src/components/drills/ShovePack.tsx,,src/components/membership/TappedDrillSpot.tsx,先解除引用
+B,src/components/drills/exit.ts,,src/components/menu/CoachReport.tsx | src/components/profile/StatsPage.tsx,先解除引用
+B,src/components/drills/felt.tsx,,src/components/membership/TappedDraw.tsx | src/components/membership/TappedDrillSpot.tsx | src/components/membership/TappedHiLo.tsx | src/components/membership/TappedOmaha.tsx | src/components/membership/TappedShortDeck.tsx | src/components/membership/TappedSpot.tsx,先解除引用
+B,src/components/drills/pack.tsx,,,复核非导入引用后退役或归档
+B,src/components/drills/riverSeat.tsx,,src/components/membership/TappedSpot.tsx,先解除引用
+B,src/components/learn/AceRuns.tsx,,src/app/learn/hand-rankings/page.tsx,先解除引用
+B,src/components/learn/BestFive.tsx,,src/app/learn/how-to-play-texas-holdem/page.tsx,先解除引用
+B,src/components/learn/CanYouCheck.tsx,,src/app/learn/how-to-play-texas-holdem/page.tsx,先解除引用
+B,src/components/learn/CourseShelf.tsx,,src/app/learn/page.tsx,先解除引用
+B,src/components/learn/DoItWithWebb.tsx,,src/app/learn/position/page.tsx | src/app/learn/pot-odds/page.tsx | src/app/learn/starting-hands/page.tsx,先解除引用
+B,src/components/learn/Guide.tsx,,src/app/daily/page.tsx | src/app/learn/bet-sizing/page.tsx | src/app/learn/hand-rankings/page.tsx | src/app/learn/how-often-do-you-flop-a-set/page.tsx | src/app/learn/how-to-play-texas-holdem/page.tsx | src/app/learn/position/page.tsx | src/app/learn/pot-odds/page.tsx | src/app/learn/starting-hands/page.tsx | src/app/learn/three-pair-in-texas-holdem/page.tsx | src/app/play-poker-free-no-signup/page.tsx,先解除引用
+B,src/components/learn/ReuseChart.tsx,,src/app/learn/starting-hands/page.tsx,先解除引用
+B,src/components/learn/SameHandThreeSeats.tsx,,src/app/learn/position/page.tsx,先解除引用
+B,src/components/learn/StartingHandChart.tsx,,src/app/learn/starting-hands/page.tsx,先解除引用
+B,src/components/learn/TheOrder.tsx,,src/app/learn/position/page.tsx,先解除引用
+B,src/components/learn/ThePrice.tsx,,src/app/learn/pot-odds/page.tsx,先解除引用
+B,src/components/learn/Tutorial.tsx,,,复核非导入引用后退役或归档
+B,src/components/learn/TwoPrices.tsx,,src/app/learn/bet-sizing/page.tsx,先解除引用
+B,src/components/learn/WhatItChargesADraw.tsx,,src/app/learn/bet-sizing/page.tsx,先解除引用
+B,src/components/learn/WhatItCosts.tsx,,src/app/learn/pot-odds/page.tsx,先解除引用
+B,src/components/learn/WhoWins.tsx,,src/app/learn/hand-rankings/page.tsx,先解除引用
+B,src/components/learn/lessons.tsx,,,复核非导入引用后退役或归档
+B,src/components/learn/place.tsx,,,复核非导入引用后退役或归档
+B,src/components/lessons/LessonScreen.tsx,,,复核非导入引用后退役或归档
+B,src/components/lessons/SceneTable.tsx,,src/components/membership/TappedDrillSpot.tsx,先解除引用
+B,src/config/drills.ts,,src/components/membership/TappedDrillSpot.tsx | src/components/membership/TappedFor.tsx | src/components/membership/TappedLesson.tsx | src/components/menu/CoachReport.tsx | src/components/profile/StatsPage.tsx | src/lib/membership/compare.ts | tests/drills.test.ts | tests/drillsAim.test.ts | tests/drillsBetOrCheck.test.ts | tests/drillsCallingTheRiver.test.ts | tests/drillsHandStrength.test.ts | tests/drillsOpenOrFold.test.ts | tests/drillsOuts.test.ts | tests/drillsPotOdds.test.ts | tests/drillsShoveOrFold.test.ts | tests/drillsWhatsYourHand.test.ts | tests/drillsWhichFivePlay.test.ts | tests/entitlement.test.ts | tests/lessons.test.ts | tests/membershipFor.test.ts | tests/playItOut.test.ts | tests/roadmapDrills.test.ts,先解除引用
+B,src/config/learn.ts,,src/app/learn/bet-sizing/page.tsx | src/app/learn/hand-rankings/page.tsx | src/app/learn/how-often-do-you-flop-a-set/page.tsx | src/app/learn/how-to-play-texas-holdem/page.tsx | src/app/learn/position/page.tsx | src/app/learn/pot-odds/page.tsx | src/app/learn/starting-hands/page.tsx | src/app/learn/three-pair-in-texas-holdem/page.tsx | src/app/sitemap.ts | src/components/marketing/Landing.tsx | tests/learn.test.ts,先解除引用
+B,src/config/learnExamples.ts,,tests/learnExamples.test.ts,先解除引用
+B,src/config/lessons.ts,,src/components/membership/TappedLesson.tsx | src/lib/membership/compare.ts | tests/learn.test.ts | tests/lessons.test.ts | tests/membershipFor.test.ts,先解除引用
+B,src/config/potOdds.ts,,scripts/play-it-out-cost.ts | src/app/blog/calling-a-river-bet/page.tsx | src/app/learn/bet-sizing/page.tsx | src/app/learn/pot-odds/page.tsx | tests/drillsPotOdds.test.ts | tests/guideClaims.test.ts | tests/guideWidgets.test.ts | tests/learn.test.ts | tests/lessons.test.ts | tests/playItOut.test.ts | tests/potOdds.test.ts,先解除引用
+B,src/config/whichFivePlay.ts,,src/app/blog/how-often-both-your-cards-play/page.tsx | tests/whichFivePlay.test.ts,先解除引用
+B,src/lib/drills/betOrCheck.ts,,tests/drillsBetOrCheck.test.ts,先解除引用
+B,src/lib/drills/callingTheRiver.ts,,src/app/blog/calling-a-river-bet/page.tsx | tests/drillsCallingTheRiver.test.ts,先解除引用
+B,src/lib/drills/countYourOuts.ts,,,复核非导入引用后退役或归档
+B,src/lib/drills/handStrength.ts,,tests/drillsHandStrength.test.ts,先解除引用
+B,src/lib/drills/history.ts,,src/components/profile/DrillRating.tsx | src/store/profile.ts | tests/drillsHistory.test.ts,先解除引用
+B,src/lib/drills/index.ts,,tests/drillStanding.test.ts | tests/drills.test.ts | tests/drillsAim.test.ts | tests/drillsBetOrCheck.test.ts | tests/drillsCallingTheRiver.test.ts | tests/drillsHandStrength.test.ts | tests/drillsOpenOrFold.test.ts | tests/drillsOuts.test.ts | tests/drillsPotOdds.test.ts | tests/drillsShapes.test.ts | tests/drillsShoveOrFold.test.ts | tests/drillsWhatsYourHand.test.ts | tests/drillsWhichFivePlay.test.ts | tests/membershipFor.test.ts | tests/playItOut.test.ts,先解除引用
+B,src/lib/drills/openOrFold.ts,,tests/drillsOpenOrFold.test.ts,先解除引用
+B,src/lib/drills/pack.ts,,tests/drillsBetOrCheck.test.ts | tests/drillsOpenOrFold.test.ts | tests/drillsShoveOrFold.test.ts,先解除引用
+B,src/lib/drills/playItOut.ts,,,复核非导入引用后退役或归档
+B,src/lib/drills/potOdds.ts,,,复核非导入引用后退役或归档
+B,src/lib/drills/rating.ts,,src/store/profile.ts | tests/drillsBetOrCheck.test.ts | tests/drillsCallingTheRiver.test.ts | tests/drillsHandStrength.test.ts | tests/drillsHistory.test.ts | tests/drillsOpenOrFold.test.ts | tests/drillsShoveOrFold.test.ts | tests/profileMigration.test.ts,先解除引用
+B,src/lib/drills/riverBluffCount.ts,,tests/riverBluffCount.test.ts,先解除引用
+B,src/lib/drills/sample.ts,,src/components/membership/TappedDrillSpot.tsx | src/components/membership/TappedSpot.tsx | tests/drillsCallingTheRiver.test.ts | tests/membershipFor.test.ts,先解除引用
+B,src/lib/drills/shapes.ts,,src/components/profile/StatsPage.tsx | tests/drillsShapes.test.ts,先解除引用
+B,src/lib/drills/shoveOrFold.ts,,src/components/membership/TappedDrillSpot.tsx | tests/drillsShoveOrFold.test.ts | tests/membershipFor.test.ts,先解除引用
+B,src/lib/drills/standing.ts,,src/components/profile/StatsPage.tsx | tests/drillStanding.test.ts | tests/drillsAim.test.ts | tests/drillsBetOrCheck.test.ts | tests/drillsCallingTheRiver.test.ts | tests/drillsHandStrength.test.ts | tests/drillsOpenOrFold.test.ts | tests/drillsOuts.test.ts | tests/drillsPotOdds.test.ts | tests/drillsShapes.test.ts | tests/drillsShoveOrFold.test.ts | tests/drillsWhatsYourHand.test.ts | tests/drillsWhichFivePlay.test.ts | tests/membershipFor.test.ts,先解除引用
+B,src/lib/drills/turnSpot.ts,,tests/lessons.test.ts,先解除引用
+B,src/lib/drills/types.ts,,src/components/membership/TappedDrillSpot.tsx | src/components/profile/StatsPage.tsx | tests/drills.test.ts | tests/drillsAim.test.ts | tests/drillsBetOrCheck.test.ts | tests/drillsCallingTheRiver.test.ts | tests/drillsHandStrength.test.ts | tests/drillsOpenOrFold.test.ts | tests/drillsOuts.test.ts | tests/drillsPotOdds.test.ts | tests/drillsShapes.test.ts | tests/drillsShoveOrFold.test.ts | tests/drillsWhatsYourHand.test.ts | tests/drillsWhichFivePlay.test.ts,先解除引用
+B,src/lib/drills/valueRange.ts,,tests/drillsBetOrCheck.test.ts | tests/valueRange.test.ts,先解除引用
+B,src/lib/drills/whatsYourHand.ts,,,复核非导入引用后退役或归档
+B,src/lib/drills/whichFivePlay.ts,,tests/drillsWhichFivePlay.test.ts,先解除引用
+B,src/lib/drills/whichHandWins.ts,,,复核非导入引用后退役或归档
+B,src/lib/lessons/beats.ts,,tests/lessons.test.ts,先解除引用
+B,src/lib/lessons/reckon.ts,,tests/lessons.test.ts,先解除引用
+B,src/lib/lessons/regulars.ts,,tests/lessons.test.ts,先解除引用
+B,src/lib/lessons/scene.ts,,src/components/membership/TappedDrillSpot.tsx | tests/lessons.test.ts,先解除引用
+C,src/app/game/report/page.tsx,/game/report,,复核非导入引用后退役或归档
+C,src/app/game/review/page.tsx,/game/review,,复核非导入引用后退役或归档
+C,src/app/hand/layout.tsx,,,复核非导入引用后退役或归档
+C,src/app/hand/opengraph-image.tsx,,,复核非导入引用后退役或归档
+C,src/app/hand/page.tsx,/hand,,复核非导入引用后退役或归档
+C,src/components/replay/Transport.tsx,,,复核非导入引用后退役或归档
+C,src/components/replay/useReplay.ts,,tests/pokerText.test.ts,先解除引用
+C,src/components/review/EvidenceDialog.tsx,,src/components/menu/CoachReport.tsx,先解除引用
+C,src/components/review/GradeChip.tsx,,,复核非导入引用后退役或归档
+C,src/components/review/HandPicker.tsx,,,复核非导入引用后退役或归档
+C,src/components/review/ReviewScreen.tsx,,,复核非导入引用后退役或归档
+C,src/components/review/ReviewTable.tsx,,,复核非导入引用后退役或归档
+C,src/lib/coach.ts,,scripts/coach-sim.ts | scripts/rating-calibrate.ts | src/lib/handRecord.ts | src/lib/multiplayer/roomHand.ts | src/lib/rating/value.ts | src/store/game.ts | tests/coach.test.ts | tests/landingMocks.test.ts | tests/noiseFloors.test.ts | tests/ratingValue.test.ts | tests/review.test.ts,先解除引用
+C,src/lib/deepCoach.ts,,src/components/membership/YourFinding.tsx | src/components/menu/CoachReport.tsx | src/components/profile/BandMeter.tsx | src/components/profile/StreetCosts.tsx | src/components/table/RunRecap.tsx | src/lib/membership/coachingSample.ts | src/lib/membership/freeReport.ts | src/lib/useFreeReport.ts | src/store/profile.ts | tests/coachingSample.test.ts | tests/deepCoach.test.ts | tests/freeReport.test.ts | tests/reportTeaser.test.ts,先解除引用
+C,src/lib/handLink.ts,,src/app/blog/landing-page-mockups/page.tsx | src/components/marketing/Landing.tsx | src/components/table/HandHistoryDialog.tsx | tests/handLink.test.ts | tests/landingMocks.test.ts,先解除引用
+C,src/lib/review/commentary.ts,,tests/reviewCommentary.test.ts,先解除引用
+C,src/lib/review/grade.ts,,scripts/rating-calibrate.ts | src/lib/multiplayer/roomHand.ts | src/lib/rating/hand.ts | src/lib/rating/index.ts | src/store/game.ts | tests/handLink.test.ts | tests/review.test.ts | tests/reviewCommentary.test.ts | tests/reviewEvidence.test.ts,先解除引用
+C,src/lib/review/handState.ts,,src/lib/multiplayer/roomHand.ts | tests/games.test.ts | tests/multiplayerReview.test.ts | tests/replay.test.ts | tests/reviewCommentary.test.ts,先解除引用
+C,src/lib/review/highlights.ts,,src/components/membership/TappedFor.tsx | tests/review.test.ts,先解除引用
+C,src/lib/review/moveGrade.ts,,src/app/blog/grading-a-bluff/page.tsx | src/config/bluffHands.ts | tests/moveGrade.test.ts | tests/multiplayerReview.test.ts,先解除引用
+C,src/lib/review/session.ts,,src/components/membership/TappedFor.tsx | src/lib/games/api.ts | src/lib/games/upload.ts | src/lib/multiplayer/review.ts | src/store/game.ts | src/store/profile.ts | tests/review.test.ts | tests/reviewEvidence.test.ts | tests/spectate.test.ts,先解除引用
+C,src/lib/review/stats.ts,,src/components/menu/CoachReport.tsx | src/lib/sync/merge.ts | src/store/profile.ts | tests/deepCoach.test.ts | tests/reviewEvidence.test.ts | tests/syncMerge.test.ts,先解除引用
+C,src/lib/review/teaser.ts,,src/components/membership/YourFinding.tsx | src/components/menu/MembershipCard.tsx | src/components/table/RunRecap.tsx | tests/reportTeaser.test.ts,先解除引用
+C,src/lib/review/types.ts,,src/lib/multiplayer/games.ts | src/lib/multiplayer/roomHand.ts,先解除引用
+D,scripts/blackjack-edge.ts,,,复核非导入引用后退役或归档
+D,scripts/solitaire-targets.ts,,,复核非导入引用后退役或归档
+D,src/app/game/blackjack/page.tsx,/game/blackjack,,复核非导入引用后退役或归档
+D,src/app/game/quick/mystery/page.tsx,/game/quick/mystery,,复核非导入引用后退役或归档
+D,src/app/game/quick/solitaire/page.tsx,/game/quick/solitaire,,复核非导入引用后退役或归档
+D,src/app/game/quick/ten-hands/page.tsx,/game/quick/ten-hands,,复核非导入引用后退役或归档
+D,src/components/blackjack/BlackjackTable.tsx,,src/app/game/blackjack/BlackjackClient.tsx,先解除引用
+D,src/components/quick/MysteryGame.tsx,,,复核非导入引用后退役或归档
+D,src/components/quick/QuickScreen.tsx,,src/components/menu/SideTables.tsx,先解除引用
+D,src/components/quick/Solitaire.tsx,,,复核非导入引用后退役或归档
+D,src/components/quick/TenHands.tsx,,,复核非导入引用后退役或归档
+D,src/config/blackjackEdge.ts,,src/app/blog/blackjack-house-edge-hit-or-stand/page.tsx | tests/blackjackEdge.test.ts,先解除引用
+D,src/config/quickGames.ts,,src/components/menu/SideTables.tsx | tests/quickGames.test.ts,先解除引用
+D,src/lib/blackjack/engine.ts,,tests/blackjack.test.ts,先解除引用
+D,src/lib/blackjack/rules.ts,,src/app/blog/blackjack-house-edge-hit-or-stand/page.tsx | src/app/game/blackjack/BlackjackClient.tsx | src/components/membership/TappedBlackjack.tsx | src/components/menu/BlackjackCard.tsx | tests/blackjack.test.ts | tests/blackjackEdge.test.ts | tests/blackjackSession.test.ts,先解除引用
+D,src/lib/blackjack/session.ts,,src/app/game/blackjack/BlackjackClient.tsx | src/store/profile.ts | tests/blackjackSession.test.ts,先解除引用
+D,src/lib/quick/events.ts,,tests/quickGames.test.ts,先解除引用
+D,src/lib/quick/rounds.ts,,src/lib/sync/merge.ts | src/store/profile.ts | tests/quickRounds.test.ts,先解除引用
+D,src/lib/quick/solitaire.ts,,src/app/blog/poker-solitaire-every-puzzle-solvable/page.tsx | tests/solitaire.test.ts | tests/solitairePuzzle.test.ts,先解除引用
+D,src/lib/quick/solitairePuzzle.ts,,src/app/blog/poker-solitaire-every-puzzle-solvable/page.tsx | tests/solitairePuzzle.test.ts,先解除引用
+D,src/lib/useQuickRound.ts,,src/components/menu/SideTables.tsx,先解除引用
+E,.github/workflows/deploy-rooms.yaml,,,复核非导入引用后退役或归档
+E,rooms/.dev.vars.example,,,复核非导入引用后退役或归档
+E,rooms/src/auth.ts,,,复核非导入引用后退役或归档
+E,rooms/src/env.ts,,,复核非导入引用后退役或归档
+E,rooms/src/free.ts,,,复核非导入引用后退役或归档
+E,rooms/src/games.ts,,,复核非导入引用后退役或归档
+E,rooms/src/index.ts,,,复核非导入引用后退役或归档
+E,rooms/src/lobby.ts,,,复核非导入引用后退役或归档
+E,rooms/src/matchmaker.ts,,,复核非导入引用后退役或归档
+E,rooms/src/notify.ts,,,复核非导入引用后退役或归档
+E,rooms/src/player.ts,,,复核非导入引用后退役或归档
+E,rooms/src/rating.ts,,,复核非导入引用后退役或归档
+E,rooms/src/room.ts,,,复核非导入引用后退役或归档
+E,rooms/src/safety.ts,,,复核非导入引用后退役或归档
+E,rooms/src/tally.ts,,,复核非导入引用后退役或归档
+E,rooms/tsconfig.json,,,复核非导入引用后退役或归档
+E,rooms/wrangler.jsonc,,,复核非导入引用后退役或归档
+E,scripts/vapid-keys.mjs,,,复核非导入引用后退役或归档
+E,src/app/game/multiplayer/page.tsx,/game/multiplayer,,复核非导入引用后退役或归档
+E,src/app/game/room/layout.tsx,,,复核非导入引用后退役或归档
+E,src/app/game/room/page.tsx,/game/room,,复核非导入引用后退役或归档
+E,src/components/room/MiniTable.tsx,,src/components/menu/YourGames.tsx,先解除引用
+E,src/components/room/MultiplayerHub.tsx,,,复核非导入引用后退役或归档
+E,src/components/room/OpenTables.tsx,,,复核非导入引用后退役或归档
+E,src/components/room/PlayerSheet.tsx,,,复核非导入引用后退役或归档
+E,src/components/room/PreActions.tsx,,tests/actionRow.test.ts,先解除引用
+E,src/components/room/PushPrompt.tsx,,src/components/menu/LobbyPush.tsx,先解除引用
+E,src/components/room/RoomLobby.tsx,,,复核非导入引用后退役或归档
+E,src/components/room/RoomScreen.tsx,,,复核非导入引用后退役或归档
+E,src/components/room/RoomSettings.tsx,,,复核非导入引用后退役或归档
+E,src/components/room/RoomTable.tsx,,,复核非导入引用后退役或归档
+E,src/components/room/TurnClock.tsx,,,复核非导入引用后退役或归档
+E,src/components/room/live.tsx,,,复核非导入引用后退役或归档
+E,src/components/room/useCatchUp.ts,,,复核非导入引用后退役或归档
+E,src/components/settings/SlowGamesSection.tsx,,src/components/menu/LobbyPush.tsx | src/components/settings/SettingsDialog.tsx | src/components/settings/SettingsScreen.tsx,先解除引用
+E,src/config/roomRules.ts,,src/components/membership/TappedMultiplayer.tsx | tests/roomRules.test.ts,先解除引用
+E,src/lib/multiplayer/accountGone.ts,,tests/accountGone.test.ts,先解除引用
+E,src/lib/multiplayer/catchUp.ts,,tests/multiplayerSlow.test.ts,先解除引用
+E,src/lib/multiplayer/client.ts,,src/components/menu/Home.tsx | src/components/menu/LobbyPush.tsx | src/components/menu/MembershipCard.tsx | src/components/menu/YourGames.tsx | src/components/nav/Sidebar.tsx | src/components/rating/LeaderboardScreen.tsx | src/components/rating/RatingSheet.tsx | src/components/review/ReviewScreen.tsx | src/store/sync.ts,先解除引用
+E,src/lib/multiplayer/code.ts,,tests/multiplayerProtocol.test.ts,先解除引用
+E,src/lib/multiplayer/cues.ts,,tests/multiplayerCues.test.ts,先解除引用
+E,src/lib/multiplayer/freeRoom.ts,,src/components/membership/LimitCard.tsx | src/lib/membership/compare.ts | tests/multiplayerFreeRoom.test.ts,先解除引用
+E,src/lib/multiplayer/games.ts,,tests/games.test.ts,先解除引用
+E,src/lib/multiplayer/ledger.ts,,tests/multiplayerSlow.test.ts,先解除引用
+E,src/lib/multiplayer/matchmaking.ts,,tests/multiplayerProtocol.test.ts,先解除引用
+E,src/lib/multiplayer/notices.ts,,tests/multiplayerNudges.test.ts | tests/multiplayerSlowNotices.test.ts | tests/tablePushes.test.ts,先解除引用
+E,src/lib/multiplayer/nudges.ts,,tests/multiplayerNudges.test.ts | tests/tablePushes.test.ts,先解除引用
+E,src/lib/multiplayer/openTables.ts,,tests/openTables.test.ts | tests/tablePushes.test.ts,先解除引用
+E,src/lib/multiplayer/players.ts,,tests/multiplayerPlayers.test.ts,先解除引用
+E,src/lib/multiplayer/protocol.ts,,tests/multiplayerProtocol.test.ts | tests/multiplayerSlow.test.ts,先解除引用
+E,src/lib/multiplayer/review.ts,,src/components/profile/StatsPage.tsx | src/components/review/ReviewScreen.tsx | tests/multiplayerReview.test.ts,先解除引用
+E,src/lib/multiplayer/room.ts,,src/components/membership/HostOwnCard.tsx | src/lib/membership/compare.ts | tests/games.test.ts | tests/multiplayerBotsSeeOwnCards.test.ts | tests/multiplayerCues.test.ts | tests/multiplayerReview.test.ts | tests/multiplayerRoom.test.ts | tests/multiplayerSlow.test.ts | tests/multiplayerSlowNotices.test.ts | tests/multiplayerView.test.ts | tests/openTables.test.ts | tests/returning.test.ts | tests/roomRules.test.ts,先解除引用
+E,src/lib/multiplayer/roomHand.ts,,,复核非导入引用后退役或归档
+E,src/lib/multiplayer/roomsOpened.ts,,src/lib/admin/api.ts | tests/roomsOpened.test.ts,先解除引用
+E,src/lib/multiplayer/slow.ts,,src/app/blog/turn-based-poker-with-friends/page.tsx | tests/multiplayerSlow.test.ts,先解除引用
+E,src/lib/multiplayer/slowCard.ts,,tests/multiplayerSlowNotices.test.ts,先解除引用
+E,src/lib/multiplayer/view.ts,,tests/multiplayerBotsSeeOwnCards.test.ts | tests/multiplayerCues.test.ts | tests/multiplayerReview.test.ts | tests/multiplayerRoom.test.ts | tests/multiplayerSlow.test.ts | tests/multiplayerView.test.ts | tests/openTables.test.ts | tests/returning.test.ts,先解除引用
+E,src/lib/multiplayer/voice.ts,,,复核非导入引用后退役或归档
+E,src/lib/push.ts,,src/components/menu/LobbyPush.tsx,先解除引用
+E,src/store/media.ts,,,复核非导入引用后退役或归档
+E,src/store/room.ts,,src/components/menu/YourGames.tsx | src/components/review/ReviewScreen.tsx | src/components/social/FriendsScreen.tsx,先解除引用
+E,src/store/slowGames.ts,,src/components/menu/YourGames.tsx | src/components/review/ReviewScreen.tsx | src/components/social/FriendsScreen.tsx,先解除引用
+F,src/app/game/admin/page.tsx,/game/admin,,复核非导入引用后退役或归档
+F,src/app/game/friends/page.tsx,/game/friends,,复核非导入引用后退役或归档
+F,src/app/game/games/page.tsx,/game/games,,复核非导入引用后退役或归档
+F,src/app/game/leaderboard/page.tsx,/game/leaderboard,,复核非导入引用后退役或归档
+F,src/app/game/player/page.tsx,/game/player,,复核非导入引用后退役或归档
+F,src/app/unsubscribe/page.tsx,/unsubscribe,,复核非导入引用后退役或归档
+F,src/components/admin/AdminScreen.tsx,,,复核非导入引用后退役或归档
+F,src/components/admin/AdminView.tsx,,,复核非导入引用后退役或归档
+F,src/components/admin/charts.tsx,,,复核非导入引用后退役或归档
+F,src/components/games/GameList.tsx,,,复核非导入引用后退役或归档
+F,src/components/games/GamesScreen.tsx,,,复核非导入引用后退役或归档
+F,src/components/rating/BandLadder.tsx,,src/components/onboarding/WelcomeFlow.tsx,先解除引用
+F,src/components/rating/LeaderboardScreen.tsx,,,复核非导入引用后退役或归档
+F,src/components/rating/RatingHistory.tsx,,,复核非导入引用后退役或归档
+F,src/components/rating/RatingSheet.tsx,,src/components/menu/HomeNumber.tsx,先解除引用
+F,src/components/rating/ShareRating.tsx,,,复核非导入引用后退役或归档
+F,src/components/rating/TableRating.tsx,,src/components/table/parts.tsx,先解除引用
+F,src/components/settings/EmailSection.tsx,,src/components/settings/SlowGamesSection.tsx,先解除引用
+F,src/components/social/BackdropDialog.tsx,,,复核非导入引用后退役或归档
+F,src/components/social/FriendPickerDialog.tsx,,src/components/room/MultiplayerHub.tsx,先解除引用
+F,src/components/social/FriendsScreen.tsx,,,复核非导入引用后退役或归档
+F,src/components/social/InviteFriendsDialog.tsx,,src/components/room/RoomLobby.tsx,先解除引用
+F,src/components/social/PlayerScreen.tsx,,,复核非导入引用后退役或归档
+F,src/components/social/PlayerView.tsx,,,复核非导入引用后退役或归档
+F,src/components/social/PublicFields.tsx,,src/components/profile/ProfileDialog.tsx,先解除引用
+F,src/components/social/SocialBell.tsx,,src/components/AppBar.tsx,先解除引用
+F,src/components/social/parts.tsx,,src/components/room/MultiplayerHub.tsx | src/components/room/OpenTables.tsx,先解除引用
+F,src/components/social/useOpenOwnProfile.ts,,src/components/AppBar.tsx | src/components/nav/Sidebar.tsx,先解除引用
+F,src/lib/admin/api.ts,,src/components/nav/Sidebar.tsx,先解除引用
+F,src/lib/email/prefs.ts,,src/components/settings/AccountDialog.tsx | src/store/sync.ts,先解除引用
+F,src/lib/games/api.ts,,src/components/review/ReviewScreen.tsx,先解除引用
+F,src/lib/games/upload.ts,,src/store/game.ts,先解除引用
+F,src/lib/rating/demo.ts,,,复核非导入引用后退役或归档
+F,src/lib/rating/hand.ts,,scripts/rating-calibrate.ts | src/lib/multiplayer/games.ts | src/store/game.ts | tests/ratingValue.test.ts,先解除引用
+F,src/lib/rating/index.ts,,rooms/src/rating.ts | scripts/rating-calibrate.ts | src/app/blog/pip-rating-grades-decisions/page.tsx | src/components/AppBar.tsx | src/components/menu/HomeNumber.tsx | src/components/nav/Sidebar.tsx | src/components/onboarding/WelcomeFlow.tsx | src/components/room/PlayerSheet.tsx | src/components/table/RunRecap.tsx | src/store/game.ts | tests/rating.test.ts | tests/ratingValue.test.ts,先解除引用
+F,src/lib/rating/local.ts,,src/app/privacy/page.tsx | src/components/AppBar.tsx | src/components/membership/MembershipScreen.tsx | src/components/menu/HomeNumber.tsx | src/components/nav/Sidebar.tsx | src/components/onboarding/WelcomeFlow.tsx | src/lib/multiplayer/games.ts | src/lib/sync/merge.ts | src/store/game.ts | src/store/profile.ts | tests/rating.test.ts,先解除引用
+F,src/lib/rating/maths.ts,,src/config/blog.ts | tests/ratingQueue.test.ts,先解除引用
+F,src/lib/rating/preflop.ts,,tests/ratingPreflop.test.ts,先解除引用
+F,src/lib/rating/queue.ts,,tests/ratingQueue.test.ts,先解除引用
+F,src/lib/rating/rate.ts,,src/components/menu/HomeNumber.tsx | src/store/game.ts | src/store/room.ts,先解除引用
+F,src/lib/rating/remote.ts,,,复核非导入引用后退役或归档
+F,src/lib/rating/shareCard.ts,,tests/shareCard.test.ts,先解除引用
+F,src/lib/rating/value.ts,,src/app/blog/pip-rating-grades-decisions/page.tsx | tests/ratingValue.test.ts,先解除引用
+F,src/lib/social/api.ts,,src/components/nav/Sidebar.tsx | src/components/profile/ProfileDialog.tsx | src/components/room/MultiplayerHub.tsx,先解除引用
+F,src/lib/social/badges.ts,,tests/social.test.ts,先解除引用
+F,src/lib/social/card.ts,,tests/social.test.ts,先解除引用
+F,src/lib/social/clean.ts,,tests/social.test.ts,先解除引用
+F,src/store/emailPrefs.ts,,,复核非导入引用后退役或归档
+F,src/store/social.ts,,src/components/AppBoot.tsx | src/components/nav/Sidebar.tsx | src/components/room/MultiplayerHub.tsx | src/components/room/RoomLobby.tsx,先解除引用
+F,supabase/cron/send-emails.sql,,,复核非导入引用后退役或归档
+F,supabase/functions/admin-stats/index.ts,,,复核非导入引用后退役或归档
+F,supabase/functions/admin-stats/stores.ts,,tests/adminStores.test.ts,先解除引用
+F,supabase/functions/send-emails/index.ts,,,复核非导入引用后退役或归档
+F,supabase/functions/submit-rating/index.ts,,,复核非导入引用后退役或归档
+F,supabase/functions/unsubscribe/index.ts,,,复核非导入引用后退役或归档
+G,src/app/membership/page.tsx,/membership,,复核非导入引用后退役或归档
+G,src/app/membership/welcome/page.tsx,/membership/welcome,,复核非导入引用后退役或归档
+G,src/components/membership/HostOwnCard.tsx,,src/components/room/RoomTable.tsx,先解除引用
+G,src/components/membership/Join.tsx,,src/components/onboarding/WelcomeFlow.tsx,先解除引用
+G,src/components/membership/LimitCard.tsx,,src/components/menu/SideTables.tsx | src/components/menu/TableScreen.tsx | src/components/quick/QuickScreen.tsx | src/components/room/MultiplayerHub.tsx,先解除引用
+G,src/components/membership/MemberWelcome.tsx,,,复核非导入引用后退役或归档
+G,src/components/membership/MembershipScreen.tsx,,,复核非导入引用后退役或归档
+G,src/components/membership/MembershipSheet.tsx,,src/components/onboarding/WelcomeFlow.tsx,先解除引用
+G,src/components/membership/MultiplayerSpotlight.tsx,,,复核非导入引用后退役或归档
+G,src/components/membership/TappedBlackjack.tsx,,,复核非导入引用后退役或归档
+G,src/components/membership/TappedCoaching.tsx,,,复核非导入引用后退役或归档
+G,src/components/membership/TappedCustomTable.tsx,,,复核非导入引用后退役或归档
+G,src/components/membership/TappedDeepStack.tsx,,,复核非导入引用后退役或归档
+G,src/components/membership/TappedDraw.tsx,,,复核非导入引用后退役或归档
+G,src/components/membership/TappedDrillSpot.tsx,,,复核非导入引用后退役或归档
+G,src/components/membership/TappedFor.tsx,,,复核非导入引用后退役或归档
+G,src/components/membership/TappedHiLo.tsx,,,复核非导入引用后退役或归档
+G,src/components/membership/TappedLesson.tsx,,,复核非导入引用后退役或归档
+G,src/components/membership/TappedMultiplayer.tsx,,,复核非导入引用后退役或归档
+G,src/components/membership/TappedOmaha.tsx,,,复核非导入引用后退役或归档
+G,src/components/membership/TappedShopItem.tsx,,,复核非导入引用后退役或归档
+G,src/components/membership/TappedShortDeck.tsx,,,复核非导入引用后退役或归档
+G,src/components/membership/TappedSpot.tsx,,,复核非导入引用后退役或归档
+G,src/components/membership/YourFinding.tsx,,,复核非导入引用后退役或归档
+G,src/components/settings/MembershipSection.tsx,,src/components/settings/SettingsDialog.tsx | src/components/settings/SettingsScreen.tsx,先解除引用
+G,src/config/membership.ts,,src/app/blog/a-beginner-beat-the-main-event/page.tsx | src/app/blog/blackjack-house-edge-hit-or-stand/page.tsx | src/app/blog/calling-a-river-bet/page.tsx | src/app/blog/deep-stack-set-mining/page.tsx | src/app/blog/five-card-draw-what-a-draw-gives-away/page.tsx | src/app/blog/grading-a-bluff/page.tsx | src/app/blog/how-often-both-your-cards-play/page.tsx | src/app/blog/omaha-exactly-two/page.tsx | src/app/blog/omaha-hi-lo-how-often-a-low/page.tsx | src/app/blog/pip-has-a-membership/page.tsx | src/app/blog/pip-rating-grades-decisions/page.tsx | src/app/blog/poker-night-with-friends-online/page.tsx | src/app/blog/poker-solitaire-every-puzzle-solvable/page.tsx | src/app/blog/pot-limit-omaha-max-bet/page.tsx | src/app/blog/short-deck-flush-beats-full-house/page.tsx | src/app/blog/turn-based-poker-with-friends/page.tsx | src/app/blog/your-cards-stay-on-the-server/page.tsx | src/app/play/[venue]/PlayClient.tsx | src/app/terms/page.tsx | src/components/admin/AdminView.tsx | src/components/learn/CourseShelf.tsx | src/components/marketing/Landing.tsx | src/components/menu/BlackjackCard.tsx | src/components/menu/CoachReport.tsx | src/components/menu/DailyReward.tsx | src/components/menu/MembershipCard.tsx | src/components/menu/SideTables.tsx | src/components/menu/TableBuilder.tsx | src/components/onboarding/WelcomeFlow.tsx | src/components/onboarding/memberLines.ts | src/components/profile/AvatarEditor.tsx | src/components/rating/RatingSheet.tsx | src/components/review/HandPicker.tsx | src/components/review/ReviewScreen.tsx | src/components/room/MultiplayerHub.tsx | src/components/room/RoomSettings.tsx | src/components/room/live.tsx | src/components/table/RunRecap.tsx | src/config/blog.ts | src/config/cosmetics.ts | src/config/drills.ts | src/config/lessons.ts | src/config/quickGames.ts | src/config/shop.ts | src/config/venues.ts | src/store/sync.ts | tests/currency.test.ts | tests/memberLines.test.ts | tests/membership.test.ts | tests/membershipFor.test.ts | tests/quickGames.test.ts,先解除引用
+G,src/lib/membership/billing.ts,,,复核非导入引用后退役或归档
+G,src/lib/membership/coachingSample.ts,,tests/coachingSample.test.ts,先解除引用
+G,src/lib/membership/compare.ts,,,复核非导入引用后退役或归档
+G,src/lib/membership/currency.ts,,src/components/onboarding/WelcomeFlow.tsx | tests/currency.test.ts,先解除引用
+G,src/lib/membership/drawSample.ts,,tests/drawSample.test.ts,先解除引用
+G,src/lib/membership/entitlement.ts,,rooms/src/auth.ts | tests/entitlement.test.ts,先解除引用
+G,src/lib/membership/freeReport.ts,,src/components/menu/CoachReport.tsx | src/components/menu/FreeReportCard.tsx | src/components/onboarding/WelcomeFlow.tsx | src/components/table/RunRecap.tsx | src/lib/sync/merge.ts | src/store/profile.ts | tests/freeReport.test.ts,先解除引用
+G,src/lib/membership/hiLoSample.ts,,tests/hiLoSample.test.ts,先解除引用
+G,src/lib/membership/omahaSample.ts,,tests/omahaSample.test.ts,先解除引用
+G,src/lib/membership/pollRow.ts,,tests/pollRow.test.ts,先解除引用
+G,src/lib/membership/shortDeckSample.ts,,tests/shortDeckSample.test.ts,先解除引用
+G,src/lib/membership/store.ts,,src/components/onboarding/WelcomeFlow.tsx | src/components/settings/AccountRows.tsx,先解除引用
+G,src/lib/membership/taste.ts,,src/app/play/[venue]/PlayClient.tsx | src/components/menu/SideTables.tsx | src/components/menu/TableScreen.tsx | src/lib/sync/merge.ts | src/store/profile.ts | tests/membership.test.ts | tests/taste.test.ts,先解除引用
+G,src/lib/useFreeReport.ts,,src/components/menu/CoachReport.tsx | src/components/menu/FreeReportCard.tsx | src/components/menu/MembershipCard.tsx,先解除引用
+G,src/lib/useTaste.ts,,src/components/menu/SideTables.tsx | src/components/menu/TableScreen.tsx,先解除引用
+G,src/store/entitlement.ts,,src/app/game/blackjack/BlackjackClient.tsx | src/app/play/[venue]/PlayClient.tsx | src/components/AppBoot.tsx | src/components/drills/DrillIndex.tsx | src/components/drills/DrillRunner.tsx | src/components/learn/CourseShelf.tsx | src/components/learn/DoItWithWebb.tsx | src/components/lessons/LessonScreen.tsx | src/components/menu/CoachReport.tsx | src/components/menu/DailyReward.tsx | src/components/menu/FreeReportCard.tsx | src/components/menu/MembershipCard.tsx | src/components/menu/ShopDialog.tsx | src/components/menu/ShopWant.tsx | src/components/menu/SideTables.tsx | src/components/menu/StreakSheet.tsx | src/components/menu/TableBuilder.tsx | src/components/menu/TableScreen.tsx | src/components/menu/VenueBrowser.tsx | src/components/nav/Sidebar.tsx | src/components/profile/AvatarEditor.tsx | src/components/quick/MysteryGame.tsx | src/components/quick/TenHands.tsx | src/components/rating/RatingSheet.tsx | src/components/review/ReviewScreen.tsx | src/components/room/MultiplayerHub.tsx | src/components/room/RoomScreen.tsx | src/components/settings/StyleDialog.tsx | src/components/social/PublicFields.tsx | src/lib/useQuickRound.ts,先解除引用
+G,supabase/functions/checkout/index.ts,,,复核非导入引用后退役或归档
+G,supabase/functions/portal/index.ts,,,复核非导入引用后退役或归档
+G,supabase/functions/revenuecat-webhook/index.ts,,,复核非导入引用后退役或归档
+G,supabase/functions/revenuecat-webhook/rows.ts,,tests/revenuecatWebhook.test.ts,先解除引用
+G,supabase/functions/stripe-webhook/index.ts,,,复核非导入引用后退役或归档
+H,scripts/assert-sync-config.mjs,,,复核非导入引用后退役或归档
+H,src/app/reset-password/layout.tsx,,,复核非导入引用后退役或归档
+H,src/app/reset-password/page.tsx,/reset-password,,复核非导入引用后退役或归档
+H,src/app/unsubscribe/layout.tsx,,,复核非导入引用后退役或归档
+H,src/components/settings/AccountDialog.tsx,,src/components/membership/Join.tsx | src/components/menu/GettingStarted.tsx | src/components/nav/Sidebar.tsx | src/components/onboarding/SavePlayer.tsx | src/components/onboarding/WelcomeFlow.tsx | src/components/profile/AccountRow.tsx | src/components/room/MultiplayerHub.tsx | src/components/room/RoomScreen.tsx,先解除引用
+H,src/components/settings/AccountOffer.tsx,,src/components/AppBar.tsx | src/components/menu/Home.tsx | src/components/onboarding/SavePlayer.tsx | src/components/table/RunRecap.tsx,先解除引用
+H,src/components/settings/AccountRows.tsx,,src/components/settings/SettingsDialog.tsx | src/components/settings/SettingsScreen.tsx,先解除引用
+H,src/components/settings/ImportHandler.tsx,,src/app/game/(lobby)/page.tsx,先解除引用
+H,src/components/settings/RestoreConfirm.tsx,,,复核非导入引用后退役或归档
+H,src/components/settings/SyncConflictDialog.tsx,,src/app/layout.tsx,先解除引用
+H,src/components/settings/SyncSection.tsx,,src/components/settings/SettingsDialog.tsx | src/components/settings/SettingsScreen.tsx,先解除引用
+H,src/components/settings/TransferDialog.tsx,,src/components/settings/sections.tsx,先解除引用
+H,src/lib/backup.ts,,tests/transfer.test.ts,先解除引用
+H,src/lib/sync/bookmark.ts,,src/store/profile.ts | tests/syncFormatChange.test.ts,先解除引用
+H,src/lib/sync/client.ts,,src/app/play/[venue]/PlayClient.tsx | src/components/admin/AdminScreen.tsx | src/components/marketing/Landing.tsx | src/components/menu/Home.tsx | src/components/menu/TableScreen.tsx | src/components/nav/Sidebar.tsx | src/components/onboarding/firstSeat.ts | src/components/table/Table.tsx | src/lib/admin/api.ts | src/lib/email/prefs.ts | src/lib/games/api.ts | src/lib/games/upload.ts | src/lib/membership/billing.ts | src/lib/membership/store.ts | src/lib/multiplayer/client.ts | src/lib/rating/remote.ts | src/lib/social/api.ts | src/lib/useSpendableRoll.ts | src/store/entitlement.ts | src/store/game.ts,先解除引用
+H,src/lib/sync/deleteAccount.ts,,tests/deleteAccountNotify.test.ts,先解除引用
+H,src/lib/sync/errors.ts,,tests/syncErrors.test.ts,先解除引用
+H,src/lib/sync/escrow.ts,,src/lib/sitDown.ts | src/lib/useSpendableRoll.ts | src/store/game.ts | src/store/profile.ts | tests/escrow.test.ts | tests/sitDown.test.ts,先解除引用
+H,src/lib/sync/merge.ts,,tests/escrow.test.ts | tests/syncMerge.test.ts | tests/syncPlan.test.ts,先解除引用
+H,src/lib/sync/plan.ts,,src/store/profile.ts | tests/syncFormatChange.test.ts | tests/syncPlan.test.ts,先解除引用
+H,src/lib/transfer.ts,,src/app/game/(lobby)/page.tsx | tests/transfer.test.ts,先解除引用
+H,src/store/sync.ts,,src/components/AppBoot.tsx | src/components/admin/AdminScreen.tsx | src/components/games/GamesScreen.tsx | src/components/membership/Join.tsx | src/components/membership/MemberWelcome.tsx | src/components/menu/GettingStarted.tsx | src/components/menu/HomeNumber.tsx | src/components/menu/LobbyPush.tsx | src/components/menu/YourGames.tsx | src/components/nav/Sidebar.tsx | src/components/onboarding/SavePlayer.tsx | src/components/onboarding/WelcomeFlow.tsx | src/components/profile/AccountRow.tsx | src/components/profile/ProfileDialog.tsx | src/components/rating/LeaderboardScreen.tsx | src/components/rating/RatingSheet.tsx | src/components/review/ReviewScreen.tsx | src/components/room/MultiplayerHub.tsx | src/components/room/RoomScreen.tsx | src/components/settings/EmailSection.tsx | src/components/settings/MembershipSection.tsx | src/components/settings/SlowGamesSection.tsx | src/components/settings/sections.tsx | src/components/social/FriendsScreen.tsx | src/components/social/PlayerScreen.tsx | src/components/social/SocialBell.tsx | src/components/social/useOpenOwnProfile.ts | src/components/table/Table.tsx | src/lib/games/upload.ts | src/lib/rating/rate.ts | src/store/entitlement.ts | src/store/social.ts,先解除引用
+H,src/types/supabase-types.ts,,,复核非导入引用后退役或归档
+H,supabase/.gitignore,,,复核非导入引用后退役或归档
+H,supabase/config.toml,,,复核非导入引用后退役或归档
+H,supabase/functions/_shared/billing.ts,,supabase/functions/checkout/index.ts | supabase/functions/portal/index.ts | supabase/functions/stripe-webhook/index.ts,先解除引用
+H,supabase/functions/_shared/email.ts,,supabase/functions/admin-stats/index.ts | supabase/functions/send-emails/index.ts | supabase/functions/unsubscribe/index.ts | tests/email.test.ts,先解除引用
+H,supabase/functions/_shared/rating.ts,,supabase/functions/submit-rating/index.ts,先解除引用
+H,supabase/functions/_shared/service.ts,,supabase/functions/admin-stats/index.ts | supabase/functions/revenuecat-webhook/index.ts | supabase/functions/send-emails/index.ts | supabase/functions/unsubscribe/index.ts,先解除引用
+H,supabase/functions/delete-account/index.ts,,,复核非导入引用后退役或归档
+H,supabase/migrations/20260803203142_init_profiles.sql,,,复核非导入引用后退役或归档
+H,supabase/migrations/20260803211903_delete_own_account.sql,,,复核非导入引用后退役或归档
+H,supabase/migrations/20260817090000_memberships.sql,,,复核非导入引用后退役或归档
+H,supabase/migrations/20260928090000_user_count.sql,,,复核非导入引用后退役或归档
+H,supabase/migrations/20261007090000_email_prefs.sql,,,复核非导入引用后退役或归档
+H,supabase/migrations/20261009090000_membership_source.sql,,,复核非导入引用后退役或归档
+H,supabase/migrations/20261011090000_player_safety.sql,,,复核非导入引用后退役或归档
+H,supabase/migrations/20261104090000_ratings.sql,,,复核非导入引用后退役或归档
+H,supabase/migrations/20261105010808_ratings_v2_scale.sql,,,复核非导入引用后退役或归档
+H,supabase/migrations/20261109180433_push_outbox.sql,,,复核非导入引用后退役或归档
+H,supabase/migrations/20261119090000_membership_lifetime.sql,,,复核非导入引用后退役或归档
+H,supabase/migrations/20261122090000_lifetime_count.sql,,,复核非导入引用后退役或归档
+H,supabase/migrations/20261122180000_social.sql,,,复核非导入引用后退役或归档
+H,supabase/migrations/20261122210000_suggested_friends.sql,,,复核非导入引用后退役或归档
+H,supabase/migrations/20261122220000_default_profiles.sql,,,复核非导入引用后退役或归档
+H,supabase/migrations/20261122230000_badges.sql,,,复核非导入引用后退役或归档
+H,supabase/migrations/20261127120000_games.sql,,,复核非导入引用后退役或归档
+H,supabase/migrations/20261206120000_friend_ratings.sql,,,复核非导入引用后退役或归档
+H,supabase/migrations/20261206150000_profile_backdrop.sql,,,复核非导入引用后退役或归档
+H,supabase/migrations/20261206180000_profile_flair.sql,,,复核非导入引用后退役或归档
+H,supabase/migrations/20261206200000_list_flairs.sql,,,复核非导入引用后退役或归档
+H,supabase/migrations/20261207120000_rating_counted_hands.sql,,,复核非导入引用后退役或归档
+H,supabase/migrations/20261207180000_admin.sql,,,复核非导入引用后退役或归档
+H,supabase/migrations/20261207200000_admin_export.sql,,,复核非导入引用后退役或归档
+H,supabase/seed.sql,,,复核非导入引用后退役或归档
+I,public/menu/custom.jpg,,,复核非导入引用后退役或归档
+I,public/menu/daily.jpg,,,复核非导入引用后退役或归档
+I,public/menu/multiplayer.jpg,,,复核非导入引用后退役或归档
+I,public/menu/mystery.jpg,,,复核非导入引用后退役或归档
+I,public/menu/rail.jpg,,,复核非导入引用后退役或归档
+I,public/menu/ring-big.jpg,,,复核非导入引用后退役或归档
+I,public/menu/ring-club.jpg,,,复核非导入引用后退役或归档
+I,public/menu/ring-high.jpg,,,复核非导入引用后退役或归档
+I,public/menu/ring-low.jpg,,,复核非导入引用后退役或归档
+I,public/menu/ring-micro.jpg,,,复核非导入引用后退役或归档
+I,public/menu/ring-mid.jpg,,,复核非导入引用后退役或归档
+I,public/menu/ring-small.jpg,,,复核非导入引用后退役或归档
+I,public/menu/side.jpg,,,复核非导入引用后退役或归档
+I,public/menu/solitaire.jpg,,,复核非导入引用后退役或归档
+I,public/menu/ten-hands.jpg,,,复核非导入引用后退役或归档
+I,public/menu/venues.jpg,,,复核非导入引用后退役或归档
+I,public/venues/allnighter.jpg,,,复核非导入引用后退役或归档
+I,public/venues/bigpot.jpg,,,复核非导入引用后退役或归档
+I,public/venues/cardroom.jpg,,,复核非导入引用后退役或归档
+I,public/venues/casino.jpg,,,复核非导入引用后退役或归档
+I,public/venues/chopshop.jpg,,,复核非导入引用后退役或归档
+I,public/venues/deepstack.jpg,,,复核非导入引用后退役或归档
+I,public/venues/docks.jpg,,,复核非导入引用后退役或归档
+I,public/venues/draw.jpg,,,复核非导入引用后退役或归档
+I,public/venues/duel.jpg,,,复核非导入引用后退役或归档
+I,public/venues/garage.jpg,,,复核非导入引用后退役或归档
+I,public/venues/hilo.jpg,,,复核非导入引用后退役或归档
+I,public/venues/kitchen.jpg,,,复核非导入引用后退役或归档
+I,public/venues/mainevent.jpg,,,复核非导入引用后退役或归档
+I,public/venues/montecarlo.jpg,,,复核非导入引用后退役或归档
+I,public/venues/penthouse.jpg,,,复核非导入引用后退役或归档
+I,public/venues/poolhall.jpg,,,复核非导入引用后退役或归档
+I,public/venues/pub.jpg,,,复核非导入引用后退役或归档
+I,public/venues/redeye.jpg,,,复核非导入引用后退役或归档
+I,public/venues/regulars.jpg,,,复核非导入引用后退役或归档
+I,public/venues/riverboat.jpg,,,复核非导入引用后退役或归档
+I,public/venues/shortdeck.jpg,,,复核非导入引用后退役或归档
+I,public/venues/study.jpg,,,复核非导入引用后退役或归档
+I,public/venues/vault.jpg,,,复核非导入引用后退役或归档
+I,public/venues/vegas.jpg,,,复核非导入引用后退役或归档
+I,scripts/art/kit.ts,,,复核非导入引用后退役或归档
+I,scripts/art/render.ts,,,复核非导入引用后退役或归档
+I,scripts/art/scenes/backdrops.ts,,,复核非导入引用后退役或归档
+I,scripts/art/scenes/games.ts,,,复核非导入引用后退役或归档
+I,scripts/art/scenes/highstakes.ts,,,复核非导入引用后退役或归档
+I,scripts/art/scenes/index.ts,,,复核非导入引用后退役或归档
+I,scripts/art/scenes/ladder.ts,,,复核非导入引用后退役或归档
+I,scripts/art/scenes/menu.ts,,,复核非导入引用后退役或归档
+I,scripts/art/scenes/rings.ts,,,复核非导入引用后退役或归档
+I,scripts/art/scenes/side.ts,,,复核非导入引用后退役或归档
+I,src/app/daily/page.tsx,/daily,,复核非导入引用后退役或归档
+I,src/app/game/custom/page.tsx,/game/custom,,复核非导入引用后退役或归档
+I,src/app/game/ladder/page.tsx,/game/ladder,,复核非导入引用后退役或归档
+I,src/app/game/rail/[id]/page.tsx,/game/rail/[id],,复核非导入引用后退役或归档
+I,src/app/game/rail/page.tsx,/game/rail,,复核非导入引用后退役或归档
+I,src/app/game/side/[family]/page.tsx,/game/side/[family],,复核非导入引用后退役或归档
+I,src/app/game/side/page.tsx,/game/side,,复核非导入引用后退役或归档
+I,src/app/game/table/[id]/page.tsx,/game/table/[id],,复核非导入引用后退役或归档
+I,src/components/AwardChip.tsx,,src/components/social/PlayerView.tsx | src/components/table/Table.tsx,先解除引用
+I,src/components/RollGraph.tsx,,src/components/profile/StatsPage.tsx,先解除引用
+I,src/components/StreakBadge.tsx,,,复核非导入引用后退役或归档
+I,src/components/menu/BlackjackCard.tsx,,,复核非导入引用后退役或归档
+I,src/components/menu/CategoryArt.tsx,,src/components/membership/MembershipScreen.tsx | src/components/quick/QuickScreen.tsx | src/components/social/PlayerView.tsx,先解除引用
+I,src/components/menu/CategoryCard.tsx,,src/components/menu/Home.tsx,先解除引用
+I,src/components/menu/ChallengeCard.tsx,,src/components/menu/Home.tsx,先解除引用
+I,src/components/menu/ChallengerFace.tsx,,,复核非导入引用后退役或归档
+I,src/components/menu/CoachReport.tsx,,src/app/game/report/page.tsx,先解除引用
+I,src/components/menu/DailyReward.tsx,,src/components/menu/Home.tsx,先解除引用
+I,src/components/menu/ExpandableNote.tsx,,,复核非导入引用后退役或归档
+I,src/components/menu/FreeReportCard.tsx,,src/components/menu/Home.tsx,先解除引用
+I,src/components/menu/GettingStarted.tsx,,src/components/menu/Home.tsx,先解除引用
+I,src/components/menu/HomeNumber.tsx,,src/components/menu/Home.tsx,先解除引用
+I,src/components/menu/LadderStrip.tsx,,src/components/menu/Home.tsx,先解除引用
+I,src/components/menu/LastWeekLine.tsx,,src/components/menu/Home.tsx,先解除引用
+I,src/components/menu/LobbyPush.tsx,,src/components/menu/Home.tsx,先解除引用
+I,src/components/menu/MembershipCard.tsx,,src/components/menu/Home.tsx,先解除引用
+I,src/components/menu/NextUpCard.tsx,,src/components/menu/Home.tsx,先解除引用
+I,src/components/menu/QuickPlayCard.tsx,,src/components/menu/Home.tsx,先解除引用
+I,src/components/menu/RailBrowser.tsx,,,复核非导入引用后退役或归档
+I,src/components/menu/RegularsCard.tsx,,src/components/menu/Home.tsx,先解除引用
+I,src/components/menu/ResumeTableCard.tsx,,src/components/menu/Home.tsx,先解除引用
+I,src/components/menu/RewardArt.tsx,,,复核非导入引用后退役或归档
+I,src/components/menu/RollSparkline.tsx,,,复核非导入引用后退役或归档
+I,src/components/menu/ShelfCard.tsx,,,复核非导入引用后退役或归档
+I,src/components/menu/ShopDialog.tsx,,src/components/menu/Home.tsx | src/components/nav/Sidebar.tsx | src/components/settings/StyleDialog.tsx,先解除引用
+I,src/components/menu/ShopWant.tsx,,src/components/menu/Home.tsx,先解除引用
+I,src/components/menu/SideTables.tsx,,,复核非导入引用后退役或归档
+I,src/components/menu/StreakSheet.tsx,,,复核非导入引用后退役或归档
+I,src/components/menu/TableBuilder.tsx,,,复核非导入引用后退役或归档
+I,src/components/menu/TableScreen.tsx,,,复核非导入引用后退役或归档
+I,src/components/menu/VenueArt.tsx,,src/components/learn/lessons.tsx | src/components/marketing/Landing.tsx | src/components/membership/MembershipScreen.tsx | src/components/room/MiniTable.tsx | src/components/room/MultiplayerHub.tsx | src/components/room/OpenTables.tsx | src/components/social/FriendsScreen.tsx | src/components/social/PlayerView.tsx | src/components/table/surface.tsx,先解除引用
+I,src/components/menu/VenueBrowser.tsx,,,复核非导入引用后退役或归档
+I,src/components/menu/YourGames.tsx,,src/components/menu/Home.tsx | src/components/room/MultiplayerHub.tsx,先解除引用
+I,src/components/menu/venueCard.tsx,,src/components/drills/DrillIndex.tsx,先解除引用
+I,src/components/menu/wideTableCard.tsx,,,复核非导入引用后退役或归档
+I,src/components/profile/AccountRow.tsx,,src/components/profile/ProfileDialog.tsx,先解除引用
+I,src/components/profile/ChipsDialog.tsx,,src/components/profile/ProfileDialog.tsx | src/components/social/PlayerView.tsx,先解除引用
+I,src/components/profile/DrillRating.tsx,,src/components/profile/StatsPage.tsx,先解除引用
+I,src/components/profile/RankLadder.tsx,,src/components/profile/StatsPage.tsx,先解除引用
+I,src/components/table/RunRecap.tsx,,src/components/table/Table.tsx,先解除引用
+I,src/config/customTable.ts,,src/app/play/[venue]/PlayClient.tsx | src/components/membership/TappedCustomTable.tsx | src/components/menu/Home.tsx | src/store/profile.ts | tests/castForm.test.ts | tests/castTalk.test.ts | tests/customTable.test.ts | tests/railSeats.test.ts | tests/tableSeats.test.ts,先解除引用
+I,src/config/dailyProof.ts,,src/app/blog/verify-todays-deal/page.tsx | tests/dailyProof.test.ts,先解除引用
+I,src/config/ranks.ts,,src/components/AppBar.tsx | src/components/nav/Sidebar.tsx | src/components/profile/StatsPage.tsx | src/components/settings/SyncSection.tsx | src/components/social/PlayerView.tsx | src/config/venues.ts | src/lib/social/card.ts | tests/daily.test.ts | tests/ranks.test.ts | tests/rating.test.ts | tests/tableAi.test.ts,先解除引用
+I,src/lib/awards.ts,,src/components/profile/ProfileDialog.tsx | src/components/social/PlayerView.tsx | src/config/shop.ts | src/store/game.ts | tests/awards.test.ts,先解除引用
+I,src/lib/challenge.ts,,src/store/game.ts | tests/awards.test.ts | tests/challenge.test.ts | tests/profileMigration.test.ts | tests/syncMerge.test.ts,先解除引用
+I,src/lib/daily.ts,,src/app/play/[venue]/PlayClient.tsx | src/components/AppBoot.tsx | src/components/marketing/Landing.tsx | src/components/marketing/TodaysDeal.tsx | src/components/menu/Home.tsx | src/components/quick/Solitaire.tsx | src/components/settings/StyleDialog.tsx | src/lib/quick/solitairePuzzle.ts | src/lib/rating/rate.ts | src/lib/useFreeReport.ts | src/lib/useQuickRound.ts | src/lib/useTaste.ts | src/store/game.ts | src/store/profile.ts | tests/castForm.test.ts | tests/daily.test.ts | tests/dailyProof.test.ts | tests/email.test.ts | tests/spectate.test.ts | tests/streak.test.ts,先解除引用
+I,src/lib/dailyReward.ts,,src/app/blog/the-regulars-table/page.tsx | src/config/blog.ts | src/lib/sync/merge.ts | src/store/profile.ts | tests/dailyReward.test.ts | tests/email.test.ts | tests/loans.test.ts,先解除引用
+I,src/lib/lastWeek.ts,,src/store/game.ts | src/store/room.ts | tests/lastWeek.test.ts,先解除引用
+I,src/lib/loans.ts,,src/components/settings/StyleDialog.tsx | src/lib/sync/merge.ts | src/store/profile.ts | tests/loans.test.ts,先解除引用
+I,src/lib/nextUp.ts,,src/components/menu/Home.tsx | src/components/onboarding/firstSeat.ts | src/components/table/Table.tsx | tests/nextUp.test.ts,先解除引用
+I,src/lib/recap.ts,,src/store/game.ts | tests/recap.test.ts,先解除引用
+I,src/lib/returning.ts,,src/store/game.ts | src/store/room.ts | tests/returning.test.ts,先解除引用
+I,src/lib/rollRange.ts,,src/components/profile/RangePicker.tsx | src/components/profile/StatsPage.tsx | src/lib/deepCoach.ts | tests/rollRange.test.ts,先解除引用
+I,src/lib/shopWant.ts,,tests/shopWant.test.ts,先解除引用
+I,src/lib/sitDown.ts,,src/app/play/[venue]/PlayClient.tsx | src/components/menu/Home.tsx | tests/dailyReward.test.ts | tests/nextUp.test.ts | tests/sitDown.test.ts,先解除引用
+I,src/lib/streak.ts,,src/components/menu/Home.tsx | src/lib/multiplayer/nudges.ts | src/lib/social/card.ts | src/lib/sync/merge.ts | src/store/profile.ts | tests/dailyReward.test.ts | tests/streak.test.ts,先解除引用
+I,src/lib/useSpendableRoll.ts,,src/components/room/MultiplayerHub.tsx | src/components/room/RoomScreen.tsx | src/components/table/Table.tsx,先解除引用
+J,design/README.md,,,复核非导入引用后退役或归档
+J,design/pip.icon/Assets/1-chip-body.svg,,,复核非导入引用后退役或归档
+J,design/pip.icon/Assets/2-rim-ticks.svg,,,复核非导入引用后退役或归档
+J,design/pip.icon/Assets/3-inner-ring.svg,,,复核非导入引用后退役或归档
+J,design/pip.icon/icon.json,,,复核非导入引用后退役或归档
+J,mobile/.claude/settings.json,,,复核非导入引用后退役或归档
+J,mobile/.gitignore,,,复核非导入引用后退役或归档
+J,mobile/AGENTS.md,,,复核非导入引用后退役或归档
+J,mobile/App.tsx,,,复核非导入引用后退役或归档
+J,mobile/README.md,,,复核非导入引用后退役或归档
+J,mobile/app.config.ts,,,复核非导入引用后退役或归档
+J,mobile/app.json,,,复核非导入引用后退役或归档
+J,mobile/assets/android-icon-background.png,,,复核非导入引用后退役或归档
+J,mobile/assets/android-icon-foreground.png,,,复核非导入引用后退役或归档
+J,mobile/assets/android-icon-monochrome.png,,,复核非导入引用后退役或归档
+J,mobile/assets/icon.png,,,复核非导入引用后退役或归档
+J,mobile/assets/pip.icon/Assets/1-chip-body.svg,,,复核非导入引用后退役或归档
+J,mobile/assets/pip.icon/Assets/2-rim-ticks.svg,,,复核非导入引用后退役或归档
+J,mobile/assets/pip.icon/Assets/3-inner-ring.svg,,,复核非导入引用后退役或归档
+J,mobile/assets/pip.icon/icon.json,,,复核非导入引用后退役或归档
+J,mobile/assets/splash-icon.png,,,复核非导入引用后退役或归档
+J,mobile/eas.json,,,复核非导入引用后退役或归档
+J,mobile/index.ts,,,复核非导入引用后退役或归档
+J,mobile/modules/pip-speaker/expo-module.config.json,,,复核非导入引用后退役或归档
+J,mobile/modules/pip-speaker/ios/PipSpeaker.podspec,,,复核非导入引用后退役或归档
+J,mobile/modules/pip-speaker/ios/PipSpeakerModule.swift,,,复核非导入引用后退役或归档
+J,mobile/package-lock.json,,,复核非导入引用后退役或归档
+J,mobile/package.json,,,复核非导入引用后退役或归档
+J,mobile/src/Offline.tsx,,,复核非导入引用后退役或归档
+J,mobile/src/bridge.ts,,,复核非导入引用后退役或归档
+J,mobile/src/purchases.ts,,,复核非导入引用后退役或归档
+J,mobile/src/push.ts,,,复核非导入引用后退役或归档
+J,mobile/src/signIn.ts,,,复核非导入引用后退役或归档
+J,mobile/store/README.md,,,复核非导入引用后退役或归档
+J,mobile/store/promo/header-3840x1646.png,,,复核非导入引用后退役或归档
+J,mobile/store/promo/header-5244x2950.png,,,复核非导入引用后退役或归档
+J,mobile/store/promo/search-1920x1280.png,,,复核非导入引用后退役或归档
+J,mobile/store/promo/search-3840x2560.png,,,复核非导入引用后退役或归档
+J,mobile/store/screenshots-6.3/01-home.png,,,复核非导入引用后退役或归档
+J,mobile/store/screenshots-6.3/02-table.png,,,复核非导入引用后退役或归档
+J,mobile/store/screenshots-6.3/03-friends.png,,,复核非导入引用后退役或归档
+J,mobile/store/screenshots-6.3/04-drill.png,,,复核非导入引用后退役或归档
+J,mobile/store/screenshots-6.3/05-review.png,,,复核非导入引用后退役或归档
+J,mobile/store/screenshots-6.3/06-report.png,,,复核非导入引用后退役或归档
+J,mobile/store/screenshots-6.3/07-stats.png,,,复核非导入引用后退役或归档
+J,mobile/store/screenshots/01-home.png,,,复核非导入引用后退役或归档
+J,mobile/store/screenshots/02-table.png,,,复核非导入引用后退役或归档
+J,mobile/store/screenshots/03-friends.png,,,复核非导入引用后退役或归档
+J,mobile/store/screenshots/04-drill.png,,,复核非导入引用后退役或归档
+J,mobile/store/screenshots/05-review.png,,,复核非导入引用后退役或归档
+J,mobile/store/screenshots/06-report.png,,,复核非导入引用后退役或归档
+J,mobile/store/screenshots/07-stats.png,,,复核非导入引用后退役或归档
+J,mobile/store/store.config.js,,,复核非导入引用后退役或归档
+J,mobile/store/store.config.json,,,复核非导入引用后退役或归档
+J,mobile/tsconfig.json,,,复核非导入引用后退役或归档
+J,src/lib/nativeApp.ts,,src/components/AppBoot.tsx | src/components/InstallBanner.tsx | src/components/marketing/AppStoreBadge.tsx | src/components/marketing/BackButton.tsx | src/components/membership/Join.tsx | src/components/membership/MembershipScreen.tsx | src/components/room/RoomScreen.tsx | src/lib/haptics.ts | src/lib/membership/store.ts | src/lib/push.ts | src/lib/sync/client.ts | src/lib/useServiceWorker.ts | src/store/sync.ts,先解除引用
+J,src/lib/useInApp.ts,,src/components/membership/Join.tsx | src/components/membership/MembershipScreen.tsx | src/components/membership/MembershipSheet.tsx | src/components/profile/AccountRow.tsx | src/components/settings/AccountOffer.tsx | src/components/settings/MembershipSection.tsx | src/components/settings/SyncSection.tsx,先解除引用

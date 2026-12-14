@@ -10,7 +10,6 @@
 // act. Like everything in ./parts it reads no store: what it shows is handed in.
 
 import { pokerTerm } from '@/lib/pokerText'
-import { Flair } from '@/components/Flair'
 import { useContext } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { CardBack } from '@/components/CardBack'
@@ -46,8 +45,6 @@ export function FeltSeat({
   face,
   held,
   tag,
-  rating,
-  flair,
   status,
 }: {
   club?: boolean
@@ -95,15 +92,6 @@ export function FeltSeat({
   held?: number
   /** A small label beside the name: "AI" on a multiplayer seat played by the computer. */
   tag?: string
-  /**
-   * Their Pip Rating, after the name on the plate: a person at a multiplayer
-   * table whose rating may be shown (docs/rating.md). Dropped at a crowded
-   * phone table, and on a phone under the dealer button, where the plate has no
-   * room; their sheet still has it.
-   */
-  rating?: number
-  /** The flair after their name (config/flairs). Dropped where the rating is. */
-  flair?: string | null
 }) {
   const money = useMoney()
   const button = useContext(TableStyleContext).button
@@ -370,14 +358,6 @@ export function FeltSeat({
         >
           {observe && compact && isDealer && <b className="text-foreground">D</b>}
           <span className="truncate">{name}</span>
-          {!crowded && !(compact && isDealer) && (
-            <Flair id={flair} size={compact ? 10 : 13} className="self-center" />
-          )}
-          {rating !== undefined && !crowded && !(compact && isDealer) && (
-            <span className="shrink-0 font-medium tabular-nums text-foreground/80">
-              {rating.toLocaleString('en-GB')}
-            </span>
-          )}
           {tag && (
             <span className="shrink-0 rounded-sm bg-foreground/10 px-1 text-[0.5rem] font-semibold uppercase tracking-wider text-muted-foreground/90">
               {tag}

@@ -18,50 +18,10 @@
 import { motion } from 'framer-motion'
 import { CardBack } from '@/components/CardBack'
 import { PlayingCard, SIZES } from '@/components/PlayingCard'
-import { venueImage } from '@/components/menu/VenueArt'
 import type { CardBackDesign } from '@/config/cardBacks'
 import type { Card } from '@/lib/poker/cards'
 import type { FeltGeometry } from '@/lib/tableSeats'
 import { cn } from '@/lib/utils'
-
-/**
- * The room: the venue's painting, very dim and very soft, with its accent as
- * the light over the table. Garage light is a garage's; the Main Event's is
- * the Main Event's. Painted under everything (the caller is `isolate`).
- */
-export function TableRoom({ venueId, accent }: { venueId: string; accent: string }) {
-  const image = venueImage(venueId)
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-      <div className="absolute inset-0 bg-background" />
-      {image && (
-        // A plain <img>: decorative, never the LCP, and next/image's resizing
-        // buys nothing under a 40px blur.
-        <img
-          src={image}
-          alt=""
-          decoding="async"
-          className="absolute inset-0 size-full scale-125 object-cover opacity-60 blur-2xl saturate-[1.15]"
-        />
-      )}
-      {/* The lamp over the table, in the venue's colour. */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background: `radial-gradient(60% 55% at 50% 42%, color-mix(in oklab, ${accent} 20%, transparent), transparent 75%)`,
-        }}
-      />
-      {/* The room falls away into the dark at the edges and under the bar. */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(120% 95% at 50% 46%, transparent 45%, color-mix(in oklab, var(--background) 88%, transparent) 100%), linear-gradient(to bottom, color-mix(in oklab, var(--background) 70%, transparent), transparent 22%, transparent 70%, color-mix(in oklab, var(--background) 85%, transparent))',
-        }}
-      />
-    </div>
-  )
-}
 
 /**
  * The oval: a dark rail with a lit top edge, and the cloth inside it.

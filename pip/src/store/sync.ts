@@ -34,7 +34,7 @@ import { dataOf, fingerprint, isUnpushed, planSync } from '@/lib/sync/plan'
 import { NO_BOOKMARK, readBookmark, writeBookmark } from '@/lib/sync/bookmark'
 import { friendly, neverReachedServer } from '@/lib/sync/errors'
 import { migrateProfile, PERSIST_VERSION, useProfile } from '@/store/profile'
-import { dropUnbackedTable } from '@/store/game'
+
 import { track, trackOnce } from '@/lib/analytics'
 import type { Json } from '@/types/supabase-types'
 import type { Session } from '@supabase/supabase-js'
@@ -574,5 +574,4 @@ function applyMerged(merged: ProfileData) {
   // backed by chips is (technology#90). A profile naming another device means
   // the player sat down over there, which took this buy-in home to the Roll,
   // so the table here has no money behind it any more.
-  dropUnbackedTable(merged.escrow)
 }

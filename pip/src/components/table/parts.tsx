@@ -1,26 +1,9 @@
 'use client'
-
-// The felt's furniture: a seat, the hero's cards, the hero's panel.
-//
-// **Lifted out of `Table.tsx` so the session review can render the same table
-// rather than a drawing of it** (Will, 2026-09-21). Everything here takes the
-// engine's own `Player` and `HandState` and nothing else — no store, no
-// entitlement, no clock — which is what makes that possible: the review
-// reconstructs a `HandState` for any step of a finished hand (see
-// `lib/review/handState.ts`) and hands it to these, and what comes out is the
-// table, because it is the table.
-//
-// Two props exist only for the review, and both are additive: `badge`, for the
-// chance each seat has of taking it, and `defaultPage`, so the hero's panel can
-// open on the odds rather than on the profile. Neither changes what a live
-// table draws.
-
 import { pokerTerm } from '@/lib/pokerText'
 import { createContext, useContext, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { PlayerAvatar } from '@/components/PlayerAvatar'
-import { TableRating } from '@/components/rating/TableRating'
-import { DealtCard, PlayingCard, type CardSize } from '@/components/PlayingCard'
+import { DealtCard, type CardSize } from '@/components/PlayingCard'
 import type { CardBackDesign } from '@/config/cardBacks'
 import { MysteryCard } from './MysteryCard'
 import { evaluateHand } from '@/lib/poker/handEval'
@@ -57,186 +40,6 @@ export interface TableStyle {
 export const TableStyleContext = createContext<TableStyle>({
   button: dealerButtonById(undefined),
 })
-
-export function Seat({
-  player,
-  name,
-  avatarSpec,
-  isDealer,
-  isActive,
-  isThinking,
-  reveal,
-  cardsSide,
-  onSelect,
-  layout = 'arc',
-  badge,
-}: {
-  player: Player
-  name: string
-  avatarSpec: AvatarSpec
-  isDealer: boolean
-  isActive: boolean
-  isThinking: boolean
-  reveal: boolean
-  cardsSide: 'left' | 'right'
-  onSelect: () => void
-  layout?: 'arc' | 'row'
-  /** Review only: their chance of taking it from here. Absent at a live table. */
-  badge?: React.ReactNode
-}) {
-  const folded = player.status === 'folded'
-  const money = useMoney()
-  const button = useContext(TableStyleContext).button
-  const row = layout === 'row'
-  const avatarSize = row ? 48 : 52
-  const dealerSide = row ? '-right-1' : cardsSide === 'right' ? '-left-1' : '-right-1'
-
-  return (
-    <div className={cn('flex flex-col items-center', row ? 'w-16 gap-0.5' : 'w-20 gap-1')}>
-      <div className="relative">
-        <motion.button
-          onClick={onSelect}
-          aria-label={`查看${name}的资料`}
-          animate={isActive ? { scale: 1.08 } : { scale: 1 }}
-          className={cn(
-            'rounded-full transition hover:brightness-110',
-            isActive && 'ring-2 ring-foreground/80',
-          )}
-        >
-          <PlayerAvatar spec={avatarSpec} size={avatarSize} dimmed={folded} />
-        </motion.button>
-        {isDealer && !folded && (
-          <span
-            className={cn(
-              'absolute -top-1 flex size-4 items-center justify-center rounded-full text-[0.5625rem] font-bold',
-              dealerSide,
-            )}
-            // The disc's own colours, from whichever button is in play. The
-            // house's are the two theme tokens this used to hardcode, so a
-            // player who has bought nothing sees exactly what they did before.
-            style={{
-              background: button.face,
-              color: button.ink,
-              boxShadow: button.edge ? `inset 0 0 0 1px ${button.edge}` : undefined,
-            }}
-          >
-            D
-          </span>
-        )}
-        {isThinking && (
-          <span className="absolute -top-2.5 left-1/2 size-3 -translate-x-1/2">
-            <span className="absolute inset-0 animate-ping rounded-full bg-pip/70" />
-            <span className="absolute inset-0 rounded-full bg-pip ring-2 ring-background" />
-          </span>
-        )}
-
-        {/* The review's chance-to-win badge, worn on the chin rather than hung
-            under the stack.
-            **It used to be a reserved row at the foot of the seat, and that row
-            is what made the seats collide with the board on a short window**
-            (Will, 2026-09-21). Both screens lay the felt out the same way —
-            seats on an arc whose lowest point is 56% of the height, the board
-            absolutely placed at 62% — so a seat that is eighteen pixels taller
-            than the live table's reaches into the cards, and the badge, being
-            last, is what disappears under them.
-            Anchored to the avatar it costs no height at all, so the review's
-            seat is exactly the live table's seat again, and nothing shifts when
-            a badge appears or goes: the reserved slot existed to stop that
-            shift and an absolute badge cannot cause one. */}
-        {badge !== undefined && (
-          <span className="absolute -bottom-1 left-1/2 z-10 -translate-x-1/2">{badge}</span>
-        )}
-        <AnimatePresence>
-          {folded && (
-            <motion.div
-              initial={{ opacity: 0, scale: 1.9, rotate: -18 }}
-              animate={{ opacity: 1, scale: 1, rotate: -9 }}
-              exit={{ opacity: 0, scale: 0.8 }}
-              transition={{ type: 'spring', stiffness: 500, damping: 16 }}
-              className="pointer-events-none absolute inset-0 flex items-center justify-center"
-            >
-              <span className="rounded-md bg-background/70 px-1.5 py-0.5 text-xs font-semibold uppercase tracking-[0.18em] text-foreground backdrop-blur-[1px]">
-                fold
-              </span>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* arc: revealed cards fanned beside the avatar */}
-        {!row && reveal && player.hole.length >= 2 && (
-          <div
-            className={cn(
-              'absolute top-1/2 flex -translate-y-1/2 -space-x-1.5',
-              cardsSide === 'right' ? 'left-[42px]' : 'right-[42px] flex-row-reverse',
-              // A folded seat dims, and its cards go grey with it. They stay on
-              // the table for the review — half of what a hand teaches is what
-              // the player who got out was holding — but they are no longer
-              // live and must not read as though they are.
-              //
-              // **Filters, not opacity.** A card at 40% is see-through, and
-              // these sit on top of the avatar: you could read the face through
-              // the face (Will, 2026-09-21). Greyscale drains the suit colour,
-              // and a light touch of brightness takes the shine off — enough to
-              // read as "out of the hand" without turning the card to slate.
-              folded && 'grayscale brightness-95 contrast-90',
-            )}
-          >
-            {player.hole.map((card, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, scale: 0.7, x: cardsSide === 'right' ? -18 : 18 }}
-                animate={{ opacity: 1, scale: 1, x: 0, rotate: i === 0 ? -7 : 8 }}
-                transition={{ type: 'spring', stiffness: 340, damping: 18, delay: 0.14 + i * 0.1 }}
-              >
-                <PlayingCard card={card} size="xs" />
-              </motion.div>
-            ))}
-          </div>
-        )}
-      </div>
-
-      <span
-        className={cn(
-          'max-w-full truncate',
-          row ? 'text-2xs' : 'text-xs',
-          folded ? 'text-muted-foreground/50' : 'text-muted-foreground',
-        )}
-      >
-        {name}
-      </span>
-      <span
-        className={cn(
-          'font-semibold tabular-nums',
-          row ? 'text-xs' : 'text-sm',
-          folded && 'text-muted-foreground/50',
-        )}
-      >
-        {money(player.stack)}
-      </span>
-      {/* Reserve the bet-chip slot always, so a bet appearing/clearing never
-          changes the seat's height (which would nudge the board via the
-          justify-evenly column on mobile). */}
-      <span className="flex h-[18px] items-center justify-center">
-        {player.committedThisStreet > 0 && (
-          <span className="rounded-full bg-foreground/10 px-2 py-0.5 text-3xs font-medium tabular-nums">
-            {money(player.committedThisStreet)}
-          </span>
-        )}
-      </span>
-
-      {/* row: revealed cards below the seat */}
-      {row && reveal && player.hole.length >= 2 && (
-        <div className={cn('mt-0.5 flex gap-0.5', folded && 'grayscale brightness-95 contrast-90')}>
-          {player.hole.map((card, i) => (
-            <PlayingCard key={i} card={card} size="xs" />
-          ))}
-        </div>
-      )}
-    </div>
-  )
-}
-
-// --- hero bits --------------------------------------------------------------
 
 export function HeroCards({
   hero,
@@ -415,7 +218,6 @@ export function HeroPanel({
   result = null,
   corners,
   face,
-  rating,
 }: {
   hero: Player
   avatar: AvatarSpec
@@ -448,8 +250,6 @@ export function HeroPanel({
   club?: boolean
   /** Drawn in place of your avatar: your own camera, at a multiplayer table. */
   face?: React.ReactNode
-  /** The live tables only: your Pip Rating, moving as hands are rated (rating/TableRating). */
-  rating?: boolean
 }) {
   const money = useMoney()
   const label = useHandLabel(hero, hand)
@@ -517,7 +317,6 @@ export function HeroPanel({
                   {oddsLabel} {formatWinPct(equity)}
                 </span>
               )}
-              {rating && <TableRating />}
             </motion.div>
           ) : (
             <motion.div

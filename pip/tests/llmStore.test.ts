@@ -1,5 +1,6 @@
 import test from 'ava'
-import { VENUES } from '@/config/venues'
+import { defaultSpec, freeVenue } from '@/config/freeTable'
+import { loadFree } from '@/lib/freeSave'
 
 const storage = new Map<string, string>()
 Object.defineProperty(globalThis, 'localStorage', {
@@ -10,8 +11,8 @@ Object.defineProperty(globalThis, 'localStorage', {
     removeItem: (k: string) => void storage.delete(k),
   },
 })
-process.env.NEXT_PUBLIC_LLM_SEAT = 'ai0'
-const { useGame, loadTableSnapshot } = await import('@/store/game')
+
+const { useGame } = await import('@/store/game')
 
 test.serial(
   'one synthetic decision after snapshot recovery; pause, resume and table switch discard old replies',
@@ -23,10 +24,14 @@ test.serial(
     const requests: { signal: AbortSignal; finish: () => void }[] = []
     const human = {
       name: 'Hero',
-      member: false,
+
       avatar: { seed: 'hero', backgroundColor: 'b6e3f4' },
     }
-    const garage = VENUES[0]
+    const garage = freeVenue({
+      ...defaultSpec([{ id: 'A', name: 'A' }]),
+      seats: 3,
+      profiles: ['A', 'A'],
+    })
     globalThis.setTimeout = ((fn: () => Promise<void>, ms: number) => {
       if (ms !== 0) return real(fn, ms)
       timers.add(fn)
@@ -52,7 +57,7 @@ test.serial(
           })
     try {
       useGame.getState().sitDown(garage, human)
-      const snap = loadTableSnapshot()!
+      const snap = loadFree()!.snapshot!
       t.is(useGame.getState().aiThinkingId, 'ai0')
       const before = tick()
       useGame.getState().pauseAI(true)
@@ -63,7 +68,7 @@ test.serial(
       requests[0].finish()
       await before
       t.is(useGame.getState().hand!.actions.length, 0)
-      useGame.getState().resumeTable(garage, snap, false)
+      useGame.getState().resumeTable(garage, snap)
       t.true(requests[1].signal.aborted)
       const fresh = tick()
       requests[2].finish()
@@ -74,11 +79,11 @@ test.serial(
         useGame.getState().hand!.actions.map((a) => a.playerId),
         ['ai0'],
       )
-      t.is(loadTableSnapshot()!.live!.hand.actions.length, 1)
+      t.is(loadFree()!.snapshot!.live!.hand.actions.length, 1)
       t.is(useGame.getState().aiThinkingId, null)
       useGame.getState().sitDown(garage, human)
       const old = tick()
-      useGame.getState().sitDown(VENUES[1], human)
+      useGame.getState().sitDown(freeVenue(defaultSpec([])), human)
       const other = useGame.getState().hand
       t.true(requests[3].signal.aborted)
       requests[3].finish()

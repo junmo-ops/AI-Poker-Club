@@ -8,7 +8,7 @@ import {
   type Character,
 } from './cast'
 import { styleFor } from './opponents'
-import type { Venue } from './venues'
+export type FreeVenue = ReturnType<typeof freeVenue>
 
 export const FREE_ID = 'free'
 export const sizes = [2, 3, 4, 6]
@@ -92,7 +92,7 @@ export function validSpec(s: FreeSpec): boolean {
       (s.mode === 'all' && s.profiles.every((p) => p && p === s.profiles[0])))
   )
 }
-export function freeVenue(spec: FreeSpec): Venue {
+export function freeVenue(spec: FreeSpec) {
   if (!validSpec(spec)) throw new Error('自由牌桌配置无效')
   return {
     cash: true,
@@ -144,8 +144,8 @@ export function drawGuests(
     }
   return picked.map((ch) => ({ id: ch.id, form: formFor(rng) }))
 }
-export function freeOpponents(venue: Venue) {
-  const spec = venue.free!
+export function freeOpponents(venue: FreeVenue) {
+  const spec = venue.free
   const atmosphere = spec.atmosphere ?? 'legacy'
   return (spec.lineup ?? drawGuests(atmosphere, spec.seats - 1)).map(({ id, form }) => {
     const ch = characterById(id)!

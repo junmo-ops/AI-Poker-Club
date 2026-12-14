@@ -7,11 +7,11 @@ import { MemorySettings } from './Memory'
 import { ClubSound } from './ClubSound'
 import { Segmented } from '@/components/ui/segmented'
 import {
+  showCards,
+  observeMoves,
   pace,
   afterFold,
   decisionMode,
-  showCards,
-  observeMoves,
   talkRate,
   modelTalkEnabled,
   setModelTalk,
@@ -20,29 +20,18 @@ import {
 import { useId, useState, useSyncExternalStore } from 'react'
 import { usePathname } from 'next/navigation'
 import { motion } from 'framer-motion'
-import {
-  ArrowLeftRight,
-  Lightbulb,
-  MessageCircle,
-  Percent,
-  RotateCcw,
-  Type,
-  Vibrate,
-  Volume2,
-} from 'lucide-react'
+import { MessageCircle, Percent, Type, Vibrate, Volume2 } from 'lucide-react'
 import { SettingsGroup, SettingsRow, SwitchRow } from '@/components/settings/group'
-import { TransferDialog } from '@/components/settings/TransferDialog'
 import { useTextScale } from '@/components/text-scale-provider'
 import { isTableRoute, TABLE_MAX_TEXT_SCALE, TEXT_SCALES, textScaleLabel } from '@/lib/textScale'
 import { useProfile } from '@/store/profile'
-import { useSync } from '@/store/sync'
 import { sound } from '@/lib/sound'
 import { haptics } from '@/lib/haptics'
 import { useHydrated } from '@/lib/useHydrated'
 import { cn } from '@/lib/utils'
 
-const APP_VERSION = process.env.NEXT_PUBLIC_APP_VERSION
-const BUILD_ID = process.env.NEXT_PUBLIC_BUILD_ID
+const _APP_VERSION = process.env.NEXT_PUBLIC_APP_VERSION
+const _BUILD_ID = process.env.NEXT_PUBLIC_BUILD_ID
 
 /** Text size and the win odds: what is on the screen. */
 export function DisplayGroup() {
@@ -100,7 +89,6 @@ export function TableGroup() {
         hint={['偶尔搭句话，约一两手一次', '完整一手约聊两到四句', '更爱接话，完整一手约四到八句']}
       />
       <MemorySettings />
-      <HandCoachingRow />
     </SettingsGroup>
   )
 }
@@ -312,47 +300,6 @@ function TableTalkRow() {
   )
 }
 
-/**
- * The post-hand read (lib/coach). On by default, and quiet even then.
- *
- * **The label is "Second opinion" and the store field is `handCoaching`.** They
- * disagree on purpose. The rename was worth doing while `PERSIST_VERSION` 13
- * was unshipped; it shipped on 14 Aug in v1.11.0, so renaming the field now
- * costs a migration, and a v13 profile that came through the shallow persist
- * merge without one would quietly get the setting switched back on. An
- * internal name is not worth flipping a preference somebody chose.
- *
- * The hint's second sentence is load-bearing: it puts "most hands do not get
- * one" on the surface where a player meets the feature, so silence reads as
- * normal rather than as a bug.
- */
-function HandCoachingRow() {
-  const handCoaching = useProfile((s) => s.handCoaching)
-  const setHandCoaching = useProfile((s) => s.setHandCoaching)
-  return (
-    <SwitchRow
-      icon={Lightbulb}
-      tint="green"
-      label="牌后点评"
-      hint="偶尔点评关键决策。多数手牌没有点评。"
-      checked={handCoaching}
-      onChange={() => {
-        sound.play('tap')
-        setHandCoaching(!handCoaching)
-      }}
-    />
-  )
-}
-
-/**
- * The win % beside your cards at a single-player table (HeroPanel). On by
- * default, because brand.md puts it among the calm, ambient stats; off is for
- * a player who wants to practise reading a hand without it.
- *
- * Display only. Free for everybody, like every setting: nothing you can buy
- * changes the information on screen. The hand review keeps its numbers either
- * way, because that is where you go to look.
- */
 function OddsRow() {
   const showOdds = useProfile((s) => s.showOdds)
   const setShowOdds = useProfile((s) => s.setShowOdds)
@@ -368,81 +315,6 @@ function OddsRow() {
         setShowOdds(!showOdds)
       }}
     />
-  )
-}
-
-/**
- * The by-hand route: a code, a QR or a file, no account needed. In builds with
- * no Supabase project it is the only route there is, so it gets the words.
- */
-export function TransferRow() {
-  const [open, setOpen] = useState(false)
-  const syncOff = useSync((s) => s.status === 'off')
-  return (
-    <>
-      <button
-        type="button"
-        onClick={() => {
-          sound.play('tap')
-          setOpen(true)
-        }}
-        className="w-full text-left transition hover:bg-foreground/[0.04] active:bg-foreground/[0.06]"
-      >
-        <SettingsRow
-          icon={ArrowLeftRight}
-          tint="blue"
-          label="手动迁移"
-          hint={syncOff ? '通过迁移码、二维码或文件迁移进度。' : '迁移码、二维码或文件。'}
-        />
-      </button>
-      <TransferDialog open={open} onOpenChange={setOpen} />
-    </>
-  )
-}
-
-/**
- * Wipe the profile and Roll back to a clean start — guarded by a confirm.
- *
- * Resetting clears the account's copy too, so the confirm has to say so while
- * signed in. This is the one button that can cost someone their progress on
- * every device at once, and it must not read like a local-only tidy-up.
- */
-export function ResetButton() {
-  const resetEverywhere = useSync((s) => s.resetEverywhere)
-  const signedIn = useSync((s) => s.status === 'signed-in')
-  return (
-    <button
-      type="button"
-      onClick={() => {
-        const message = signedIn
-          ? '重置资料和筹码？所有设备上的云端副本也会清除。'
-          : '重置个人资料和筹码？'
-        if (confirm(message)) void resetEverywhere()
-      }}
-      className="flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border border-foreground/10 bg-foreground/[0.03] py-3 text-sm font-medium text-suit-red transition hover:bg-foreground/[0.07] active:scale-[0.99]"
-    >
-      <RotateCcw className="size-4" /> 重置资料
-    </button>
-  )
-}
-
-/** Credits and the build, at the foot. */
-export function AboutLine() {
-  return (
-    <div className="flex flex-col items-center gap-1 text-2xs tracking-wide text-muted-foreground/70">
-      <a
-        href="/credits"
-        className="underline-offset-2 transition hover:text-foreground hover:underline"
-      >
-        制作人员
-      </a>
-      {APP_VERSION && (
-        <p className="text-center">
-          Pip v{APP_VERSION}
-          {BUILD_ID ? ` · ${BUILD_ID}` : ''}
-        </p>
-      )}
-    </div>
   )
 }
 

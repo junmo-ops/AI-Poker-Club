@@ -22,11 +22,7 @@ const TABLE = 'src/components/table/Table.tsx'
 
 test('every end state keeps the line naming who won the last hand', (t) => {
   const source = code(STORE)
-  for (const status of [
-    "status: 'busted',\n        place,",
-    "status: 'won',",
-    "status: 'busted',\n        place: null,",
-  ]) {
+  for (const status of ["status: 'busted',"]) {
     const at = source.indexOf(status)
     t.true(at > -1, `no end state starting ${status}`)
     const block = source.slice(at, source.indexOf('})', at))
@@ -37,10 +33,9 @@ test('every end state keeps the line naming who won the last hand', (t) => {
 test('every end card offers the last hand, and steps aside for it', (t) => {
   const source = code(TABLE)
   const overlays = source.split('<EndOverlay').slice(1)
-  t.is(overlays.length, 3, 'expected the cash bust, tournament bust and win cards')
+  t.is(overlays.length, 1, 'expected the cash bust card')
   for (const o of overlays) t.regex(o.slice(0, o.indexOf('onHome=')), /onPeek=\{peek\}/)
   t.regex(source, /status === 'busted' &&\s*!peeking/)
-  t.regex(source, /status === 'won' && !peeking/)
 })
 
 // Keyed on the hand it was set aside on, so a cash rebuy that busts again shows

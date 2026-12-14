@@ -31,10 +31,8 @@ const {
   rosterFor,
 } = await import('@/config/cast')
 const { DEFAULT_CUSTOM, customVenue } = await import('@/config/customTable')
-const { ALL_VENUES, CHALLENGE_TABLES, VENUES, WELCOME_TABLE, dailyFor, venueById } = await import(
-  '@/config/venues'
-)
-const { dailyAiRng, dailyDateKey, dailyFormRng, dailySeed, handSeed } = await import('@/lib/daily')
+const { ALL_VENUES, VENUES } = await import('@/config/venues')
+const { dailyAiRng, dailyFormRng, dailySeed, handSeed } = await import('@/lib/daily')
 const { mulberry32 } = await import('@/lib/poker/cards')
 
 type Form = keyof typeof FORM_SCALE
@@ -187,11 +185,11 @@ function seat(venue: SitVenue, seed: number) {
   }
 }
 
+const { freeVenue, defaultSpec } = await import('@/config/freeTable')
 const SEEDS = Array.from({ length: 24 }, (_, i) => i + 1)
-const FRANK_ALONE = customVenue({ ...DEFAULT_CUSTOM, seats: 2, castIds: ['frank'] })
 
 test.serial('a table draws its forms and plays them', (t) => {
-  const pub = venueById('pub')!
+  const pub = freeVenue({ ...defaultSpec([]), atmosphere: 'legacy' })
   const seen = new Set<string>()
   for (const seed of SEEDS) {
     for (const s of seat(pub, seed).opponents) {
@@ -201,37 +199,6 @@ test.serial('a table draws its forms and plays them', (t) => {
     }
   }
   t.deepEqual([...seen].sort(), ['loud', 'quiet', 'usual'])
-})
-
-test.serial('the welcome table and a challenge play everybody as written', (t) => {
-  // The same streams draw every form at a heads-up table that is neither.
-  const control = new Set(SEEDS.map((seed) => seat(FRANK_ALONE, seed).opponents[0].form))
-  t.deepEqual([...control].sort(), ['loud', 'quiet', 'usual'])
-  for (const venue of [WELCOME_TABLE, CHALLENGE_TABLES[0]]) {
-    for (const seed of SEEDS) {
-      const { opponents } = seat(venue, seed)
-      t.is(opponents.length, 1, venue.id)
-      for (const s of opponents) {
-        t.is(s.form, 'usual', `${venue.id}: ${seed}`)
-        t.deepEqual(s.ai, profileFor(venue, characterById(s.characterId!)!), venue.id)
-      }
-    }
-  }
-})
-
-test.serial('everyone at today’s Daily meets the same forms, off the day’s seed', (t) => {
-  const daily = dailyFor(0)
-  const first = seat(daily, 1).opponents
-  const again = seat(daily, 2).opponents
-  t.deepEqual(
-    again.map((s) => [s.characterId, s.form, s.ai]),
-    first.map((s) => [s.characterId, s.form, s.ai]),
-  )
-  const rng = dailyFormRng(dailySeed(dailyDateKey()))
-  t.deepEqual(
-    first.map((s) => s.form),
-    first.map(() => formFor(rng)),
-  )
 })
 
 test.serial('Frank opens a quiet or a loud night with its own line', (t) => {
@@ -245,7 +212,16 @@ test.serial('Frank opens a quiet or a loud night with its own line', (t) => {
     // deck). So sit down until every form has been heard: about 0.15 of
     // sittings open a quiet night aloud, and 200 without one is ~1e-14.
     for (let seed = 1; seed <= 200 && heard.size < 3; seed++) {
-      const { opponents, talk } = seat(FRANK_ALONE, seed)
+      const { opponents, talk } = seat(
+        freeVenue({
+          ...defaultSpec([]),
+          atmosphere: 'legacy',
+          seats: 2,
+          profiles: [null],
+          lineup: [{ id: 'frank', form: formFor(mulberry32(seed)) }],
+        }),
+        seed,
+      )
       if (!talk) continue
       const form = opponents[0].form ?? 'usual'
       const lines = form === 'usual' ? frank.lines.seat : frank.lines[form]

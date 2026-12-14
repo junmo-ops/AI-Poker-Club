@@ -3,7 +3,6 @@ import { pace } from '@/lib/llm/talkPreference'
 import { onRequestGet } from '../functions/api/models'
 import { sizes, blinds, depths, freeVenue, defaultSpec, validSpec } from '@/config/freeTable'
 import { loadFree, saveFree } from '@/lib/freeSave'
-import { cashOutValue, VENUES } from '@/config/venues'
 
 const storage = new Map<string, string>()
 Object.defineProperty(globalThis, 'localStorage', {
@@ -15,11 +14,11 @@ Object.defineProperty(globalThis, 'localStorage', {
   },
 })
 process.env.NEXT_PUBLIC_LLM_SEATS = 'ai0=LEGACY'
-const { useGame, loadTableSnapshot } = await import('@/store/game')
+const { useGame } = await import('@/store/game')
 const { useProfile } = await import('@/store/profile')
 pace.pick(0)
 const game = useGame.getState
-const hero = { name: '测试', member: false, avatar: { seed: 'test', backgroundColor: 'b6e3f4' } }
+const hero = { name: '测试', avatar: { seed: 'test', backgroundColor: 'b6e3f4' } }
 const six = defaultSpec([{ id: 'A', name: 'DeepSeek' }])
 
 test.serial('catalog lists only configured public aliases and prioritises DeepSeek', async (t) => {
@@ -53,11 +52,11 @@ test.serial('all 36 fixed blind sizes use the ring engine without paying chips',
     for (const bb of blinds)
       for (const depth of depths) {
         const v = freeVenue({ ...six, seats, bb, depth, profiles: Array(seats - 1).fill('A') })
+        t.is(v.buyIn, 0)
         t.true(v.cash)
         t.false(v.escalation)
         t.is(v.startingStack, bb * depth)
         t.is(v.smallBlind, bb / 2)
-        t.is(cashOutValue(v, 500), 0)
       }
   for (const change of [
     { seats: 7 },
@@ -80,10 +79,8 @@ test.serial(
       return Response.json({ choice: 'fold' })
     }
     try {
-      game().sitDown(VENUES[0], hero)
-      game().pauseAI(true)
-      const normal = loadTableSnapshot()!
       const before = JSON.stringify(useProfile.getState())
+      storage.set('pip.table', 'legacy')
       const original = storage.get('pip.table')
       const review = storage.get('pip.review')
       const spec = { ...six, seats: 3, mode: 'custom' as const, profiles: ['B', null] }
@@ -94,8 +91,7 @@ test.serial(
       t.deepEqual(snap.spec, spec)
       t.is(snap.snapshot!.live!.hand.actions.length, 0)
       game().leave()
-      t.deepEqual(loadTableSnapshot(), normal)
-      game().resumeTable(v, snap.snapshot!, false)
+      game().resumeTable(v, snap.snapshot!)
       await new Promise((resolve) => setTimeout(resolve, 1900))
       t.deepEqual(requests, ['B'])
       t.is(game().hand!.actions.length, 1)
@@ -104,7 +100,7 @@ test.serial(
       t.falsy(loadFree()!.snapshot!.live)
       t.is(JSON.stringify(useProfile.getState()), before)
       const next = loadFree()!.snapshot!
-      game().resumeTable(v, { ...next, handIndex: 120 }, false)
+      game().resumeTable(v, { ...next, handIndex: 120 })
       t.is(game().handIndex, 121)
       t.is(game().bigBlind, 20)
       game().leave()
@@ -132,6 +128,7 @@ test.serial('bust ends only the free table and cannot buy chips from the Roll', 
   const { mulberry32 } = await import('@/lib/poker/cards')
   const spec = { ...defaultSpec([]), seats: 2, profiles: [null] }
   const v = freeVenue(spec)
+  storage.set('pip.table', 'legacy')
   const original = storage.get('pip.table')
   const before = JSON.stringify(useProfile.getState())
   game().sitDown(v, hero)
@@ -147,12 +144,11 @@ test.serial('bust ends only the free table and cannot buy chips from the Roll', 
       rng: mulberry32(i),
     })
     if (applyAction(hand, { type: 'call' }).players[0].stack !== 0) continue
-    game().resumeTable(v, { ...snap, seats, live: { ...snap.live!, hand } }, false)
+    game().resumeTable(v, { ...snap, seats, live: { ...snap.live!, hand } })
     game().act({ type: 'call' })
     break
   }
   t.is(game().status, 'busted')
-  game().rebuy()
   t.is(game().status, 'busted')
   t.deepEqual(loadFree(), { spec })
   game().leave()

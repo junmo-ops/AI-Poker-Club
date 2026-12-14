@@ -12,12 +12,9 @@ import {
   DialogDescription,
 } from '@/components/ui/dialog'
 import { PlayerAvatar } from '@/components/PlayerAvatar'
-import { PlayingCard } from '@/components/PlayingCard'
-import type { Card } from '@/lib/poker/cards'
 import { characterById } from '@/config/cast'
 import { levels, motives, type FreeSpec } from '@/config/freeTable'
 import type { SeatMeta } from '@/store/game'
-import { useProfile } from '@/store/profile'
 import { deriveReads, READS_MIN_HANDS, type SeatStats } from '@/lib/reads'
 import { useMoney } from '@/lib/useMoney'
 
@@ -28,8 +25,6 @@ export function PlayerDialog({
   seat,
   stack,
   stats,
-  hole,
-  equity,
   free,
 }: {
   open: boolean
@@ -37,33 +32,18 @@ export function PlayerDialog({
   seat: SeatMeta | null
   stack: number
   stats?: SeatStats
-  /**
-   * Their actual cards, and their chance of taking it.
-   *
-   * **Only ever supplied while spectating a tournament you are out of**
-   * (pip-web#120). The store returns null for both at every other moment, so
-   * this component cannot become a way to see a live opponent's hand by
-   * opening a dialog — the refusal is upstream, not a prop nobody passed.
-   */
-  hole?: readonly Card[] | null
-  equity?: number | null
-  free?: FreeSpec
+  free: FreeSpec
 }) {
   const observe =
     useSyncExternalStore(subscribeTalk, observeMoves.read, observeMoves.server) === 'on'
   const leisure =
     seat?.social && seat.characterId ? characterById(seat.characterId)?.leisure : undefined
   const money = useMoney()
-  const record = useProfile((s) =>
-    seat?.characterId ? s.castRecords[seat.characterId] : undefined,
-  )
   if (!seat) return null
 
-  // Cast characters carry their history: reads accumulate across sessions.
   const index = Number(seat.id.slice(2))
   const model = free?.profiles[index]
-  const career = free ? undefined : record?.stats
-  const reads = deriveReads(career ?? stats)
+  const reads = deriveReads(stats)
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -86,14 +66,10 @@ export function PlayerDialog({
 
         <div className="mt-1 grid grid-cols-2 gap-2">
           <Stat label="桌上筹码" value={money(stack)} />
-          {free ? (
-            <Stat
-              label={`座位 ${index + 1}`}
-              value={model ? (observe ? `模型 ${model}` : '联网牌友') : '本地牌友'}
-            />
-          ) : (
-            <Stat label="筹码总额" value={money(seat.bankroll ?? 0)} />
-          )}
+          <Stat
+            label={`座位 ${index + 1}`}
+            value={model ? (observe ? `模型 ${model}` : '联网牌友') : '本地牌友'}
+          />
         </div>
 
         {free && open && !seat.isHuman && <ObservationPanel id={seat.id} />}
@@ -110,23 +86,6 @@ export function PlayerDialog({
         )}
         {/* The spectator's view: what they are holding and what it is worth
             right now. Absent entirely at a live table. */}
-        {hole && hole.length > 0 && (
-          <div className="mt-1 flex flex-col items-center gap-2 rounded-xl border border-foreground/10 bg-foreground/[0.03] p-3">
-            <div className="flex items-center gap-1.5">
-              {hole.map((card) => (
-                <PlayingCard key={`${card.rank}${card.suit}`} card={card} size="sm" />
-              ))}
-            </div>
-            {equity !== null && equity !== undefined && (
-              <p className="text-sm tabular-nums text-muted-foreground">
-                <span className="font-semibold text-foreground">{Math.round(equity * 100)}%</span>{' '}
-                胜率
-              </p>
-            )}
-          </div>
-        )}
-
-        {/* what you've noticed about them — career-long for cast regulars */}
         {!seat.isHuman && (
           <div className="mt-1">
             <p className="mb-2 text-xs uppercase tracking-[0.15em] text-muted-foreground">
@@ -149,12 +108,6 @@ export function PlayerDialog({
             ) : (
               <p className="text-sm text-muted-foreground">
                 再多观察几手，至少需要 {READS_MIN_HANDS} 手。
-              </p>
-            )}
-            {career && career.handsDealt > 0 && (
-              <p className="mt-3 text-xs text-muted-foreground/70">
-                同桌 {career.handsDealt.toLocaleString()} 手
-                {record && record.kos > 0 && <> · 淘汰对方 {record.kos}×</>}
               </p>
             )}
           </div>

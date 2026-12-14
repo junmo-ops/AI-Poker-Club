@@ -14,11 +14,20 @@ Object.defineProperty(globalThis, 'localStorage', {
 const { useGame } = await import('@/store/game')
 const { useProfile } = await import('@/store/profile')
 const { characterById } = await import('@/config/cast')
-const { DEFAULT_CUSTOM, customVenue } = await import('@/config/customTable')
+const { defaultSpec, freeVenue } = await import('@/config/freeTable')
 
 test.serial('Jun’s added seat lines can reach the table after sitting down again', (t) => {
   const added = characterById('jun')!.lines.seat.slice(2)
-  const venue = customVenue({ ...DEFAULT_CUSTOM, seats: 3, castIds: ['carlos', 'jun'] })
+  const venue = freeVenue({
+    ...defaultSpec([]),
+    atmosphere: 'legacy',
+    seats: 3,
+    profiles: [null, null],
+    lineup: [
+      { id: 'carlos', form: 'usual' },
+      { id: 'jun', form: 'usual' },
+    ],
+  })
   const human = {
     name: 'Hero',
     avatar: { seed: 'hero', backgroundColor: 'b6e3f4' },

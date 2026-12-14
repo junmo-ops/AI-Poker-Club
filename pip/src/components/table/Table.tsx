@@ -21,6 +21,8 @@ import { ActionRow } from './ActionRow'
 import { nextUp } from '@/lib/nextUp'
 import { deviceId } from '@/lib/sync/client'
 import { HeroCards, HeroPanel, TableStyleContext } from './parts'
+import './club.css'
+import { clubCenter, clubStations } from './clubLayout'
 import { FeltSeat } from './seat'
 import { TableFelt, TableRoom } from './surface'
 import { FeltStage } from './stage'
@@ -125,6 +127,7 @@ export function Table() {
   const adjustRoll = useProfile((s) => s.adjustRoll)
   const money = useMoney()
   const isMobile = useIsMobile()
+  const portrait = useMediaQuery('(orientation: portrait)')
   const tallPhone = useMediaQuery(TALL_PHONE)
   const [helpOpen, setHelpOpen] = useState(false)
   const [historyOpen, setHistoryOpen] = useState(false)
@@ -320,33 +323,35 @@ export function Table() {
   // Where everything sits on the cloth (lib/tableSeats → the live table's
   // geometry). Every point is a percentage of the stage, so the bets, the pot
   // and the chips in flight can slide between them with nothing measured.
-  const g = feltFor(isMobile, opponents.length, tallPhone)
+  const club = free && isMobile && portrait
+  const base = feltFor(isMobile, opponents.length, tallPhone)
+  const g = club ? { ...base, ...clubCenter } : base
   const crowded = isMobile && opponents.length >= 6
-  const compactObservation = free && openCards && isMobile
-  const positions = compactObservation
-    ? opponents.map((_, i) => {
-        const n = opponents.length
-        const side = n === 5 && (i === 0 || i === 4)
-        const left =
-          n === 5 ? [14, 17, 50, 83, 86][i] : n === 3 ? [17, 50, 83][i] : n === 2 ? [28, 72][i] : 50
-        return { left: `${left}%`, top: side ? '36%' : '12%' }
-      })
-    : feltSeatPositions(opponents.length, g)
+  const stations = club ? clubStations(opponents.length) : null
+  const positions = stations?.map((s) => s.seat) ?? feltSeatPositions(opponents.length, g)
   const seatAt = new Map<string, Point>(opponents.map((p, i) => [p.id, positions[i]]))
   const seatPoint = (id: string): Point => (id === 'hero' ? g.hero : (seatAt.get(id) ?? g.pot))
   const betPoint = (id: string): Point => {
-    if (id === 'hero') return compactObservation ? { left: '85%', top: '87%' } : g.heroBet
+    if (id === 'hero') return g.heroBet
+    if (stations) return stations[opponents.findIndex((p) => p.id === id)]?.bet ?? g.pot
     const seat = seatPoint(id)
-    if (compactObservation) {
-      const x = Number.parseFloat(seat.left)
-      if (seat.top === '36%') return { left: x < 50 ? '35%' : '65%', top: '39%' }
-      return { left: x < 50 ? '29%' : x > 50 ? '71%' : '50%', top: '29%' }
-    }
     const plate = { left: seat.left, top: `${Number.parseFloat(seat.top) + g.plateDrop}%` }
     return towards(plate, g.focus, g.betReach)
   }
   const settled = hand.result !== null
 
+  const speaker =
+    club && live
+      ? opponents.find((p) => live.startsWith(`${metaById.get(p.id)?.name}：`))
+      : undefined
+  const speakerPoint = speaker && seatPoint(speaker.id)
+  // An empty betting lane can host the top row's speech. Otherwise keep
+  // the line in the clear strip below the pot, aligned to the speaker.
+  const upperTalk =
+    speakerPoint &&
+    Number.parseFloat(speakerPoint.top) < 20 &&
+    opponents.every((p) => !p.committedThisStreet)
+  const speakerX = Number.parseFloat(speakerPoint?.left ?? '50')
   const seatsOnRail = opponents.map((p, i) => {
     const meta = metaById.get(p.id)
     if (!meta) return null
@@ -358,6 +363,8 @@ export function Table() {
         style={positions[i]}
       >
         <FeltSeat
+          speaking={speaker?.id === p.id}
+          club={club}
           player={p}
           name={meta.name}
           avatarSpec={meta.avatar}
@@ -498,6 +505,39 @@ export function Table() {
   // your own panel: help on the left, where it never moves, last hand on the
   // right once there is one.
   const phoneCorners = { left: helpButton, right: historyButton || undefined }
+  const phoneHero = hero && heroMeta && (
+    <div
+      className={club ? 'club-hero' : 'relative z-20 flex items-stretch gap-3 px-3'}
+      data-turn={activeId === hero.id || undefined}
+    >
+      <div className="flex flex-1 basis-0 items-end justify-center pl-2">
+        <HeroCards
+          back={cardBack}
+          hero={hero}
+          hand={hand}
+          size={club ? 'sm' : 'hero'}
+          fanned
+          tactile
+          discarding={drawing}
+          marked={marked}
+          onToggle={toggleMark}
+        />
+      </div>
+      <HeroPanel
+        club={club}
+        rating
+        hero={hero}
+        avatar={heroMeta.avatar}
+        hand={hand}
+        equity={heroEquity}
+        hideOdds={!showOdds}
+        isButton={hero.id === buttonPlayerId}
+        isActive={activeId === hero.id}
+        result={sessionResult}
+        corners={phoneCorners}
+      />
+    </div>
+  )
   const tableControls = (
     <>
       {historyButton}
@@ -509,15 +549,16 @@ export function Table() {
     <TableStyleContext.Provider value={tableStyle}>
       <MotionConfig reducedMotion={speed === 'quick' ? 'always' : 'user'}>
         <div
+          data-portrait-club={club || undefined}
           data-felt
           data-club={free || undefined}
           className="relative isolate flex h-dvh w-full flex-col overflow-hidden"
         >
-          <TableRoom venueId={venue.id} accent={venue.accent} />
+          {!club && <TableRoom venueId={venue.id} accent={venue.accent} />}
 
           {/* top bar — the shared AppBar; back confirms via the leave dialog */}
           <AppBar
-            className="z-20"
+            className="club-header z-20"
             leading="back"
             backLabel={venue.free ? '暂停' : '牌场'}
             showWordmark={false}
@@ -531,7 +572,7 @@ export function Table() {
             title={
               <>
                 <span className="text-sm font-medium text-muted-foreground">{venue.name}</span>
-                <span className="text-2xs tabular-nums text-muted-foreground/60">
+                <span className="club-blinds text-2xs tabular-nums text-muted-foreground/60">
                   {venue.scoreHands !== undefined
                     ? `第 ${Math.min(handIndex, venue.scoreHands)} / ${venue.scoreHands} 手`
                     : `盲注 ${smallBlind.toLocaleString()}/${bigBlind.toLocaleString()}`}
@@ -551,15 +592,34 @@ export function Table() {
           <div
             className={cn(
               'relative min-h-0 flex-1',
+              club && 'club-stage',
               isMobile ? 'mx-0.5 mt-1' : 'mx-auto mt-2 w-full max-w-6xl',
             )}
           >
-            <TableFelt
-              geometry={g}
-              swatch={finish?.swatch}
-              accent={venue.accent}
-              compact={isMobile}
-            />
+            {club ? (
+              <>
+                {finish && <div className="club-tint" style={{ backgroundColor: finish.swatch }} />}
+                <div className="club-streets">
+                  {['翻牌前', '翻牌', '转牌', '河牌'].map((name, i) => (
+                    <span
+                      key={name}
+                      aria-current={
+                        i === Math.max(0, hand.community.length - 2) ? 'step' : undefined
+                      }
+                    >
+                      {name}
+                    </span>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <TableFelt
+                geometry={g}
+                swatch={finish?.swatch}
+                accent={venue.accent}
+                compact={isMobile}
+              />
+            )}
 
             <FeltStage
               speed={speed}
@@ -576,19 +636,27 @@ export function Table() {
 
             {/* Table talk, quietly, under the pot. */}
             <div
-              className="absolute z-10 w-[min(26rem,80%)] -translate-x-1/2 text-center"
-              style={{
-                left: compactObservation ? '39%' : g.pot.left,
-                width: compactObservation ? '62%' : undefined,
-                top: `calc(${g.pot.top} + 1.5rem)`,
-              }}
+              className="club-talk absolute z-10 w-[min(26rem,80%)] -translate-x-1/2 text-center"
+              data-speaker={
+                speaker && (speakerX < 42 ? 'left' : speakerX > 58 ? 'right' : 'center')
+              }
+              style={
+                club
+                  ? { left: '50%', top: upperTalk ? '27%' : '64%', translate: '-50% -50%' }
+                  : {
+                      left: g.pot.left,
+                      top: `calc(${g.pot.top} + 1.5rem)`,
+                    }
+              }
             >
               {!showResult && talkLine}
             </div>
+            {club && phoneHero}
           </div>
 
           {/* the hero, at the near rail */}
-          {hero &&
+          {!club &&
+            hero &&
             heroMeta &&
             (isMobile ? (
               hand.variant === 'draw' ? (
@@ -627,35 +695,7 @@ export function Table() {
                   </div>
                 </div>
               ) : (
-                <div className="relative z-20 flex items-stretch gap-3 px-3">
-                  {/* cards and panel each get exactly half the row (pl offsets
-                  the first card's tilt so its corner doesn't poke past) */}
-                  <div className="flex flex-1 basis-0 items-end justify-center pl-2">
-                    <HeroCards
-                      back={cardBack}
-                      hero={hero}
-                      hand={hand}
-                      size="hero"
-                      fanned
-                      tactile
-                      discarding={drawing}
-                      marked={marked}
-                      onToggle={toggleMark}
-                    />
-                  </div>
-                  <HeroPanel
-                    rating
-                    hero={hero}
-                    avatar={heroMeta.avatar}
-                    hand={hand}
-                    equity={heroEquity}
-                    hideOdds={!showOdds}
-                    isButton={hero.id === buttonPlayerId}
-                    isActive={activeId === hero.id}
-                    result={sessionResult}
-                    corners={phoneCorners}
-                  />
-                </div>
+                phoneHero
               )
             ) : (
               <div className="relative z-20 flex items-stretch justify-center gap-6 px-6">

@@ -298,7 +298,10 @@ export function HeroCards({
     <div className={cn('flex flex-col items-center gap-1.5', folded && 'opacity-40')}>
       {/* Not fanned while you are choosing: overlapping cards are lovely to
           look at and impossible to tap one of. */}
-      <div className={cn('flex items-end', fanned && !discarding ? '-space-x-6' : 'gap-2')}>
+      <div
+        data-hole-cards
+        className={cn('flex items-end', fanned && !discarding ? '-space-x-6' : 'gap-2')}
+      >
         {hero.hole.map((card, i) => {
           const isMarked = discarding && marked?.includes(i)
           if (hand.mystery && i === 1) {
@@ -364,7 +367,7 @@ export function HeroCards({
       {/* The nickname's line is always there, empty for a hand without one.
           Only some hands have a name, and a line that came and went moved the
           cards and changed the felt's height from one hand to the next. */}
-      <span className="h-4 text-2xs leading-4 text-muted-foreground/70">
+      <span data-nickname className="h-4 text-2xs leading-4 text-muted-foreground/70">
         {nickname && (
           <motion.span
             key={nickname}
@@ -399,6 +402,7 @@ function useHandLabel(hero: Player, hand: HandState) {
 
 /** Mobile hero panel — swipe or tap the dots to flip between profile and odds. Each page also shows the other's number, small. */
 export function HeroPanel({
+  club = false,
   hero,
   avatar,
   hand,
@@ -441,6 +445,7 @@ export function HeroPanel({
    * and anywhere else on the felt they look dropped (Will, 2026-10-07).
    */
   corners?: { left?: React.ReactNode; right?: React.ReactNode; bottomLeft?: React.ReactNode }
+  club?: boolean
   /** Drawn in place of your avatar: your own camera, at a multiplayer table. */
   face?: React.ReactNode
   /** The live tables only: your Pip Rating, moving as hands are rated (rating/TableRating). */
@@ -455,7 +460,10 @@ export function HeroPanel({
   const [page, setPage] = useState(defaultPage)
 
   return (
-    <div className="relative flex min-h-[90px] min-w-0 flex-1 basis-0 flex-col items-center justify-center overflow-hidden rounded-2xl bg-foreground/[0.04]">
+    <div
+      data-hero-panel
+      className="relative flex min-h-[90px] min-w-0 flex-1 basis-0 flex-col items-center justify-center overflow-hidden rounded-2xl bg-foreground/[0.04]"
+    >
       <motion.div
         className="flex size-full items-center justify-center pb-3"
         drag="x"
@@ -493,8 +501,11 @@ export function HeroPanel({
                   </span>
                 )}
               </div>
-              <span className="text-xs font-semibold tabular-nums">{money(hero.stack)}</span>
-              {hero.committedThisStreet > 0 && (
+              <span className="text-xs font-semibold tabular-nums">
+                {club && '你 · '}
+                {money(hero.stack)}
+              </span>
+              {!club && hero.committedThisStreet > 0 && (
                 <span className="rounded-full bg-foreground/10 px-2 py-0.5 text-3xs font-medium tabular-nums">
                   {money(hero.committedThisStreet)}
                 </span>

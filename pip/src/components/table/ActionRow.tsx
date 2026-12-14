@@ -26,6 +26,7 @@ export function ActionRow({
 }) {
   return (
     <div
+      data-action-row
       className={cn(
         'relative z-20 w-full',
         compact

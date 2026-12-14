@@ -59,6 +59,7 @@ export function FeltStage({
       {hand.variant !== 'draw' && (
         <div
           className="absolute z-10 flex -translate-x-1/2 -translate-y-1/2 items-center gap-[1.25vw] sm:gap-2 lg:gap-2.5"
+          data-board
           style={g.board}
         >
           {Array.from({ length: 5 }).map((_, i) => {
@@ -82,6 +83,7 @@ export function FeltStage({
           of a hand the stack goes to whoever took it (below), so it leaves. */}
       <div
         className="absolute z-10 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2"
+        data-pot
         style={g.pot}
       >
         <div className="flex w-[22px] justify-center">
@@ -123,6 +125,7 @@ export function FeltStage({
                 <motion.div
                   key={`${handIndex}-${hand.street}-${p.id}`}
                   className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-1/2"
+                  data-wager
                   initial={{ left: from.left, top: from.top, opacity: 0 }}
                   animate={{ left: at.left, top: at.top, opacity: 1 }}
                   exit={{

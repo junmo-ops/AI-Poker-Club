@@ -27,6 +27,8 @@ import { TableStyleContext } from './parts'
 export type SeatAction = 'Fold' | 'Check' | 'Call' | 'Bet' | 'Raise' | 'All in'
 
 export function FeltSeat({
+  club = false,
+  speaking,
   player,
   name,
   avatarSpec,
@@ -48,6 +50,8 @@ export function FeltSeat({
   flair,
   status,
 }: {
+  club?: boolean
+  speaking?: boolean
   player: Player
   name: string
   avatarSpec: AvatarSpec
@@ -110,6 +114,56 @@ export function FeltSeat({
   const holding = !folded && !out && cards > 0
   const size = observe && compact ? 28 : compact ? (crowded ? 40 : 46) : 64
   const towardMiddle = side === 'right' ? 'left' : 'right'
+
+  if (club) {
+    const visible = observe || reveal
+    return (
+      <div
+        className="club-seat"
+        data-speaking={speaking || undefined}
+        data-turn={isActive || undefined}
+        data-folded={folded || out || undefined}
+      >
+        <div className="club-hand">
+          <button type="button" onClick={onSelect} aria-label={`查看${name}的资料`}>
+            <PlayerAvatar spec={avatarSpec} size={32} dimmed={folded || out} />
+          </button>
+          {visible && player.hole.length === 2 ? (
+            <div
+              data-observed-seat={observe ? player.id : undefined}
+              className={cn('flex gap-px', folded && 'grayscale opacity-65')}
+            >
+              {player.hole.map((card) => (
+                <PlayingCard
+                  key={card.rank + card.suit}
+                  card={card}
+                  size="xs"
+                  className="h-7 w-5 rounded-[4px]"
+                />
+              ))}
+            </div>
+          ) : (
+            holding && (
+              <div className="flex -space-x-2">
+                <CardBack design={back} size="xs" className="h-7 w-5 -rotate-6" />
+                <CardBack design={back} size="xs" className="h-7 w-5 rotate-6" />
+              </div>
+            )
+          )}
+        </div>
+        <div className="club-plate">
+          <span className="max-w-full truncate">
+            {isDealer && !out && <b>D </b>}
+            {name}
+          </span>
+          <strong>
+            {out ? '已出局' : player.status === 'allin' ? '全下' : money(player.stack)}
+          </strong>
+        </div>
+        <div className="club-move">{isActive ? '思考中' : action && pokerTerm(action)}</div>
+      </div>
+    )
+  }
 
   return (
     // The box is the avatar, so the caller's point is the centre of the face.

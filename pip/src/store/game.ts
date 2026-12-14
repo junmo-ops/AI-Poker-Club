@@ -9,7 +9,15 @@ import { freeOpponents } from '@/config/freeTable'
 import { remember, token, hints, recall, onMemoryReset } from '@/lib/llm/longMemory'
 import { saveFree } from '@/lib/freeSave'
 import { seatProfiles } from '@/lib/llm/seats'
-import { pace, afterFold, decisionMode, talkRate, modelTalkEnabled } from '@/lib/llm/talkPreference'
+import type { Observation } from '@/lib/llm/observation'
+import {
+  observeMoves,
+  pace,
+  afterFold,
+  decisionMode,
+  talkRate,
+  modelTalkEnabled,
+} from '@/lib/llm/talkPreference'
 import { personaFor, freshTalk, type TalkMemory } from '@/lib/llm/persona'
 import { thinkingMs } from '@/lib/llm/thinking'
 import { PublicHistory } from '@/lib/llm/tableEvents'
@@ -170,6 +178,8 @@ interface GameState {
   /** Hands dealt this tournament (drives escalation). */
   handIndex: number
   /** Timeline of the previous completed hand (for the history dialog). */
+  observations: Observation[]
+  lastObservations: Observation[]
   lastHand: HandRecord | null
   /**
    * The hero's priced calls and folds in `lastHand`, graded — the same pass the
@@ -306,6 +316,7 @@ const TABLE_KEY = 'pip.table'
 
 /** The hand in progress, and the running counters that belong to it. */
 export interface LiveHand {
+  observations?: Observation[]
   hand: HandState
   /** Timeline so far, so hand history survives the refresh. */
   events: HandEvent[]
@@ -843,6 +854,7 @@ export const useGame = create<GameState>((set, get) => {
       run: { ...runTally },
       reads: tableReads,
       live: {
+        ...(venue.free ? { observations: get().observations } : {}),
         hand,
         events: currentEvents.slice(),
         vpip: [...vpipThisHand],
@@ -910,6 +922,8 @@ export const useGame = create<GameState>((set, get) => {
     for (const c of configs) statsFor(c.id).handsDealt++
     set({
       hand,
+      observations: [],
+      ...(venue?.free ? { seats: get().seats.map((s) => ({ ...s, lastMove: undefined })) } : {}),
       // A spectated table deals on as one: `finishHand` reads this to keep from
       // settling the run a second time.
       status: get().status === 'watching' ? 'watching' : 'playing',
@@ -1022,6 +1036,7 @@ export const useGame = create<GameState>((set, get) => {
           ? hints(cur, get().seats, persona.id)
           : undefined
       informed = longReads ? turn : undefined
+      const observe = !!venue.free && observeMoves.read() === 'on'
       const result = useModel
         ? await requestSeatMove(
             cur,
@@ -1031,6 +1046,7 @@ export const useGame = create<GameState>((set, get) => {
             persona,
             venue.free && decisionMode.read() === 'assisted' ? tableReads : undefined,
             longReads,
+            observe,
           )
         : undefined
       if (!current() || result?.source === 'cancelled') {
@@ -1042,11 +1058,13 @@ export const useGame = create<GameState>((set, get) => {
           })
         return
       }
+      const classicStart = performance.now()
       const action: Action =
         result?.action ??
         (cur.street === 'draw'
           ? { type: 'draw', discard: decideDiscard(cur.players[cur.toActIndex].hole, rng) }
           : decideAction(cur, tableAi(seatAi ?? venue.ai, venue), rng, tableReads))
+      const elapsed = result?.ms ?? Math.round(performance.now() - classicStart)
       if (natural) {
         const duration = thinkingMs(cur, action, actor, pace.read())
         const remaining = () =>
@@ -1085,8 +1103,33 @@ export const useGame = create<GameState>((set, get) => {
       recordStep(cur, action, next)
       if (venue.free) {
         const source = result?.source ?? 'classic'
+        const cost = action.type === 'call' ? legalActions(cur)?.callAmount : action.amount
+        const observation: Observation = {
+          index: cur.actions.length,
+          playerId: toAct.id,
+          name: toAct.name,
+          street: cur.street,
+          type: action.type,
+          amount: cost,
+          allIn:
+            !!cost &&
+            (action.type === 'call'
+              ? cost === toAct.stack
+              : cost === toAct.stack + toAct.committedThisStreet),
+          source,
+          ms: elapsed,
+          ...(result?.source === 'llm'
+            ? {
+                model: result.modelLabel || result.backup || result.profile,
+                backup: !!result.backup,
+                summary: result.summary,
+              }
+            : {}),
+        }
+
         set({
           hand: next,
+          observations: [...get().observations, observation],
           seats: get().seats.map((s) =>
             s.id === toAct.id
               ? { ...s, lastMove: { source, ms: result?.ms ?? 0, backup: result?.backup } }
@@ -1139,6 +1182,7 @@ export const useGame = create<GameState>((set, get) => {
     const graded = priced.map((s) => gradeDecision(s, record.bigBlind))
     set({
       lastHand: record,
+      lastObservations: get().observations,
       lastDecisions: graded,
       lastRead: useProfile.getState().handCoaching ? readFrom(scored, record) : null,
       seatStats: { ...seatStatsLive },
@@ -1642,6 +1686,8 @@ export const useGame = create<GameState>((set, get) => {
     blindLevel: 0,
     handIndex: 0,
     lastHand: null,
+    observations: [],
+    lastObservations: [],
     lastDecisions: [],
     lastRead: null,
     newAwards: [],
@@ -1761,6 +1807,8 @@ export const useGame = create<GameState>((set, get) => {
         blindLevel: 0,
         handIndex: 0,
         lastHand: null,
+        observations: [],
+        lastObservations: [],
         lastDecisions: [],
         lastRead: null,
         newAwards: [],
@@ -1837,6 +1885,8 @@ export const useGame = create<GameState>((set, get) => {
         blindLevel: 0,
         handIndex: snapshot.handIndex,
         lastHand: null,
+        observations: [],
+        lastObservations: [],
         lastDecisions: [],
         lastRead: null,
         newAwards: [],
@@ -1869,6 +1919,7 @@ export const useGame = create<GameState>((set, get) => {
       armDailyHand(snapshot.handIndex, live.aiDraws)
       set({
         hand: live.hand,
+        observations: venue.free ? (live.observations ?? []) : [],
         buttonSeatId: snapshot.buttonSeatId,
         handIndex: live.handIndex,
         smallBlind: live.hand.smallBlind,
@@ -2027,6 +2078,8 @@ export const useGame = create<GameState>((set, get) => {
         blindLevel: 0,
         handIndex: 0,
         lastHand: null,
+        observations: [],
+        lastObservations: [],
         lastDecisions: [],
         lastRead: null,
         newAwards: [],

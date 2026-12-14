@@ -59,3 +59,5 @@ export const pace = preference('pace', ['quick', 'standard', 'immersive'], 'stan
 export const afterFold = preference('afterFold', ['watch', 'fast', 'classic'], 'watch')
 export const talkRate = preference('talkRate', ['rare', 'normal', 'often'], 'normal')
 export const decisionMode = preference('decisionMode', ['assisted', 'original'], 'assisted')
+export const showCards = preference('showAiCards', ['off', 'on'], 'off')
+export const observeMoves = preference('observeMoves', ['off', 'on'], 'off')

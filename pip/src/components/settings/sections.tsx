@@ -10,6 +10,8 @@ import {
   pace,
   afterFold,
   decisionMode,
+  showCards,
+  observeMoves,
   talkRate,
   modelTalkEnabled,
   setModelTalk,
@@ -88,6 +90,7 @@ export function TableGroup() {
           '本手剩余行动由传统 AI 加速完成',
         ]}
       />
+      <ObserverSwitches />
       <TableTalkRow />
       <ModelTalkRow />
       <PreferenceRow
@@ -442,5 +445,26 @@ export function AboutLine() {
         </p>
       )}
     </div>
+  )
+}
+
+function ObserverSwitches() {
+  const cards = useSyncExternalStore(subscribeTalk, showCards.read, showCards.server) === 'on'
+  const moves = useSyncExternalStore(subscribeTalk, observeMoves.read, observeMoves.server) === 'on'
+  return (
+    <>
+      <SwitchRow
+        label="显示 AI 底牌"
+        hint="自由桌即时生效，弃牌后仍可查看。"
+        checked={cards}
+        onChange={() => showCards.pick(cards ? 0 : 1)}
+      />
+      <SwitchRow
+        label="观察 AI 决策"
+        hint="自由桌从下次模型请求起附带简短摘要，可能提及底牌。点头像或上一手查看。"
+        checked={moves}
+        onChange={() => observeMoves.pick(moves ? 0 : 1)}
+      />
+    </>
   )
 }

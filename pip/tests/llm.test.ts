@@ -112,3 +112,83 @@ test.serial(
     t.is((await pending).source, 'cancelled')
   },
 )
+
+for (const mode of ['json_object', 'json_schema'])
+  test.serial(`observation is optional and isolated ${mode}`, async (t) => {
+    let observe = false
+    let summary: unknown = '这手先看看翻牌'
+    let sent = 0
+    globalThis.fetch = async (url, init) => {
+      const body = JSON.parse(String(init?.body))
+      if (url === '/api/decision') {
+        t.is(body.observe, observe ? true : undefined)
+        return post(body, mode)
+      }
+      sent++
+      const data = JSON.parse(body.messages[1].content)
+      t.deepEqual(data, v)
+      t.is(body.messages[0].content.includes('summary'), observe)
+      if (mode === 'json_schema')
+        t.is('summary' in body.response_format.json_schema.schema.properties, observe)
+      return Response.json({
+        choices: [
+          {
+            message: {
+              content: JSON.stringify({ choice: 'call', ...(observe ? { summary } : {}) }),
+            },
+          },
+        ],
+      })
+    }
+    const run = () =>
+      requestMove(
+        h,
+        new AbortController().signal,
+        () => true,
+        'DEFAULT',
+        1000,
+        undefined,
+        undefined,
+        undefined,
+        observe,
+      )
+    t.is((await run()).summary, undefined)
+    observe = true
+    t.is((await run()).summary, '这手先看看翻牌')
+    for (const bad of [
+      null,
+      undefined,
+      '例'.repeat(120),
+      { other: 'drop' },
+      'abc',
+      '<script>注入',
+    ]) {
+      summary = bad
+      const d = await run()
+      t.is(d.action?.type, 'call')
+      t.is(d.summary, undefined)
+    }
+    t.is(sent, 8)
+    t.is((await post({ ...v, observe: 'true' })).status, 400)
+    t.is((await post({ ...v, summary: '旧数据' })).status, 400)
+  })
+test.serial('expired observed action has no summary', async (t) => {
+  let current = true
+  globalThis.fetch = async () => {
+    current = false
+    return Response.json({ choice: 'call', summary: '本次行动已过期' })
+  }
+  const d = await requestMove(
+    h,
+    new AbortController().signal,
+    () => current,
+    'DEFAULT',
+    1000,
+    undefined,
+    undefined,
+    undefined,
+    true,
+  )
+  t.is(d.source, 'cancelled')
+  t.is(d.summary, undefined)
+})

@@ -1,0 +1,4 @@
+{"seed":34,"atmosphere":"friends","model":"gpt-6.2-sol","actions":[["frank","call","new","Q和T看着顺眼，二十筹码就能先跟一手。"]]}
+{"seed":34,"atmosphere":"club","model":"gpt-6.2-sol","actions":[["ted","call","casual","Q十我挺喜欢，二十筹码跟一手，看看翻牌。"]]}
+{"seed":34,"atmosphere":"competitive","model":"gpt-6.2-sol","actions":[["carlos","fold","regular","前位拿不同花的QT，后面人还多，这手先不凑热闹。"]]}
+{"seed":34,"atmosphere":"masters","model":"gpt-6.2-sol","actions":[["celeste","fold","expert","前位的不同花QT不值得开池，留筹码等更好的位置。"]]}

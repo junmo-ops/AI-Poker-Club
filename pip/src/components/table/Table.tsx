@@ -1,6 +1,12 @@
 'use client'
 
-import { pace, afterFold, modelTalkEnabled, subscribeTalk } from '@/lib/llm/talkPreference'
+import {
+  showCards,
+  pace,
+  afterFold,
+  modelTalkEnabled,
+  subscribeTalk,
+} from '@/lib/llm/talkPreference'
 import { useMemo, useState, useSyncExternalStore, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
@@ -131,6 +137,7 @@ export function Table() {
   const hasHistory = useGame((s) => s.lastHand !== null)
   const spectatorEquity = useGame((s) => s.spectatorEquity)
   const handIndex = useGame((s) => s.handIndex)
+  const openCards = useSyncExternalStore(subscribeTalk, showCards.read, showCards.server) === 'on'
   const free = !!venue?.free
   useEffect(() => {
     if (!free) return
@@ -315,12 +322,26 @@ export function Table() {
   // and the chips in flight can slide between them with nothing measured.
   const g = feltFor(isMobile, opponents.length, tallPhone)
   const crowded = isMobile && opponents.length >= 6
-  const positions = feltSeatPositions(opponents.length, g)
+  const compactObservation = free && openCards && isMobile
+  const positions = compactObservation
+    ? opponents.map((_, i) => {
+        const n = opponents.length
+        const side = n === 5 && (i === 0 || i === 4)
+        const left =
+          n === 5 ? [14, 17, 50, 83, 86][i] : n === 3 ? [17, 50, 83][i] : n === 2 ? [28, 72][i] : 50
+        return { left: `${left}%`, top: side ? '36%' : '12%' }
+      })
+    : feltSeatPositions(opponents.length, g)
   const seatAt = new Map<string, Point>(opponents.map((p, i) => [p.id, positions[i]]))
   const seatPoint = (id: string): Point => (id === 'hero' ? g.hero : (seatAt.get(id) ?? g.pot))
   const betPoint = (id: string): Point => {
-    if (id === 'hero') return g.heroBet
+    if (id === 'hero') return compactObservation ? { left: '85%', top: '87%' } : g.heroBet
     const seat = seatPoint(id)
+    if (compactObservation) {
+      const x = Number.parseFloat(seat.left)
+      if (seat.top === '36%') return { left: x < 50 ? '35%' : '65%', top: '39%' }
+      return { left: x < 50 ? '29%' : x > 50 ? '71%' : '50%', top: '29%' }
+    }
     const plate = { left: seat.left, top: `${Number.parseFloat(seat.top) + g.plateDrop}%` }
     return towards(plate, g.focus, g.betReach)
   }
@@ -342,6 +363,7 @@ export function Table() {
           avatarSpec={meta.avatar}
           isDealer={p.id === buttonPlayerId}
           isActive={activeId === p.id && !settled}
+          observe={free && openCards}
           reveal={revealAll && p.status !== 'folded' && p.status !== 'out'}
           action={seatActions[p.id]}
           back={cardBack}
@@ -555,7 +577,11 @@ export function Table() {
             {/* Table talk, quietly, under the pot. */}
             <div
               className="absolute z-10 w-[min(26rem,80%)] -translate-x-1/2 text-center"
-              style={{ left: g.pot.left, top: `calc(${g.pot.top} + 1.5rem)` }}
+              style={{
+                left: compactObservation ? '39%' : g.pot.left,
+                width: compactObservation ? '62%' : undefined,
+                top: `calc(${g.pot.top} + 1.5rem)`,
+              }}
             >
               {!showResult && talkLine}
             </div>

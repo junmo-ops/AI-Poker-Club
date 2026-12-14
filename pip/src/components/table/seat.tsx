@@ -33,6 +33,7 @@ export function FeltSeat({
   isDealer,
   isActive,
   reveal,
+  observe = false,
   action,
   back,
   compact,
@@ -52,6 +53,7 @@ export function FeltSeat({
   avatarSpec: AvatarSpec
   isDealer: boolean
   isActive: boolean
+  observe?: boolean
   reveal: boolean
   action?: SeatAction
   back: CardBackDesign
@@ -106,14 +108,14 @@ export function FeltSeat({
   // A Mystery Card is still a card in their hand, face down like the other.
   const cards = held ?? player.hole.length + (player.mystery ? 1 : 0)
   const holding = !folded && !out && cards > 0
-  const size = compact ? (crowded ? 40 : 46) : 64
+  const size = observe && compact ? 28 : compact ? (crowded ? 40 : 46) : 64
   const towardMiddle = side === 'right' ? 'left' : 'right'
 
   return (
     // The box is the avatar, so the caller's point is the centre of the face.
-    <div className="relative" style={{ width: size, height: size }}>
+    <div className="relative" style={{ width: observe && compact ? 69 : size, height: size }}>
       {/* Their cards, face down, tucked behind the face toward the table. */}
-      {holding && !reveal && (
+      {holding && !reveal && !observe && (
         <div
           aria-hidden
           className={cn(
@@ -149,6 +151,7 @@ export function FeltSeat({
       {isActive && (
         <span
           aria-hidden
+          style={observe && compact ? { width: size + 10 } : undefined}
           className="absolute -inset-[5px] overflow-hidden rounded-full bg-foreground/15 shadow-[0_0_28px_-2px_color-mix(in_oklab,var(--foreground)_35%,transparent)]"
         >
           <span className="seat-turn absolute inset-0" />
@@ -169,7 +172,7 @@ export function FeltSeat({
         {face ?? <PlayerAvatar spec={avatarSpec} size={size} dimmed={folded || out} />}
       </motion.button>
 
-      {isDealer && !out && (
+      {isDealer && !out && !(observe && compact) && (
         <span
           className={cn(
             'absolute top-[78%] z-10 flex size-5 items-center justify-center rounded-full text-3xs font-bold shadow-md shadow-table-shade/60',
@@ -238,7 +241,30 @@ export function FeltSeat({
 
       {/* Showdown: their hand, turned over where the backs were, so the
           nameplate (and the stack on it) stays readable. */}
-      {reveal && player.hole.length >= 2 && (
+      {observe && player.hole.length === 2 && (
+        <div
+          data-observed-seat={player.id}
+          className={cn(
+            'absolute top-0 z-10 flex gap-px pointer-events-none',
+            observe && compact
+              ? 'right-0 top-px'
+              : towardMiddle === 'right'
+                ? 'left-full ml-1'
+                : 'right-full mr-1',
+            folded && 'grayscale opacity-65',
+          )}
+        >
+          {player.hole.map((c) => (
+            <PlayingCard
+              key={c.rank + c.suit}
+              card={c}
+              size="xs"
+              className={compact ? 'h-[26px] w-[18px] rounded-[4px] shadow-md' : 'h-10 w-7'}
+            />
+          ))}
+        </div>
+      )}
+      {!observe && reveal && player.hole.length >= 2 && (
         <div
           className={cn(
             'pointer-events-none absolute top-[-12%] z-10 flex',
@@ -275,6 +301,9 @@ export function FeltSeat({
               ? 'min-w-[3.25rem] px-1.5 py-0.5'
               : 'min-w-[3.75rem] px-2 py-0.5'
             : 'min-w-[5.5rem] px-3 py-1',
+          observe &&
+            compact &&
+            'mt-0.5 w-[82px] min-w-0 flex-row justify-center gap-1 rounded-md px-0.5 py-px',
           (folded || out) && 'opacity-60',
         )}
       >
@@ -282,8 +311,10 @@ export function FeltSeat({
           className={cn(
             'flex items-baseline gap-1 leading-tight text-muted-foreground',
             compact ? 'max-w-[6.5rem] text-3xs' : 'max-w-[8rem] text-xs',
+            observe && compact && 'min-w-0 gap-0.5 text-[10px]',
           )}
         >
+          {observe && compact && isDealer && <b className="text-foreground">D</b>}
           <span className="truncate">{name}</span>
           {!crowded && !(compact && isDealer) && (
             <Flair id={flair} size={compact ? 10 : 13} className="self-center" />
@@ -303,6 +334,7 @@ export function FeltSeat({
           className={cn(
             'font-semibold leading-tight tabular-nums',
             compact ? 'text-xs' : 'text-sm',
+            observe && compact && 'shrink-0 text-[10px]',
           )}
         >
           {out

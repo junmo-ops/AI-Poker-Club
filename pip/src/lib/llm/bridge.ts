@@ -1,3 +1,4 @@
+import { shortSummary } from './observation'
 import { characterById } from '../../config/cast'
 import type { ReadHint } from './impression'
 import { assistance, type Assist } from './analysis'
@@ -54,6 +55,8 @@ export function view(h: HandState) {
 export type DecisionView = ReturnType<typeof view>
 type Attempt = { profile: string; ms: number; reason: string | null }
 type Decision = {
+  summary?: string
+  modelLabel?: string
   attempts?: Attempt[]
   backup?: string
   profile: string
@@ -72,6 +75,7 @@ export async function requestMove(
   persona?: Persona,
   reads?: TableMemory,
   hints?: ReadHint[],
+  observe = false,
 ): Promise<Decision> {
   const start = performance.now()
   const request = new AbortController()
@@ -112,7 +116,7 @@ export async function requestMove(
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Pip-Profile': profile },
       signal: request.signal,
-      body: JSON.stringify({ ...context, persona, assist, hints }),
+      body: JSON.stringify({ ...context, persona, assist, hints, observe: observe || undefined }),
       cache: 'no-store',
       redirect: 'error',
     })
@@ -130,11 +134,29 @@ export async function requestMove(
       )
     const action =
       typeof body?.choice === 'string' &&
-      Object.keys(body).every((key) => key === 'choice' || key === 'say')
+      Object.keys(body).every(
+        (key) =>
+          key === 'choice' ||
+          key === 'say' ||
+          (observe && (key === 'summary' || key === 'modelLabel')),
+      )
         ? menu(h).get(body.choice)
         : null
     if (!action) return failed('illegal_choice')
-    return { profile, action, ms: elapsed(), source: 'llm', reason: null }
+    return {
+      profile,
+      action,
+      ms: elapsed(),
+      source: 'llm',
+      reason: null,
+      ...(observe
+        ? {
+            summary: shortSummary(body.summary),
+            modelLabel:
+              typeof body.modelLabel === 'string' ? body.modelLabel.slice(0, 32) : undefined,
+          }
+        : {}),
+    }
   } catch (error) {
     if (stale()) return cancelled()
     return failed(
@@ -189,6 +211,7 @@ export async function requestSeatMove(
   persona?: Persona,
   reads?: TableMemory,
   hints?: ReadHint[],
+  observe = false,
 ): Promise<Decision> {
   const start = performance.now()
   const attempts: Attempt[] = []
@@ -209,7 +232,17 @@ export async function requestSeatMove(
     if (tried.has(id)) continue
     if (stale()) return cancelled()
     tried.add(id)
-    const result = await requestMove(h, cancel, current, id, undefined, persona, reads, hints)
+    const result = await requestMove(
+      h,
+      cancel,
+      current,
+      id,
+      undefined,
+      persona,
+      reads,
+      hints,
+      observe,
+    )
     attempts.push({ profile: id, ms: result.ms, reason: result.reason })
     if (stale() || result.source === 'cancelled') return cancelled()
     if (result.action)

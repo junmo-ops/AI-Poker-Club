@@ -1,5 +1,8 @@
 'use client'
 
+import { ObservationPanel } from './Observation'
+import { observeMoves, subscribeTalk } from '@/lib/llm/talkPreference'
+import { useSyncExternalStore } from 'react'
 import { MemoryCard } from '@/components/settings/Memory'
 import {
   Dialog,
@@ -46,6 +49,8 @@ export function PlayerDialog({
   equity?: number | null
   free?: FreeSpec
 }) {
+  const observe =
+    useSyncExternalStore(subscribeTalk, observeMoves.read, observeMoves.server) === 'on'
   const leisure =
     seat?.social && seat.characterId ? characterById(seat.characterId)?.leisure : undefined
   const money = useMoney()
@@ -88,7 +93,8 @@ export function PlayerDialog({
           )}
         </div>
 
-        {free && seat.lastMove && (
+        {free && open && !seat.isHuman && <ObservationPanel id={seat.id} />}
+        {free && !observe && seat.lastMove && (
           <p className="text-center text-xs text-muted-foreground">
             上次行动 ·{' '}
             {seat.lastMove.source === 'classic'

@@ -1,5 +1,6 @@
 'use client'
 
+import { ObservationReview } from './Observation'
 import { Link2 } from 'lucide-react'
 import {
   Dialog,
@@ -55,6 +56,7 @@ export function HandHistoryDialog({
         {record && (
           <>
             <div className="flex max-h-[60vh] min-h-0 flex-col gap-1 overflow-y-auto pt-1">
+              <ObservationReview />
               <HandTimeline record={record} />
             </div>
             <button

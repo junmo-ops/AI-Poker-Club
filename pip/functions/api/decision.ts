@@ -1,3 +1,4 @@
+import { shortSummary } from '../../src/lib/llm/observation'
 import {
   type Summary,
   validSummary,
@@ -91,6 +92,7 @@ async function infer(
   persona?: Persona,
   assist?: Assist,
   hints?: ReadHint[],
+  observe = false,
 ) {
   const {
     LLM_MODEL: model,
@@ -115,7 +117,9 @@ async function infer(
               ? '同桌记录按座位编号。以本手和客观次数为先，感受仅为猜测，避免按旧印象机械行动。'
               : '') +
             (persona ? rolePrompt(persona, !!assist) : '') +
-            '只返回 JSON 对象 {"choice":"选项"}。',
+            (observe
+              ? '只返回 JSON 对象 {"choice":"选项","summary":"一句简体中文"}。先独立选定行动。为真人写一句不超过四十字的简短说明，用角色的口吻概括影响此次选择的主要因素，符合其经验、牌风和来意。无需逐步推理，不猜他人底牌，无法说明可留空。'
+              : '只返回 JSON 对象 {"choice":"选项"}。'),
           data:
             assist?.share == null ? v : { ...v, 假设无人再弃牌的预计底池份额百分比: assist.share },
         }
@@ -123,11 +127,14 @@ async function infer(
     ? summarySchema
     : {
         type: 'object',
-        required: [chat ? 'say' : 'choice'],
+        required: observe ? ['choice', 'summary'] : [chat ? 'say' : 'choice'],
         additionalProperties: false,
         properties: chat
           ? { say: { type: 'string' } }
-          : { choice: { type: 'string', enum: options } },
+          : {
+              choice: { type: 'string', enum: options },
+              ...(observe ? { summary: { type: 'string' } } : {}),
+            },
       }
   const response = await fetch(url, {
     method: 'POST',
@@ -165,9 +172,24 @@ async function infer(
   const reply = JSON.parse(content)
   if (summary) return accepted(v, reply) ? json(reply) : fail('invalid_summary')
   if (chat) return json({ say: exact(reply, 'say') ? (cleanLine(reply.say) ?? '') : '' })
-  if ((!exact(reply, 'choice') && !exact(reply, 'choice say')) || !options.includes(reply.choice))
+  if (
+    (!exact(reply, 'choice') &&
+      !exact(reply, 'choice say') &&
+      !(observe && (exact(reply, 'choice summary') || exact(reply, 'choice say summary')))) ||
+    !options.includes(reply.choice)
+  )
     return fail('illegal_choice')
-  const result = json({ choice: reply.choice })
+  const result = json({
+    choice: reply.choice,
+    ...(observe
+      ? {
+          summary: shortSummary(reply.summary),
+          modelLabel:
+            env.LLM_LABEL?.trim().slice(0, 32) ||
+            (/^deepseek/i.test(model) ? 'DeepSeek' : undefined),
+        }
+      : {}),
+  })
   // Only numeric billing counters, never the provider payload.
   for (const key of ['prompt', 'completion']) {
     const count = provider.usage?.[`${key}_tokens`]
@@ -190,7 +212,7 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
   const text = await request.text()
   if (text.length > 8192) return fail('invalid_request', 400)
   let payload:
-    | (DecisionView & { persona?: Persona; assist?: Assist; hints?: ReadHint[] })
+    | (DecisionView & { persona?: Persona; assist?: Assist; hints?: ReadHint[]; observe?: true })
     | Chat
     | Summary
   try {
@@ -202,6 +224,7 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
     return fail('invalid_request', 400)
   const { persona } = payload
   let assist: Assist | undefined
+  let observe = false
   let hints: ReadHint[] | undefined
   let input: DecisionView | Chat | Summary
   if ('kind' in payload) {
@@ -209,7 +232,9 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
       return fail('invalid_request', 400)
     input = payload
   } else {
-    const { persona: role, assist: estimate, hints: extra, ...v } = payload
+    const { persona: role, assist: estimate, hints: extra, observe: requested, ...v } = payload
+    if (requested !== undefined && requested !== true) return fail('invalid_request', 400)
+    observe = requested === true
     if (estimate !== undefined) {
       if (
         !exact(estimate, 'share') ||
@@ -275,7 +300,7 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
       if (reply.status >= 300 && reply.status < 400) return fail('network')
       return reply
     }
-    const result = await infer(input, profile, controller.signal, persona, assist, hints)
+    const result = await infer(input, profile, controller.signal, persona, assist, hints, observe)
     return controller.signal.aborted ? fail('timeout') : result
   } catch (e) {
     return fail(

@@ -6,7 +6,7 @@ AI Poker Club · 开源许可与素材说明
 https://www.dicebear.com/styles/notionists/
 牌桌音效 Kenney Vleugels、BMacZero、Joseph SARDIN、Daniel Tue · CC0 1.0
 https://creativecommons.org/publicdomain/zero/1.0/
-桌面空桌画面为生成式图像。
+桌面空桌画面与皮椅为生成式图像。
 
 ────────────────────
 

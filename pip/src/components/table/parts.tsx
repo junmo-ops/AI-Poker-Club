@@ -197,6 +197,7 @@ export function HeroPanel({
           {page === 0 ? (
             <motion.div
               key="profile"
+              data-hero-identity
               initial={{ opacity: 0, x: 14 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -14 }}

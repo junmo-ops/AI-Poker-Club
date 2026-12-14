@@ -84,6 +84,7 @@ export function FeltStage({
       <div
         className="absolute z-10 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2"
         data-pot
+        data-collected={(collected > 0 && !settled) || undefined}
         style={g.pot}
       >
         <div className="flex w-[22px] justify-center">

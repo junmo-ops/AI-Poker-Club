@@ -26,6 +26,7 @@ const pages = [
 const assets = new Set([
   '/manifest.webmanifest',
   '/club-rail.webp',
+  '/club-chair.webp',
   '/club-grain.svg',
   '/club-notices.txt',
   '/icons/club-192.png',

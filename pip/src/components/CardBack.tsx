@@ -47,6 +47,7 @@ export function CardBack({
         'shadow-sm shadow-black/10 dark:shadow-lg dark:shadow-black/40',
         className,
       )}
+      data-card-back={design.id}
       style={{ backgroundColor: design.color }}
       aria-hidden
     >

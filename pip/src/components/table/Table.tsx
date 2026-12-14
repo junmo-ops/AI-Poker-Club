@@ -323,7 +323,7 @@ export function Table() {
       className={club ? 'club-hero' : 'relative z-20 flex items-stretch gap-3 px-3'}
       data-turn={activeId === hero.id || undefined}
     >
-      <div className="flex flex-1 basis-0 items-end justify-center pl-2">
+      <div data-hero-hand className="flex flex-1 basis-0 items-end justify-center pl-2">
         <HeroCards hero={hero} hand={hand} size={club ? 'sm' : 'hero'} fanned tactile />
       </div>
       <HeroPanel
@@ -365,7 +365,9 @@ export function Table() {
             }}
             title={
               <>
-                <span className="text-sm font-medium text-muted-foreground">{venue.name}</span>
+                <span className="club-title text-sm font-medium text-muted-foreground">
+                  {venue.name}
+                </span>
                 <span className="club-blinds text-2xs tabular-nums text-muted-foreground/60">
                   {`盲注 ${smallBlind.toLocaleString()}/${bigBlind.toLocaleString()}`}
                 </span>

@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: brand.navy,
+  themeColor: brand.surface,
   // Native-app feel: no pinch-zoom, and no auto-zoom when focusing an input.
   width: 'device-width',
   initialScale: 1,
@@ -57,6 +57,7 @@ export default function RootLayout({
       style={
         {
           colorScheme: 'dark',
+          '--brand-surface': brand.surface,
           '--brand-navy': brand.navy,
           '--brand-gold': brand.gold,
           '--brand-leather': brand.leather,

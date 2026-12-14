@@ -467,10 +467,51 @@ html[data-pip-app] [data-shell="tight"] > main {
 }
 .brand-full {
   aspect-ratio: 1040 / 256;
-  background-image: url("/brand/logo.svg");
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 .brand-mark {
-  background-image: url("/brand/mark.svg");
+  background: url("/brand/mark.svg") center / contain no-repeat;
+}
+.brand-full > .brand-mark {
+  width: 27.7%;
+  height: 100%;
+}
+.brand-wordmark {
+  width: 70%;
+  border-left: 1px solid var(--brand-gold);
+  padding-left: 3%;
+  color: #f7d38d;
+  font:
+    bold 9.6cqw / 1.14 Georgia,
+    "Songti SC",
+    "PingFang SC",
+    serif;
+  text-align: center;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+.brand-wordmark [lang="en"] {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  margin: 0.6cqw 3cqw 0;
+  font:
+    italic 5.4cqw / 1.1 Georgia,
+    serif;
+  color: #f3d7a3;
+}
+.brand-wordmark [lang="en"]::before,
+.brand-wordmark [lang="en"]::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--brand-gold);
+}
+html:has(.club-shell, .brand-splash) {
+  background-color: var(--brand-surface);
 }
 .brand-mono {
   background: currentColor;
@@ -480,5 +521,5 @@ html[data-pip-app] [data-shell="tight"] > main {
   display: grid;
   min-height: 100dvh;
   place-items: center;
-  background: radial-gradient(ellipse, var(--brand-navy), #080f20);
+  background: radial-gradient(ellipse closest-side, var(--brand-navy), var(--brand-surface));
 }

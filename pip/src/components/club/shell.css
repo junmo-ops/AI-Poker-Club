@@ -3,9 +3,14 @@
   --paper: #f6ebd8;
   --dim: #bcaf9f;
   --edge: #c99e653b;
-  --dark: #100e0d;
+  --dark: var(--brand-surface);
   min-height: 100dvh;
   background:
+    linear-gradient(
+      to bottom,
+      var(--dark) calc(env(safe-area-inset-top) + 0.5rem),
+      transparent calc(env(safe-area-inset-top) + 8rem)
+    ),
     radial-gradient(
       ellipse at 45% 14%,
       color-mix(in srgb, var(--brand-leather) 45%, var(--dark)),

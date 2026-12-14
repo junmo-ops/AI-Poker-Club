@@ -1,6 +1,7 @@
 'use client'
 
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
+import portraits from '@/config/portraits.json'
 import type { AvatarRing } from '@/config/cosmetics'
 import { avatarDataUri, type AvatarSpec } from '@/lib/avatar'
 import { cn } from '@/lib/utils'
@@ -24,13 +25,20 @@ export function PlayerAvatar({
    */
   ring?: AvatarRing
 }) {
-  const src = useMemo(() => avatarDataUri(spec, size), [spec, size])
+  // Existing snapshots store the cast seed. Only known seeds map to local files.
+  const id = spec.seed.startsWith('pip-cast-') ? spec.seed.slice('pip-cast-'.length) : ''
+  const [failed, setFailed] = useState<string>()
+  const custom = portraits.includes(id) && failed !== id
+  const src = useMemo(
+    () => (custom ? `/portraits/${id}.webp` : avatarDataUri(spec, size)),
+    [custom, id, spec, size],
+  )
   return (
-    // Data-URI SVG avatar — next/image adds no value for inline SVG.
     <img
       src={src}
       width={size}
       height={size}
+      onError={custom ? () => setFailed(id) : undefined}
       alt=""
       draggable={false}
       className={cn(

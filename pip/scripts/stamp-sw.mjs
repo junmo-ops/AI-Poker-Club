@@ -40,6 +40,12 @@ const assets = new Set([
   '/audio/club/chips.wav',
   '/audio/club/room.mp3',
 ])
+const portraits = JSON.parse(
+  readFileSync(new URL('../src/config/portraits.json', import.meta.url), 'utf8'),
+)
+for (const id of portraits) {
+  assets.add(`/portraits/${id}.webp`)
+}
 const hash = createHash('sha256').update(src)
 for (const route of pages) {
   const html = readFileSync(new URL(`${route === '/' ? 'index' : route.slice(1)}.html`, SW), 'utf8')

@@ -1,33 +1,6 @@
-/**
- * Where the opponents sit.
- *
- * Spread along the top arc of an ellipse, y growing down, with the arc's
- * centre below the table midline so the board sits in the space they leave.
- * Lifted out of `components/table/Table.tsx` so the session review can draw the
- * same table rather than a second arrangement that is nearly it — a review that
- * put the seats somewhere else would be a review of a different table.
- */
-
 export interface SeatPoint {
   left: string
   top: string
-}
-
-const RX = 41
-const RY = 34
-/** The arc's centre, below the midline, matching where the board lands. */
-const CY = 56
-
-export function opponentPositions(n: number): SeatPoint[] {
-  return Array.from({ length: n }, (_, k) => {
-    const t = (k + 1) / (n + 1) // 0..1 across the arc
-    const deg = 180 + t * 180 // 180° (left) → 360° (right), over the top
-    const rad = (deg * Math.PI) / 180
-    return {
-      left: `${50 + RX * Math.cos(rad)}%`,
-      top: `${CY + RY * Math.sin(rad)}%`,
-    }
-  })
 }
 
 /**
@@ -43,11 +16,6 @@ export function aroundFrom<P extends { id: string }>(players: P[], you: string |
 /**
  * The live table's geometry: an oval of cloth, the seats on its rail.
  *
- * **Separate from `opponentPositions` on purpose.** The review and the lessons
- * lay their seats out on that arc with the board absolutely placed under it,
- * and both of them are tuned to it. The live table is drawn on an actual table
- * now (components/table/surface.tsx), so its seats sit on the rail of the oval
- * it draws, and the two have to agree with each other rather than with the arc.
  *
  * Every number is a percentage of the stage (the area between the bar and the
  * hero's cards). The oval runs off the bottom of the stage so its near rail

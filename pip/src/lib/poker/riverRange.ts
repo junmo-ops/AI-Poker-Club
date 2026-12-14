@@ -267,9 +267,6 @@ export function fastScore(cards: readonly Card[]): number {
  */
 export const categoryOf = (score: number) => Math.floor(score / 15 ** 5)
 
-/** pokersolver's number for two pair. */
-export const TWO_PAIR = 3
-
 /**
  * Anything worth a bet on the flop or turn: a pair of their own, or a draw to
  * a flush or a straight that uses one of their cards.

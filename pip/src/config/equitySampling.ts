@@ -13,10 +13,7 @@
 // what a wrong number would have to get past instead.
 
 /** The day the sweep and the spread runs below were last executed. */
-export const MEASURED_ON = '2026-09-14'
-
-/** Reproduces the coverage rows. Lives in scripts/odds-band-coverage.ts. */
-export const SWEEP_COMMAND = 'pnpm odds-band-coverage'
+// Measured on 2026-09-14.
 
 /**
  * The one shape a browser can count rather than sample: heads-up with the board
@@ -108,8 +105,3 @@ export const RATIO_TOLERANCE = 1.96 * sdRelativeError()
  * table under it cannot disagree.
  */
 export const WORST_BIAS = 0.13
-
-/** Cards as a reader writes them: "8h 8d" rather than an array. */
-export function formatSpot(cards: readonly string[]): string {
-  return cards.join(' ')
-}

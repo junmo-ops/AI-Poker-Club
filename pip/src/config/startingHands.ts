@@ -40,19 +40,6 @@ export type Band = 'any' | 'middle' | 'late'
  */
 export const BAND_ORDER: readonly Band[] = ['any', 'middle', 'late']
 
-/** The symbol printed in the cell. Unbanded hands get nothing, and fold. */
-export const BAND_SYMBOL: Record<Band, string> = {
-  any: '●',
-  middle: '◐',
-  late: '○',
-}
-
-export const BAND_LABEL: Record<Band, string> = {
-  any: 'Any position',
-  middle: 'Middle onwards',
-  late: 'Late only, the cutoff or the button',
-}
-
 // Written out rather than expressed as "22+" / "ATs+" shorthand. The shorthand
 // is shorter to write and slower to check, and this list is the one thing on
 // the page a reader is trusting us with.
@@ -160,24 +147,6 @@ export const BAND_LISTS: Record<Band, readonly string[]> = {
 }
 
 /**
- * The plain-English version of each band's share, for the copy that says it in
- * words rather than as a percentage.
- *
- * It lives here because two guides quote it and they disagreed for four days:
- * /learn/starting-hands opened by saying a hand in seven from the first seat
- * and /learn/position's table said a hand in eight, for the same computed 13%.
- * Both pages were drawing the percentage from cumulativeShare() and writing the
- * fraction out by hand, which is the half of a claim no computation was
- * touching. tests/guideClaims.test.ts now pins each fraction to within a point
- * of the share it describes, and checks no simpler fraction fits better.
- */
-export const BAND_ROUGHLY: Record<Band, { text: string; fraction: number }> = {
-  any: { text: 'one hand in eight', fraction: 1 / 8 },
-  middle: { text: 'one in five', fraction: 1 / 5 },
-  late: { text: 'two in five', fraction: 2 / 5 },
-}
-
-/**
  * The hand in row `row`, column `col` of the grid. Suited hands sit above the
  * diagonal and offsuit below it, which is the convention every printed chart
  * uses, so a reader who has seen one before can read this one without a key.
@@ -264,20 +233,6 @@ export const SET_OR_BETTER_ON_THE_FLOP = sum(FLOPS_BY_PAIR_HELP.slice(1)) / sum(
 
 /** How often two suited cards make a flush by the river. */
 export const FLUSH_BY_THE_RIVER = sum(BOARDS_BY_SUIT_HELP.slice(3)) / sum(BOARDS_BY_SUIT_HELP)
-
-/**
- * The suited-versus-offsuit table on the page: the same two cards suited and
- * then offsuit, against the same opponent. The equities are simulation output
- * and nothing here can check them (the repo's equity module is Monte-Carlo, so
- * an exact answer would mean enumerating C(48,5) boards in the gate). What is
- * checked is the claim the page makes *about* the table (that suitedness is
- * worth three to four points), in tests/guideClaims.test.ts. The right-hand
- * note is the pair's own subtraction, so it cannot disagree with the cells.
- */
-export const SUITED_MATCHUPS = [
-  { cards: ['A♠K♠', 'A♠K♥'], against: 'Q♣Q♦', equity: [46.2, 42.8] },
-  { cards: ['7♠6♠', '7♠6♥'], against: 'T♣T♦', equity: [21.6, 17.8] },
-] as const
 
 // Suits are arbitrary here (a hand is "AKs", not "A♠K♠"), so the detail panel
 // picks a fixed pair rather than a random one, and reads the same every visit.

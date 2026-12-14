@@ -1,9 +1,8 @@
 'use client'
 
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import { usePathname } from 'next/navigation'
 import { X } from 'lucide-react'
-import { trackOnce } from '@/lib/analytics'
 import { inApp } from '@/lib/nativeApp'
 import { sound } from '@/lib/sound'
 import {
@@ -63,12 +62,6 @@ export function InstallBanner() {
   const pathname = usePathname()
   const [closed, setClosed] = useState(false)
 
-  useEffect(() => {
-    const installed = () => trackOnce('app-installed')
-    window.addEventListener('appinstalled', installed)
-    return () => window.removeEventListener('appinstalled', installed)
-  }, [])
-
   if (!event || closed || !installBannerRoute(pathname) || !eligibleDevice()) return null
   const visits = readNumber(INSTALL_VISITS_KEY) ?? 0
   if (!installBannerDue(visits, readNumber(INSTALL_DISMISSED_KEY))) return null
@@ -90,7 +83,6 @@ export function InstallBanner() {
 
   const install = async () => {
     sound.play('tap')
-    trackOnce('install-banner-tapped')
     // The offer can be used once. Whatever the answer, drop it, and do not ask again.
     window.__pipInstall = null
     putAway()
@@ -105,7 +97,6 @@ export function InstallBanner() {
 }
 
 function Row({ onClose, onInstall }: { onClose: () => void; onInstall: () => void }) {
-  useEffect(() => trackOnce('install-banner-seen'), [])
   return (
     <div className="relative z-40 border-b border-foreground/10 bg-background/95 backdrop-blur">
       <div className="mx-auto flex max-w-2xl items-center gap-3 px-3 py-2.5">

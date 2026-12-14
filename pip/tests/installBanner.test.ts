@@ -5,13 +5,16 @@ import { installBannerDue, installBannerRoute } from '@/lib/installBanner'
 
 const DAY = 24 * 60 * 60 * 1000
 
-test('the banner shows on the lobby and reading pages', (t) => {
-  for (const p of ['/', '/game', '/learn', '/learn/pot-odds', '/blog/deal-me-in', '/membership'])
-    t.true(installBannerRoute(p), p)
+test('the banner shows on the club and stats pages', (t) => {
+  for (const p of ['/', '/game', '/stats']) t.true(installBannerRoute(p), p)
 })
 
 test('the banner never shows at a table, a drill, a lesson or the welcome steps', (t) => {
   for (const p of [
+    '/play/free',
+    '/membership',
+    '/blog',
+    '/learn',
     '/play/pub',
     '/game/room',
     '/game/side',

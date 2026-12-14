@@ -4,7 +4,7 @@
 // checks an avatar it is sent against this list, and has no use for the
 // renderer that lib/avatar pulls in. Only a type comes from DiceBear here.
 
-import type { notionists } from '@dicebear/collection'
+import type * as notionists from '@dicebear/notionists'
 
 /** A part that can be picked, in the order the editor shows them. */
 export type AvatarPart =

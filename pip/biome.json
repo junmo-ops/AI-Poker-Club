@@ -13,8 +13,7 @@
       "!pnpm-lock.yaml",
       "!next-env.d.ts",
       "!agents",
-      "!design",
-      "!mobile"
+      "!design"
     ]
   },
   "formatter": {

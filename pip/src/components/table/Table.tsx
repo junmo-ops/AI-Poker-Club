@@ -113,9 +113,6 @@ export function Table() {
   const finish = tableFinishById(useProfile((s) => s.tableFinish))
   const seatActions = useSeatActions(hand, handIndex)
   const metaById = useMemo(() => new Map(seats.map((s) => [s.id, s])), [seats])
-  const [marked, setMarked] = useState<number[]>([])
-  const toggleMark = (i: number) =>
-    setMarked((prev) => (prev.includes(i) ? prev.filter((x) => x !== i) : [...prev, i]))
   const keyboard = useTableKeyboard()
   const [keysOpen, setKeysOpen] = useState(false)
   useTableKeys(keyboard && status === 'handover', (e) => {
@@ -224,8 +221,6 @@ export function Table() {
     )
   })
 
-  const drawing = hand.street === 'draw' && hand.players[hand.toActIndex]?.id === 'hero'
-
   const actionArea = peeking ? (
     // The final hand, face up where it was dealt, with the line that says who
     // took it. The way back is to the end card, which holds every way out.
@@ -267,7 +262,7 @@ export function Table() {
       </button>
     </div>
   ) : (
-    <ActionBar hand={hand} marked={marked} onDrawn={() => setMarked([])} />
+    <ActionBar hand={hand} />
   )
 
   // At showdown the result occupies the pot area. Keep talk in the same
@@ -329,17 +324,7 @@ export function Table() {
       data-turn={activeId === hero.id || undefined}
     >
       <div className="flex flex-1 basis-0 items-end justify-center pl-2">
-        <HeroCards
-          back={cardBack}
-          hero={hero}
-          hand={hand}
-          size={club ? 'sm' : 'hero'}
-          fanned
-          tactile
-          discarding={drawing}
-          marked={marked}
-          onToggle={toggleMark}
-        />
+        <HeroCards hero={hero} hand={hand} size={club ? 'sm' : 'hero'} fanned tactile />
       </div>
       <HeroPanel
         club={club}
@@ -465,54 +450,10 @@ export function Table() {
             hero &&
             heroMeta &&
             (isMobile ? (
-              hand.variant === 'draw' ? (
-                /* **Five cards do not fit beside the panel on a phone.** The row
-               below splits the width in two, which works at two hole cards
-               and just about at four; at five they run off the screen and
-               under the panel. So a draw table stacks instead: the cards get
-               the whole width on their own line — which they need anyway,
-               because during the draw round they are buttons you have to be
-               able to hit — and the panel sits under them. */
-                <div className="relative z-20 flex flex-col gap-2 px-3 pt-1">
-                  <div className="flex justify-center">
-                    <HeroCards
-                      back={cardBack}
-                      hero={hero}
-                      hand={hand}
-                      size="drill"
-                      discarding={drawing}
-                      marked={marked}
-                      onToggle={toggleMark}
-                    />
-                  </div>
-                  <div className="flex items-stretch">
-                    <HeroPanel
-                      hero={hero}
-                      avatar={heroMeta.avatar}
-                      hand={hand}
-                      equity={heroEquity}
-                      hideOdds={!showOdds}
-                      isButton={hero.id === buttonPlayerId}
-                      isActive={activeId === hero.id}
-                      corners={phoneCorners}
-                    />
-                  </div>
-                </div>
-              ) : (
-                phoneHero
-              )
+              phoneHero
             ) : (
               <div className="relative z-20 flex items-stretch justify-center gap-6 px-6">
-                <HeroCards
-                  back={cardBack}
-                  hero={hero}
-                  hand={hand}
-                  size="board"
-                  tactile
-                  discarding={drawing}
-                  marked={marked}
-                  onToggle={toggleMark}
-                />
+                <HeroCards hero={hero} hand={hand} size="board" tactile />
                 <div className="flex w-44">
                   <HeroPanel
                     hero={hero}

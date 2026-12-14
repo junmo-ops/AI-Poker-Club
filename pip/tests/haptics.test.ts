@@ -245,15 +245,9 @@ test.serial('half a bridge is not the app', (t) => {
 // only on yours and on outcomes", and that is a property of where the calls
 // are rather than of anything the module can check.
 
-test.serial('the store only ever buzzes behind the profile flag', (t) => {
+test.serial('the store leaves haptics to the gated sound hook', (t) => {
   const source = readFileSync(new URL('../src/store/game.ts', import.meta.url), 'utf-8')
-  // One helper, and it is the only thing that reaches the engine.
-  t.is(
-    source.split('haptics.fire(').length - 1,
-    1,
-    'game.ts calls the engine somewhere other than the buzz() helper',
-  )
-  t.true(source.includes('if (useProfile.getState().haptics) haptics.fire(cue)'))
+  t.false(source.includes('haptics.fire('))
 })
 
 test.serial('every sound reaches the haptics hook, muted or not', (t) => {

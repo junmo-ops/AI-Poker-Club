@@ -65,10 +65,7 @@ export function PlayClient() {
       }
       const venue = freeVenue(saved.spec)
       if (saved.snapshot) useGame.getState().resumeTable(venue, saved.snapshot)
-      else
-        useGame
-          .getState()
-          .sitDown(venue, { name: profile.name, avatar: profile.avatar })
+      else useGame.getState().sitDown(venue, { name: profile.name, avatar: profile.avatar })
       return
     }
     router.replace('/game')

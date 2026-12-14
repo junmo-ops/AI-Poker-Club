@@ -21,7 +21,6 @@ import { requestSeatMove, logMove } from '@/lib/llm/bridge'
 import { create } from 'zustand'
 import type { AvatarSpec } from '@/lib/avatar'
 import { sound } from '@/lib/sound'
-import { haptics, type Buzz } from '@/lib/haptics'
 import { characterById, type Form } from '@/config/cast'
 import type { AiProfile } from '@/lib/poker/ai/policy'
 import { emptySeatStats, type SeatStats } from '@/lib/reads'
@@ -1035,16 +1034,6 @@ export const useGame = create<GameState>((set, get) => {
 })
 function computeHeroEquity(hand: HandState): number | null {
   return heroEquity(hand, HUMAN_ID)
-}
-
-/**
- * Vibrate, if the player asked for it. Only for the two tournament endings,
- * which have no sound: every other buzz comes with its sound (AppBoot joins
- * them). Off by default, so this is silent for everyone who has not been into
- * Settings.
- */
-function _buzz(cue: Buzz) {
-  if (useProfile.getState().haptics) haptics.fire(cue)
 }
 
 function playActionSound(action: Action, hand: HandState, fast = false) {

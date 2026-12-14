@@ -1,5 +1,5 @@
 import test from 'ava'
-import { formatChips, useMoney } from '@/lib/useMoney'
+import { formatChips, shortChips, useMoney } from '@/lib/useMoney'
 
 // formatChips is `Math.round(amount).toLocaleString()`. Called with no locale
 // argument, toLocaleString() uses Node's default locale — which resolves to
@@ -56,4 +56,15 @@ test('negative halves round toward +Infinity; -0.5 lands on -0', (t) => {
 test('useMoney returns the same formatter function', (t) => {
   t.is(useMoney(), formatChips)
   t.is(useMoney()(1200), '1,200')
+})
+test('shortChips: exact when small, rounded down when not', (t) => {
+  t.is(shortChips(0), '0')
+  t.is(shortChips(9_999), (9_999).toLocaleString())
+  t.is(shortChips(10_000), '10K')
+  t.is(shortChips(12_560), '12.5K')
+  t.is(shortChips(635_000), '635K')
+  t.is(shortChips(999_999), '999K')
+  t.is(shortChips(1_000_000), '1M')
+  t.is(shortChips(12_635_000), '12.6M')
+  t.is(shortChips(250_000_000), '250M')
 })

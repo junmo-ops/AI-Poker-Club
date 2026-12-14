@@ -11,7 +11,7 @@
 // and says how the count was checked against Pip's own evaluator.
 // tests/whichFivePlay.test.ts pins the sums and the worked hands.
 
-import { SEVEN_CARD_HANDS } from './handFrequencies'
+const SEVEN_CARD_HANDS = 133_784_560
 
 /** Two hole cards and a five-card board, dealt from one deck: C(52,7) x C(7,2). */
 export const DEALS = SEVEN_CARD_HANDS * 21

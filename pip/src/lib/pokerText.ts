@@ -1,4 +1,4 @@
-import type { HandActionEvent } from './handRecord'
+import type { HandActionEvent, HandEvent } from './handRecord'
 // Presentation only. Engine labels, seat actions and shared hand records keep their wire values.
 const terms: Record<string, string> = {
   preflop: '翻牌前',
@@ -74,4 +74,11 @@ export function actionText(event: HandActionEvent, money: (n: number) => string)
     default:
       return `${pokerTerm(event.type)} ${money(event.amount ?? 0)}`
   }
+}
+
+/** One line of commentary for the current beat. */
+export function narrate(ev: HandEvent | undefined, money: (n: number) => string): string {
+  if (!ev) return '逐步回看这手牌。'
+  if (ev.kind === 'board') return pokerTerm(ev.label)
+  return `${ev.playerName}${actionText(ev, money)}`
 }

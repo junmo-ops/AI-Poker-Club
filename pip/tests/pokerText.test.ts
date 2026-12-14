@@ -1,6 +1,6 @@
 import test from 'ava'
 import { actionText, pokerTerm, resultText } from '@/lib/pokerText'
-import { narrate } from '@/components/replay/useReplay'
+import { narrate } from '@/lib/pokerText'
 import type { HandActionEvent } from '@/lib/handRecord'
 test('Chinese action history uses a call cost and a raise-to total without changing the event', (t) => {
   const event: HandActionEvent = {

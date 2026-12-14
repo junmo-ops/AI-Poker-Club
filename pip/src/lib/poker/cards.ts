@@ -98,46 +98,4 @@ export function cardFromString(s: string): Card {
   return { rank, suit }
 }
 
-const RANK_WORD: Record<Rank, string> = {
-  '2': 'two',
-  '3': 'three',
-  '4': 'four',
-  '5': 'five',
-  '6': 'six',
-  '7': 'seven',
-  '8': 'eight',
-  '9': 'nine',
-  T: 'ten',
-  J: 'jack',
-  Q: 'queen',
-  K: 'king',
-  A: 'ace',
-}
-
-/**
- * The card-face glyphs. Here rather than in the component that draws a card,
- * because the guides write cards out in prose from the same strings the tests
- * enumerate, and two copies of this map is one copy too many.
- */
 export const SUIT_GLYPH: Record<Suit, string> = { c: '♣', d: '♦', h: '♥', s: '♠' }
-
-const SUIT_WORD: Record<Suit, string> = {
-  c: 'clubs',
-  d: 'diamonds',
-  h: 'hearts',
-  s: 'spades',
-}
-
-/** A rank said out loud, e.g. "queen". */
-export function rankName(rank: Rank): string {
-  return RANK_WORD[rank]
-}
-
-/**
- * A card said out loud, e.g. "ace of spades". A card face renders as "A♠",
- * which a screen reader reads inconsistently and sometimes not at all, so
- * anywhere a card is the control rather than the decoration needs this.
- */
-export function cardName(card: Card): string {
-  return `${rankName(card.rank)} of ${SUIT_WORD[card.suit]}`
-}

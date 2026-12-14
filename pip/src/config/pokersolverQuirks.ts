@@ -102,6 +102,3 @@ export function solverCase(id: string): SolverCase {
  */
 export const README_TOSTRING_QUOTE =
   'Returns a formatted string of all cards involved in the identified hand type (maximum of 5 cards).'
-
-/** How the post writes a case's input and output, so prose and test agree on the format. */
-export const formatCards = (cards: string[]) => cards.join(' ')

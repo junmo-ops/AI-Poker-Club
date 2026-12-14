@@ -2,7 +2,7 @@ allowBuilds:
   esbuild: true
   sharp: true
   unrs-resolver: true
-  workerd: true # the local Workers runtime behind `wrangler dev` for the rooms server
+  workerd: true # the local Workers runtime behind `wrangler pages dev` for local sessions
 
 # Security overrides, forcing patched versions of transitively-pulled packages
 # flagged by `pnpm audit --audit-level=high`. Revisit when the parent deps

@@ -7,25 +7,7 @@ export const INSTALL_BANNER_FROM_VISIT = 2
 export const INSTALL_VISITS_KEY = 'pip.install.visits'
 export const INSTALL_DISMISSED_KEY = 'pip.install.dismissedAt'
 
-/**
- * Where the banner may show: the landing page, the lobby and the reading
- * pages. Never a table, a drill, a lesson on the felt, or the welcome steps.
- * An allowlist, so a new table route is excluded without anyone remembering.
- */
-const ALLOWED = [
-  /^\/$/,
-  /^\/features\/?$/,
-  /^\/game\/?$/,
-  /^\/learn(\/|$)/,
-  /^\/blog(\/|$)/,
-  /^\/poker-odds-calculator\/?$/,
-  /^\/play-poker-free-no-signup\/?$/,
-  /^\/membership\/?$/,
-  /^\/stats\/?$/,
-  /^\/support\/?$/,
-  /^\/credits\/?$/,
-]
-
+const ALLOWED = [/^\/$/, /^\/game\/?$/, /^\/stats\/?$/]
 export function installBannerRoute(pathname: string): boolean {
   return ALLOWED.some((r) => r.test(pathname))
 }

@@ -2,7 +2,7 @@
 // offline). We persist a small spec (seed + a couple of options), never an image.
 
 import { createAvatar } from '@dicebear/core'
-import { notionists } from '@dicebear/collection'
+import * as notionists from '@dicebear/notionists'
 import {
   AVATAR_PARTS,
   type AvatarFeatures,
@@ -80,21 +80,6 @@ function create(spec: AvatarSpec, size: number) {
 /** Render an AvatarSpec to an SVG string (for dangerouslySetInnerHTML or data URI). */
 export function renderAvatar(spec: AvatarSpec, size = 96): string {
   return create(spec, size).toString()
-}
-
-/**
- * A square close-up of an avatar, for showing one part big enough to choose.
- * `x`, `y` and `w` are in the avatar's own 1744-unit frame: the centre of the
- * crop and its width.
- */
-export function avatarCloseUpUri(
-  spec: AvatarSpec,
-  size: number,
-  crop: { x: number; y: number; w: number },
-): string {
-  const view = `${crop.x - crop.w / 2} ${crop.y - crop.w / 2} ${crop.w} ${crop.w}`
-  const svg = renderAvatar(spec, size).replace('viewBox="0 0 1744 1744"', `viewBox="${view}"`)
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`
 }
 
 /**

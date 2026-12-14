@@ -129,50 +129,8 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
-/* --- venue ambience — "barely alive" ---------------------------------------
-   One slow, subtle motion per venue tile (see components/menu/VenueArt.tsx).
-   The rule: a screenshot must look identical. Off under reduced motion. */
-@keyframes venue-drift {
-  from {
-    transform: scale(1.04) translateX(-0.5%);
-  }
-  to {
-    transform: scale(1.04) translateX(0.5%);
-  }
-}
-@keyframes venue-breathe {
-  from {
-    opacity: 0.02;
-  }
-  to {
-    opacity: 0.09;
-  }
-}
-@keyframes venue-flicker {
-  0%,
-  86%,
-  94%,
-  100% {
-    opacity: 0.07;
-  }
-  90% {
-    opacity: 0.015;
-  }
-  92% {
-    opacity: 0.09;
-  }
-}
-.venue-drift {
-  animation: venue-drift 16s ease-in-out infinite alternate;
-}
-.venue-breathe {
-  animation: venue-breathe 7s ease-in-out infinite alternate;
-}
-.venue-flicker {
-  animation: venue-flicker 11s linear infinite;
-}
-/* --- the members' foil ------------------------------------------------------
-   The sheen on a member card back (see components/CardBack.tsx). Slow and long
+/* --- foil ------------------------------------------------------
+   The sheen on a foil card back (see components/CardBack.tsx). Slow and long
    on purpose: seven seconds apart, so it is something you notice rather than
    something happening at you, and the card is still a card in between. The
    keyline it sits under is drawn inline and does not move, which is what
@@ -190,55 +148,6 @@
 .foil-sweep {
   animation: foil-sweep 7s ease-in-out infinite;
 }
-/* --- Mystery Card ------------------------------------------------------------
-   The face-down hole card (components/table/MysteryCard.tsx): a sheen that
-   crosses it now and then and a "?" that breathes, slowly, so it reads as a
-   card waiting to be turned rather than something flashing at you. */
-@keyframes mystery-shimmer {
-  0% {
-    transform: translateX(0);
-  }
-  30%,
-  100% {
-    transform: translateX(200%);
-  }
-}
-.mystery-shimmer {
-  animation: mystery-shimmer 4.5s ease-in-out infinite;
-}
-@keyframes mystery-mark {
-  0%,
-  100% {
-    opacity: 0.75;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-.mystery-mark {
-  animation: mystery-mark 3s ease-in-out infinite;
-}
-/* --- the hero rise ----------------------------------------------------------
-   Above-the-fold copy on the marketing pages. CSS, not Framer: a Framer
-   `initial` is written into the static HTML as `opacity:0` and only lifted once
-   React hydrates, so on a slow script the headline and the Play button were
-   invisible for seconds. This runs on first paint with no JS at all. Stagger
-   with `--rise-delay`. */
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.rise-in {
-  animation: rise-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: var(--rise-delay, 0s);
-}
-
 /* --- the table: chips and the turn ring --------------------------------------
    A chip is an ellipse seen from a low angle: a striped edge (conic stripes),
    a plain face inset on top, and a darker lip underneath for thickness. Stacks
@@ -286,13 +195,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .venue-drift,
-  .venue-breathe,
-  .venue-flicker,
-  .foil-sweep,
-  .mystery-shimmer,
-  .mystery-mark,
-  .rise-in {
+  .foil-sweep {
     animation: none;
   }
   .seat-turn {

@@ -30,9 +30,6 @@ import { haptics } from '@/lib/haptics'
 import { useHydrated } from '@/lib/useHydrated'
 import { cn } from '@/lib/utils'
 
-const _APP_VERSION = process.env.NEXT_PUBLIC_APP_VERSION
-const _BUILD_ID = process.env.NEXT_PUBLIC_BUILD_ID
-
 /** Text size and the win odds: what is on the screen. */
 export function DisplayGroup() {
   return (

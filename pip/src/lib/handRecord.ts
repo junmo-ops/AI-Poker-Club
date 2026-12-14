@@ -1,10 +1,4 @@
-// The record of one finished hand: what the table keeps between hands, what
-// the review replays and what a game on the account stores (docs/games.md).
-// Types only, in a file of their own so the room server, which writes these
-// for multiplayer hands, never reaches the game store to read them.
-
 import type { AvatarSpec } from '@/lib/avatar'
-import type { HeroDecision } from '@/lib/coach'
 import type { Card } from '@/lib/poker/cards'
 import type { Action } from '@/lib/poker/engine'
 
@@ -18,21 +12,6 @@ export interface HandActionEvent {
   type: Action['type']
   /** Chips: the call size, or the total a bet/raise was to. */
   amount?: number
-  /**
-   * What the hero could see as they made this call. The hero's actions only,
-   * and only while the hand is live. Feeds the post-hand read (see lib/coach).
-   *
-   * Recorded here rather than worked out afterwards on purpose: the pot at a
-   * given moment can be rebuilt from the event list, but only by replaying
-   * blinds and per-street totals, and that arithmetic would go wrong silently.
-   * Taken from the live `HandState`, it cannot. It is also the guardrail: the
-   * snapshot holds what was on screen, so a read built from it cannot reach
-   * for a card the player never saw.
-   *
-   * Not carried by the `/hand` permalink wire format, so a decoded hand has
-   * none of these and gets no read. That is the intended behaviour.
-   */
-  decision?: HeroDecision
   /**
    * The pot, and every stack, immediately after this action.
    *

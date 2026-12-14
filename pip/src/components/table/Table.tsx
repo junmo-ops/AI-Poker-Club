@@ -37,7 +37,7 @@ import { useIsMobile, useMediaQuery } from '@/lib/useMediaQuery'
 import { resultText } from '@/lib/pokerText'
 import { avatarRingById, dealerButtonById } from '@/config/cosmetics'
 import { cardBackById } from '@/config/cardBacks'
-import { tableFinishById } from '@/config/shop'
+import { tableFinishById } from '@/config/cosmetics'
 import { aroundFrom, feltFor, feltSeatPositions, TALL_PHONE, towards } from '@/lib/tableSeats'
 
 type Point = { left: string; top: string }

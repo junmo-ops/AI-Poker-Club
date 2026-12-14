@@ -2,7 +2,7 @@
 
 import { useId } from 'react'
 import { SIZES, type CardSize } from './PlayingCard'
-import { isMemberBack, type CardBackDesign, type CardPattern } from '@/config/cardBacks'
+import type { CardBackDesign, CardPattern } from '@/config/cardBacks'
 import { cn } from '@/lib/utils'
 
 /**
@@ -33,7 +33,7 @@ export function CardBack({
 }) {
   const s = SIZES[size]
   const dark = design.ink === 'dark'
-  const foil = isMemberBack(design)
+  const foil = !!design.foil
   return (
     <div
       className={cn(

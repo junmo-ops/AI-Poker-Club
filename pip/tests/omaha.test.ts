@@ -4,7 +4,6 @@ import { HOLE_CARDS, determineWinners, evaluateHand } from '@/lib/poker/handEval
 import { applyAction, legalActions, potSize, startHand } from '@/lib/poker/engine'
 import { estimateEquity } from '@/lib/poker/equity'
 import { cardFromString, mulberry32 } from '@/lib/poker/cards'
-import { ALL_VENUES } from '@/config/venues'
 
 // Pot-Limit Omaha.
 //
@@ -281,16 +280,6 @@ test('a Hold’em equity call is unchanged by Omaha existing', (t) => {
 
 // --- the table ---------------------------------------------------------------
 
-test('the Omaha table is registered, gated, and deep enough to play', (t) => {
-  const venue = ALL_VENUES.find((v) => v.id === 'bigpot')
-  t.truthy(venue, 'The Big Pot is not in the catalogue')
-  t.is(venue?.variant, 'omaha')
-  t.true(venue?.membersOnly, 'the Omaha table is free')
-  // Omaha is a drawing game and short stacks make it a coin flip, so the table
-  // is deliberately deeper than its buy-in.
-  t.true((venue?.startingStack ?? 0) > (venue?.buyIn ?? 0), 'the Omaha table is not deep-stacked')
-})
-
 // The readout under the player's own cards. It is the one place a wrong hand
 // name would be a claim the player acts on, and it was shipped without the
 // variant the first time: four hearts in hand plus one on the board read
@@ -312,9 +301,4 @@ test('the hand label under your own cards is read under the table’s own rules'
   for (const call of calls) {
     t.regex(call, /hand\.variant/, `an evaluateHand call at the table ignores the variant: ${call}`)
   }
-})
-
-test('every other table is still Hold’em', (t) => {
-  const omaha = ALL_VENUES.filter((v) => v.variant === 'omaha').map((v) => v.id)
-  t.deepEqual(omaha, ['bigpot'], 'a table changed game without anybody saying so')
 })

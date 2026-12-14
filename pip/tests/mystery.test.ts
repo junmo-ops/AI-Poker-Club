@@ -11,7 +11,7 @@ import { type Card, cardFromString, cardToString, mulberry32 } from '@/lib/poker
 import { decideAction } from '@/lib/poker/ai/policy'
 import { applyAction, type HandState, isHandComplete, startHand } from '@/lib/poker/engine'
 import { heroEquity } from '@/lib/poker/heroEquity'
-import { ALL_VENUES, cashOutValue, houseStack, MYSTERY_TABLE, venueById } from '@/config/venues'
+import { venueById } from '@/config/venues'
 import { makeDeck } from './helpers'
 
 const seats = (n: number, stack = 1_000) =>
@@ -240,21 +240,4 @@ test('chips add up and every AI action is legal over many mystery hands', (t) =>
       }
     }
   }
-})
-
-test('the Mystery Card table deals the rule and pays nothing either way', (t) => {
-  t.true(MYSTERY_TABLE.mystery)
-  t.true(MYSTERY_TABLE.membersOnly)
-  t.is(MYSTERY_TABLE.buyIn, 0)
-  t.is(MYSTERY_TABLE.prize, 0)
-  t.true(houseStack(MYSTERY_TABLE))
-  t.is(cashOutValue(MYSTERY_TABLE, 5_000), 0)
-  t.false(
-    ALL_VENUES.some((v) => v.id === MYSTERY_TABLE.id),
-    'it has a /play route',
-  )
-  t.false(
-    ALL_VENUES.some((v) => v.mystery),
-    'another table deals Mystery Card',
-  )
 })

@@ -2,7 +2,7 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { useProfile } from '@/store/profile'
 import { ALL_CARD_BACKS } from '@/config/cardBacks'
-import { TABLE_FINISHES, DECK_FACES } from '@/config/shop'
+import { TABLE_FINISHES, DECK_FACES } from '@/config/cosmetics'
 import { sound } from '@/lib/sound'
 import { AVATAR_RINGS, DEALER_BUTTONS, SOUND_PACKS, soundPackById } from '@/config/cosmetics'
 export function Appearance({

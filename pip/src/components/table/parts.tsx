@@ -147,12 +147,8 @@ export function HeroPanel({
   equity,
   isButton,
   isActive,
-  defaultPage = 0,
-  oddsLabel = '胜率',
   hideOdds = false,
-  result = null,
   corners,
-  face,
 }: {
   hero: Player
   avatar: AvatarSpec
@@ -160,10 +156,6 @@ export function HeroPanel({
   equity: number | null
   isButton: boolean
   isActive: boolean
-  /** Review only: open on the odds instead of the profile. */
-  defaultPage?: 0 | 1
-  /** Review only: the words under the number. Carries the "≈", if there is one. */
-  oddsLabel?: string
   /**
    * The player switched the win % off in Settings. The odds page keeps the
    * hand's name and the session, and drops the number and its label: an em
@@ -171,20 +163,12 @@ export function HeroPanel({
    */
   hideOdds?: boolean
   /**
-   * Chips up or down on the session, worked out the way the stand-up dialog
-   * does (`cashOutValue` less what went in). Null where there is none to show:
-   * a freeroll, and the review.
-   */
-  result?: number | null
-  /**
    * Two small controls for the panel's top corners. The live table's phone
    * layout puts help and last hand here, because the bar has no room for them
    * and anywhere else on the felt they look dropped (Will, 2026-10-07).
    */
   corners?: { left?: React.ReactNode; right?: React.ReactNode; bottomLeft?: React.ReactNode }
   club?: boolean
-  /** Drawn in place of your avatar: your own camera, at a multiplayer table. */
-  face?: React.ReactNode
 }) {
   const money = useMoney()
   const label = useHandLabel(hero, hand)
@@ -192,7 +176,7 @@ export function HeroPanel({
   // The one avatar in the app that is the player's own, so the one that wears
   // the ring. Every other face at the table belongs to somebody in the cast.
   const { ring, button } = useContext(TableStyleContext)
-  const [page, setPage] = useState(defaultPage)
+  const [page, setPage] = useState(0)
 
   return (
     <div
@@ -221,7 +205,7 @@ export function HeroPanel({
             >
               <div className="relative">
                 <div className={cn('rounded-full', isActive && 'ring-2 ring-foreground/80')}>
-                  {face ?? <PlayerAvatar spec={avatar} size={36} dimmed={folded} ring={ring} />}
+                  <PlayerAvatar spec={avatar} size={36} dimmed={folded} ring={ring} />
                 </div>
                 {isButton && (
                   <span
@@ -249,7 +233,7 @@ export function HeroPanel({
                   a swipe. */}
               {equity !== null && !hideOdds && (
                 <span className="whitespace-nowrap text-3xs tabular-nums text-muted-foreground">
-                  {oddsLabel} {formatWinPct(equity)}
+                  胜率 {formatWinPct(equity)}
                 </span>
               )}
             </motion.div>
@@ -274,22 +258,9 @@ export function HeroPanel({
                     {formatWinPct(equity)}
                   </span>
                   <span className="whitespace-nowrap px-1 text-3xs uppercase tracking-wider text-muted-foreground">
-                    {oddsLabel}
+                    胜率
                   </span>
                 </>
-              )}
-              {/* **The session, not the stack.** The bare stack sat under
-                  "win" and read as "win 5,779" to a player who was down 221
-                  on the 6,000 they sat with (Will, 2026-10-03). */}
-              {result !== null && (
-                <span
-                  className={cn(
-                    'whitespace-nowrap text-3xs font-medium tabular-nums',
-                    result >= 0 ? 'text-emerald-500' : 'text-suit-red',
-                  )}
-                >
-                  {result >= 0 ? `+${money(result)}` : money(result)}
-                </span>
               )}
             </motion.div>
           )}

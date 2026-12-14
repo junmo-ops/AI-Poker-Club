@@ -8,21 +8,8 @@ export interface CharacterLines {
   /** Busting out of the tournament. */
   bust: readonly string[]
   /**
-   * Waiting on the home screen with a standing challenge. One line, not an
-   * array: the other three rotate because you sit at those tables over and
-   * over, while a challenger appears once, so a second line would be seen by
-   * almost nobody.
-   *
-   * Optional on the type and required by the gate: `tests/challenge.test.ts`
-   * fails if any *challengeable* character lacks one. Making it required here
-   * instead would mean inventing invitations for Ray, Pearl and Sable, who are
-   * pinned to a venue and can never appear as a challenger: dead copy in the
-   * one file that is pure voice.
-   */
-  challenge?: string
-  /**
    * The table has noticed the player bets nearly every hand, and this
-   * character just won a showdown off them. Optional, like `challenge`: only
+   * character just won a showdown off them. Optional: only
    * some characters have something to say about it.
    */
   read?: readonly string[]
@@ -75,7 +62,6 @@ export const CAST: readonly Character[] = [
       seat: ['多丽丝坐好，打开了饼干盒。', '多丽丝笑道：“亲爱的，算我一个。”'],
       win: ['“新手运气好。”多丽丝第九次这么说。', '多丽丝收筹码像拢饼干屑一样利索。'],
       bust: ['“得，回家的车费没了。”', '多丽丝回家喂猫去了。'],
-      challenge: '多丽丝倒了两杯茶，给你留了一杯。',
       read: ['“亲爱的，你可真爱下注。”'],
     },
   },
@@ -93,7 +79,6 @@ export const CAST: readonly Character[] = [
       loud: ['弗兰克连说两遍：“今晚手气不错。”'],
       win: ['“说了我有牌。”其实他什么都没有。', '弗兰克一脸诚恳地收走了筹码。'],
       bust: ['弗兰克嘟囔着牌有问题，走了。', '“就一张牌坏了事。”其实不止一张。'],
-      challenge: '“单挑，别耍花样。”最爱耍花样的就是他。',
       read: ['“论诈唬，你比我还勤快。”他倒是懂行。'],
     },
   },
@@ -109,7 +94,6 @@ export const CAST: readonly Character[] = [
       seat: ['玛吉点了杯柠檬水，准备动真格。', '玛吉叠好外套，接着连弃六手。'],
       win: ['玛吉敲了两下桌子。这是最高赞赏。', '“要有耐心。”玛吉慢悠悠地码着筹码。'],
       bust: ['玛吉敲敲桌子，回家了。', '玛吉走得和来时一样淡定。'],
-      challenge: '玛吉等了一晚上，希望等来的是你。',
       read: ['玛吉一直在等。你还是下注了。她真有牌。'],
     },
   },
@@ -125,7 +109,6 @@ export const CAST: readonly Character[] = [
       seat: ['本尼学着视频里的样子摆弄筹码。', '还没过一分钟，本尼就聊起了“范围”。'],
       win: ['“标准打法。”本尼说。其实一点也不标准。', '本尼赢了一手，立刻更新了表格。'],
       bust: ['本尼回家重看第四集去了。', '“这算冤家牌吧？”本尼不太确定。'],
-      challenge: '本尼研究出了一套对付你的打法，想单挑试试。',
       read: ['“我看过专门讲你这种打法的视频。”'],
     },
   },
@@ -141,7 +124,6 @@ export const CAST: readonly Character[] = [
       seat: ['普丽娅点头打了招呼，再没说话。', '普丽娅坐下，观察，等待。'],
       win: ['普丽娅没说话，筹码替她说了。', '普丽娅只说了一声：“谢谢。”'],
       bust: ['“好牌。”普丽娅是真心的。', '普丽娅一言不发地走了，倒也挺有礼貌。'],
-      challenge: '普丽娅指了指空椅子。邀请就这么简单。',
       read: ['“太频繁了。”普丽娅说。'],
     },
   },
@@ -157,7 +139,6 @@ export const CAST: readonly Character[] = [
       seat: ['格斯又拖来一把折叠椅：“还能坐一个。”', '格斯扫掉桌布上的木屑。哪有什么桌布。'],
       win: ['“我的地盘我做主。”格斯笑着收走筹码。', '格斯一赢就开始帮大家重新码筹码。'],
       bust: ['格斯又去找折叠椅了。', '“走的时候记得锁门。”格斯说。'],
-      challenge: '“我的车库，我的桌子，我的椅子。坐吧。”',
     },
   },
   {
@@ -172,7 +153,6 @@ export const CAST: readonly Character[] = [
       seat: ['索菲娅给用不上的球杆擦了擦巧粉。', '索菲娅把球杆往椅子上一靠，占好了座。'],
       win: ['索菲娅两次反弹，稳稳收下底池。', '“我早说了。”她确实说过，就是声音小。'],
       bust: ['索菲娅耸耸肩，摆好下一局台球。', '索菲娅已在隔壁球桌瞄准远台。'],
-      challenge: '索菲娅摆好了球，让你开球。',
     },
   },
   {
@@ -187,7 +167,6 @@ export const CAST: readonly Character[] = [
       seat: ['泰德端着啤酒过来了。这可不是第一杯。', '泰德又问了一遍盲注是多少。'],
       win: ['泰德举杯：“敬扑克！”', '泰德赢了，买包薯片犒劳自己。'],
       bust: ['泰德宣布飞镖更好玩，然后走了。', '“下周老时间。”泰德毫不在意。'],
-      challenge: '泰德买了两杯啤酒，正缺个人。',
     },
   },
   {
@@ -202,7 +181,6 @@ export const CAST: readonly Character[] = [
       seat: ['阿斯特丽德带了个巨大的保温杯。', '她看了眼时间，皱皱眉，还是坐下了。'],
       win: ['阿斯特丽德又喝了杯咖啡庆祝。', '“睡觉就等于弃牌。”她边说边码筹码。'],
       bust: ['阿斯特丽德觉得，严格来说该睡了。', '咖啡劲儿一过，她就走了。'],
-      challenge: '第五杯咖啡下肚，她决定找你过招。',
     },
   },
 
@@ -219,7 +197,6 @@ export const CAST: readonly Character[] = [
       seat: ['薇薇安特意坐到了庄家左手边。', '薇薇安放好外套，定下了规矩。'],
       win: ['“位置。”薇薇安像在自言自语。', '薇薇安收底池像收房租一样自然。'],
       bust: ['薇薇安优雅地来，又优雅地走。', '“打得好。”薇薇安有几分真心。'],
-      challenge: '“单挑有一半时间占位置优势。我喜欢。”',
       read: ['薇薇安悄悄记下了你的下注频率。'],
     },
   },
@@ -234,7 +211,6 @@ export const CAST: readonly Character[] = [
       seat: ['卡洛斯一路挥手，跟全场打了招呼。', '卡洛斯问起荷官的孩子。这里没有荷官。'],
       win: ['卡洛斯给想象中的荷官留了小费。', '“市中心的好运气！”卡洛斯笑开了花。'],
       bust: ['卡洛斯已经在发消息约下一桌了。', '卡洛斯还是留了小费。习惯了。'],
-      challenge: '卡洛斯跟全城说要和你单挑。别让他丢脸。',
     },
   },
   {
@@ -254,7 +230,6 @@ export const CAST: readonly Character[] = [
       ],
       win: ['阿俊像装货一样，转眼就把筹码码好了。', '“货到付款。”阿俊说。'],
       bust: ['退潮了，阿俊提前下班。', '阿俊点了下头，开船走人。'],
-      challenge: '阿俊的小本子上写着你的名字，名单很短。',
     },
   },
   {
@@ -270,7 +245,6 @@ export const CAST: readonly Character[] = [
       seat: ['老莫照例最后一个上船。', '老莫舔舔手指试风向。这里是室内。'],
       win: ['“河牌自有安排。”老莫说。', '老莫一把接一把地往回捞筹码。'],
       bust: ['老莫嘟囔了句船上的行话，下船了。', '“走错河了。”老莫倒是想得开。'],
-      challenge: '“来一手。河牌欠我的，正好你在。”',
       read: ['“每轮都打啊？咱俩还真像。”'],
     },
   },
@@ -286,7 +260,6 @@ export const CAST: readonly Character[] = [
       seat: ['伊莱恩在桌上摆了个厨房计时器。', '还没发牌，伊莱恩就挽起了袖子。'],
       win: ['伊莱恩的计时器准点响了。', '“下一位。”伊莱恩飞快地码着筹码。'],
       bust: ['伊莱恩一走，远处响起了引擎声。', '伊莱恩收起计时器：“二十分钟后见。”'],
-      challenge: '伊莱恩已经开始计时，留给你的时间不多。',
     },
   },
   {
@@ -302,7 +275,6 @@ export const CAST: readonly Character[] = [
       seat: ['德米特里把眼镜擦了两遍。', '德米特里先按面额码筹码，再按心情重排。'],
       win: ['“不出所料。”他明显松了口气。', '德米特里允许自己轻轻点了下头。'],
       bust: ['德米特里要了牌局记录，准备回去复盘。', '“有趣。”德米特里的意思是心痛。'],
-      challenge: '德米特里算出了结局，想找你验算。',
       read: ['德米特里一直在数你下了多少次注，特意提醒你。'],
     },
   },
@@ -319,7 +291,6 @@ export const CAST: readonly Character[] = [
       seat: ['罗莎一坐下，就像从没离开过。', '罗莎不慌不忙地把筹码摞成了高塔。'],
       win: ['罗莎早知道你没牌。', '“嗯。”罗莎收下了筹码。'],
       bust: ['罗莎给全桌鼓了掌，起身告辞。', '罗莎留下那座筹码塔，权当纪念。'],
-      challenge: '罗莎不信你有牌。她从来都不信。',
       read: ['罗莎早就不信你的下注了。'],
     },
   },
@@ -336,7 +307,6 @@ export const CAST: readonly Character[] = [
       seat: ['洛朗的表比奖金还贵。', '洛朗什么都没点，他自带一身沉静。'],
       win: ['洛朗点点头，仿佛一切早已注定。', '洛朗收下底池，神色像在看天气。'],
       bust: ['洛朗不动声色地向你道贺。', '“倒也新鲜。”洛朗说完便走。'],
-      challenge: '洛朗腾出了整个晚上，但他觉得用不了那么久。',
     },
   },
   {
@@ -350,7 +320,6 @@ export const CAST: readonly Character[] = [
       seat: ['英格丽朝荷官方向送了个飞吻。', '英格丽坐下时就像在拍封面。'],
       win: ['英格丽优雅地收下了筹码。', '“再来。”英格丽对那副牌说。'],
       bust: ['“摩纳哥在等我。”英格丽毫不在意。', '她一走，整桌人的穿着都显得随便了。'],
-      challenge: '“就咱俩。我以前也不是没输过。”',
     },
   },
   {
@@ -365,7 +334,6 @@ export const CAST: readonly Character[] = [
       seat: ['韦伯打量牌桌，像在读一本初版书。', '韦伯翻过看不见的书页，交了盲注。'],
       win: ['韦伯在空气中写了条批注。', '“第六章。”韦伯边说边收下底池。'],
       bust: ['“波动而已。”韦伯说得颇有感情。', '韦伯合上了今晚这本书。'],
-      challenge: '韦伯有一章没写完，他觉得你是主角。',
       read: ['“第九章，每轮都下注。值得一读。”'],
     },
   },
@@ -381,7 +349,6 @@ export const CAST: readonly Character[] = [
       seat: ['健二把筹码码得整整齐齐。', '健二扶正了一枚没人注意到的筹码。'],
       win: ['健二的筹码塔又多了一座。', '健二赢了，原来的筹码一摞都没动。'],
       bust: ['健二微微鞠躬，消失在夜色里。', '健二离开时，每摞筹码一样高。讲究。'],
-      challenge: '健二码好了两份筹码，其中一份是你的。',
       read: ['健二看够了你的下注，决定不再弃牌。'],
     },
   },
@@ -397,7 +364,6 @@ export const CAST: readonly Character[] = [
       seat: ['塞莱斯特戴着墨镜，头也没抬。', '她一坐下，灯光仿佛都暗了几分。'],
       win: ['塞莱斯特赢得像走了个过场。', '塞莱斯特目不转睛，伸手收走筹码。'],
       bust: ['塞莱斯特摘下墨镜，向你致意。', '她一走，镜头习惯性地跟了上去。'],
-      challenge: '她终于抬眼看你了。别让她失望。',
     },
   },
   {
@@ -412,7 +378,6 @@ export const CAST: readonly Character[] = [
       seat: ['人还没到，萨尔的笑声先到了。', '大萨尔挤进椅子：“到家了。”'],
       win: ['大萨尔一笑，筹码也跟着响。', '“感觉对了。”他的感觉一向准。'],
       bust: ['大萨尔抬了抬帽檐：“小子，这才叫扑克。”', '没人讲笑话，大萨尔还是笑着走了。'],
-      challenge: '这一手大萨尔有预感。他总有预感。',
       read: ['萨尔早料到你会这么打。'],
     },
   },
@@ -428,7 +393,6 @@ export const CAST: readonly Character[] = [
       seat: ['努尔把筹码分成小小的几摞。', '努尔点了半份餐，配一整壶茶。'],
       win: ['努尔一点点攒，最后全归她了。', '“小底池。”努尔说。其实一点也不小。'],
       bust: ['努尔的小注撞上了一记大注。', '努尔留下少许小费，没留地址。'],
-      challenge: '努尔有个小提议。开始时总是小的。',
     },
   },
   {
@@ -443,7 +407,6 @@ export const CAST: readonly Character[] = [
       seat: ['卢坎一坐下，先把椅子调高了一寸。', '还没人加注，卢坎已备好再加注的筹码。'],
       win: ['卢坎又加了回去。这次他真有牌。', '“再来。”卢坎说着收下底池。'],
       bust: ['卢坎再加注，正中对手下怀。', '卢坎离场也和打牌一样，阵仗够大。'],
-      challenge: '卢坎听说你加注了，他想接招。',
     },
   },
   {
@@ -459,7 +422,6 @@ export const CAST: readonly Character[] = [
       seat: ['佐菲娅在看谁盯着她。', '佐菲娅第一小时演给人看，第二小时才开始赢。'],
       win: ['这回她真有牌。妙就妙在这里。', '“你对我的判断很准。昨天的我。”'],
       bust: ['佐菲娅晚了一手才换打法。', '佐菲娅留给你一条线索。已经过时了。'],
-      challenge: '佐菲娅知道你怎么看她，想当面聊聊。',
     },
   },
   {
@@ -475,7 +437,6 @@ export const CAST: readonly Character[] = [
       seat: ['塔博带来的筹码，架子都装不下。', '塔博把筹码全推到前面，看看效果。'],
       win: ['塔博下了超池注，没人想看底牌。', '“太多了吗？”塔博边问边收。'],
       bust: ['塔博下了大注，碰上了更大的。', '塔博最后一注最大。果然如此。'],
-      challenge: '塔博准备了一记大注，正缺个对手。',
     },
   },
 

@@ -129,7 +129,7 @@ export function Table() {
   const buttonPlayerId = hand.players[hand.buttonIndex]?.id
   const activeId = hand.players[hand.toActIndex]?.id
   const hero = hand.players.find((p) => p.id === 'hero')
-  const watchingFold = venue.free && hero?.status === 'folded'
+  const watchingFold = hero?.status === 'folded'
   const fast = fastForward ?? foldedMode === 'fast'
   const speed = watchingFold && (fast || foldedMode === 'classic') ? 'quick' : rhythm
   const opponents = aroundFrom(hand.players, 'hero')
@@ -374,7 +374,7 @@ export function Table() {
             actions={isMobile ? undefined : tableControls}
           />
 
-          {venue.free && freeNotice && (
+          {freeNotice && (
             <p role="status" className="text-center text-xs text-muted-foreground">
               {freeNotice}
             </p>
@@ -480,7 +480,7 @@ export function Table() {
             }}
             onSave={goHome}
             onConfirm={() => {
-              if (venue.free && !saveFree({ spec: venue.free })) {
+              if (!saveFree({ spec: venue.free })) {
                 window.alert('无法更新存档，请检查本机存储或其他标签页。')
                 return
               }
@@ -524,8 +524,6 @@ export function Table() {
   )
 }
 
-// --- seat -------------------------------------------------------------------
-
 // --- chrome -----------------------------------------------------------------
 
 function Banner({ children, talk }: { children: React.ReactNode; talk: React.ReactNode }) {
@@ -554,38 +552,17 @@ function Banner({ children, talk }: { children: React.ReactNode; talk: React.Rea
 function EndOverlay({
   title,
   subtitle,
-  detail,
   onPeek,
   onHome,
-  celebrate = false,
   primaryLabel,
   onPrimary,
-  secondaryLabel,
-  onSecondary,
 }: {
   title: string
   subtitle: string
-  detail?: React.ReactNode
-  /**
-   * Set the card aside to see the hand that ended the run: who showed what,
-   * and the board (pip-web#198). Under the subtitle, because it answers the
-   * question the subtitle raises.
-   */
   onPeek?: () => void
-  /** "Back to venues". Absent on the Welcome Table, which only carries on. */
   onHome?: () => void
-  celebrate?: boolean
   primaryLabel?: string
   onPrimary?: () => void
-  /**
-   * A third way out, under the primary and above "Home".
-   *
-   * Exists for "Watch it out", which must not compete with the freeroll offer:
-   * a busted player who cannot afford the ladder needs the freeroll more than
-   * they need to spectate, so the ranking is deliberate rather than visual.
-   */
-  secondaryLabel?: string
-  onSecondary?: () => void
 }) {
   return (
     <motion.div
@@ -605,12 +582,7 @@ function EndOverlay({
           className="w-full max-w-md text-center"
         >
           {/* The overlay is always dark, so text is white regardless of theme. */}
-          <h2
-            className={cn(
-              'text-5xl font-semibold tracking-tight sm:text-6xl',
-              celebrate ? 'text-pip' : 'text-white',
-            )}
-          >
+          <h2 className={cn('text-5xl font-semibold tracking-tight sm:text-6xl', 'text-white')}>
             {title}
           </h2>
           <p className="mt-3 text-white/60">{subtitle}</p>
@@ -622,7 +594,6 @@ function EndOverlay({
               回看最后一手
             </button>
           )}
-          {detail}
         </motion.div>
         <div className="flex flex-col items-center gap-3">
           {primaryLabel && onPrimary && (
@@ -633,26 +604,10 @@ function EndOverlay({
               {primaryLabel}
             </button>
           )}
-          {secondaryLabel && onSecondary && (
-            <button
-              onClick={onSecondary}
-              className={cn(
-                primaryLabel
-                  ? 'text-sm text-white/75 underline underline-offset-4 transition hover:text-white'
-                  : 'rounded-2xl bg-white px-8 py-3.5 font-semibold text-black transition hover:bg-white/90 active:scale-[0.98]',
-              )}
-            >
-              {secondaryLabel}
-            </button>
-          )}
           {onHome && (
             <button
               onClick={onHome}
-              className={cn(
-                primaryLabel || secondaryLabel
-                  ? 'text-sm text-white/60 transition hover:text-white'
-                  : 'rounded-2xl bg-white px-8 py-3.5 font-semibold text-black transition hover:bg-white/90 active:scale-[0.98]',
-              )}
+              className={cn('text-sm text-white/60 transition hover:text-white')}
             >
               返回俱乐部
             </button>

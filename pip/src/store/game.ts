@@ -83,9 +83,7 @@ interface GameState {
   message: string | null
   smallBlind: number
   bigBlind: number
-  /** 0-based escalation level (blinds rise every few hands — see config/blinds). */
-  blindLevel: number
-  /** Hands dealt this tournament (drives escalation). */
+  /** Current hand number at this table. */
   handIndex: number
   /** Timeline of the previous completed hand (for the history dialog). */
   observations: Observation[]
@@ -136,14 +134,14 @@ export interface LiveHand {
   events: HandEvent[]
   /** Who has already been counted as voluntarily in. VPIP is once per hand. */
   vpip: string[]
-  /** Session tendency counters, plus the baselines their deltas flush against. */
+  /** Session reads plus legacy fields kept for T09.1 rollback. */
   stats: Record<string, SeatStats>
   heroFlushed: SeatStats
   castFlushed: Record<string, SeatStats>
-  /** Hand number on display. Blinds come off `hand`; the level does not. */
+  /** Hand number on display. Free tables keep the blind level at zero. */
   handIndex: number
   blindLevel: number
-  /** Daily only: draws taken from this hand's AI stream. Zero elsewhere. */
+  /** Zero for free tables. Still present so T09.1 can read this snapshot. */
   aiDraws: number
 }
 
@@ -158,7 +156,6 @@ export interface TableSnapshot {
   heroLow: number
   reads?: TableMemory
   dialogue?: TalkMemory
-  start?: typeof handStart
   live?: LiveHand
 }
 let currentEvents: HandEvent[] = []
@@ -166,18 +163,13 @@ let heroLowTide = Infinity
 let tableReads: TableMemory = createTableMemory()
 let seatStatsLive: Record<string, SeatStats> = {}
 let heroTendencyFlushed: SeatStats = emptySeatStats()
-let handStart: { stacks: Record<string, number>; committed: Record<string, number>; pot: number } =
-  {
-    stacks: {},
-    committed: {},
-    pot: 0,
-  }
+
 let castFlushed: Record<string, SeatStats> = {}
 const TALK_MIN_GAP_HANDS = 4
 let lastTalkHand = -TALK_MIN_GAP_HANDS
 
 function maybeTalk(
-  kind: 'seat' | 'win' | 'bust' | 'read',
+  kind: 'seat' | 'win' | 'read',
   seat: SeatMeta | undefined,
   handIndex: number,
   chance: number,
@@ -238,9 +230,6 @@ function recordStep(prev: HandState, action: Action, next: HandState) {
       playerName: actor.name,
       type: action.type,
       amount,
-      pot: potSize(next),
-      stacks: Object.fromEntries(next.players.map((p) => [p.id, p.stack])),
-      committed: Object.fromEntries(next.players.map((p) => [p.id, p.committedThisStreet])),
     })
 
     // Tendencies (feeds the reads in the player dialog).
@@ -393,8 +382,7 @@ export const useGame = create<GameState>((set, get) => {
         previous ? [`${previous.id}：${previous.line}`] : [],
       )
       if (!data) return cancelChat('牌局已变化')
-      if (venue.free && !previous && !data.history.length)
-        data.recollection = recall(persona.id, event)
+      if (!previous && !data.history.length) data.recollection = recall(persona.id, event)
       const name = characterById(persona.id)!.name
       trace({ phase: 'request', name, context: chatPrompt(data).data })
       topic.timer = setTimeout(() => cancelChat('对话超时'), 3500)
@@ -433,7 +421,7 @@ export const useGame = create<GameState>((set, get) => {
     if (dialogue.offered) snapshot.dialogue = dialogue
     const spec = get().venue?.free
     if (!spec) return
-    if (!saveFree({ spec, snapshot: { ...snapshot, memoryHand, start: handStart } }))
+    if (!saveFree({ spec, snapshot: { ...snapshot, memoryHand } }))
       set({ freeNotice: '最新进度未保存，请检查本机存储或其他标签页。' })
   }
 
@@ -453,7 +441,7 @@ export const useGame = create<GameState>((set, get) => {
    * stacks back, so the chips still in front of players live on `hand` alone.
    */
   function saveLiveHand() {
-    const { venue, hand, seats, buttonSeatId, handIndex, blindLevel } = get()
+    const { venue, hand, seats, buttonSeatId, handIndex } = get()
     if (!venue || !hand || !buttonSeatId) return
     persistHand({
       venueId: venue.id,
@@ -465,7 +453,7 @@ export const useGame = create<GameState>((set, get) => {
       heroLow: heroLowTide,
       reads: tableReads,
       live: {
-        ...(venue.free ? { observations: get().observations } : {}),
+        observations: get().observations,
         hand,
         events: currentEvents.slice(),
         vpip: [...vpipThisHand],
@@ -473,7 +461,7 @@ export const useGame = create<GameState>((set, get) => {
         heroFlushed: { ...heroTendencyFlushed },
         castFlushed: { ...castFlushed },
         handIndex,
-        blindLevel,
+        blindLevel: 0,
         aiDraws: 0,
       },
     })
@@ -487,41 +475,32 @@ export const useGame = create<GameState>((set, get) => {
       configs.findIndex((c) => c.id === buttonSeatId),
     )
     const { venue, handIndex } = get()
-    if (venue?.free) memoryHand = token()
-    const blinds = { smallBlind: venue!.smallBlind, bigBlind: venue!.bigBlind, level: 0 }
+    if (!venue) return
+    memoryHand = token()
+    const { smallBlind, bigBlind } = venue
     const hand = startHand({
       seats: configs,
       buttonIndex,
-      smallBlind: blinds.smallBlind,
-      bigBlind: blinds.bigBlind,
+      smallBlind,
+      bigBlind,
       rng: cryptoRng,
       variant: 'holdem',
     })
     sound.play('deal', { fast: pace.read() === 'quick' })
     currentEvents = []
-    // The table as the cards land, before anybody has acted: stacks after the
-    // blinds, and the blinds themselves sitting in front. The review's first
-    // step draws from this — without it the felt opens on stacks of zero and an
-    // empty pot, because nothing had been recorded yet.
-    handStart = {
-      stacks: Object.fromEntries(hand.players.map((p) => [p.id, p.stack])),
-      committed: Object.fromEntries(hand.players.map((p) => [p.id, p.committedThisStreet])),
-      pot: potSize(hand),
-    }
     vpipThisHand = new Set()
     for (const c of configs) statsFor(c.id).handsDealt++
     set({
       hand,
       observations: [],
-      ...(venue?.free ? { seats: get().seats.map((s) => ({ ...s, lastMove: undefined })) } : {}),
+      seats: get().seats.map((s) => ({ ...s, lastMove: undefined })),
       status: 'playing',
       talk: null,
       spoken: null,
       seatStats: { ...seatStatsLive },
       buttonSeatId: configs[buttonIndex].id,
-      smallBlind: blinds.smallBlind,
-      bigBlind: blinds.bigBlind,
-      blindLevel: blinds.level,
+      smallBlind,
+      bigBlind,
       handIndex: handIndex + 1,
       fastForward: null,
       freeNotice: null,
@@ -554,7 +533,7 @@ export const useGame = create<GameState>((set, get) => {
     const folded = hero?.status === 'folded'
     const accelerated = folded && afterFold.read() === 'classic'
     const fast = () => folded && (get().fastForward ?? afterFold.read() === 'fast')
-    const delay = 0
+
     const started = performance.now()
 
     set({ aiThinkingId: toAct.id, heroEquity: null })
@@ -581,11 +560,11 @@ export const useGame = create<GameState>((set, get) => {
       const index = get().handIndex
       const persona = useModel ? personaFor(actor, false) : undefined
       const longReads =
-        venue.free && persona && decisionMode.read() === 'assisted'
+        persona && decisionMode.read() === 'assisted'
           ? hints(cur, get().seats, persona.id)
           : undefined
       informed = longReads ? turn : undefined
-      const observe = !!venue.free && observeMoves.read() === 'on'
+      const observe = observeMoves.read() === 'on'
       const result = useModel
         ? await requestSeatMove(
             cur,
@@ -593,7 +572,7 @@ export const useGame = create<GameState>((set, get) => {
             current,
             model,
             persona,
-            venue.free && decisionMode.read() === 'assisted' ? tableReads : undefined,
+            decisionMode.read() === 'assisted' ? tableReads : undefined,
             longReads,
             observe,
           )
@@ -693,7 +672,7 @@ export const useGame = create<GameState>((set, get) => {
       saveLiveHand()
       progress()
       offerChat(cur, next, accelerated || fast())
-    }, delay)
+    }, 0)
   }
 
   function finishHand() {
@@ -732,13 +711,12 @@ export const useGame = create<GameState>((set, get) => {
     )
       set({ freeNotice: '本手战绩未保存，请检查本机存储。' })
     remember(hand, seats, venue.free.profiles, memoryHand)
-    finishCashHand(hand, nextSeats, stackById, won, potSize(hand))
+    finishFreeHand(hand, nextSeats, stackById, potSize(hand))
   }
-  function finishCashHand(
+  function finishFreeHand(
     hand: HandState,
     nextSeats: SeatMeta[],
     stackById: Map<string, number>,
-    _heroWon: boolean,
     pot: number,
   ) {
     const venue = get().venue!
@@ -749,8 +727,8 @@ export const useGame = create<GameState>((set, get) => {
     )
     if (!humanAlive) {
       clearTimers()
-      // Nothing to resume — the buy-in is spent; a refresh re-seats fresh.
-      if (venue.free) saveFree({ spec: venue.free })
+      // Keep the last configuration without a live hand.
+      saveFree({ spec: venue.free })
       set({
         seats: rebought,
         hand,
@@ -813,7 +791,6 @@ export const useGame = create<GameState>((set, get) => {
     message: null,
     smallBlind: 0,
     bigBlind: 0,
-    blindLevel: 0,
     handIndex: 0,
     lastHand: null,
     observations: [],
@@ -822,7 +799,7 @@ export const useGame = create<GameState>((set, get) => {
     talk: null,
     spoken: null,
     sitDown: (venue, human) => {
-      sound.table(!!venue.free)
+      sound.table(true)
       clearTimers()
       const stack = venue.startingStack
       heroLowTide = stack
@@ -872,7 +849,6 @@ export const useGame = create<GameState>((set, get) => {
         aiThinkingId: null,
         smallBlind: venue.smallBlind,
         bigBlind: venue.bigBlind,
-        blindLevel: 0,
         handIndex: 0,
         lastHand: null,
         observations: [],
@@ -889,7 +865,7 @@ export const useGame = create<GameState>((set, get) => {
     },
 
     resumeTable: (venue, snapshot) => {
-      sound.table(!!venue.free)
+      sound.table(true)
       clearTimers()
       const live = snapshot.live
       heroLowTide = snapshot.heroLow
@@ -923,7 +899,6 @@ export const useGame = create<GameState>((set, get) => {
         aiThinkingId: null,
         smallBlind: venue.smallBlind,
         bigBlind: venue.bigBlind,
-        blindLevel: 0,
         handIndex: snapshot.handIndex,
         lastHand: null,
         observations: [],
@@ -932,7 +907,7 @@ export const useGame = create<GameState>((set, get) => {
         spoken: null,
       })
       memoryHand = snapshot.memoryHand ?? token()
-      if (snapshot.start) handStart = snapshot.start
+
       if (
         live &&
         !snapshot.memoryHand &&
@@ -945,12 +920,11 @@ export const useGame = create<GameState>((set, get) => {
       }
       set({
         hand: live.hand,
-        observations: venue.free ? (live.observations ?? []) : [],
+        observations: live.observations ?? [],
         buttonSeatId: snapshot.buttonSeatId,
         handIndex: live.handIndex,
         smallBlind: live.hand.smallBlind,
         bigBlind: live.hand.bigBlind,
-        blindLevel: live.blindLevel,
         seatStats: { ...seatStatsLive },
       })
       progress()
@@ -995,11 +969,7 @@ export const useGame = create<GameState>((set, get) => {
       set({ hand: next, heroEquity: null })
       saveLiveHand()
       progress()
-      offerChat(
-        hand,
-        next,
-        !!get().venue?.free && action.type === 'fold' && afterFold.read() !== 'watch',
-      )
+      offerChat(hand, next, action.type === 'fold' && afterFold.read() !== 'watch')
     },
 
     nextHand: dealNextHand,
@@ -1020,7 +990,6 @@ export const useGame = create<GameState>((set, get) => {
         message: null,
         smallBlind: 0,
         bigBlind: 0,
-        blindLevel: 0,
         handIndex: 0,
         lastHand: null,
         observations: [],
@@ -1084,7 +1053,6 @@ function buildHandRecord(
     smallBlind: number
     bigBlind: number
     heroStackBefore: number
-    seats: SeatMeta[]
   },
 ): HandRecord {
   const showdown = hand.result?.showdown === true
@@ -1107,15 +1075,6 @@ function buildHandRecord(
     events: currentEvents,
     community: hand.community.slice(),
     reveals,
-    seats: ctx.seats.map((s) => ({ id: s.id, name: s.name, avatar: s.avatar })),
-    buttonId: hand.players[hand.buttonIndex]?.id,
-    start: handStart,
-    // A Mystery Card that never turned over stays off the record: nobody saw
-    // it. The player's one visible card is still theirs to see again.
-    hole: hand.players
-      .filter((p) => p.hole.length >= 2 || (hand.mystery && p.id === HUMAN_ID && p.hole.length > 0))
-      .map((p) => ({ playerId: p.id, cards: p.hole.slice() })),
-    ...(hand.mystery ? { mystery: true } : {}),
     summary: describeResult(hand),
     heroDelta:
       (hand.players.find((p) => p.id === HUMAN_ID)?.stack ?? ctx.heroStackBefore) -

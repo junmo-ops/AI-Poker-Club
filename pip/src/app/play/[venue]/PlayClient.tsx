@@ -26,11 +26,7 @@ export function PlayClient() {
     window.addEventListener('beforeunload', pause)
     window.addEventListener('pagehide', pause)
     window.addEventListener('pageshow', resume)
-    if (
-      useGame.getState().venue?.id === venueId &&
-      (venueId !== FREE_ID || started.current === venueId)
-    )
-      resume()
+    if (useGame.getState().venue?.id === venueId && started.current === venueId) resume()
     const visibility = () => {
       if (venueId === FREE_ID) document.hidden ? pause() : resume()
     }

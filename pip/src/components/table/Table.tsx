@@ -21,7 +21,7 @@ import { ActionRow } from './ActionRow'
 import { nextUp } from '@/lib/nextUp'
 import { deviceId } from '@/lib/sync/client'
 import { HeroCards, HeroPanel, TableStyleContext } from './parts'
-import './club.css'
+
 import { clubCenter, clubStations } from './clubLayout'
 import { FeltSeat } from './seat'
 import { TableFelt, TableRoom } from './surface'
@@ -525,7 +525,7 @@ export function Table() {
       </div>
       <HeroPanel
         club={club}
-        rating
+        rating={!free}
         hero={hero}
         avatar={heroMeta.avatar}
         hand={hand}
@@ -564,7 +564,8 @@ export function Table() {
             showWordmark={false}
             // The first game: onboarding offers the account right after it,
             // so the bar doesn't as well.
-            account={venue.id !== WELCOME_TABLE.id}
+            club={free}
+            account={!free && venue.id !== WELCOME_TABLE.id}
             onBack={() => {
               pauseFree(true)
               setLeaveOpen(true)
@@ -711,7 +712,7 @@ export function Table() {
                 />
                 <div className="flex w-44">
                   <HeroPanel
-                    rating
+                    rating={!free}
                     hero={hero}
                     avatar={heroMeta.avatar}
                     hand={hand}
@@ -746,7 +747,10 @@ export function Table() {
             onConfirm={
               venue.free
                 ? () => {
-                    if (venue.free) saveFree({ spec: venue.free })
+                    if (venue.free && !saveFree({ spec: venue.free })) {
+                      window.alert('无法更新存档，请检查本机存储或其他标签页。')
+                      return
+                    }
                     goHome()
                   }
                 : cashOutAndLeave
@@ -814,7 +818,7 @@ export function Table() {
                   title="筹码用完了"
                   subtitle={
                     venue.free
-                      ? '本桌已结束，大厅筹码不受影响。'
+                      ? '本桌已结束，可以再开一桌。'
                       : '牌局还在继续，可以重新买入，也可以结束本局。'
                   }
                   onPeek={peek}
@@ -1091,7 +1095,7 @@ function EndOverlay({
                   : 'rounded-2xl bg-white px-8 py-3.5 font-semibold text-black transition hover:bg-white/90 active:scale-[0.98]',
               )}
             >
-              返回牌场
+              返回俱乐部
             </button>
           )}
         </div>

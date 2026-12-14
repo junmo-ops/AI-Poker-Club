@@ -1,13 +1,10 @@
 'use client'
 
-import Link from 'next/link'
-import { useEffect, useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { useState } from 'react'
+import { Shell, StorageWarning, useModels } from '@/components/club/Shell'
 import { ChevronDown } from 'lucide-react'
-import { SectionScreen } from '@/components/menu/SectionScreen'
-import { useRequireProfile } from '@/components/menu/useRequireProfile'
 import { PlayerAvatar } from '@/components/PlayerAvatar'
-import { Splash } from '@/components/Splash'
+
 import { Segmented } from '@/components/ui/segmented'
 import {
   tables,
@@ -24,44 +21,34 @@ import {
   type FreeSpec,
   type PublicModel,
 } from '@/config/freeTable'
-import { loadFree, saveFree } from '@/lib/freeSave'
+import { beginFree, readSlot } from '@/lib/freeSave'
 
 export default function Page() {
-  const ready = useRequireProfile()
-  const [models, setModels] = useState<PublicModel[] | null>(null)
-  useEffect(() => {
-    const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), 4000)
-    let active = true
-    fetch('/api/models', { cache: 'no-store', signal: controller.signal })
-      .then(async (r) => (r.ok ? (await r.json()).models : []))
-      .then((list) => {
-        if (active) setModels(Array.isArray(list) ? list : [])
-      })
-      .catch(() => {
-        if (active) setModels([])
-      })
-      .finally(() => clearTimeout(timer))
-    return () => {
-      active = false
-      clearTimeout(timer)
-      controller.abort()
-    }
-  }, [])
-  if (!ready) return <Splash />
   return (
-    <SectionScreen title="自由牌桌" subtitle="无限注德州扑克 · 固定盲注，不限手数">
-      {models ? <Builder models={models} /> : <p role="status">正在获取可用模型…</p>}
-    </SectionScreen>
+    <Shell title="创建牌桌" back="/game">
+      <Create />
+    </Shell>
   )
 }
+function Create() {
+  const models = useModels()
+  const [slot] = useState(readSlot)
+  if (slot.state !== 'ok') return <StorageWarning state={slot.state} />
+  return models ? <Builder models={models} slot={slot} /> : <p role="status">正在准备牌桌…</p>
+}
 
-const modes = ['全部模型', '传统 AI', '自定义']
-function Builder({ models }: { models: PublicModel[] }) {
-  const router = useRouter()
-  const [saved] = useState(loadFree)
+const modes = ['联网', '本地', '逐座设置']
+function Builder({ models, slot }: { models: PublicModel[]; slot: ReturnType<typeof readSlot> }) {
+  const saved = slot.value
   const [spec, set] = useState<FreeSpec>(() => {
-    const base = saved?.spec ?? defaultSpec(models)
+    const previous = saved?.spec ?? defaultSpec(models)
+    // Leave the previous table intact. Only substitute missing seats in the new preview.
+    const profiles = previous.profiles.map((id) => (models.some((m) => m.id === id) ? id : null))
+    const base = {
+      ...previous,
+      profiles,
+      mode: profiles.some(Boolean) ? previous.mode : ('classic' as const),
+    }
     const atmosphere = base.atmosphere ?? 'club'
     return { ...base, atmosphere, lineup: drawGuests(atmosphere, base.seats - 1) }
   })
@@ -105,7 +92,7 @@ function Builder({ models }: { models: PublicModel[] }) {
           {mode === 'custom' ? (
             <option value="">传统 AI</option>
           ) : (
-            !id && <option value="">暂无模型</option>
+            !id && <option value="">暂无联网对手</option>
           )}
           {id && !models.some((m) => m.id === id) && (
             <option disabled value={id}>
@@ -123,22 +110,17 @@ function Builder({ models }: { models: PublicModel[] }) {
   }
   function start() {
     if (!canStart) return
-    if (saved?.snapshot && !window.confirm('新牌桌将替换未结束的自由牌桌，确认重新开桌？')) return
-    if (!saveFree({ spec, pending: true })) {
-      setError('无法保存牌桌，请检查本机存储空间。')
-      return
-    }
-    router.replace('/play/free')
+    setError(beginFree(spec, slot))
   }
   return (
-    <div className="mx-auto flex w-full max-w-lg flex-col gap-4 pb-6">
-      {saved?.snapshot && (
-        <Link
+    <div className="club-builder mx-auto flex w-full max-w-lg flex-col gap-3 pb-6">
+      {(saved?.snapshot || saved?.pending) && (
+        <a
           className="rounded-2xl border border-foreground/15 p-4 text-center font-medium"
           href="/play/free"
         >
           继续游戏 · {saved.spec.seats} 人桌
-        </Link>
+        </a>
       )}
       <div className="space-y-4 rounded-3xl border border-foreground/10 bg-foreground/[0.03] p-4">
         <Row title="人数" hint="含你在内">
@@ -163,20 +145,6 @@ function Builder({ models }: { models: PublicModel[] }) {
             }
           />
         </Row>
-        <Row title="小盲 / 大盲">
-          <Segmented
-            options={blinds.map((value) => ({ value, label: `${value / 2}/${value}` }))}
-            value={bb}
-            onPick={(bb) => set({ ...spec, bb })}
-          />
-        </Row>
-        <Row title="初始筹码" hint={`${(bb * depth).toLocaleString('zh-CN')} 筹码`}>
-          <Segmented
-            options={depths.map((value) => ({ value, label: `${value} BB` }))}
-            value={depth}
-            onPick={(depth) => set({ ...spec, depth })}
-          />
-        </Row>
       </div>
       <section className="space-y-3">
         <div className="flex items-center justify-between text-sm font-medium">
@@ -187,7 +155,7 @@ function Builder({ models }: { models: PublicModel[] }) {
             aria-pressed={atmosphere === 'legacy'}
             onClick={() => choose('legacy')}
           >
-            原有策略
+            经典风格
           </button>
         </div>
         <div className="grid grid-cols-2 gap-2">
@@ -214,74 +182,102 @@ function Builder({ models }: { models: PublicModel[] }) {
               换一批
             </button>
           </div>
-          {guests.map(({ ch, style, social }, i) => (
-            <div
-              key={ch.id}
-              className="flex items-center gap-x-2 border-t border-foreground/5 py-2 text-xs"
-            >
-              <span className="text-muted-foreground">{i + 1}</span>
-              <PlayerAvatar spec={ch.avatar} size={26} />
-              <span className="mr-auto text-sm font-medium">{ch.name}</span>
-              <div className="flex shrink-0 items-center gap-x-2 max-[370px]:flex-col max-[370px]:items-end">
-                <span>
-                  {social && ch.leisure ? levels[ch.leisure.level] : '原版'} · {style}
-                </span>
-                {social && ch.leisure && (
-                  <span className="text-muted-foreground">{motives[ch.leisure.motive]}</span>
-                )}
-              </div>
-            </div>
-          ))}
+          <ol className="preview-row">
+            {guests.map(({ ch, style, social }, i) => (
+              <li key={ch.id} className="preview-seat" aria-label={`座位 ${i + 1}`}>
+                <PlayerAvatar spec={ch.avatar} size={38} />
+                <strong>{ch.name}</strong>
+                <small>{social && ch.leisure ? levels[ch.leisure.level] : '经典'}</small>
+                <small>{style}</small>
+              </li>
+            ))}
+          </ol>
+          {guests.some((g) => g.social) && (
+            <details className="guest-motives">
+              <summary>查看牌友动机</summary>
+              {guests.map(
+                ({ ch, social }) =>
+                  social &&
+                  ch.leisure && (
+                    <p key={ch.id} className="split">
+                      {ch.name}
+                      <span>{motives[ch.leisure.motive]}</span>
+                    </p>
+                  ),
+              )}
+            </details>
+          )}
         </div>
       </section>
-      <Row
-        title="AI 对手"
-        hint={mode === 'all' ? '全部使用大模型' : mode === 'classic' ? '本地决策' : '逐座位设置'}
-      >
-        <Segmented
-          options={modes.map((label, value) => ({ label, value }))}
-          value={current}
-          onPick={select}
-        />
-      </Row>
-      {mode === 'custom' && (
-        <div className="divide-y divide-foreground/10">
-          {profiles.map((_, i) => (
-            <div key={`ai${i}`}>{modelPicker(i)}</div>
-          ))}
+      <details className="panel">
+        <summary>
+          高级设置 · 盲注 {bb / 2}/{bb} · {bb * depth} 筹码
+        </summary>
+        <div className="grid gap-4 pt-4">
+          <Row title="小盲 / 大盲">
+            <Segmented
+              options={blinds.map((value) => ({ value, label: `${value / 2}/${value}` }))}
+              value={bb}
+              onPick={(bb) => set({ ...spec, bb })}
+            />
+          </Row>
+          <Row title="初始筹码" hint={`${(bb * depth).toLocaleString('zh-CN')} 筹码`}>
+            <Segmented
+              options={depths.map((value) => ({ value, label: `${value} BB` }))}
+              value={depth}
+              onPick={(depth) => set({ ...spec, depth })}
+            />
+          </Row>
+          <Row
+            title="AI 对手"
+            hint={
+              mode === 'all' ? '全部使用大模型' : mode === 'classic' ? '本地决策' : '逐座位设置'
+            }
+          >
+            <Segmented
+              options={modes.map((label, value) => ({ label, value }))}
+              value={current}
+              onPick={select}
+            />
+          </Row>
+          {mode === 'custom' && (
+            <div className="divide-y divide-foreground/10">
+              {profiles.map((_, i) => (
+                <div key={`ai${i}`}>{modelPicker(i)}</div>
+              ))}
+            </div>
+          )}
+          {mode === 'all' && (
+            <details className="group rounded-2xl border border-foreground/10 px-4">
+              <summary className="flex cursor-pointer list-none items-center gap-2 py-3 text-sm">
+                联网对手
+                <span className="ml-auto truncate text-muted-foreground">
+                  {models.find((m) => m.id === profiles[0])?.name ?? '暂无联网对手'}
+                </span>
+                <ChevronDown className="size-4 shrink-0 group-open:rotate-180" />
+              </summary>
+              {modelPicker(0)}
+            </details>
+          )}
         </div>
-      )}
-      {mode === 'all' && (
-        <details className="group rounded-2xl border border-foreground/10 px-4">
-          <summary className="flex cursor-pointer list-none items-center gap-2 py-3 text-sm">
-            高级配置
-            <span className="ml-auto truncate text-muted-foreground">
-              {models.find((m) => m.id === profiles[0])?.name ?? '暂无模型'}
-            </span>
-            <ChevronDown className="size-4 shrink-0 group-open:rotate-180" />
-          </summary>
-          {modelPicker(0)}
-        </details>
-      )}
-      {(!models.length || missing) && (
-        <p role="status" className="text-sm">
-          {!models.length
-            ? '暂无可用模型，请检查服务端配置。可使用传统 AI 开桌。'
-            : '已保存的模型不可用，请重新选择。'}
-          {saved?.snapshot && '继续原桌时，不可用的模型将降级为传统 AI。'}
+      </details>
+      {saved?.spec.profiles.some((id) => id && !models.some((m) => m.id === id)) && (
+        <p className="muted">
+          上次部分联网对手不可用，新桌预览已改由本地对手接替。原桌设置不会改变。
         </p>
       )}
-      <p className="text-xs leading-relaxed text-muted-foreground">
-        独立虚拟筹码，不影响大厅筹码或战绩。
-        {profiles.some(Boolean) && '模型按行动调用，可能产生 API 费用。'}
+      <p className="connection">
+        {missing
+          ? '所选对手暂不可用，请在高级设置中改用本地对手。'
+          : profiles.some(Boolean)
+            ? '联网对手会收到自己的底牌和公开牌局信息。'
+            : models.length
+              ? '仅使用本地对手。'
+              : '联网暂不可用，本桌将使用本地对手。'}
       </p>
       {error && <p role="alert">{error}</p>}
-      <button
-        disabled={!canStart}
-        onClick={start}
-        className="rounded-2xl bg-primary p-3.5 font-semibold text-primary-foreground disabled:opacity-40"
-      >
-        {saved?.snapshot ? '重新开桌' : '开始游戏'} · {seats} 人桌
+      <button disabled={!canStart} onClick={start} className="gold">
+        {saved?.snapshot || saved?.pending ? '重新开桌' : '开始游戏'} · {seats} 人桌
       </button>
     </div>
   )

@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
-import { FeltBackdrop } from '@/components/FeltBackdrop'
+import '@/components/table/club.css'
+import '@/components/club/shell.css'
 import { TEXT_SCALE_BOOT_SCRIPT, TextScaleProvider } from '@/components/text-scale-provider'
 import { AppBoot } from '@/components/AppBoot'
-import { SyncConflictDialog } from '@/components/settings/SyncConflictDialog'
 import { UpdatePrompt } from '@/components/UpdatePrompt'
 import { InstallBanner } from '@/components/InstallBanner'
 import { INSTALL_BOOT_SCRIPT } from '@/lib/installBanner'
@@ -19,43 +19,17 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 })
 
-// Anonymous, cookieless analytics (Umami). Baked in at build time and loaded
-// only in production when the website id is configured — dev/test/preview stay
-// clean, and there's no tag at all until the id is set in the Pages env.
-const UMAMI_ID = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID
-const UMAMI_SRC = process.env.NEXT_PUBLIC_UMAMI_SRC ?? 'https://cloud.umami.is/script.js'
-
 export const metadata: Metadata = {
-  // Required so static-export OG/Twitter image URLs resolve to absolute links.
-  metadataBase: new URL('https://playpip.io'),
-  // Feed discovery for readers — emitted as a <link rel="alternate"> on every page.
-  alternates: { types: { 'application/rss+xml': 'https://playpip.io/rss.xml' } },
+  metadataBase: new URL(process.env.NEXT_PUBLIC_CLUB_ORIGIN || 'http://localhost:8788'),
   applicationName: 'AI 扑克俱乐部',
   title: 'AI Poker Club · AI 扑克俱乐部',
-  description: '在浏览器中与 AI 常客打德州扑克，使用虚拟筹码。',
+  description: '在浏览器中与 AI 常客打德州扑克，使用虚拟筹码，无需注册。',
   // Safari's Smart App Banner is not set here: pages opt in with APP_BANNER
   // (config/site.ts), so it never shows at a table or in the welcome steps.
   appleWebApp: {
     capable: true,
     title: 'AI 扑克俱乐部',
     statusBarStyle: 'black-translucent',
-  },
-  // The og/twitter image comes from `app/opengraph-image.tsx` — Next wires it
-  // into `openGraph.images` + `twitter.images` automatically.
-  openGraph: {
-    type: 'website',
-    siteName: 'Pip',
-    url: 'https://playpip.io',
-    title: '轻松玩德州扑克',
-    description: '与 AI 同桌的开源德州扑克，使用虚拟筹码，无需注册。',
-    locale: 'zh_CN',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    site: '@playpipio',
-    creator: '@playpipio',
-    title: '轻松玩德州扑克',
-    description: '开源德州扑克，虚拟筹码，无需注册。',
   },
 }
 
@@ -97,29 +71,11 @@ export default function RootLayout({
             for InstallBanner and counts the visit. */}
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: static, self-authored boot script */}
         <script dangerouslySetInnerHTML={{ __html: INSTALL_BOOT_SCRIPT }} />
-        <FeltBackdrop />
+
         <InstallBanner />
         <TextScaleProvider>{children}</TextScaleProvider>
         <AppBoot />
-        <SyncConflictDialog />
         <UpdatePrompt />
-        {/* Umami's standard cookieless tag. Cross-origin, so the offline SW
-            ignores it; fire-and-forget, so a blocked/failed load is harmless.
-
-            data-exclude-hash is not housekeeping. Supabase returns an auth
-            session in the URL fragment (see lib/sync/client.ts), so without it
-            a confirm or password-reset landing records the player's access
-            token (which carries their email address) as a page path. The
-            attribute makes Umami blank the fragment on the page URL, the
-            referrer, and SPA navigations alike, before anything is sent.
-
-            Search params are deliberately NOT excluded: campaign attribution
-            reads utm_* from the query, and nothing secret arrives there today.
-            If sync ever moves to the PKCE flow the code lands in the query
-            instead, and this decision has to be revisited (technology#30). */}
-        {process.env.NODE_ENV === 'production' && UMAMI_ID && (
-          <script defer src={UMAMI_SRC} data-website-id={UMAMI_ID} data-exclude-hash="true" />
-        )}
       </body>
     </html>
   )

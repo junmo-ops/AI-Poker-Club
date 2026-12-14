@@ -1,16 +1,6 @@
 'use client'
 
-import { MembershipSection } from '@/components/settings/MembershipSection'
-import { NotificationsGroup } from '@/components/settings/SlowGamesSection'
-import { AccountGroup } from '@/components/settings/SyncSection'
-import { DeleteAccount } from '@/components/settings/AccountRows'
-import {
-  AboutLine,
-  DisplayGroup,
-  ResetButton,
-  SoundGroup,
-  TableGroup,
-} from '@/components/settings/sections'
+import { DisplayGroup, SoundGroup, TableGroup } from './sections'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 
 /**
@@ -37,12 +27,6 @@ export function SettingsDialog({
           <DisplayGroup />
           <SoundGroup />
           <TableGroup />
-          <NotificationsGroup />
-          <MembershipSection />
-          <AccountGroup />
-          <ResetButton />
-          <DeleteAccount />
-          <AboutLine />
         </div>
       </DialogContent>
     </Dialog>

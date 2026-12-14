@@ -1,25 +1,10 @@
-<p align="center">
-  <img src="docs/assets/pip-logo.png" width="72" alt="pip logo" />
-</p>
+# AI Poker Club · Web / PWA
 
-<h1 align="center">pip</h1>
+从 `/game` 进入俱乐部，`/game/free` 创建牌桌，`/play/free` 继续游戏。开发环境用 `pnpm dev`，本机模型服务见[仓库说明](../README.md)。保留 [Pip MIT 许可](LICENSE)和[第三方许可](public/club-notices.txt)。
 
-<p align="center">
-  <b>Texas Hold'em against AI, or with your friends. No real money,<br/>
-  open source down to the shuffle.</b>
-</p>
+## Pip 上游资料
 
-<p align="center">
-  <a href="https://playpip.io"><b>▶ Play at playpip.io</b></a> · no signup, nothing to install
-</p>
-
-<p align="center">
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-111111" /></a>
-  <img alt="Static export" src="https://img.shields.io/badge/deploy-static-111111" />
-  <a href="https://playpip.io"><img alt="Live" src="https://img.shields.io/badge/live-playpip.io-111111" /></a>
-  <a href="https://github.com/playpip/pip-web/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/playpip/pip-web?style=flat&color=111111&labelColor=555555" /></a>
-  <a href="https://pwa.directory/directory/pip"><img alt="Listed on pwa.directory" src="https://pwa.directory/badge.svg" width="152" height="20" /></a>
-</p>
+以下保留上游历史资料供维护者查阅。原有场馆、联机、账号和发行说明不适用于本项目的独立使用路径。
 
 <p align="center">
   <img src="docs/assets/hero-hand.gif" width="640" alt="A hand of Pip at The Pub: flopping a flush, the win-% climbing, and taking the pot at showdown" />

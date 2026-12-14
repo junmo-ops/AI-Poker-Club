@@ -7,6 +7,7 @@
 
 import { freeOpponents } from '@/config/freeTable'
 import { remember, token, hints, recall, onMemoryReset } from '@/lib/llm/longMemory'
+import { recordFreeHand } from '@/lib/freeStats'
 import { saveFree } from '@/lib/freeSave'
 import { seatProfiles } from '@/lib/llm/seats'
 import type { Observation } from '@/lib/llm/observation'
@@ -817,7 +818,7 @@ export const useGame = create<GameState>((set, get) => {
     const spec = get().venue?.free
     if (!spec) return saveTableSnapshot(snapshot)
     if (!saveFree({ spec, snapshot: { ...snapshot, memoryHand, start: handStart } }))
-      set({ freeNotice: '本机存储不足，最新进度未保存' })
+      set({ freeNotice: '最新进度未保存，请检查本机存储或其他标签页。' })
   }
 
   /** Seat configs (id/name/stack) for players still holding chips, in seat order. */
@@ -1139,10 +1140,10 @@ export const useGame = create<GameState>((set, get) => {
             ? '已弃牌 · 传统 AI 加速结算'
             : source === 'fallback'
               ? result?.reason === 'quota'
-                ? '模型调用已达限额，本次由传统 AI 代打'
-                : '模型调用失败，本次由传统 AI 代打'
+                ? '联网次数已用完，本次由传统 AI 接替'
+                : '联网暂不可用，本次由传统 AI 接替'
               : result?.backup
-                ? `本次由备用模型 ${result.backup} 决策`
+                ? '已切换至备用对手'
                 : null,
         })
       } else set({ hand: next })
@@ -1200,6 +1201,12 @@ export const useGame = create<GameState>((set, get) => {
           bb: potSize(hand) / hand.bigBlind,
           fast: tableTempo(hand) === 0,
         })
+      if (
+        result &&
+        hand.players.some((p) => p.id === HUMAN_ID) &&
+        !recordFreeHand(memoryHand, hand.bigBlind, record.heroDelta)
+      )
+        set({ freeNotice: '本手战绩未保存，请检查本机存储。' })
       remember(hand, seats, venue.free.profiles, memoryHand)
       finishCashHand(hand, nextSeats, stackById, won, potSize(hand))
       return
@@ -1903,6 +1910,12 @@ export const useGame = create<GameState>((set, get) => {
       if (venue.free) {
         memoryHand = snapshot.memoryHand ?? token()
         if (snapshot.start) handStart = snapshot.start
+        if (
+          live &&
+          !snapshot.memoryHand &&
+          !saveFree({ spec: venue.free, snapshot: { ...snapshot, memoryHand } })
+        )
+          set({ freeNotice: '无法保存本手标识，请检查本机存储。' })
       } else if (reviewableVenue(venue)) {
         const open = loadReview()
         if (!open || open.venueId !== venue.id || open.endedAt !== null) startReviewSession(venue)

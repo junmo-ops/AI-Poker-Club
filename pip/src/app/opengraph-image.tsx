@@ -14,8 +14,7 @@ export const contentType = ogContentType
 export default function Image() {
   return ogImage({
     eyebrow: 'SINGLE-PLAYER TEXAS HOLD’EM',
-    lines: ['Poker without', 'the casino.'],
-    subtitle:
-      'Real Hold’em vs AI, wrapped in a calm, modern app. Play money, no account needed, open source.',
+    lines: ['AI Poker', 'Club'],
+    subtitle: 'Texas Hold’em with familiar faces. Play chips only. No account needed.',
   })
 }

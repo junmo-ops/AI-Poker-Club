@@ -87,14 +87,17 @@ export function PlayerDialog({
         <div className="mt-1 grid grid-cols-2 gap-2">
           <Stat label="桌上筹码" value={money(stack)} />
           {free ? (
-            <Stat label={`座位 ${index + 1} · 配置`} value={model ? `模型 ${model}` : '传统 AI'} />
+            <Stat
+              label={`座位 ${index + 1}`}
+              value={model ? (observe ? `模型 ${model}` : '联网牌友') : '本地牌友'}
+            />
           ) : (
             <Stat label="筹码总额" value={money(seat.bankroll ?? 0)} />
           )}
         </div>
 
         {free && open && !seat.isHuman && <ObservationPanel id={seat.id} />}
-        {free && !observe && seat.lastMove && (
+        {free && observe && seat.lastMove && (
           <p className="text-center text-xs text-muted-foreground">
             上次行动 ·{' '}
             {seat.lastMove.source === 'classic'

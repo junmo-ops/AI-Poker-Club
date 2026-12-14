@@ -30,14 +30,10 @@ export function firstSeatHref(): string {
   return `/play/${nextUp(profile, deviceId()).venue.id}`
 }
 
-/**
- * Make sure this browser has a player, making a placeholder one if not. Only
- * for a scanned transfer QR, which needs a lobby to restore into; every other
- * way in without a player goes through `/welcome`.
- */
-export function ensurePlayer(): void {
+/** Preserve the local identity. A fresh club visit can supply a suggested name. */
+export function ensurePlayer(name = DEFAULT_PLAYER_NAME): void {
   const profile = useProfile.getState()
   if (profile.created && profile.avatar) return
-  if (!profile.created) profile.createProfile(DEFAULT_PLAYER_NAME, randomAvatar())
+  if (!profile.created) profile.createProfile(name, randomAvatar())
   else profile.setAvatar(randomAvatar())
 }

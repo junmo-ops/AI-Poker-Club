@@ -9,6 +9,7 @@ import { Flair } from '@/components/Flair'
 import { ProfileDialog } from '@/components/profile/ProfileDialog'
 import { SettingsDialog } from '@/components/settings/SettingsDialog'
 import { AccountBarButton } from '@/components/settings/AccountOffer'
+import { Appearance } from '@/components/club/Appearance'
 import { StyleDialog } from '@/components/settings/StyleDialog'
 import { SocialBell } from '@/components/social/SocialBell'
 import { SidebarDrawer } from '@/components/nav/Sidebar'
@@ -54,6 +55,7 @@ export function AppBar({
   showWordmark = true,
   chrome = true,
   account = true,
+  club = false,
   settings = 'sheet',
   style = true,
   nav = false,
@@ -70,6 +72,7 @@ export function AppBar({
   chrome?: boolean
   /** The signed-out account button. Off on the welcome table. */
   account?: boolean
+  club?: boolean
   /** What the gear opens. */
   settings?: 'sheet' | 'page' | 'none'
   /** The Style button. Off at a multiplayer table on a phone, where the bar is short of room; the sidebar has it. */
@@ -264,7 +267,11 @@ export function AppBar({
       {nav && <SidebarDrawer open={menuOpen} onOpenChange={setMenuOpen} />}
       {chrome && !nav && (
         <>
-          <StyleDialog open={styleOpen} onOpenChange={setStyleOpen} />
+          {club ? (
+            <Appearance open={styleOpen} onOpenChange={setStyleOpen} />
+          ) : (
+            <StyleDialog open={styleOpen} onOpenChange={setStyleOpen} />
+          )}
           {settings === 'sheet' && (
             <SettingsDialog open={settingsOpen} onOpenChange={setSettingsOpen} />
           )}

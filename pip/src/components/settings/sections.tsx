@@ -75,7 +75,7 @@ export function TableGroup() {
     <SettingsGroup label="牌桌设置">
       <PreferenceRow title="游戏节奏" pref={pace} labels={['快速', '标准', '沉浸']} />
       <PreferenceRow
-        title="自由桌模型决策"
+        title="对手决策方式"
         pref={decisionMode}
         labels={['新版', '原版']}
         hint={['翻牌后参考牌力估算，牌风随局面调整', '沿用原有角色描述，不提供牌力估算']}
@@ -284,9 +284,7 @@ function ModelTalkRow() {
       icon={MessageCircle}
       tint="green"
       label="AI 动态对话"
-      hint={
-        master ? '牌友会聊几句，额外消耗模型额度。关闭后保留预设台词。' : '开启牌桌闲聊后可用。'
-      }
+      hint={master ? '牌友会聊几句，需要联网。关闭后保留预设台词。' : '开启牌桌闲聊后可用。'}
       checked={master && enabled}
       disabled={!master}
       onChange={() => {
@@ -448,7 +446,7 @@ export function AboutLine() {
   )
 }
 
-function ObserverSwitches() {
+export function ObserverSwitches() {
   const cards = useSyncExternalStore(subscribeTalk, showCards.read, showCards.server) === 'on'
   const moves = useSyncExternalStore(subscribeTalk, observeMoves.read, observeMoves.server) === 'on'
   return (
@@ -461,10 +459,21 @@ function ObserverSwitches() {
       />
       <SwitchRow
         label="观察 AI 决策"
-        hint="自由桌从下次模型请求起附带简短摘要，可能提及底牌。点头像或上一手查看。"
+        hint="从下次联网行动起提供说明，可能透露底牌。点头像或上一手查看。"
         checked={moves}
         onChange={() => observeMoves.pick(moves ? 0 : 1)}
       />
+      {(cards || moves) && (
+        <button
+          className="w-full py-3 text-sm"
+          onClick={() => {
+            showCards.pick(0)
+            observeMoves.pick(0)
+          }}
+        >
+          恢复正常视角
+        </button>
+      )}
     </>
   )
 }

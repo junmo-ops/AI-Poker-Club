@@ -11,16 +11,51 @@ import { readFileSync, writeFileSync } from 'node:fs'
 
 const SW = new URL('../out/sw.js', import.meta.url)
 
-const hash = createHash('sha256')
-for (const path of ['game.html', 'play/free.html', 'sw.js', 'manifest.webmanifest']) {
-  hash.update(readFileSync(new URL(`../out/${path}`, import.meta.url)))
-}
-const buildId = hash.digest('hex').slice(0, 16)
-
 const src = readFileSync(SW, 'utf8')
-if (!src.includes('__BUILD_ID__')) {
-  console.warn('stamp-sw: no __BUILD_ID__ placeholder in out/sw.js — nothing to stamp.')
-  process.exit(0)
+const pages = [
+  '/',
+  '/game',
+  '/game/free',
+  '/play/free',
+  '/game/me',
+  '/game/players',
+  '/stats',
+  '/settings',
+  '/welcome',
+]
+const assets = new Set([
+  '/manifest.webmanifest',
+  '/club-rail.webp',
+  '/club-grain.svg',
+  '/club-notices.txt',
+  '/icons/club-192.png',
+  '/icons/club-512.png',
+  '/audio/club/cards.wav',
+  '/audio/club/chips.wav',
+  '/audio/club/room.mp3',
+])
+const hash = createHash('sha256').update(src)
+for (const route of pages) {
+  const html = readFileSync(new URL(`${route === '/' ? 'index' : route.slice(1)}.html`, SW), 'utf8')
+  hash.update(html)
+  for (const match of html.matchAll(/href="(\/(?:favicon\.ico|icon\.svg|apple-icon\.png)[^"]*)"/g))
+    assets.add(match[1])
+  for (const match of html.matchAll(/(?:href|src)="(\/_next\/static\/[^"?]+)"/g))
+    assets.add(match[1])
 }
-writeFileSync(SW, src.replaceAll('__BUILD_ID__', buildId))
-console.log(`stamp-sw: cache keyed to pip-${buildId}`)
+for (const path of assets) hash.update(path).update(readFileSync(new URL(path.slice(1), SW)))
+const buildId = hash.digest('hex').slice(0, 16)
+if (
+  !src.includes('__CLUB_PAGES__') ||
+  !src.includes('__CLUB_ASSETS__') ||
+  !src.includes('__BUILD_ID__')
+)
+  throw Error('Missing service worker placeholders')
+writeFileSync(
+  SW,
+  src
+    .replaceAll('__BUILD_ID__', buildId)
+    .replace("'__CLUB_ASSETS__'", JSON.stringify([...assets]))
+    .replace("'__CLUB_PAGES__'", JSON.stringify(pages)),
+)
+console.log(`stamp-sw: cache keyed to pip-${buildId}, ${assets.size} assets`)

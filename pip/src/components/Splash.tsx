@@ -22,8 +22,8 @@ export function Splash() {
       <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[radial-gradient(60%_60%_at_50%_-10%,color-mix(in_oklch,var(--color-pip)_16%,transparent),transparent_70%)]" />
       <div className="flex flex-col items-center gap-4">
         <ChipMark className="size-14 motion-safe:animate-pulse" />
-        <span className="text-xl font-semibold lowercase tracking-tight text-muted-foreground">
-          Pip
+        <span className="text-xl font-semibold tracking-tight text-muted-foreground">
+          AI Poker Club
         </span>
       </div>
     </div>

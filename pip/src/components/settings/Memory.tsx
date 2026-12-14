@@ -37,7 +37,7 @@ export function MemorySettings() {
       <SwitchRow
         icon={BookOpen}
         label="长期记忆"
-        hint="自由桌按角色在本机记录公开交手。满十手后，模型会偶尔总结印象，计入调用额度。关闭后保留记录，暂停读写。"
+        hint="自由桌按角色在本机记录公开交手。满十手后，联网对手会偶尔总结印象。关闭后保留记录，暂停读写。"
         checked={on}
         onChange={() => setError(!manageMemory(on ? 'off' : 'on'))}
       />

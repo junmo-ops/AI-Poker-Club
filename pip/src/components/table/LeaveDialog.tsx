@@ -61,7 +61,7 @@ export function LeaveDialog({
           <DialogHeader>
             <DialogTitle>自由牌桌已暂停</DialogTitle>
             <DialogDescription>
-              保存离桌后，可在大厅继续游戏。结束牌局会清除本桌进度。
+              保存离桌后，可在俱乐部继续游戏。结束牌局会清除本桌进度。
             </DialogDescription>
           </DialogHeader>
           <button

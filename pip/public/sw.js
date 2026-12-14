@@ -6,7 +6,9 @@
 // hashed asset forever (see the response.ok guards below).
 // (`__BUILD_ID__` stays literal in dev, where the worker isn't registered.)
 const CACHE = 'pip-__BUILD_ID__'
-const pages = ['/game', '/play/free', '/game/free', '/settings', '/welcome']
+// Replaced at build time by scripts/stamp-sw.mjs.
+const pages = '__CLUB_PAGES__'
+const assets = '__CLUB_ASSETS__'
 const safe = (r) => r.status === 200 && !r.redirected && r.type === 'basic'
 
 // Note: no skipWaiting() here. On an update the new worker parks in "waiting"
@@ -18,9 +20,12 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE).then((cache) =>
       Promise.all(
-        pages.map(async (path) => {
+        [...pages, ...assets].map(async (path) => {
           const r = await fetch(path, { cache: 'reload' })
-          if (!safe(r) || !r.headers.get('content-type')?.includes('text/html'))
+          if (
+            !safe(r) ||
+            pages.includes(path) !== Boolean(r.headers.get('content-type')?.includes('text/html'))
+          )
             throw Error('shell')
           await cache.put(path, r)
         }),
@@ -54,7 +59,7 @@ const CACHE_FIRST = [
   /^\/_next\/static\//,
   /^\/icons\//,
   /^\/venues\//,
-  /\.(?:png|jpg|svg|ico|woff2?)$/,
+  /\.(?:png|jpg|webp|svg|ico|woff2?)$/,
 ]
 
 self.addEventListener('fetch', (event) => {
@@ -67,19 +72,19 @@ self.addEventListener('fetch', (event) => {
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request).catch(async () => {
-        if (!url.search && pages.includes(url.pathname)) {
+        if ((!url.search && pages.includes(url.pathname)) || assets.includes(url.pathname)) {
           const hit = await (await caches.open(CACHE)).match(url.pathname)
           if (hit) return hit
         }
         return new Response(
-          '<meta charset="utf-8"><meta name="viewport" content="width=device-width"><p>网络已断开，请联网后刷新。</p><a href="/game">返回大厅</a>',
+          '<meta charset="utf-8"><meta name="viewport" content="width=device-width"><p>网络已断开，请联网后刷新。</p><a href="/game">返回俱乐部</a>',
           { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } },
         )
       }),
     )
     return
   }
-  if (CACHE_FIRST.some((re) => re.test(url.pathname))) {
+  if (assets.includes(url.pathname) || CACHE_FIRST.some((re) => re.test(url.pathname))) {
     event.respondWith(
       (async () => {
         const cache = await caches.open(CACHE).catch(() => null)

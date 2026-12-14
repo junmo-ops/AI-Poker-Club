@@ -365,7 +365,7 @@ export function FeltSeat({
           className={cn(
             'flex items-baseline gap-1 leading-tight text-muted-foreground',
             compact ? 'max-w-[6.5rem] text-3xs' : 'max-w-[8rem] text-xs',
-            observe && compact && 'min-w-0 gap-0.5 text-[10px]',
+            observe && compact && 'min-w-0 gap-0.5 text-[0.625rem]',
           )}
         >
           {observe && compact && isDealer && <b className="text-foreground">D</b>}
@@ -388,7 +388,7 @@ export function FeltSeat({
           className={cn(
             'font-semibold leading-tight tabular-nums',
             compact ? 'text-xs' : 'text-sm',
-            observe && compact && 'shrink-0 text-[10px]',
+            observe && compact && 'shrink-0 text-[0.625rem]',
           )}
         >
           {out

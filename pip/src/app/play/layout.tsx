@@ -22,7 +22,7 @@ import type { Metadata } from 'next'
 // bookmark or a shared table link still reads whatever the tab said.
 export const metadata: Metadata = {
   robots: { index: false, follow: true },
-  title: '牌桌 · Pip',
+  title: '牌桌 · AI Poker Club',
   description: '入座开局，虚拟筹码，无广告。',
 }
 

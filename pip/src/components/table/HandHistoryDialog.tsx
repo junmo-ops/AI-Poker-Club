@@ -24,6 +24,7 @@ export function HandHistoryDialog({
   open: boolean
   onOpenChange: (open: boolean) => void
 }) {
+  const free = useGame((s) => !!s.venue?.free)
   const record = useGame((s) => s.lastHand)
   const decisions = useGame((s) => s.lastDecisions)
   const venueName = useGame((s) => s.venue?.name)
@@ -59,13 +60,15 @@ export function HandHistoryDialog({
               <ObservationReview />
               <HandTimeline record={record} />
             </div>
-            <button
-              onClick={share}
-              className="mt-1 flex items-center justify-center gap-1.5 self-start rounded-full px-3 py-1.5 text-xs text-muted-foreground transition hover:bg-foreground/5 hover:text-foreground"
-            >
-              <Link2 className="size-3.5" />
-              {copied ? '链接已复制' : '分享这手牌'}
-            </button>
+            {!free && (
+              <button
+                onClick={share}
+                className="mt-1 flex items-center justify-center gap-1.5 self-start rounded-full px-3 py-1.5 text-xs text-muted-foreground transition hover:bg-foreground/5 hover:text-foreground"
+              >
+                <Link2 className="size-3.5" />
+                {copied ? '链接已复制' : '分享这手牌'}
+              </button>
+            )}
           </>
         )}
       </DialogContent>

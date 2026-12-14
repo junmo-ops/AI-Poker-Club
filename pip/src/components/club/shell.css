@@ -66,6 +66,27 @@
   font-size: 0.78rem;
   color: var(--dim);
 }
+@media (display-mode: standalone) {
+  .club-shell {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+  }
+  .club-shell main {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    margin: 0 auto;
+    overflow-y: auto;
+    padding-bottom: 1rem;
+  }
+  .club-shell nav {
+    position: static;
+    flex-shrink: 0;
+  }
+}
 .club-shell nav [aria-current],
 .club-shell .quiet,
 .club-shell .identity button,
@@ -80,11 +101,11 @@
   background: var(--dark);
 }
 .club-shell .lounge-felt {
+  flex: 1 0 auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  height: clamp(15rem, 39dvh, 23rem);
   background:
     linear-gradient(transparent 73%, var(--dark)),
     url("/club-rail.webp") center top / 100% auto;
@@ -164,6 +185,7 @@
   margin-left: -0.55rem;
 }
 .club-shell .profile-line {
+  flex: none;
   padding: 0.8rem 1.15rem 1.1rem;
 }
 .club-shell .profile-line > div:last-child {
@@ -322,37 +344,6 @@
   width: 100%;
   text-align: left;
 }
-@media (max-height: 710px) {
-  .club-shell .lounge-felt {
-    height: 10.8rem;
-    padding-top: 1.7rem;
-  }
-  .club-shell .lounge-cards {
-    margin-top: 0.65rem;
-    zoom: 0.8;
-  }
-  .club-shell .connection {
-    margin: 0.6rem 0;
-  }
-  .club-shell .lounge-felt h2 {
-    font-size: 1.45rem;
-  }
-  .club-shell .lineup {
-    margin-top: 0.6rem;
-  }
-  .club-shell .quiet {
-    min-height: 2.5rem;
-  }
-  .club-shell .club-mark {
-    display: none;
-  }
-  .club-shell .profile-line {
-    padding: 0.4rem 1rem;
-  }
-  .club-shell main > header {
-    margin-bottom: 0.45rem;
-  }
-}
 .club-shell header small {
   margin-left: auto;
   font:
@@ -452,8 +443,91 @@
     serif;
   letter-spacing: 0.08em;
 }
-@media (max-height: 680px) {
-  .club-brand h1 {
-    max-width: 210px;
+/* Reserve the real navigation height first. Only the table illustration
+   stretches, so the extra local-play option also fits above the tabs. */
+.club-shell:has(.club-brand) {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  inset: 0;
+  min-height: 0;
+}
+.club-shell:has(.club-brand) nav {
+  position: static;
+  flex: none;
+}
+.club-shell main:has(> .club-brand) {
+  container: lobby / size;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  margin: 0 auto;
+  padding-bottom: 0.75rem;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+.club-shell main:has(> .club-brand) > * {
+  flex: none;
+}
+.club-shell main:has(> .club-brand) > .lounge {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  max-height: 30rem;
+}
+@container lobby (max-height: 43rem) {
+  .club-shell main > .club-brand {
+    margin-bottom: 0.6rem;
+  }
+  .club-shell .profile-line {
+    padding-block: 0.4rem;
+  }
+  .club-shell .connection {
+    margin-block: 0.6rem;
+  }
+  .club-shell .lounge-felt {
+    padding-top: 1.5rem;
+  }
+  .club-shell .lineup,
+  .club-shell .lounge-cards {
+    margin-top: 0.75rem;
+  }
+  .club-shell .quiet {
+    min-height: 2.75rem;
+  }
+}
+@container lobby (max-height: 39rem) {
+  .club-shell .club-mark {
+    display: none;
+  }
+  .club-shell .club-brand h1 {
+    max-width: 14rem;
+  }
+  .club-shell .lounge-felt h2 {
+    font-size: 1.45rem;
+  }
+  .club-shell .lounge-cards {
+    zoom: 0.8;
+  }
+  .club-shell .gold,
+  .club-shell .secondary {
+    min-height: 2.85rem;
+  }
+}
+@container lobby (max-height: 30rem) {
+  .club-shell .club-brand p {
+    display: none;
+  }
+  .club-shell .connection {
+    margin-block: 0.35rem;
+    font-size: 0.72rem;
+  }
+  .club-shell .secondary {
+    margin-top: 0.4rem;
+  }
+  .club-shell .lounge-felt {
+    padding-top: 0.75rem;
   }
 }

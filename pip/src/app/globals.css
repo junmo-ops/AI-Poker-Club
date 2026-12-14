@@ -279,7 +279,7 @@
 
 /* Safe areas: the notch and the home bar. viewport-fit=cover (layout.tsx)
    lets the page draw behind them, in the store app (whose web view runs edge
-   to edge) and in the installed PWA (black-translucent status bar). The page
+   to edge) and in the installed PWA. The page
    pads itself clear instead. In a browser tab, and on anything without a
    notch, every inset is zero and none of this does anything.
 
@@ -296,12 +296,12 @@ body {
   padding-top: env(safe-area-inset-top);
   padding-bottom: env(safe-area-inset-bottom);
 }
-body:has([data-felt], [data-safe-top]) {
+body:has([data-felt], [data-safe-top], .club-shell) {
   padding-top: 0;
 }
 /* These paint their own background to the bottom of the screen, so a body
    pad there would show the table finish in a strip below them. */
-body:has([data-felt], [data-safe-top]) {
+body:has([data-felt], [data-safe-top], .club-shell) {
   padding-bottom: 0;
 }
 [data-felt],
@@ -371,6 +371,11 @@ html[data-pip-app] [data-shell="tight"] > main {
 @media (display-mode: standalone) {
   html:not([data-pip-app]) :is([data-shell], [data-felt], [data-screen]) {
     padding-top: env(safe-area-inset-top);
+  }
+  [data-felt] {
+    position: fixed;
+    inset: 0;
+    height: auto;
   }
 }
 

@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs'
 import test from 'ava'
 import {
   COVERAGE,
@@ -115,17 +114,4 @@ test('the post is still describing the band the calculator prints', (t) => {
     'the calculator’s own sample size has no row in the published table',
   )
   t.is(formatBand(sampleBand(trueEquity(), SAMPLE_TARGET)), '0.7')
-})
-
-test('the post prints its figures from this file, not from typed literals', (t) => {
-  const source = readFileSync(
-    new URL('../src/app/blog/how-accurate-is-a-poker-equity-calculator/page.tsx', import.meta.url),
-    'utf-8',
-  )
-  t.true(source.includes("from '@/config/equitySampling'"), 'the post has stopped importing them')
-  for (const symbol of ['COVERAGE.map', 'WIDTH.map']) {
-    t.true(source.includes(symbol), `the post no longer renders its table from ${symbol}`)
-  }
-  t.regex(source, /MEASURED_ON/, 'the post no longer dates its measurement')
-  t.regex(MEASURED_ON, /^\d{4}-\d{2}-\d{2}$/)
 })

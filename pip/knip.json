@@ -1,25 +1,7 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "entry": [
-    "functions/**/*.ts",
-    "rooms/src/index.ts",
-    "scripts/openai-local.cjs",
-    "src/components/FeltBackdrop.tsx",
-    "src/components/marketing/Landing.tsx",
-    "src/components/onboarding/WelcomeFlow.tsx",
-    "src/components/profile/StatsPage.tsx",
-    "src/components/settings/SettingsScreen.tsx",
-    "src/components/settings/ImportHandler.tsx",
-    "src/components/settings/SyncConflictDialog.tsx"
-  ],
-  "ignore": [
-    "public/**",
-    "supabase/functions/**",
-    "src/components/ui/**",
-    "src/types/supabase-types.ts",
-    "mobile/**"
-  ],
+  "entry": ["functions/**/*.ts", "scripts/openai-local.cjs"],
+  "ignore": ["public/**"],
   "ignoreExportsUsedInFile": true,
-  "ignoreBinaries": ["supabase"],
   "ignoreDependencies": ["cloudflare"]
 }

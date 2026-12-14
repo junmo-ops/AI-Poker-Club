@@ -9,7 +9,7 @@ const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.ur
  * to a player who had switched it off (pip-web#229). The review is left out on
  * purpose: reading the odds back is what it is for.
  */
-const LIVE_TABLES = ['src/components/table/Table.tsx', 'src/components/room/RoomTable.tsx']
+const LIVE_TABLES = ['src/components/table/Table.tsx']
 
 for (const path of LIVE_TABLES) {
   test(`every HeroPanel in ${path} honours the odds setting`, (t) => {

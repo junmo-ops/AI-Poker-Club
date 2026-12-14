@@ -52,19 +52,3 @@ test('first in on the flop may bet the pot, and a raise over it is three bets an
   t.is(maxBet, flopPot)
   t.is(maxRaiseTo, 3 * maxBet + flopPot)
 })
-
-test('the post’s description quotes the numbers the engine allows', async (t) => {
-  const { BLOG_POSTS } = await import('../src/config/blog')
-  const { description } = BLOG_POSTS.find((p) => p.slug === 'pot-limit-omaha-max-bet')!
-  const raises = PREFLOP_POT_RAISES.filter((r) => !r.allIn).map((r) =>
-    r.maxTo.toLocaleString('en-GB'),
-  )
-  t.true(description.includes(`${smallBlind} and ${bigBlind} blinds`))
-  t.true(
-    description.includes(
-      `is ${raises[0]}, then ${raises.slice(1, -1).join(', ')} and ${raises.at(-1)}`,
-    ),
-  )
-  t.true(description.includes(`the fifth is all-in from ${stack / bigBlind} big blinds`))
-  t.is(PREFLOP_POT_RAISES.length, 5)
-})

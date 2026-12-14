@@ -860,7 +860,7 @@ export const useGame = create<GameState>((set, get) => {
       dealHand(seats[0].id)
       // Someone might say hello — one line at most, often nobody.
       const speaker = aiSeats[Math.floor(Math.random() * aiSeats.length)]
-      const seatTalk = maybeTalk('seat', speaker, 0, 0.6)
+      const seatTalk = maybeTalk('seat', speaker, 0, 0.22)
       if (seatTalk) set({ talk: seatTalk })
     },
 

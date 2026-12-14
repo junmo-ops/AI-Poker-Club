@@ -4,8 +4,8 @@ import { useGame } from '@/store/game'
 import { observeMoves, showCards, subscribeTalk } from '@/lib/llm/talkPreference'
 import { pokerTerm } from '@/lib/pokerText'
 import { PlayingCard } from '@/components/PlayingCard'
-import { type Card, createDeck, cardToString } from '@/lib/poker/cards'
-import { CATEGORY, categoryOf, rankHoldem } from '@/lib/poker/rank7'
+import { type Card, cardToString } from '@/lib/poker/cards'
+import { drawLabels } from './draws'
 import { evaluateHand } from '@/lib/poker/handEval'
 import type { Observation } from '@/lib/llm/observation'
 
@@ -18,20 +18,8 @@ export function holding(hole: Card[], board: Card[]) {
         : '非同花起手牌'
   const made = pokerTerm(evaluateHand(hole, board, 'holdem').name)
   if (board.length >= 5) return made
-  // Enumerate unknown cards, not the actual remaining deck.
-  const known = new Set([...hole, ...board].map(cardToString))
-  const category = (cards: Card[]) => categoryOf(rankHoldem(hole, cards))
-  const rank = category(board)
-  const draws = new Set<string>()
-  for (const c of createDeck()) {
-    if (known.has(cardToString(c))) continue
-    const next = category([...board, c])
-    if (next <= rank) continue
-    if (next === CATEGORY.straight) draws.add('听顺子')
-    if (next === CATEGORY.flush) draws.add('听同花')
-    if (next === CATEGORY.straightFlush) draws.add('听同花顺')
-  }
-  return `${made} · ${[...draws].join('、') || '无顺子或同花听牌'}`
+  const draws = drawLabels(hole, board)
+  return `${made} · ${draws.join('、') || '无顺子或同花听牌'}`
 }
 function ActionRow({ move: m, showName = false }: { move: Observation; showName?: boolean }) {
   const label =

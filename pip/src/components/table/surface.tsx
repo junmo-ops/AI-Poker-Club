@@ -113,7 +113,19 @@ export function chipColumn(amount: number, unit: number): string[] {
   return out.length > 0 ? out : [DENOMINATIONS[3].color]
 }
 
+// Visual tiers in small blinds. The amount label always uses the full wager.
+// Unlike exact change, a larger wager can never collapse to a shorter stack.
+function wagerStack(amount: number, unit: number) {
+  const units = amount / Math.max(1, unit)
+  const count = [2, 4, 8, 20, 50, 100].filter((t) => units >= t).length + 1
+  const top = DENOMINATIONS.find((d) => units >= d.units) ?? DENOMINATIONS[3]
+  return Array.from({ length: count }, (_, i) =>
+    i === count - 1 || count < 4 ? top.color : DENOMINATIONS[i % 2 === 0 ? 2 : 1].color,
+  )
+}
+
 export function ChipStack({
+  compactStack = false,
   amount,
   unit,
   label,
@@ -121,11 +133,12 @@ export function ChipStack({
 }: {
   amount: number
   unit: number
+  compactStack?: boolean
   /** The number beside the stack. Absent for chips in flight. */
   label?: React.ReactNode
   className?: string
 }) {
-  const chips = chipColumn(amount, unit)
+  const chips = compactStack ? wagerStack(amount, unit) : chipColumn(amount, unit)
   return (
     <span className={cn('flex items-center gap-1.5', className)}>
       <span

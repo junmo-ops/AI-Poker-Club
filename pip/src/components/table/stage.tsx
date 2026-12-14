@@ -25,8 +25,10 @@ export function FeltStage({
   back,
   compact,
   potWinners,
+  club = false,
   speed = 'standard',
 }: {
+  club?: boolean
   speed?: 'quick' | 'standard' | 'immersive'
   hand: HandState
   /** Keys the animations, so a new hand never inherits the last one's chips. */
@@ -84,19 +86,24 @@ export function FeltStage({
       <div
         className="absolute z-10 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2"
         data-pot
-        data-collected={(collected > 0 && !settled) || undefined}
         style={g.pot}
       >
         <div className="flex w-[22px] justify-center">
+          {club && (collected <= 0 || settled) && (
+            <span aria-hidden className="pot-token">
+              <span className="table-chip" />
+            </span>
+          )}
           <AnimatePresence>
             {collected > 0 && !settled && (
               <motion.div
+                data-pot-stack
                 key={`pot-${handIndex}`}
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, transition: { duration: 0.2, delay: calm ? 0 : 0.4 } }}
               >
-                <ChipStack amount={collected} unit={unit} />
+                <ChipStack compactStack={club} amount={collected} unit={unit} />
               </motion.div>
             )}
           </AnimatePresence>
@@ -144,6 +151,7 @@ export function FeltStage({
                   transition={spring}
                 >
                   <ChipStack
+                    compactStack={club}
                     amount={p.committedThisStreet}
                     unit={unit}
                     label={money(p.committedThisStreet)}
@@ -179,7 +187,7 @@ export function FeltStage({
                     }
               }
             >
-              <ChipStack amount={hand.result?.payouts[id] ?? pot} unit={unit} />
+              <ChipStack compactStack={club} amount={hand.result?.payouts[id] ?? pot} unit={unit} />
             </motion.div>
           )
         })}

@@ -34,6 +34,7 @@ import { useProfile } from '@/store/profile'
 import { sound } from '@/lib/sound'
 import { cn } from '@/lib/utils'
 import { useIsMobile, useMediaQuery } from '@/lib/useMediaQuery'
+import { formatChips } from '@/lib/useMoney'
 import { resultText } from '@/lib/pokerText'
 import { avatarRingById, dealerButtonById } from '@/config/cosmetics'
 import { cardBackById } from '@/config/cardBacks'
@@ -176,6 +177,10 @@ export function Table() {
     return towards(plate, g.focus, g.betReach)
   }
   const settled = hand.result !== null
+  const dealerPoint =
+    buttonPlayerId === 'hero'
+      ? clubCenter.dealer
+      : stations?.[opponents.findIndex((p) => p.id === buttonPlayerId)]?.dealer
 
   const speaker =
     club && live
@@ -187,6 +192,7 @@ export function Table() {
   const upperTalk =
     speakerPoint &&
     Number.parseFloat(speakerPoint.top) < 20 &&
+    (buttonPlayerId === 'hero' || Number.parseFloat(seatPoint(buttonPlayerId).top) > 30) &&
     opponents.every((p) => !p.committedThisStreet)
   const speakerX = Number.parseFloat(speakerPoint?.left ?? '50')
   const seatsOnRail = opponents.map((p, i) => {
@@ -225,7 +231,9 @@ export function Table() {
     // The final hand, face up where it was dealt, with the line that says who
     // took it. The way back is to the end card, which holds every way out.
     <div className="flex w-full items-center justify-between gap-3 self-stretch rounded-2xl bg-foreground/[0.03] px-4 py-2 ring-1 ring-foreground/10 ring-inset">
-      <span className="text-sm text-muted-foreground">{message ?? 'The last hand.'}</span>
+      <span className="text-sm text-muted-foreground">
+        {club ? '最后一手' : (message ?? 'The last hand.')}
+      </span>
       <button
         onClick={() => setPeekedAt(null)}
         className="shrink-0 text-sm font-medium underline underline-offset-4 transition hover:text-foreground"
@@ -265,9 +273,8 @@ export function Table() {
     <ActionBar hand={hand} />
   )
 
-  // At showdown the result occupies the pot area. Keep talk in the same
-  // flow as the result so wrapped text and awards cannot cover it.
-  const showResult = status === 'handover' && !!message
+  // At showdown the club uses the empty wager lane for speech.
+  const showResult = (status === 'handover' || (club && peeking)) && !!message
   const talkLine = (
     <AnimatePresence mode="wait">
       {talk && (
@@ -333,7 +340,7 @@ export function Table() {
         hand={hand}
         equity={heroEquity}
         hideOdds={!showOdds}
-        isButton={hero.id === buttonPlayerId}
+        isButton={!club && hero.id === buttonPlayerId}
         isActive={activeId === hero.id}
         corners={phoneCorners}
       />
@@ -392,6 +399,28 @@ export function Table() {
             {club ? (
               <>
                 {finish && <div className="club-tint" style={{ backgroundColor: finish.swatch }} />}
+                {!talk && !showResult && <div className="club-crest" aria-hidden />}
+                {dealerPoint && (
+                  <span
+                    data-dealer={buttonPlayerId}
+                    className="club-dealer"
+                    style={{
+                      ...dealerPoint,
+                      ...(dealerButton.id === 'button-house'
+                        ? {}
+                        : {
+                            backgroundColor: dealerButton.face,
+                            color: dealerButton.ink,
+                            outlineColor: dealerButton.edge,
+                          }),
+                    }}
+                  >
+                    <span className="sr-only">庄家</span>D
+                  </span>
+                )}
+                {showResult && talk && (
+                  <div className="club-talk club-showdown-talk">{talkLine}</div>
+                )}
                 <div className="club-streets">
                   {['翻牌前', '翻牌', '转牌', '河牌'].map((name, i) => (
                     <span
@@ -417,6 +446,7 @@ export function Table() {
             <FeltStage
               speed={speed}
               hand={hand}
+              club={club}
               handIndex={handIndex}
               geometry={g}
               seatPoint={seatPoint}
@@ -435,14 +465,31 @@ export function Table() {
               }
               style={
                 club
-                  ? { left: '50%', top: upperTalk ? '27%' : '64%', translate: '-50% -50%' }
+                  ? {
+                      left: '50%',
+                      top: upperTalk && !showResult ? '27%' : '64%',
+                      translate: '-50% -50%',
+                    }
                   : {
                       left: g.pot.left,
                       top: `calc(${g.pot.top} + 1.5rem)`,
                     }
               }
             >
-              {!showResult && talkLine}
+              {club && showResult ? (
+                <div className="club-result" role="status">
+                  {hand.result && hand.result.potsAwarded.length > 1
+                    ? hand.result.potsAwarded.map(({ amount, winners }, i) => (
+                        <span key={i}>
+                          {i === 0 ? '主池' : `边池${i}`} {formatChips(amount)} ·{' '}
+                          {winners.map((id) => metaById.get(id)?.name).join('、')}
+                        </span>
+                      ))
+                    : resultText(message)}
+                </div>
+              ) : (
+                !showResult && talkLine
+              )}
             </div>
             {club && phoneHero}
           </div>
@@ -463,7 +510,7 @@ export function Table() {
                     hand={hand}
                     equity={heroEquity}
                     hideOdds={!showOdds}
-                    isButton={hero.id === buttonPlayerId}
+                    isButton={!club && hero.id === buttonPlayerId}
                     isActive={activeId === hero.id}
                   />
                 </div>
@@ -500,7 +547,7 @@ export function Table() {
 
           {/* overlays */}
           <AnimatePresence>
-            {showResult && (
+            {showResult && !club && (
               <Banner key="ho" talk={talkLine}>
                 <span>{resultText(message)}</span>
               </Banner>

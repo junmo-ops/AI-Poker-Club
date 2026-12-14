@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 76">
+  <defs>
+    <path id="mark" d="M50 5C44 17 20 29 20 44c0 15 18 21 27 7-1 8-4 13-11 18h28c-7-5-10-10-11-18 9 14 27 8 27-7C80 29 56 17 50 5Z"/>
+  </defs>
+  <use href="#mark" y="1.6" fill="#a0afc2"/>
+  <use href="#mark" fill="#081422" stroke="#030912" stroke-width="1.2"/>
+  <use href="#mark" fill="none" stroke="#687993" stroke-width="1.4" transform="translate(6 4.5) scale(.88)"/>
+</svg>

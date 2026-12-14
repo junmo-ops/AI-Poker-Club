@@ -28,6 +28,8 @@ const assets = new Set([
   '/club-rail.webp',
   '/club-chair.webp',
   '/club-grain.svg',
+  '/club-nap.svg',
+  '/club-spade.svg',
   '/club-notices.txt',
   '/icons/club-192.png',
   '/icons/club-512.png',

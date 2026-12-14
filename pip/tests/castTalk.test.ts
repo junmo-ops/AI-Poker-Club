@@ -37,10 +37,12 @@ test.serial('Jun’s added seat lines can reach the table after sitting down aga
   const tableTalk = useProfile.getState().tableTalk
   try {
     useProfile.getState().setTableTalk(true)
-    // The constant stream passes the 0.6 gate and selects index 2 of four lines.
-    Math.random = () => 0.59
+
     // sitDown resets the four-hand cooldown, including any earlier test’s talk.
     for (let visit = 0; visit < 2; visit++) {
+      // Select Jun, pass the occasional greeting gate, pick the third line.
+      const rolls = [0.59, 0.1, 0.59]
+      Math.random = () => rolls.shift() ?? 0.59
       useGame.getState().sitDown(venue, human)
       t.deepEqual(
         useGame

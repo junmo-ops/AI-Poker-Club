@@ -116,11 +116,7 @@ export function FeltSeat({
           <button type="button" onClick={onSelect} aria-label={`查看${name}的资料`}>
             <PlayerAvatar spec={avatarSpec} size={32} dimmed={folded || out} />
           </button>
-          {isDealer && !out && (
-            <b className="club-dealer">
-              <span className="sr-only">庄家</span>D
-            </b>
-          )}
+
           {visible && player.hole.length === 2 ? (
             <div
               data-observed-seat={observe ? player.id : undefined}
@@ -146,11 +142,11 @@ export function FeltSeat({
         </div>
         <div className="club-plate">
           <span className="max-w-full truncate">{name}</span>
-          <strong>
-            {out ? '已出局' : player.status === 'allin' ? '全下' : money(player.stack)}
-          </strong>
+          <strong>{out ? '已出局' : money(player.stack)}</strong>
         </div>
-        <div className="club-move">{isActive ? '思考中' : action && pokerTerm(action)}</div>
+        <div className="club-move">
+          {isActive ? '思考中' : player.status === 'allin' ? '全下' : action && pokerTerm(action)}
+        </div>
       </div>
     )
   }

@@ -6,6 +6,7 @@ import { PlayerAvatar } from '@/components/PlayerAvatar'
 import { DealtCard, type CardSize } from '@/components/PlayingCard'
 import { evaluateHand } from '@/lib/poker/handEval'
 import type { HandState, Player } from '@/lib/poker/engine'
+import { drawLabels } from './draws'
 import { nicknameFor } from '@/config/handNames'
 import { dealerButtonById, type AvatarRing, type DealerButton } from '@/config/cosmetics'
 import type { AvatarSpec } from '@/lib/avatar'
@@ -171,7 +172,21 @@ export function HeroPanel({
   club?: boolean
 }) {
   const money = useMoney()
-  const label = useHandLabel(hero, hand)
+  const handLabel = useHandLabel(hero, hand)
+  const label =
+    club && handLabel === '底牌'
+      ? hero.hole[0].rank === hero.hole[1].rank
+        ? '口袋对子'
+        : hero.hole[0].suit === hero.hole[1].suit
+          ? '同花色'
+          : '非同花'
+      : handLabel
+  const draws = useMemo(
+    () =>
+      club && !hideOdds && hero.status !== 'folded' ? drawLabels(hero.hole, hand.community) : [],
+    [club, hideOdds, hero.status, hero.hole, hand.community],
+  )
+  const odds = equity !== null && !hideOdds ? `胜率 ${formatWinPct(equity)}` : null
   const folded = hero.status === 'folded'
   // The one avatar in the app that is the player's own, so the one that wears
   // the ring. Every other face at the table belongs to somebody in the cast.
@@ -223,7 +238,7 @@ export function HeroPanel({
               </div>
               <span className="text-xs font-semibold tabular-nums">
                 {club && '你 · '}
-                {money(hero.stack)}
+                {club && hero.status === 'allin' && !hand.result ? '全下' : money(hero.stack)}
               </span>
               {!club && hero.committedThisStreet > 0 && (
                 <span className="rounded-full bg-foreground/10 px-2 py-0.5 text-3xs font-medium tabular-nums">
@@ -232,10 +247,17 @@ export function HeroPanel({
               )}
               {/* The other page's number, kept quiet, so a glance doesn't need
                   a swipe. */}
-              {equity !== null && !hideOdds && (
-                <span className="whitespace-nowrap text-3xs tabular-nums text-muted-foreground">
-                  胜率 {formatWinPct(equity)}
+              {club ? (
+                <span className="club-readout">
+                  <span>{label}</span>
+                  {odds && <span>{odds}</span>}
                 </span>
+              ) : (
+                odds && (
+                  <span className="whitespace-nowrap text-3xs tabular-nums text-muted-foreground">
+                    {odds}
+                  </span>
+                )
               )}
             </motion.div>
           ) : (
@@ -248,6 +270,7 @@ export function HeroPanel({
               className="pointer-events-none flex flex-col items-center"
             >
               <span className="text-2xs text-muted-foreground">{label ?? '—'}</span>
+              {draws.length > 0 && <span className="club-draws">{draws.join('、')}</span>}
               {/* **Nothing shares this line with the number.** The panel is a
                   third of a phone's width, and an "about" mark beside a
                   two-digit percentage squeezed both against the edges. The

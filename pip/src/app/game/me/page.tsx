@@ -1,4 +1,5 @@
 'use client'
+import { brandTitle } from '@/config/brand'
 import { useState } from 'react'
 import { ChevronRight, Settings, Eye, Database, Info, Shuffle } from 'lucide-react'
 import { Shell } from '@/components/club/Shell'
@@ -134,7 +135,7 @@ export default function Me() {
           <Info size={18} />
           关于、隐私与许可
         </summary>
-        <p>AI Poker Club · 虚拟筹码德州扑克，仅供娱乐，筹码不可兑换。</p>
+        <p>{brandTitle} · 虚拟筹码德州扑克，仅供娱乐，筹码不可兑换。</p>
         <p>
           昵称、头像、偏好、战绩、角色记忆和牌桌存在本机。清除浏览器数据或更换设备可能丢失进度。私测访问由
           Cloudflare 验证，服务端记录共享调用次数。

@@ -1,10 +1,12 @@
 'use client'
+import { brand } from '@/config/brand'
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { ChevronLeft, Club, UsersRound, UserRound } from 'lucide-react'
 import { useProfile } from '@/store/profile'
 import { ensurePlayer } from '@/components/onboarding/firstSeat'
 import { suggestName } from '@/lib/newPlayer'
+import { BrandLogo } from '@/components/BrandLogo'
 import { Splash } from '@/components/Splash'
 
 const links = [
@@ -42,25 +44,33 @@ export function Shell({
     window.addEventListener('pageshow', show)
     return () => window.removeEventListener('pageshow', show)
   }, [])
+  if (state === 'loading') return <Splash />
   const active =
     path === '/game/free' ? '/game' : path === '/settings' || path === '/stats' ? '/game/me' : path
   return (
     <div className="club-shell">
       <main>
-        <header>
-          {back ? (
-            <a href={back} aria-label="返回">
-              <ChevronLeft />
-            </a>
-          ) : (
-            <span className="crest">♠</span>
-          )}
-          <h1>{title}</h1>
-          <small>AI POKER CLUB</small>
-        </header>
-        {state === 'loading' ? (
-          <Splash />
-        ) : state === 'blocked' ? (
+        {path === '/game' ? (
+          <header className="club-brand">
+            <h1>
+              <BrandLogo size="100%" />
+            </h1>
+            <p>{brand.slogan}</p>
+          </header>
+        ) : (
+          <header>
+            {back ? (
+              <a href={back} aria-label="返回">
+                <ChevronLeft />
+              </a>
+            ) : (
+              <BrandLogo variant="mark" size={33} decorative />
+            )}
+            <h1>{title}</h1>
+            <small>{brand.english}</small>
+          </header>
+        )}
+        {state === 'blocked' ? (
           <p role="alert">无法恢复本机身份，已停止写入。请检查浏览器存储权限后刷新。</p>
         ) : (
           children

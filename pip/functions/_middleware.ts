@@ -17,7 +17,7 @@ export async function onRequest({
 }) {
   if (localDevelopment(request, env)) return next()
   const deny = () =>
-    new Response('请通过已授权的域名登录 AI 扑克俱乐部。', {
+    new Response('请通过已授权的域名登录 AI 德州俱乐部。', {
       status: 403,
       headers: { 'Cache-Control': 'no-store' },
     })

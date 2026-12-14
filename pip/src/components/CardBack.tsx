@@ -1,5 +1,6 @@
 'use client'
 
+import { BrandLogo } from './BrandLogo'
 import { useId } from 'react'
 import { SIZES, type CardSize } from './PlayingCard'
 import type { CardBackDesign, CardPattern } from '@/config/cardBacks'
@@ -48,10 +49,16 @@ export function CardBack({
         className,
       )}
       data-card-back={design.id}
-      style={{ backgroundColor: design.color }}
+      style={{ backgroundColor: design.id === 'pip' ? 'var(--brand-navy)' : design.color }}
       aria-hidden
     >
-      <PatternOverlay pattern={design.pattern} dark={dark} />
+      {design.id === 'pip' ? (
+        <span className="club-back">
+          <BrandLogo variant="mono" size="78%" decorative />
+        </span>
+      ) : (
+        <PatternOverlay pattern={design.pattern} dark={dark} />
+      )}
       {foil && <Foil />}
     </div>
   )

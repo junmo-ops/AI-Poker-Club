@@ -1,11 +1,12 @@
 'use client'
 import { useState } from 'react'
-import { ChevronRight, Plus, Spade } from 'lucide-react'
+import { ChevronRight, Plus } from 'lucide-react'
 import { useProfile } from '@/store/profile'
 import { PlayerAvatar } from '@/components/PlayerAvatar'
 import { beginFree, readSlot } from '@/lib/freeSave'
 import { defaultSpec, drawGuests, tables } from '@/config/freeTable'
 import { characterById } from '@/config/cast'
+import { BrandLogo } from '@/components/BrandLogo'
 import { Shell, StorageWarning, useModels } from './Shell'
 
 export function Lobby() {
@@ -48,7 +49,7 @@ function Lounge() {
       <section className="lounge">
         <div className="lounge-felt">
           <div className="club-mark">
-            <Spade size={27} fill="currentColor" />
+            <BrandLogo variant="mono" size={31} decorative />
           </div>
           <p>{resume ? '为你留座' : saved ? '上次的牌桌' : '无限注德州扑克'}</p>
           <h2>{tables[spec.atmosphere ?? 'legacy']}</h2>

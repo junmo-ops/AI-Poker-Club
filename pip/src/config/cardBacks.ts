@@ -31,7 +31,8 @@ export const ALL_CARD_BACKS: readonly CardBackDesign[] = [
   { id: 'back-oyster', name: '珍珠白', color: '#C9CFD4', pattern: 'dots', ink: 'dark', foil: true },
   { id: 'back-cask', name: '酒桶', color: '#6A4A2F', pattern: 'pinstripe', foil: true },
   { id: 'back-eclipse', name: '日蚀', color: '#1B1D2B', pattern: 'rings', foil: true },
-  { id: 'pip', name: 'Pip', color: '#7E89D0', pattern: 'pips' },
+  // Keep the legacy colour for nearestCardBack migrations. CardBack renders the club navy.
+  { id: 'pip', name: '俱乐部经典', color: '#7E89D0', pattern: 'solid' },
   { id: 'ivy', name: '常春藤', color: '#5F8A72', pattern: 'pinstripe' },
   { id: 'burgundy', name: '酒红', color: '#82505A', pattern: 'diamonds' },
   { id: 'sand', name: '沙色', color: '#C7B292', pattern: 'checker', ink: 'dark' },

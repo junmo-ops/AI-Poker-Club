@@ -1,5 +1,6 @@
 'use client'
 
+import { brand } from '@/config/brand'
 import { useState, useSyncExternalStore } from 'react'
 import { usePathname } from 'next/navigation'
 import { X } from 'lucide-react'
@@ -52,7 +53,7 @@ function eligibleDevice(): boolean {
 }
 
 /**
- * A slim row offering to add Pip to the home screen, on Android only. It is
+ * A slim row offering to add the club to the home screen, on Android only. It is
  * Chrome's own install offer (`beforeinstallprompt`) given the look of the
  * Smart App Banner Safari shows on iPhone. From the second visit, on the
  * lobby and reading pages only, and gone for good once closed or answered.
@@ -116,7 +117,7 @@ function Row({ onClose, onInstall }: { onClose: () => void; onInstall: () => voi
           className="size-11 shrink-0 rounded-xl shadow-md shadow-black/40 ring-1 ring-foreground/10"
         />
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold">AI 扑克俱乐部</p>
+          <p className="truncate text-sm font-semibold">{brand.name}</p>
           <p className="truncate text-xs text-muted-foreground">添加到主屏幕</p>
         </div>
         <button

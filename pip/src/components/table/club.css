@@ -94,10 +94,10 @@
   left: 50%;
   top: 64%;
   translate: -50% -50%;
-  width: min(23cqw, 12cqh);
-  aspect-ratio: 100 / 76;
-  background: url("/club-spade.svg") center / contain no-repeat;
-  opacity: 0.36;
+  width: min(16cqw, 10cqh);
+  color: #020a16;
+  filter: drop-shadow(0 1px 0 #bdccdf88);
+  opacity: 0.45;
   mix-blend-mode: soft-light;
 }
 .club-dealer {
@@ -137,18 +137,15 @@
     inset 0 0 0 1px #15141b70,
     0 1px 2px #080709b8;
 }
-.club-stage [data-card-back="pip"] {
-  background-image: linear-gradient(145deg, #263b57ee, #0e1c34f7);
-}
-.club-hand [data-card-back="pip"]::after {
-  content: "♠";
+.club-back {
   position: absolute;
-  inset: 1px;
+  inset: 5%;
   display: grid;
   place-items: center;
-  border: 1px solid #cab78f61;
-  color: #dcc7a5cb;
-  font-size: 10px;
+  border-radius: 8%;
+  border: 1px solid color-mix(in srgb, var(--brand-gold) 48%, transparent);
+  background: linear-gradient(145deg, #f7f3e61a, transparent 65%);
+  color: var(--brand-gold);
 }
 .club-plate,
 .club-move:not(:empty),

@@ -5,7 +5,13 @@
   --edge: #c99e653b;
   --dark: #100e0d;
   min-height: 100dvh;
-  background: radial-gradient(ellipse at 45% 14%, #38291f, transparent 60%), var(--dark);
+  background:
+    radial-gradient(
+      ellipse at 45% 14%,
+      color-mix(in srgb, var(--brand-leather) 45%, var(--dark)),
+      transparent 60%
+    ),
+    var(--dark);
   color: var(--paper);
   font-size: 0.92rem;
   line-height: 1.5;
@@ -28,12 +34,6 @@
 .club-shell main > header {
   margin-bottom: 1rem;
   min-height: 2.75rem;
-}
-.club-shell .crest {
-  font:
-    1.6rem Georgia,
-    serif;
-  color: var(--gold);
 }
 .club-shell h1,
 .club-shell h2 {
@@ -322,7 +322,7 @@
   width: 100%;
   text-align: left;
 }
-@media (max-height: 650px) {
+@media (max-height: 710px) {
   .club-shell .lounge-felt {
     height: 10.8rem;
     padding-top: 1.7rem;
@@ -433,5 +433,27 @@
   }
   .club-builder .guest-motives {
     padding: 0.25rem 0;
+  }
+}
+
+.club-shell main > .club-brand {
+  flex-direction: column;
+  gap: 0.4rem;
+  text-align: center;
+  color: var(--brand-ivory);
+}
+.club-brand h1 {
+  width: min(74vw, 296px);
+}
+.club-shell .club-brand p {
+  font:
+    0.82rem / 1.45 "Songti SC",
+    SimSun,
+    serif;
+  letter-spacing: 0.08em;
+}
+@media (max-height: 680px) {
+  .club-brand h1 {
+    max-width: 210px;
   }
 }

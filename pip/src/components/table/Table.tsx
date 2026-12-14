@@ -1,5 +1,6 @@
 'use client'
 
+import { BrandLogo } from '@/components/BrandLogo'
 import {
   showCards,
   pace,
@@ -399,7 +400,11 @@ export function Table() {
             {club ? (
               <>
                 {finish && <div className="club-tint" style={{ backgroundColor: finish.swatch }} />}
-                {!talk && !showResult && <div className="club-crest" aria-hidden />}
+                {!talk && !showResult && (
+                  <div className="club-crest" aria-hidden>
+                    <BrandLogo variant="mono" size="100%" decorative />
+                  </div>
+                )}
                 {dealerPoint && (
                   <span
                     data-dealer={buttonPlayerId}

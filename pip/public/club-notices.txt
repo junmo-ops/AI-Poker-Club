@@ -1,4 +1,4 @@
-AI Poker Club · 开源许可与素材说明
+AI 德州俱乐部 · AI Poker Club · 开源许可与素材说明
 
 ────────────────────
 
@@ -7,6 +7,7 @@ https://www.dicebear.com/styles/notionists/
 牌桌音效 Kenney Vleugels、BMacZero、Joseph SARDIN、Daniel Tue · CC0 1.0
 https://creativecommons.org/publicdomain/zero/1.0/
 桌面空桌画面与皮椅为生成式图像。
+双牌标识、纹章和安装图标依照项目提供的品牌设计稿以矢量路径制作。
 
 ────────────────────
 

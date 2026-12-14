@@ -1,14 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
- <defs>
-  <linearGradient id="felt" x2=".32" y2="1"><stop stop-color="#203b44"/><stop offset="1" stop-color="#08161e"/></linearGradient>
-  <linearGradient id="chip" x2=".5" y2="1"><stop stop-color="#b0ffdd"/><stop offset="1" stop-color="#43dba5"/></linearGradient>
- </defs>
- <path fill="url(#felt)" d="M0 0h512v512H0z"/>
- <g fill="none" stroke="url(#chip)">
-  <circle cx="256" cy="256" r="188" stroke-width="40"/>
-  <circle cx="256" cy="256" r="148" stroke-width="5"/>
- </g>
- <circle cx="256" cy="256" r="189" fill="none" stroke="#16303a" stroke-width="31" stroke-dasharray="61 87.44" stroke-dashoffset="30.5"/>
- <path fill="#f2fff9" d="M256 135C229 175 153 213 153 266C153 323 220 337 249 295Q243 336 213 354H299Q269 336 263 295C292 337 359 323 359 266C359 213 283 175 256 135Z"/>
- <path fill="#13333a" fill-rule="evenodd" d="M213 280L246 201H266L299 280H279L273 264H239L233 280ZM245 248H267L256 219Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="322" height="322" viewBox="0 0 322 322">
+<defs><radialGradient id="navy" cx=".23" cy="0" r="1">
+ <stop stop-color="#344367"/><stop offset=".55" stop-color="#0B1B3B"/><stop offset="1" stop-color="#080f20"/>
+ </radialGradient></defs>
+ <rect width="100%" height="100%" fill="url(#navy)"/>
+ <g transform="translate(17 33)"><defs>
+<linearGradient id="gold" x2=".54" y2=".9">
+  <stop stop-color="#fff6de"/><stop offset=".24" stop-color="#ffe3ab"/>
+  <stop offset=".56" stop-color="#edbf6d"/><stop offset="1" stop-color="#ad6a24"/>
+</linearGradient>
+<linearGradient id="metal" x1=".35" x2=".65" y2="1">
+  <stop stop-color="#fff9e9"/><stop offset=".18" stop-color="#ffdf99"/>
+  <stop offset=".52" stop-color="#d4af6b"/><stop offset=".86" stop-color="#b47630"/>
+  <stop offset="1" stop-color="#f7ce86"/>
+</linearGradient>
+<linearGradient id="face" x1=".25" x2=".6" y2="1">
+  <stop stop-color="#343e5a"/><stop offset=".36" stop-color="#1b233b"/>
+  <stop offset="1" stop-color="#080e1d"/>
+</linearGradient>
+<linearGradient id="shade" x1=".48" y1="0" x2=".72" y2="-.115">
+  <stop offset="0" stop-color="#341503" stop-opacity=".62"/>
+  <stop offset=".92" stop-color="#562608" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<g transform="translate(110 21) rotate(16)">
+  <rect y="4" width="183" height="176" rx="19" fill="#69411e"/>
+  <rect width="183" height="176" rx="19" fill="url(#gold)" stroke="#fff1cc" stroke-width="1.5"/>
+  <rect x="7" y="7" width="169" height="162" rx="13" fill="none" stroke="#fff0c6"/>
+  <rect width="183" height="176" rx="19" fill="url(#shade)"/>
+</g>
+<g transform="matrix(.985 -.174 .248 .968 5 42)">
+  <g fill="#794319" transform="translate(0 4)"><rect width="190" height="215" rx="22"/></g>
+  <g fill="url(#metal)" stroke="#ffe4af" stroke-width="1.2"><rect width="190" height="215" rx="22"/></g>
+  <rect x="9" y="8" width="172" height="200" rx="15" fill="url(#face)" stroke="#fff1ca" stroke-width="1.4"/>
+  <g fill="#080913" transform="translate(0 3)"><path d="M100 55C86 76 48 88 48 117C48 145 81 155 98 135Q96 155 82 165H118Q104 155 102 135C119 155 152 145 152 117C152 88 114 76 100 55Z"/>
+<path fill-rule="evenodd" d="M0 35V32L4 31L16 1L21 1L35 31L39 32V35H22V32L27 31L24 24H10L7 31L12 32V35ZM11.3 20.6H22.6L16.8 7Z" transform="translate(17 15) scale(.95)"/>
+<path fill-rule="evenodd" d="M0 35V32L4 31L16 1L21 1L35 31L39 32V35H22V32L27 31L24 24H10L7 31L12 32V35ZM11.3 20.6H22.6L16.8 7Z" transform="translate(136 165) scale(.95)"/></g>
+  <g fill="#9c5d23" transform="translate(0 1.8)"><path d="M100 55C86 76 48 88 48 117C48 145 81 155 98 135Q96 155 82 165H118Q104 155 102 135C119 155 152 145 152 117C152 88 114 76 100 55Z"/>
+<path fill-rule="evenodd" d="M0 35V32L4 31L16 1L21 1L35 31L39 32V35H22V32L27 31L24 24H10L7 31L12 32V35ZM11.3 20.6H22.6L16.8 7Z" transform="translate(17 15) scale(.95)"/>
+<path fill-rule="evenodd" d="M0 35V32L4 31L16 1L21 1L35 31L39 32V35H22V32L27 31L24 24H10L7 31L12 32V35ZM11.3 20.6H22.6L16.8 7Z" transform="translate(136 165) scale(.95)"/></g>
+  <g fill="url(#gold)" stroke="#ffe8b7" stroke-width="1" stroke-linejoin="round"><path d="M100 55C86 76 48 88 48 117C48 145 81 155 98 135Q96 155 82 165H118Q104 155 102 135C119 155 152 145 152 117C152 88 114 76 100 55Z"/>
+<path fill-rule="evenodd" d="M0 35V32L4 31L16 1L21 1L35 31L39 32V35H22V32L27 31L24 24H10L7 31L12 32V35ZM11.3 20.6H22.6L16.8 7Z" transform="translate(17 15) scale(.95)"/>
+<path fill-rule="evenodd" d="M0 35V32L4 31L16 1L21 1L35 31L39 32V35H22V32L27 31L24 24H10L7 31L12 32V35ZM11.3 20.6H22.6L16.8 7Z" transform="translate(136 165) scale(.95)"/></g>
+</g></g>
 </svg>

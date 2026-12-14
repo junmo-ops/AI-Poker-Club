@@ -1,3 +1,5 @@
+import { brand, brandTitle } from '@/config/brand'
+import type { CSSProperties } from 'react'
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
@@ -21,20 +23,18 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_CLUB_ORIGIN || 'http://localhost:8788'),
-  applicationName: 'AI 扑克俱乐部',
-  title: 'AI Poker Club · AI 扑克俱乐部',
+  applicationName: brand.name,
+  title: brandTitle,
   description: '在浏览器中与 AI 常客打德州扑克，使用虚拟筹码，无需注册。',
-  // Safari's Smart App Banner is not set here: pages opt in with APP_BANNER
-  // (config/site.ts), so it never shows at a table or in the welcome steps.
   appleWebApp: {
     capable: true,
-    title: 'AI 扑克俱乐部',
+    title: brand.name,
     statusBarStyle: 'black-translucent',
   },
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0a0a0b',
+  themeColor: brand.navy,
   // Native-app feel: no pinch-zoom, and no auto-zoom when focusing an input.
   width: 'device-width',
   initialScale: 1,
@@ -60,7 +60,15 @@ export default function RootLayout({
       lang="zh-CN"
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
-      style={{ colorScheme: 'dark' }}
+      style={
+        {
+          colorScheme: 'dark',
+          '--brand-navy': brand.navy,
+          '--brand-gold': brand.gold,
+          '--brand-leather': brand.leather,
+          '--brand-ivory': brand.ivory,
+        } as CSSProperties
+      }
     >
       <body className="text-foreground min-h-full">
         {/* Same trick for the text size setting: root font size before first

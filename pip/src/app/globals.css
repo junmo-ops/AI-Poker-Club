@@ -453,3 +453,27 @@ html[data-pip-app] [data-shell="tight"] > main {
     1px 4px 6px color-mix(in oklab, var(--color-table-shade) 42%, transparent),
     2px 9px 15px color-mix(in oklab, var(--color-table-shade) 18%, transparent);
 }
+
+.brand-logo {
+  display: block;
+  aspect-ratio: 288 / 256;
+  flex: none;
+  background: center / contain no-repeat;
+}
+.brand-full {
+  aspect-ratio: 1040 / 256;
+  background-image: url("/brand/logo.svg");
+}
+.brand-mark {
+  background-image: url("/brand/mark.svg");
+}
+.brand-mono {
+  background: currentColor;
+  mask: url("/brand/emblem.svg") center / contain no-repeat;
+}
+.brand-splash {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  background: radial-gradient(ellipse, var(--brand-navy), #080f20);
+}

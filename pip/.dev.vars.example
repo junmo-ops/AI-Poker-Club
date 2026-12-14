@@ -5,7 +5,7 @@ LLM_MODEL=
 LLM_API_KEY=
 LLM_FORMAT=json_schema
 
-# T01 uses NEXT_PUBLIC_LLM_SEATS. T03 discovers complete profiles at runtime.
+# Free tables discover configured profiles at runtime through /api/models.
 # Optional LABEL is public in /api/models. Never put credentials or private IDs here.
 # LLM_LABEL=默认模型
 # LLM_PROFILE_A_LABEL=DeepSeek

@@ -1,3 +1,5 @@
+> 以下为上游设计资料，仅用于追溯。独立版运行说明见 [项目首页](../README.md)。
+
 # Pip — Documentation
 
 **Pip** is a clean, modern, single-player Texas Hold'em web app — casual poker,

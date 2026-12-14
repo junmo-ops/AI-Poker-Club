@@ -3,7 +3,14 @@ import { holeStrength } from '@/lib/poker/range'
 import { mulberry32, shuffledDeck } from '@/lib/poker/cards'
 import { formatChips } from '@/lib/useMoney'
 import { type ValueShape, valueDifficulty } from './rating'
-import { TWO_PAIR, categoryOf, describe, fastScore, type Line, riverRange } from './riverRange'
+import {
+  TWO_PAIR,
+  categoryOf,
+  describe,
+  fastScore,
+  type Line,
+  riverRange,
+} from '@/lib/poker/riverRange'
 import {
   type DrillChoice,
   type DrillLineStep,

@@ -3,7 +3,7 @@
 // these spots, so the Pip Rating reads its verdict off them instead of the
 // call-or-fold arithmetic, which has nothing to say about a raise.
 //
-// **Fifteen big blinds or fewer: the shove chart.** lib/drills/shoveRange
+// **Fifteen big blinds or fewer: the shove chart.** lib/poker/shoveRange
 // solves shove-or-fold for every seat and stack from 3 to 15 big blinds, and
 // prices every hand against the solved calling ranges behind (`shoveEv`). So a
 // shove or a fold here has an exact value in big blinds, with the chart's own
@@ -36,7 +36,7 @@ import {
   nashFor,
   posted,
   shoveEv,
-} from '@/lib/drills/shoveRange'
+} from '@/lib/poker/shoveRange'
 import type { Card } from '@/lib/poker/cards'
 import type { RatingKind } from './maths'
 

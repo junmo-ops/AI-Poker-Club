@@ -164,7 +164,7 @@ export function foldsTo(seat: SeatId): SceneAction[] {
 /**
  * What `seat` did on the flop and the turn, read by playing the scene through:
  * a bet or a raise on a street is a bet, anything else a check. The line the
- * calling-the-river pack's range model narrows by (lib/drills/riverRange).
+ * calling-the-river pack's range model narrows by (lib/poker/riverRange).
  *
  * The street each action lands on is the engine's, not the scene's say-so, and
  * it does not depend on the cards, so the replay deals from any seed.

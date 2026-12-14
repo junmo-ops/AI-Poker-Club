@@ -3,7 +3,7 @@ import { type Card, RANKS, SUITS, cardToString } from '@/lib/poker/cards'
 import { determineWinners, evaluateHand } from '@/lib/poker/handEval'
 import { holeStrength } from '@/lib/poker/range'
 import { UNSEEN } from '@/lib/drills/turnSpot'
-import { type Line, PLAYABLE, fastScore, hasSomething, riverRange } from '@/lib/drills/riverRange'
+import { type Line, PLAYABLE, fastScore, hasSomething, riverRange } from '@/lib/poker/riverRange'
 
 // The arithmetic behind the lessons' questions, in one place and all of it
 // borrowed.
@@ -14,7 +14,7 @@ import { type Line, PLAYABLE, fastScore, hasSomething, riverRange } from '@/lib/
 // read by `determineWinners`); a price is `requiredEquity` and a bluff's
 // break-even is `breakevenFolds` (config/potOdds, which the pot-odds and
 // bet-sizing guides print their tables from); a range is the calling-the-river
-// pack's model (lib/drills/riverRange). What this file adds is only the shape a
+// pack's model (lib/poker/riverRange). What this file adds is only the shape a
 // question needs — a count with its near misses, a price with the two classic
 // wrong ones beside it — so the lesson and the thing it hands you into cannot
 // disagree about an answer.

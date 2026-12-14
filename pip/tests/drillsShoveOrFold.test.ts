@@ -11,7 +11,7 @@ import {
   shoveTable,
   shoveVerdict,
 } from '@/lib/drills/shoveOrFold'
-import { type ShoveSeat, behind, callerModels, classOf, shoveEv } from '@/lib/drills/shoveRange'
+import { type ShoveSeat, behind, callerModels, classOf, shoveEv } from '@/lib/poker/shoveRange'
 import { kindFloor, spotLadder } from '@/lib/drills/standing'
 import type { Drill } from '@/lib/drills/types'
 import { mulberry32 } from '@/lib/poker/cards'

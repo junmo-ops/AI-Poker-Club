@@ -152,7 +152,7 @@ export const DRILL_KINDS: DrillKind[] = [
   // than a mode of open-or-fold because the answer key is a different thing
   // entirely — not the starting-hand chart the free guides teach at a hundred
   // big blinds, but a line of expected value over Nash calling ranges for the
-  // seat and the stack (lib/drills/shoveRange.ts). Pouring it into the
+  // seat and the stack (lib/poker/shoveRange.ts). Pouring it into the
   // open-or-fold rating would make that number mean a chart and a sum at once.
   //
   // It prices a hand — the blinds against a call — so it is the membership's,

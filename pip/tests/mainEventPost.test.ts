@@ -1,7 +1,7 @@
 import test from 'ava'
 import { VENUES, venueById } from '@/config/venues'
 import { disguised } from '@/lib/poker/ai/policy'
-import { MAX_STACK } from '@/lib/drills/shoveRange'
+import { MAX_STACK } from '@/lib/poker/shoveRange'
 
 // `/blog/a-beginner-beat-the-main-event` describes the bots in sentences. Each
 // sentence about the code is pinned here, so a change to the code fails a test

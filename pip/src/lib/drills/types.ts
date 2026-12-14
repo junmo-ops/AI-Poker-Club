@@ -164,7 +164,7 @@ export interface DrillLineStep {
 /**
  * The range a river bet is facing, counted against the hero's hand, at the
  * bluffing rate the explanation quotes. Weighted counts, so the bluffs can be
- * fractional (see lib/drills/riverRange.ts): the felt draws proportions from
+ * fractional (see lib/poker/riverRange.ts): the felt draws proportions from
  * these, never a list of hands.
  */
 export interface RiverRangeSummary {
@@ -205,7 +205,7 @@ export interface CallingRangeSummary {
 
 /**
  * A short-stack shove, priced at the Nash callers the explanation quotes (see
- * lib/drills/shoveRange.ts). Everything in big blinds or shares.
+ * lib/poker/shoveRange.ts). Everything in big blinds or shares.
  */
 export interface ShoveSummary {
   /** The hero's stack, in big blinds. */

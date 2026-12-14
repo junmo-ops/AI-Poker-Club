@@ -10,7 +10,7 @@
 //
 // The app already carries the right answer. The shove-or-fold drills solve the
 // Nash equilibrium of exactly this spot for every seat and every stack from 3 to
-// 15 big blinds (lib/drills/shoveRange, written by `pnpm shove-chart`): which
+// 15 big blinds (lib/poker/shoveRange, written by `pnpm shove-chart`): which
 // hands shove when it folds to you, and which hands call behind. A skilled seat
 // plays straight off it, both as the shover and as the caller.
 //
@@ -27,7 +27,7 @@ import {
   MIN_STACK,
   nashFor,
   type ShoveSeat,
-} from '@/lib/drills/shoveRange'
+} from '@/lib/poker/shoveRange'
 import type { Rng } from '../cards'
 import { type Action, type HandState, legalActions } from '../engine'
 

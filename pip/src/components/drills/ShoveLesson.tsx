@@ -10,7 +10,7 @@ import {
   nashFor,
   rangeShare,
   shoveEv,
-} from '@/lib/drills/shoveRange'
+} from '@/lib/poker/shoveRange'
 import { CardLesson, type LessonCard, Prose } from './CardLesson'
 
 /**

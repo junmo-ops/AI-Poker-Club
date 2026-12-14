@@ -15,7 +15,7 @@ import { CardLesson, Prose } from './CardLesson'
  *
  * The house voice (docs/brand.md): plain, short, and honest about what is a
  * model. The claims about how often players bluff are the measured ones from
- * lib/drills/riverRange.ts, rounded the way a person would say them.
+ * lib/poker/riverRange.ts, rounded the way a person would say them.
  */
 
 /** The strip that draws a range: what you beat, what beats you, and the price. */

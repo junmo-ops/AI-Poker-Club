@@ -12,7 +12,7 @@ import { OPENING_SEATS, type OpeningSeat, openAnswer, openVerdict } from '@/lib/
 import { requiredEquity } from '@/config/potOdds'
 import { characterById } from '@/config/cast'
 import { RIVER_MARGIN } from '@/lib/drills/callingTheRiver'
-import { BLUFF_WEIGHTS, count, riverRange, weigh } from '@/lib/drills/riverRange'
+import { BLUFF_WEIGHTS, count, riverRange, weigh } from '@/lib/poker/riverRange'
 import { UNSEEN } from '@/lib/drills/turnSpot'
 import { type Card, SUIT_GLYPH, cardFromString } from '@/lib/poker/cards'
 import { type HandState, potSize } from '@/lib/poker/engine'

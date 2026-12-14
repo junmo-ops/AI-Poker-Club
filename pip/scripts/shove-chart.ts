@@ -1,4 +1,4 @@
-// Writes src/lib/drills/shoveChart.ts: the all-in equity of every starting hand
+// Writes src/lib/poker/shoveChart.ts: the all-in equity of every starting hand
 // against every other, and the Nash shoving and calling ranges for every seat
 // and stack the shove-or-fold pack asks about.
 //
@@ -9,7 +9,7 @@
 // is a preflop all-in: 1,712,304 boards per pair of hands, which nobody is
 // going to enumerate between one spot and the next. So it is sampled once,
 // here, with a fixed seed, and the sample's band is carried into every grade
-// (see CELL_BAND in src/lib/drills/shoveRange.ts). The Nash ranges are then
+// (see CELL_BAND in src/lib/poker/shoveRange.ts). The Nash ranges are then
 // solved on the sampled table, by the same `solveNash` the tests use to check
 // them, so the chart and the formula cannot disagree about what they are.
 //
@@ -17,7 +17,7 @@
 
 import { writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { fastScore } from '@/lib/drills/riverRange'
+import { fastScore } from '@/lib/poker/riverRange'
 import {
   CLASSES,
   CLASS_COUNT,
@@ -28,7 +28,7 @@ import {
   encodeRange,
   solveNash,
   spotKey,
-} from '@/lib/drills/shoveRange'
+} from '@/lib/poker/shoveRange'
 import { type Card, RANKS, SUITS, mulberry32 } from '@/lib/poker/cards'
 
 /** Boards per pair of hands. One cell's standard error is at most 0.5 / √TRIALS. */
@@ -116,7 +116,7 @@ const lines = [
   '',
 ]
 writeFileSync(
-  fileURLToPath(new URL('../src/lib/drills/shoveChart.ts', import.meta.url)),
+  fileURLToPath(new URL('../src/lib/poker/shoveChart.ts', import.meta.url)),
   lines.join('\n'),
 )
 console.log(`done in ${((performance.now() - started) / 1000).toFixed(0)}s`)

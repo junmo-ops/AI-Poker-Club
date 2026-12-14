@@ -1,5 +1,5 @@
 import test from 'ava'
-import { categoryOf, fastScore, riverRange } from '@/lib/drills/riverRange'
+import { categoryOf, fastScore, riverRange } from '@/lib/poker/riverRange'
 import {
   CALL_SHARES,
   MISSED_CALLS,

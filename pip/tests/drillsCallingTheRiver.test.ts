@@ -3,7 +3,7 @@ import { DRILL_KINDS, RIVER_PACK_ID, canPlayDrill, drillKind } from '@/config/dr
 import { drillAt, gradeDrill, nextDrill } from '@/lib/drills'
 import { RIVER_MARGIN, generateRiverCall } from '@/lib/drills/callingTheRiver'
 import { EASIEST_RIVER, HARDEST_RIVER, HARDEST_PRICE } from '@/lib/drills/rating'
-import { BLUFF_WEIGHTS, count, riverRange, weigh } from '@/lib/drills/riverRange'
+import { BLUFF_WEIGHTS, count, riverRange, weigh } from '@/lib/poker/riverRange'
 import { kindFloor, spotLadder } from '@/lib/drills/standing'
 import { RIVER_SAMPLE_SEED, riverSample } from '@/lib/drills/sample'
 import type { Drill } from '@/lib/drills/types'

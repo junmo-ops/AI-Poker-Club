@@ -1,7 +1,6 @@
 import {
   CAST,
   characterById,
-  draftCast,
   formFor,
   profileFor,
   type Form,
@@ -9,7 +8,7 @@ import {
   type Character,
 } from './cast'
 import { styleFor } from './opponents'
-import { RING_TABLES, type Venue } from './venues'
+import type { Venue } from './venues'
 
 export const FREE_ID = 'free'
 export const sizes = [2, 3, 4, 6]
@@ -96,7 +95,11 @@ export function validSpec(s: FreeSpec): boolean {
 export function freeVenue(spec: FreeSpec): Venue {
   if (!validSpec(spec)) throw new Error('自由牌桌配置无效')
   return {
-    ...RING_TABLES[0],
+    cash: true,
+    prize: 0,
+    escalation: false,
+    accent: '#7C8CF0',
+    ai: { tightness: 0.16, aggression: 0.2, bluff: 0.04, iterations: 350, skill: 0.24 },
     id: FREE_ID,
     name: '自由牌桌',
     tagline: '无限注德州扑克',
@@ -109,13 +112,31 @@ export function freeVenue(spec: FreeSpec): Venue {
   }
 }
 
+// Preserve the legacy pool and both shuffles, including random draw order.
+function legacyGuests(count: number, rng: () => number) {
+  const draw = (pool: Character[], n: number): Character[] => {
+    const copy = [...pool]
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1))
+      ;[copy[i], copy[j]] = [copy[j], copy[i]]
+    }
+    return copy.slice(0, n)
+  }
+  return draw(
+    draw(
+      CAST.filter((ch) => !ch.only && ch.bands.includes('low')),
+      count,
+    ),
+    count,
+  )
+}
 export function drawGuests(
   atmosphere: Atmosphere,
   n: number,
   rng: () => number = Math.random,
 ): Guest[] {
   const picked: Character[] = []
-  if (atmosphere === 'legacy') picked.push(...draftCast(RING_TABLES[0], n, rng))
+  if (atmosphere === 'legacy') picked.push(...legacyGuests(n, rng))
   else
     for (const level of mixes[atmosphere].slice(0, n)) {
       const pool = CAST.filter((c) => !c.only && c.leisure?.level === level && !picked.includes(c))

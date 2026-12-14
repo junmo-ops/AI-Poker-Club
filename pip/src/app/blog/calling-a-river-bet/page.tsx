@@ -133,7 +133,7 @@ export default function CallingARiverBetPost() {
         <p>
           <Src path="src/lib/drills/riverBluffCount.ts" /> deals the drill’s own spots, the same
           deal and prices the drill grades, and sorts each bet into right to call, right to fold, or
-          depends. The model of what bets is <Src path="src/lib/drills/riverRange.ts" />, where the
+          depends. The model of what bets is <Src path="src/lib/poker/riverRange.ts" />, where the
           measured bluffing rates are written down. The counts on this page are in{' '}
           <Src path="src/config/riverBluffs.ts" />, and <Src path="tests/riverBluffCount.test.ts" />{' '}
           counts them again on every build.

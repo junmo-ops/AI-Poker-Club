@@ -15,7 +15,7 @@ import {
   callerModels,
   classOf,
   shoveEv,
-} from './shoveRange'
+} from '@/lib/poker/shoveRange'
 import { type DrillChoice, type Generated, type ShoveSummary, accept, reject } from './types'
 
 // Shove or fold: the practice pack for a short stack.

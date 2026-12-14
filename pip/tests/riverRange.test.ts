@@ -12,7 +12,7 @@ import {
   hasSomething,
   riverRange,
   weigh,
-} from '@/lib/drills/riverRange'
+} from '@/lib/poker/riverRange'
 import {
   type Card,
   type Rank,

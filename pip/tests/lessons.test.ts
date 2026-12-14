@@ -8,7 +8,7 @@ import { opensHand, postflopPlace, preflopPlace, seatById } from '@/config/posit
 import { breakevenFolds, pct, requiredEquity } from '@/config/potOdds'
 import { HAND_BANDS } from '@/config/startingHands'
 import { ALL_VENUES } from '@/config/venues'
-import { BLUFF_WEIGHTS, facing, riverRange } from '@/lib/drills/riverRange'
+import { BLUFF_WEIGHTS, facing, riverRange } from '@/lib/poker/riverRange'
 import { UNSEEN } from '@/lib/drills/turnSpot'
 import { isRight, questionFor } from '@/lib/lessons/beats'
 import { riverOuts, showdownShare } from '@/lib/lessons/reckon'

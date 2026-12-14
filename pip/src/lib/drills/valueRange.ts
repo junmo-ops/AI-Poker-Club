@@ -1,5 +1,5 @@
 import type { Card } from '@/lib/poker/cards'
-import { categoryOf, fastScore, type riverRange } from './riverRange'
+import { categoryOf, fastScore, type riverRange } from '@/lib/poker/riverRange'
 
 // Who calls a river bet, as a set of hands you can count.
 //

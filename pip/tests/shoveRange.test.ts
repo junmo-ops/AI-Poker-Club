@@ -1,5 +1,5 @@
 import test from 'ava'
-import { fastScore } from '@/lib/drills/riverRange'
+import { fastScore } from '@/lib/poker/riverRange'
 import {
   CELL_BAND,
   CLASSES,
@@ -21,8 +21,8 @@ import {
   rangeCombos,
   rangeShare,
   shoveEv,
-} from '@/lib/drills/shoveRange'
-import { TRIALS } from '@/lib/drills/shoveChart'
+} from '@/lib/poker/shoveRange'
+import { TRIALS } from '@/lib/poker/shoveChart'
 import { type Card, RANKS, SUITS, cardFromString, mulberry32 } from '@/lib/poker/cards'
 
 // The short-stack model. What this file holds it to:

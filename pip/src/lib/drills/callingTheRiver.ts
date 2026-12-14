@@ -13,7 +13,7 @@ import {
   fastScore,
   riverRange,
   weigh,
-} from './riverRange'
+} from '@/lib/poker/riverRange'
 import { holeStrength } from '@/lib/poker/range'
 import {
   type DrillChoice,

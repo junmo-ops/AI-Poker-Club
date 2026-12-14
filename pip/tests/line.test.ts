@@ -11,7 +11,7 @@ import { createTableMemory, foldiness, observeAction } from '@/lib/poker/ai/memo
 import { mulberry32 } from '@/lib/poker/cards'
 import { applyAction, type HandState, startHand } from '@/lib/poker/engine'
 import { CAST, profileFor } from '@/config/cast'
-import { venueById } from '@/config/venues'
+import { venueById } from '../scripts/benchmarks'
 
 const seats = (n: number) =>
   Array.from({ length: n }, (_, i) => ({ id: `p${i}`, name: `p${i}`, stack: 1000 }))

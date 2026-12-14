@@ -7,7 +7,7 @@
 // memory, as the game does, at the venue's full simulation count. The numbers
 // are wall-clock on whatever runs it, so compare versions within one run.
 
-import { venueById } from '@/config/venues'
+import { venueById } from './benchmarks'
 import { createTableMemory, observeAction, observeHandEnd } from '@/lib/poker/ai/memory'
 import { mulberry32 } from '@/lib/poker/cards'
 import { applyAction, isHandComplete, startHand } from '@/lib/poker/engine'

@@ -1,5 +1,5 @@
 import test from 'ava'
-import { CUSTOM_SEATS } from '@/config/customTable'
+import { sizes as CUSTOM_SEATS } from '@/config/freeTable'
 import {
   aroundFrom,
   FELT_COMPACT,

@@ -26,13 +26,10 @@ const {
   FORM_WEIGHTS,
   characterById,
   formFor,
-  homeRungFor,
+
   profileFor,
-  rosterFor,
 } = await import('@/config/cast')
-const { DEFAULT_CUSTOM, customVenue } = await import('@/config/customTable')
-const { ALL_VENUES, VENUES } = await import('@/config/venues')
-const { dailyAiRng, dailyFormRng, dailySeed, handSeed } = await import('@/lib/daily')
+const { ALL_VENUES: TABLES, VENUES, rosterFor } = await import('../scripts/benchmarks')
 const { mulberry32 } = await import('@/lib/poker/cards')
 
 type Form = keyof typeof FORM_SCALE
@@ -42,16 +39,10 @@ const FORMS = Object.keys(FORM_SCALE) as Form[]
 const DIALS: readonly Dial[] = ['tightness', 'aggression', 'bluff']
 const HERO = { name: 'Hero', avatar: { seed: 'hero', backgroundColor: 'b6e3f4' }, member: false }
 
-// A built table with an invited guest, so the home-rung path is covered too.
-const BUILT = customVenue({ ...DEFAULT_CUSTOM, seats: 3, castIds: ['celeste', 'frank'] })
-const TABLES = [...ALL_VENUES, BUILT]
-
 /** The formula before forms, written out so `usual` is held to it. */
 function before(venue: (typeof TABLES)[number], ch: (typeof CAST)[number]) {
   const clamp01 = (n: number) => Math.max(0, Math.min(1, n))
-  const home = homeRungFor(ch).ai
-  const invited = venue.guests?.includes(ch.id) && (home.skill ?? 1) > (venue.ai.skill ?? 1)
-  const base = invited ? home : venue.ai
+  const base = venue.ai
   return {
     ...base,
     tightness: clamp01(base.tightness + (ch.delta?.tightness ?? 0)),
@@ -146,23 +137,6 @@ test('formFor is reproducible and draws 25 / 50 / 25', (t) => {
 })
 
 // --- the Daily's stream -------------------------------------------------------
-
-test('the Daily’s forms are the same all day and differ between days', (t) => {
-  const draws = (day: string) => {
-    const rng = dailyFormRng(dailySeed(day))
-    return Array.from({ length: 12 }, () => formFor(rng))
-  }
-  t.deepEqual(draws('2026-10-27'), draws('2026-10-27'))
-  t.notDeepEqual(draws('2026-10-27'), draws('2026-10-28'))
-})
-
-test('the form stream is neither the deck’s nor the AI’s', (t) => {
-  const base = dailySeed('2026-07-16')
-  const forms = dailyFormRng(base)()
-  t.not(forms, mulberry32(base ^ 0x9e3779b9)(), 'the seating draw')
-  t.not(forms, mulberry32(handSeed(base, 0))(), 'the first deal')
-  t.not(forms, dailyAiRng(base, 0)(), 'the first hand’s AI')
-})
 
 // --- the store ------------------------------------------------------------------
 // Math.random is pinned to a seeded stream rather than a constant: the odds

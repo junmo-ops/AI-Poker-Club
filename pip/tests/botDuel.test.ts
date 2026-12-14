@@ -32,7 +32,7 @@ import { applyAction, isHandComplete, legalActions, startHand } from '@/lib/poke
 import { createTableMemory, observeAction, observeHandEnd } from '@/lib/poker/ai/memory'
 import { decideAction } from '@/lib/poker/ai/policy'
 import { mulberry32 } from '@/lib/poker/cards'
-import { venueById, type Venue } from '@/config/venues'
+import { venueById, type Venue } from '../scripts/benchmarks'
 
 const garage = venueById('garage') as Venue
 

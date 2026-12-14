@@ -15,8 +15,8 @@ import {
   zOf,
 } from '../scripts/persona-stats'
 import { emptySeatStats } from '../scripts/table-stats'
-import { rosterFor } from '@/config/cast'
-import { venueById, type Venue } from '@/config/venues'
+import { rosterFor } from '../scripts/benchmarks'
+import { venueById, type Venue } from '../scripts/benchmarks'
 
 const garage = venueById('garage') as Venue
 

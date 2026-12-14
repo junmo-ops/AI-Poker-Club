@@ -11,7 +11,7 @@ import { decideAction, opponentSelectivity, type AiProfile } from '@/lib/poker/a
 import { HEADS_UP_FAIR_SHARE, POSTFLOP_GATE_HEADS_UP, SEMI_BLUFF } from '@/config/aiGates'
 import { mulberry32, type Rng } from '@/lib/poker/cards'
 import { estimateEquity } from '@/lib/poker/equity'
-import { ALL_VENUES, VENUES, type Venue } from '@/config/venues'
+import { ALL_VENUES, VENUES, type Venue } from '../scripts/benchmarks'
 import { makeDeck } from './helpers'
 
 type Player = HandState['players'][number]

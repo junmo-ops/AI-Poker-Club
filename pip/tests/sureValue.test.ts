@@ -1,5 +1,5 @@
 import test from 'ava'
-import { venueById, type Venue } from '@/config/venues'
+import { venueById, type Venue } from '../scripts/benchmarks'
 import { mulberry32 } from '@/lib/poker/cards'
 import { applyAction, isHandComplete, startHand } from '@/lib/poker/engine'
 import { createTableMemory, observeAction } from '@/lib/poker/ai/memory'

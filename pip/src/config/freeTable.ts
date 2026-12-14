@@ -72,7 +72,7 @@ export function validSpec(s: FreeSpec): boolean {
           const ch = g && characterById(g.id)
           return (
             ch &&
-            !ch.only &&
+            !ch.archiveOnly &&
             ['usual', 'loud', 'quiet'].includes(g.form) &&
             (!s.atmosphere ||
               s.atmosphere === 'legacy' ||
@@ -124,7 +124,7 @@ function legacyGuests(count: number, rng: () => number) {
   }
   return draw(
     draw(
-      CAST.filter((ch) => !ch.only && ch.bands.includes('low')),
+      CAST.filter((ch) => !ch.archiveOnly && ch.legacyPool),
       count,
     ),
     count,
@@ -139,7 +139,9 @@ export function drawGuests(
   if (atmosphere === 'legacy') picked.push(...legacyGuests(n, rng))
   else
     for (const level of mixes[atmosphere].slice(0, n)) {
-      const pool = CAST.filter((c) => !c.only && c.leisure?.level === level && !picked.includes(c))
+      const pool = CAST.filter(
+        (c) => !c.archiveOnly && c.leisure?.level === level && !picked.includes(c),
+      )
       picked.push(pool[Math.floor(rng() * pool.length)])
     }
   return picked.map((ch) => ({ id: ch.id, form: formFor(rng) }))

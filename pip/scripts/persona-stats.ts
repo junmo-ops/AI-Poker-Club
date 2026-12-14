@@ -27,16 +27,8 @@
 import { spawn } from 'node:child_process'
 import os from 'node:os'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import {
-  bandFor,
-  type CastBand,
-  type Character,
-  FORM_SCALE,
-  type Form,
-  profileFor,
-  rosterFor,
-} from '@/config/cast'
-import { VENUES, type Venue, venueById } from '@/config/venues'
+import { type Character, FORM_SCALE, type Form, profileFor } from '@/config/cast'
+import { bandFor, type CastBand, rosterFor, VENUES, type Venue, venueById } from './benchmarks'
 import { createTableMemory, observeAction } from '@/lib/poker/ai/memory'
 import { type AiProfile, decideAction } from '@/lib/poker/ai/policy'
 import { mulberry32 } from '@/lib/poker/cards'

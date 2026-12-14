@@ -24,7 +24,7 @@ import {
   isHandComplete,
   startHand,
 } from '@/lib/poker/engine'
-import { venueById } from '@/config/venues'
+import { venueById } from './benchmarks'
 import { versionProfile } from './ai-versions'
 
 interface Counter {

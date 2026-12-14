@@ -27,7 +27,7 @@ import {
   reRaiseShare,
 } from '@/lib/poker/ai/preflopRanges'
 import { opponentRanges } from '@/lib/poker/ai/weightedRange'
-import { venueById, type Venue } from '@/config/venues'
+import { venueById, type Venue } from '../scripts/benchmarks'
 import { fingerprint } from './helpers'
 
 const cards = (s: string) => s.split(' ').map(cardFromString)

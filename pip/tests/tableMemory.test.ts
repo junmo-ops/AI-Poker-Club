@@ -13,7 +13,7 @@ import {
 } from '@/lib/poker/ai/memory'
 import { mulberry32 } from '@/lib/poker/cards'
 import { applyAction, type HandState, potSize, startHand } from '@/lib/poker/engine'
-import { venueById } from '@/config/venues'
+import { venueById } from '../scripts/benchmarks'
 
 const seats = (n: number) =>
   Array.from({ length: n }, (_, i) => ({ id: i === 0 ? 'hero' : `ai${i}`, name: 'x', stack: 200 }))

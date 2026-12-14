@@ -10,7 +10,7 @@ import { cardFromString, mulberry32 } from '@/lib/poker/cards'
 import { CARD_AT, COMBO_A, COMBO_B, COMBOS, cardIndex, comboIndex } from '@/lib/poker/combos'
 import { type Action, applyAction, type HandState, startHand } from '@/lib/poker/engine'
 import { preflopPercentile } from '@/lib/poker/range'
-import { venueById, type Venue } from '@/config/venues'
+import { venueById, type Venue } from '../scripts/benchmarks'
 
 const cards = (s: string) => s.split(' ').map(cardFromString)
 const BOARD = 'Kh 8d 3c 2s 9h'

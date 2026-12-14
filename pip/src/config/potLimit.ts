@@ -7,7 +7,18 @@
 
 import { applyAction, type HandState, legalActions, potSize, startHand } from '@/lib/poker/engine'
 import { mulberry32 } from '@/lib/poker/cards'
-import { BIG_POT } from './venues'
+const BIG_POT = {
+  id: 'bigpot',
+  name: '巨额底池',
+  buyIn: 5000,
+  startingStack: 10000,
+  smallBlind: 25,
+  bigBlind: 50,
+  seats: 6,
+  ai: { tightness: 0.45, aggression: 0.58, bluff: 0.14, iterations: 950, skill: 0.64 },
+  variant: 'omaha',
+  prize: 30000,
+} as const
 
 /** The seat names in the order the post walks round the table, button first. */
 const SEAT_NAMES = ['Button', 'Small blind', 'Big blind', 'Under the gun', 'Hijack', 'Cutoff']

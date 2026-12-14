@@ -64,7 +64,7 @@ import {
 } from '@/lib/poker/engine'
 import { estimateEquity } from '@/lib/poker/equity'
 import { decideAction, opponentSelectivity, type AiProfile } from '@/lib/poker/ai/policy'
-import { venueById, type Venue } from '@/config/venues'
+import { venueById, type Venue } from './benchmarks'
 
 /** The spec's ambiguity margin, in equity points. Its own words: "start at 4". */
 const AMBIGUITY_MARGIN = 0.04

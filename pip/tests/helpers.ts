@@ -4,7 +4,7 @@ import { createTableMemory, observeAction, observeHandEnd } from '@/lib/poker/ai
 import { decideAction, type AiProfile } from '@/lib/poker/ai/policy'
 import { applyAction, isHandComplete, startHand } from '@/lib/poker/engine'
 import type { Variant } from '@/lib/poker/handEval'
-import { venueById, type Venue } from '@/config/venues'
+import { venueById, type Venue } from '../scripts/benchmarks'
 
 /**
  * Build a full 52-card deck whose LAST cards, when popped, yield `popOrder`

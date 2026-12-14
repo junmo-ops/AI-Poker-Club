@@ -11,7 +11,7 @@ import { type Card, cardFromString, cardToString, mulberry32 } from '@/lib/poker
 import { decideAction } from '@/lib/poker/ai/policy'
 import { applyAction, type HandState, isHandComplete, startHand } from '@/lib/poker/engine'
 import { heroEquity } from '@/lib/poker/heroEquity'
-import { venueById } from '@/config/venues'
+import { venueById } from '../scripts/benchmarks'
 import { makeDeck } from './helpers'
 
 const seats = (n: number, stack = 1_000) =>

@@ -21,7 +21,6 @@
     "test:knip": "knip",
     "test:audit": "pnpm audit --audit-level=high",
     "typecheck": "tsc --noEmit",
-    "sim": "tsx scripts/sim.ts",
     "spot-sim": "tsx scripts/spot-sim.ts",
     "shove-chart": "tsx scripts/shove-chart.ts",
     "exploit-sim": "tsx scripts/exploit-sim.ts",

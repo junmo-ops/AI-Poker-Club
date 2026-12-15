@@ -64,24 +64,33 @@ export function migrateProfile(value: unknown, fromVersion: number): Profile {
   return s
 }
 
-export const useProfile = create<Profile & Actions>()(
-  persist(
-    (set) => ({
-      ...defaults,
-      createProfile: (name, avatar) =>
-        set({ created: true, name: name.trim() || DEFAULT_PLAYER_NAME, avatar }),
-      setName: (name) => set({ name: name.trim() || DEFAULT_PLAYER_NAME }),
-      setAvatar: (avatar) => set({ avatar }),
-      setCardBack: (cardBack) => set({ cardBack }),
-      setDeckFace: (deckFace) => set({ deckFace }),
-      setTableFinish: (tableFinish) => set({ tableFinish }),
-      setAvatarRing: (avatarRing) => set({ avatarRing }),
-      setDealerButton: (dealerButton) => set({ dealerButton }),
-      setSoundPack: (soundPack) => set({ soundPack }),
-      setTableTalk: (tableTalk) => set({ tableTalk }),
-      setShowOdds: (showOdds) => set({ showOdds }),
-      setHaptics: (haptics) => set({ haptics }),
-    }),
+function profileStore(publish: (patch: Partial<Profile>) => void) {
+  return persist<Profile & Actions, [], [], Profile>(
+    (_, get) => {
+      // Zustand persist publishes its wrapped setter before writing to storage.
+      // For user edits, publish the patch only after its synchronous write succeeds.
+      const set = (patch: Partial<Profile>) => {
+        const state = migrateProfile({ ...get(), ...patch }, PERSIST_VERSION)
+        localStorage.setItem('club.profile.v1', JSON.stringify({ state, version: PERSIST_VERSION }))
+        publish(patch)
+      }
+      return {
+        ...defaults,
+        createProfile: (name, avatar) =>
+          set({ created: true, name: name.trim() || DEFAULT_PLAYER_NAME, avatar }),
+        setName: (name) => set({ name: name.trim() || DEFAULT_PLAYER_NAME }),
+        setAvatar: (avatar) => set({ avatar }),
+        setCardBack: (cardBack) => set({ cardBack }),
+        setDeckFace: (deckFace) => set({ deckFace }),
+        setTableFinish: (tableFinish) => set({ tableFinish }),
+        setAvatarRing: (avatarRing) => set({ avatarRing }),
+        setDealerButton: (dealerButton) => set({ dealerButton }),
+        setSoundPack: (soundPack) => set({ soundPack }),
+        setTableTalk: (tableTalk) => set({ tableTalk }),
+        setShowOdds: (showOdds) => set({ showOdds }),
+        setHaptics: (haptics) => set({ haptics }),
+      }
+    },
     {
       name: 'club.profile.v1',
       version: PERSIST_VERSION,
@@ -102,5 +111,8 @@ export const useProfile = create<Profile & Actions>()(
       merge: (stored, current) =>
         stored === undefined ? current : { ...current, ...migrateProfile(stored, PERSIST_VERSION) },
     },
-  ),
+  )
+}
+export const useProfile = create<Profile & Actions>()<[['zustand/persist', Profile]]>(
+  (set, get, api) => profileStore(set)(set, get, api),
 )

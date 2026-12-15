@@ -64,6 +64,13 @@ export function MemoryCard({ id, name }: { id: string; name: string }) {
   if (!enabled()) return <p className="text-center text-xs text-muted-foreground">长期记忆已关闭</p>
   const p = dossier(id),
     latest = p?.changes[0]
+  if (p === null)
+    return (
+      <div role="alert">
+        此角色记忆无法读取，原文已保留。
+        <Clear id={id} name={name} />
+      </div>
+    )
   return (
     <section className="rounded-xl bg-foreground/[0.04] px-3 pt-3 text-sm leading-relaxed">
       <h3 className="font-semibold">与你的交手</h3>

@@ -22,17 +22,27 @@ function keys() {
 
 export function results() {
   try {
-    return keys().map((key) => {
-      const r: Result = JSON.parse(localStorage.getItem(key) ?? 'null')
-      if (
-        !Number.isSafeInteger(r.delta) ||
-        !Number.isSafeInteger(r.bb) ||
-        r.bb <= 0 ||
-        !/^\d{4}-\d{2}-\d{2}$/.test(r.day)
-      )
-        throw Error()
-      return r
-    })
+    const rows: Result[] = []
+    const invalid: { key: string; raw: string }[] = []
+    for (const key of keys()) {
+      const raw = localStorage.getItem(key)
+      if (raw === null) continue
+      try {
+        const r: Result = JSON.parse(raw)
+        if (
+          !Number.isSafeInteger(r.delta) ||
+          !Number.isSafeInteger(r.bb) ||
+          r.bb <= 0 ||
+          typeof r.day !== 'string' ||
+          !/^\d{4}-\d{2}-\d{2}$/.test(r.day)
+        )
+          throw Error()
+        rows.push(r)
+      } catch {
+        invalid.push({ key, raw })
+      }
+    }
+    return { rows, invalid }
   } catch {
     return null
   }

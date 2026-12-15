@@ -13,6 +13,7 @@ import {
   type ReadHint,
   validSummary,
   validHints,
+  validOpinion,
   memories,
   reactions,
 } from './impression'
@@ -83,9 +84,53 @@ if (typeof window !== 'undefined')
     if (!e.key || e.key === epoch || e.key === flag) invalidate()
     else if (e.key.startsWith(prefix)) notify()
   })
+class InvalidBook extends Error {}
 function book(id: string): Book {
-  const value = JSON.parse(localStorage.getItem(prefix + id) ?? 'null')
-  return value?.pairs && Array.isArray(value.seen) ? value : { pairs: {}, seen: [], sent: 0 }
+  const raw = localStorage.getItem(prefix + id)
+  if (raw === null) return { pairs: {}, seen: [], sent: 0 }
+  let value: Book
+  try {
+    value = JSON.parse(raw)
+  } catch {
+    throw new InvalidBook()
+  }
+  if (
+    !value?.pairs ||
+    typeof value.pairs !== 'object' ||
+    Array.isArray(value.pairs) ||
+    !Array.isArray(value.seen) ||
+    !value.seen.every((k) => typeof k === 'string') ||
+    !Number.isFinite(value.sent) ||
+    !Object.values(value.pairs).every(
+      (p) =>
+        p &&
+        p.stats &&
+        ['hands', 'entered', 'raises', 'calls', 'faced', 'folds', 'duels', 'recent'].every(
+          (key) =>
+            Number.isSafeInteger(p.stats[key as keyof Counts]) && p.stats[key as keyof Counts] >= 0,
+        ) &&
+        [p.first, p.last, p.updated, p.attempt].every(Number.isFinite) &&
+        typeof p.window === 'string' &&
+        Array.isArray(p.events) &&
+        Array.isArray(p.changes) &&
+        p.events.every(
+          (e) =>
+            e &&
+            Object.hasOwn(memories, e.kind) &&
+            Number.isFinite(e.time) &&
+            Number.isFinite(e.bb),
+        ) &&
+        p.changes.every(
+          (c) =>
+            c &&
+            validOpinion({ focus: c.focus, reaction: c.reaction }) &&
+            typeof c.label === 'string' &&
+            (c.thought === undefined || typeof c.thought === 'string'),
+        ),
+    )
+  )
+    throw new InvalidBook('角色记忆损坏')
+  return value
 }
 function write(id: string, b: Book) {
   localStorage.setItem(prefix + id, JSON.stringify(b))
@@ -99,7 +144,13 @@ export function manageMemory(action: 'on' | 'off' | 'clear', id?: string) {
       for (const ch of CAST) {
         if (!id || ch.id === id) localStorage.removeItem(prefix + ch.id)
         else {
-          const b = book(ch.id)
+          let b: Book
+          try {
+            b = book(ch.id)
+          } catch (error) {
+            if (error instanceof InvalidBook) continue
+            throw error
+          }
           if (b.pairs[id]) {
             delete b.pairs[id]
             write(ch.id, b)
@@ -119,12 +170,12 @@ export function manageMemory(action: 'on' | 'off' | 'clear', id?: string) {
 export function token() {
   return Array.from(crypto.getRandomValues(new Uint32Array(3))).join('-')
 }
-export function dossier(id: string): Pair | undefined {
+export function dossier(id: string): Pair | null | undefined {
   if (!enabled()) return
   try {
     return book(id).pairs.hero
   } catch {
-    return
+    return null
   }
 }
 function fresh(now: number): Pair {
@@ -216,14 +267,22 @@ export function remember(
   profiles: (string | null)[],
   key: string,
 ) {
-  if (!key || !h.result || !enabled()) return
+  if (!key || !h.result) return true
   try {
+    if (localStorage.getItem(flag) === 'off') return true
     const now = Date.now(),
       table = opponents(seats, h)
+    let complete = true
     for (const { s, id } of table) {
       const persona = personaFor(s, false)
       if (!persona || s.isHuman) continue
-      const b = book(id)
+      let b: Book
+      try {
+        b = book(id)
+      } catch (error) {
+        if (!(error instanceof InvalidBook)) complete = false
+        continue
+      }
       if (b.seen.includes(key)) continue
       b.seen = [key, ...b.seen].slice(0, 32)
       const targets: string[] = []
@@ -234,15 +293,21 @@ export function remember(
         observe(h, s.id, other.s.id, p, key, now)
         if (due(p)) targets.push(other.id)
       }
-      write(id, b)
+      try {
+        write(id, b)
+      } catch {
+        complete = false
+        continue
+      }
       const profile = profiles[Number(s.id.slice(2))]
       if (profile && targets.length && now - b.sent >= 60000)
         jobs.set(id, { persona, profile, targets })
     }
     notify()
     schedule()
+    return complete
   } catch {
-    /* A full device must not interrupt settlement. */
+    return false
   }
 }
 function schedule() {

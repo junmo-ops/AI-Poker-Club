@@ -21,7 +21,7 @@ import {
   type FreeSpec,
   type PublicModel,
 } from '@/config/freeTable'
-import { beginFree, readSlot } from '@/lib/freeSave'
+import { beginFree, readSlot, withTableLock } from '@/lib/freeSave'
 
 export default function Page() {
   return (
@@ -108,9 +108,9 @@ function Builder({ models, slot }: { models: PublicModel[]; slot: ReturnType<typ
       </label>
     )
   }
-  function start() {
+  async function start() {
     if (!canStart) return
-    setError(beginFree(spec, slot))
+    setError(await withTableLock(() => beginFree(spec, slot)))
   }
   return (
     <div className="club-builder mx-auto flex w-full max-w-lg flex-col gap-3 pb-6">

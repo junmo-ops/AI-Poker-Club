@@ -29,7 +29,7 @@ import { HandHistoryDialog } from './HandHistoryDialog'
 import { HandsHelpDialog } from './HandsHelpDialog'
 import { LeaveDialog } from './LeaveDialog'
 import { PlayerDialog } from './PlayerDialog'
-import { saveFree } from '@/lib/freeSave'
+import { saveFree, withTableLock } from '@/lib/freeSave'
 import { useGame } from '@/store/game'
 import { useProfile } from '@/store/profile'
 import { sound } from '@/lib/sound'
@@ -62,6 +62,9 @@ export function Table() {
     talk: preset,
     spoken,
     freeNotice,
+    saveIssue,
+    retrySave,
+    checkTable,
     pauseFree,
     fastForward,
     toggleFast,
@@ -73,6 +76,22 @@ export function Table() {
   const live =
     masterTalk && enabled && (status === 'playing' || status === 'handover') ? spoken : null
   const talk = masterTalk ? (live ?? preset) : null
+  useEffect(() => {
+    if (saveIssue !== 'write') return
+    const warn = (event: BeforeUnloadEvent) => {
+      event.preventDefault()
+      event.returnValue = ''
+    }
+    window.addEventListener('beforeunload', warn)
+    return () => window.removeEventListener('beforeunload', warn)
+  }, [saveIssue])
+  useEffect(() => {
+    const changed = (event: StorageEvent) => {
+      if (!event.key || event.key === 'pip.free.v1') checkTable()
+    }
+    window.addEventListener('storage', changed)
+    return () => window.removeEventListener('storage', changed)
+  }, [checkTable])
   useEffect(() => {
     if (!spoken) return
     const expire = () => {
@@ -156,6 +175,13 @@ export function Table() {
     leave()
     router.push('/game')
   }
+  if (saveIssue === 'conflict')
+    return (
+      <main className="panel" role="alert">
+        <p>其他页面已更新牌桌，本页已停止。</p>
+        <button onClick={goHome}>返回查看最新桌</button>
+      </main>
+    )
   const selectSeat = (id: string) => {
     sound.play('tap')
     setViewId(id)
@@ -386,6 +412,19 @@ export function Table() {
             actions={isMobile ? undefined : tableControls}
           />
 
+          {saveIssue && (
+            <div role="alert">
+              最新进度未保存。
+              {saveIssue === 'write' && <button onClick={retrySave}>重试保存</button>}
+              <button
+                onClick={() => {
+                  if (window.confirm('放弃尚未保存的进度并返回首页？')) goHome()
+                }}
+              >
+                放弃未保存进度
+              </button>
+            </div>
+          )}
           {freeNotice && (
             <p role="status" className="text-center text-xs text-muted-foreground">
               {freeNotice}
@@ -534,14 +573,22 @@ export function Table() {
               pauseFree(open)
               setLeaveOpen(open)
             }}
-            onSave={goHome}
-            onConfirm={() => {
-              if (!saveFree({ spec: venue.free })) {
-                window.alert('无法更新存档，请检查本机存储或其他标签页。')
-                return
+            onSave={() => {
+              if (checkTable() && !useGame.getState().saveIssue) goHome()
+              else {
+                pauseFree(false)
+                setLeaveOpen(false)
               }
-              goHome()
             }}
+            onConfirm={() =>
+              void withTableLock(() => {
+                if (!saveFree({ spec: venue.free })) {
+                  window.alert('无法更新存档，请检查本机存储或其他标签页。')
+                  return
+                }
+                goHome()
+              })
+            }
           />
           <PlayerDialog
             free={venue.free}

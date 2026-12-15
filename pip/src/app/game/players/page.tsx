@@ -48,9 +48,11 @@ function Directory() {
         </div>
       ) : (
         <p className="panel muted">
-          {enabled()
-            ? '打完第一手后，最近同桌的牌友会出现在这里。'
-            : '长期记忆已关闭，开启后可查看已有记录。'}
+          {!enabled()
+            ? '长期记忆已关闭，开启后可查看已有记录。'
+            : people.some(({ p }) => p === null)
+              ? '暂无可读取的最近同桌记录，请在下方查看异常牌友。'
+              : '打完第一手后，最近同桌的牌友会出现在这里。'}
         </p>
       )}
       <h2>
@@ -64,7 +66,15 @@ function Directory() {
               <strong>{ch.name}</strong>
               <small>{style(ch)}</small>
             </span>
-            <small>{p ? `${p.stats.hands} 手` : ch.leisure ? levels[ch.leisure.level] : ''}</small>
+            <small>
+              {p === null
+                ? '记忆异常'
+                : p
+                  ? `${p.stats.hands} 手`
+                  : ch.leisure
+                    ? levels[ch.leisure.level]
+                    : ''}
+            </small>
             <ChevronRight size={15} />
           </button>
         ))}
@@ -87,7 +97,7 @@ function Directory() {
               </DialogDescription>
             </DialogHeader>
             <p className="text-center text-sm">{selected.bio}</p>
-            {dossier(selected.id) ? (
+            {dossier(selected.id) !== undefined ? (
               <MemoryCard id={selected.id} name={selected.name} />
             ) : (
               <p className="text-center text-sm text-muted-foreground">

@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { ChevronRight, Plus } from 'lucide-react'
 import { useProfile } from '@/store/profile'
 import { PlayerAvatar } from '@/components/PlayerAvatar'
-import { beginFree, readSlot } from '@/lib/freeSave'
+import { beginFree, readSlot, withTableLock } from '@/lib/freeSave'
 import { defaultSpec, drawGuests, tables } from '@/config/freeTable'
 import { characterById } from '@/config/cast'
 import { BrandLogo } from '@/components/BrandLogo'
@@ -33,14 +33,19 @@ function Lounge() {
     snapshot?.seats.filter((s) => !s.isHuman) ?? spec.lineup?.map((g) => characterById(g.id)!)
   const local = spec.profiles.every((p) => !p)
   const offline = models && spec.profiles.some((id) => id && !models.some((m) => m.id === id))
-  function start(onlyLocal = false) {
+  async function start(onlyLocal = false) {
     const base = onlyLocal
       ? { ...spec, mode: 'classic' as const, profiles: spec.profiles.map(() => null) }
       : spec
     report(
-      beginFree(
-        { ...base, lineup: base.lineup ?? drawGuests(base.atmosphere ?? 'legacy', base.seats - 1) },
-        slot,
+      await withTableLock(() =>
+        beginFree(
+          {
+            ...base,
+            lineup: base.lineup ?? drawGuests(base.atmosphere ?? 'legacy', base.seats - 1),
+          },
+          slot,
+        ),
       ),
     )
   }

@@ -3,7 +3,7 @@ import { brand } from '@/config/brand'
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { ChevronLeft, Club, UsersRound, UserRound } from 'lucide-react'
-import { useProfile } from '@/store/profile'
+import { useProfile, PERSIST_VERSION, migrateProfile } from '@/store/profile'
 import { ensurePlayer } from '@/components/onboarding/firstSeat'
 import { suggestName } from '@/lib/newPlayer'
 import { BrandLogo } from '@/components/BrandLogo'
@@ -15,6 +15,81 @@ const links = [
   { name: '牌友', url: '/game/players', icon: UsersRound },
   { name: '我的', url: '/game/me', icon: UserRound },
 ]
+
+function IdentityRecovery() {
+  const [note, setNote] = useState('')
+  let raw: string | null
+  let key = 'club.profile.v1'
+  let problem = '本机身份暂时无法保存。'
+  try {
+    raw = localStorage.getItem(key)
+    if (raw === null) {
+      key = 'pip.profile'
+      raw = localStorage.getItem(key)
+    }
+    if (raw !== null) {
+      try {
+        const saved = JSON.parse(raw)
+        if (saved?.version > PERSIST_VERSION) problem = '身份资料由较新版本创建。'
+        else {
+          if (!Number.isInteger(saved?.version ?? 0)) throw Error()
+          migrateProfile(saved.state, saved.version ?? 0)
+        }
+      } catch {
+        problem = '身份资料格式损坏。'
+      }
+    }
+  } catch {
+    raw = null
+    problem = '浏览器拒绝读取本机身份。'
+  }
+  return (
+    <section role="alert">
+      <p>{problem}</p>
+      <button onClick={() => location.reload()}>重新读取</button>
+      {raw !== null && (
+        <>
+          <button
+            onClick={() => {
+              const url = URL.createObjectURL(new Blob([raw], { type: 'text/plain;charset=utf-8' }))
+              const link = document.createElement('a')
+              link.href = url
+              link.download = 'club-profile-backup.txt'
+              link.click()
+              setTimeout(() => URL.revokeObjectURL(url), 1000)
+            }}
+          >
+            导出身份原文
+          </button>
+          <button
+            onClick={() => {
+              if (!window.confirm('备份原始身份后重新创建身份？牌桌、战绩和角色记忆将保留。'))
+                return
+              try {
+                if (
+                  localStorage.getItem(key) !== raw ||
+                  (key === 'pip.profile' && localStorage.getItem('club.profile.v1') !== null)
+                )
+                  throw Error()
+                localStorage.setItem(`club.profile.backup.${crypto.randomUUID()}`, raw)
+                localStorage.setItem(
+                  'club.profile.v1',
+                  JSON.stringify({ state: {}, version: PERSIST_VERSION }),
+                )
+                location.reload()
+              } catch {
+                setNote('修复未完成，请重新读取并检查存储权限。')
+              }
+            }}
+          >
+            仅修复身份
+          </button>
+        </>
+      )}
+      <p>{note}</p>
+    </section>
+  )
+}
 
 export function Shell({
   children,
@@ -101,11 +176,7 @@ export function Shell({
             <small>{brand.english}</small>
           </header>
         )}
-        {state === 'blocked' ? (
-          <p role="alert">无法恢复本机身份，已停止写入。请检查浏览器存储权限后刷新。</p>
-        ) : (
-          children
-        )}
+        {state === 'blocked' ? <IdentityRecovery /> : children}
       </main>
       <nav aria-label="主导航">
         {links.map(({ name, url, icon: Icon }) => (

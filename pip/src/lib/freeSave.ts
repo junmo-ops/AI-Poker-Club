@@ -104,6 +104,54 @@ export function readSlot(): Slot {
 
 // A live tab must not overwrite a replacement table opened in another tab.
 let last: string | null | undefined
+// Hold the same origin-wide lock while checking ownership, writing the hand
+// and recording its settlement. Never hold it while waiting for an opponent.
+export async function withTableLock<T>(operation: () => T): Promise<T> {
+  if (typeof window === 'undefined') return operation()
+  if (navigator.locks) return navigator.locks.request(key, operation)
+  // Older browsers serialize read/write transactions on a shared object store.
+  // Read the sentinel inside the transaction and complete the synchronous update
+  // before releasing it. No game data is stored in this database.
+  try {
+    return await new Promise<T>((resolve, reject) => {
+      const open = indexedDB.open('pip.table-lock', 1)
+      open.onupgradeneeded = () => open.result.createObjectStore('lock')
+      open.onerror = () => reject(open.error)
+      open.onsuccess = () => {
+        const db = open.result
+        const tx = db.transaction('lock', 'readwrite')
+        const acquire = tx.objectStore('lock').get(key)
+        let result: T
+        acquire.onsuccess = () => {
+          try {
+            result = operation()
+          } catch (error) {
+            reject(error)
+            tx.abort()
+          }
+        }
+        tx.oncomplete = () => {
+          db.close()
+          resolve(result)
+        }
+        tx.onabort = () => {
+          db.close()
+          reject(tx.error)
+        }
+      }
+    })
+  } catch (error) {
+    window.alert('无法锁定牌桌。请检查浏览器存储权限后重试。')
+    throw error
+  }
+}
+export function tableOwnership() {
+  try {
+    return localStorage.getItem(key) === (last ?? null) ? 'current' : 'conflict'
+  } catch {
+    return 'blocked'
+  }
+}
 export function loadFree(): Saved | null {
   const slot = readSlot()
   if (slot.state === 'ok') last = slot.raw

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { useParams, useRouter } from 'next/navigation'
-import { loadFree } from '@/lib/freeSave'
+import { loadFree, withTableLock } from '@/lib/freeSave'
 import { FREE_ID, freeVenue } from '@/config/freeTable'
 import { Table } from '@/components/table/Table'
 import { Splash } from '@/components/Splash'
@@ -54,15 +54,28 @@ export function PlayClient() {
       return
     }
     if (venueId === FREE_ID) {
-      const saved = loadFree()
-      if (!saved || (!saved.snapshot && !saved.pending)) {
-        router.replace('/game/free')
-        return
+      let active = true
+      void withTableLock(() => {
+        if (!active) return
+        const saved = loadFree()
+        if (!saved || (!saved.snapshot && !saved.pending)) {
+          router.replace('/game/free')
+          return
+        }
+        const venue = freeVenue(saved.spec)
+        if (saved.snapshot)
+          useGame.getState().resumeTable(venue, {
+            ...saved.snapshot,
+            seats: saved.snapshot.seats.map((s) =>
+              s.isHuman ? { ...s, name: profile.name, avatar: profile.avatar! } : s,
+            ),
+          })
+        else useGame.getState().sitDown(venue, { name: profile.name, avatar: profile.avatar! })
+      })
+      return () => {
+        active = false
+        started.current = null
       }
-      const venue = freeVenue(saved.spec)
-      if (saved.snapshot) useGame.getState().resumeTable(venue, saved.snapshot)
-      else useGame.getState().sitDown(venue, { name: profile.name, avatar: profile.avatar })
-      return
     }
     router.replace('/game')
   }, [venueId, router])

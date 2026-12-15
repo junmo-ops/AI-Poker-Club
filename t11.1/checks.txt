@@ -1,0 +1,19 @@
+基线 d56b416b51991fac566783e5b1fba94462c4c430
+pip/ · pnpm test:all（退出码 0）与 NEXT_TELEMETRY_DISABLED=1 pnpm build（退出码 0）节选
+✅ Format check passed
+✅ Type check passed
+✅ Lint check passed
+  ✔ pokersolverQuirks › Hand.winners returns the same objects it was passed
+  ✔ longMemory › one damaged observer preserves its bytes and other observers still settle once
+  ✔ longMemory › a refused observer write retries that hand without duplicating its peers
+  569 tests passed
+✅ AVA tests passed
+✅ Knip check passed
+13 vulnerabilities found
+Severity: 1 low | 12 moderate
+✅ Audit passed
+✅ Everything passes!
+▲ Next.js 16.4.6 (Turbopack)
+✓ Compiled successfully in 1073ms
+  Finished TypeScript in 4.2s ...
+stamp-sw: cache keyed to pip-51a64e369fbdc7bc, 86 assets

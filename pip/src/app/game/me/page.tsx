@@ -9,7 +9,7 @@ import { PlayerAvatar, playerPortraits, portraitId } from '@/components/PlayerAv
 import { ObserverSwitches } from '@/components/settings/sections'
 import { useProfile } from '@/store/profile'
 import { clearResults } from '@/lib/freeStats'
-import { removeTable } from '@/lib/freeSave'
+import { removeTable, withTableLock } from '@/lib/freeSave'
 import { manageMemory } from '@/lib/llm/longMemory'
 
 function Identity() {
@@ -28,7 +28,7 @@ function Identity() {
           p.setName(name.trim())
           set('已保存')
         } catch {
-          set('无法保存，请检查本机存储')
+          set('未保存，请检查本机存储后重试')
         }
       }}
     >
@@ -64,7 +64,7 @@ function Identity() {
                           if (!selected) p.setAvatar(spec)
                           set('头像已保存')
                         } catch {
-                          set('无法保存，请检查本机存储')
+                          set('未保存，请检查本机存储后重试')
                         }
                         setChoosing(false)
                       }}
@@ -105,9 +105,9 @@ function Identity() {
 }
 function Data() {
   const [notice, set] = useState('')
-  function clear(label: string, run: () => boolean) {
+  async function clear(label: string, run: () => boolean) {
     if (!confirm(`${label}？此操作无法撤销，其他数据会保留。`)) return
-    if (run()) location.reload()
+    if (await withTableLock(run)) location.reload()
     else set('清除失败，请检查浏览器存储。')
   }
   function backup() {

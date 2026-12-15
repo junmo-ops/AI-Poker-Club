@@ -4,8 +4,33 @@ import { useState } from 'react'
 
 const signed = (n: number) => n.toLocaleString('zh-CN', { signDisplay: 'exceptZero' })
 export function Results({ full = false }: { full?: boolean }) {
-  const [rows] = useState(results)
-  if (!rows) return <p role="alert">战绩暂时无法读取，原数据已保留。</p>
+  const [report] = useState(results)
+  if (!report) return <p role="alert">战绩暂时无法读取，原数据已保留。</p>
+  const { rows, invalid } = report
+  const warning = invalid.length ? (
+    <div>
+      <p role="alert">战绩不完整：{invalid.length} 条异常记录已保留，统计仅含有效记录。</p>
+      <details>
+        <summary>查看异常记录</summary>
+        {invalid.map(({ key, raw }, i) => (
+          <button
+            key={key}
+            onClick={() => {
+              const url = URL.createObjectURL(new Blob([raw], { type: 'text/plain;charset=utf-8' }))
+              const link = document.createElement('a')
+              link.href = url
+              link.download = `${key}.txt`
+              link.click()
+              setTimeout(() => URL.revokeObjectURL(url), 1000)
+            }}
+          >
+            导出异常记录 {i + 1}
+          </button>
+        ))}
+      </details>
+    </div>
+  ) : null
+  if (!rows.length && warning) return warning
   if (!rows.length) return <p className="muted">还没打完第一手。仅统计本机启用战绩后的自由牌局。</p>
   const total = rows.reduce((a, r) => a + r.delta, 0)
   const profit = rows.filter((r) => r.delta > 0).length
@@ -19,6 +44,7 @@ export function Results({ full = false }: { full?: boolean }) {
   }
   return (
     <>
+      {warning}
       <div className="numbers">
         <span>
           {rows.length}

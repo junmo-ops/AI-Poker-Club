@@ -281,3 +281,34 @@ test.serial(
     t.is(dossier('doris')?.updated, 30)
   },
 )
+
+test.serial(
+  'one damaged observer preserves its bytes and other observers still settle once',
+  (t) => {
+    const invalid = JSON.stringify({ pairs: { hero: { stats: null } }, seen: [], sent: 0 })
+    data.set(`${prefix}doris`, invalid)
+    t.true(remember(hand, seats, [], 'isolated-hand'))
+    t.true(remember(hand, seats, [], 'isolated-hand'))
+    t.is(data.get(`${prefix}doris`), invalid)
+    t.is(dossier('doris'), null)
+    for (const id of ['marge', 'frank', 'gus', 'benny']) t.is(dossier(id)?.stats.hands, 1)
+  },
+)
+
+test.serial('a refused observer write retries that hand without duplicating its peers', (t) => {
+  const original = localStorage.setItem
+  try {
+    localStorage.setItem = (key, value) => {
+      if (key === `${prefix}doris`) throw Error('simulated refusal')
+      original(key, value)
+    }
+    t.false(remember(hand, seats, [], 'retry-hand'))
+    t.is(dossier('marge')?.stats.hands, 1)
+    t.is(dossier('doris'), undefined)
+  } finally {
+    localStorage.setItem = original
+  }
+  t.true(remember(hand, seats, [], 'retry-hand'))
+  t.is(dossier('marge')?.stats.hands, 1)
+  t.is(dossier('doris')?.stats.hands, 1)
+})

@@ -3,7 +3,7 @@
 import { freeOpponents, type FreeVenue as Venue } from '@/config/freeTable'
 import { remember, token, hints, recall, onMemoryReset } from '@/lib/llm/longMemory'
 import { recordFreeHand } from '@/lib/freeStats'
-import { saveFree } from '@/lib/freeSave'
+import { saveFree, tableOwnership, withTableLock } from '@/lib/freeSave'
 import type { Observation } from '@/lib/llm/observation'
 import {
   observeMoves,
@@ -97,6 +97,9 @@ interface GameState {
   fastForward: boolean | null
   toggleFast: () => void
   freePaused: boolean
+  saveIssue: 'write' | 'conflict' | null
+  checkTable: () => boolean
+  retrySave: () => void
   freeNotice: string | null
   pauseFree: (paused: boolean) => void
   pauseAI: (paused: boolean) => void
@@ -349,6 +352,8 @@ export const useGame = create<GameState>((set, get) => {
         state.venue === venue &&
         state.handIndex === handIndex &&
         state.hand?.street === hand.street &&
+        !state.saveIssue &&
+        tableOwnership() === 'current' &&
         !state.freePaused &&
         speechOn() &&
         Date.now() - start < 10000
@@ -417,12 +422,22 @@ export const useGame = create<GameState>((set, get) => {
     if (nextLine > Date.now()) topic.timer = setTimeout(() => speak(), nextLine - Date.now())
     else speak()
   }
+  let retry: (() => void) | null = null
+  function checkTable() {
+    if (!get().venue) return false
+    const owner = tableOwnership()
+    if (owner === 'current') return true
+    clearTimers()
+    set({ saveIssue: owner === 'conflict' ? 'conflict' : 'write' })
+    return false
+  }
   function persistHand(snapshot: TableSnapshot) {
     if (dialogue.offered) snapshot.dialogue = dialogue
     const spec = get().venue?.free
-    if (!spec) return
-    if (!saveFree({ spec, snapshot: { ...snapshot, memoryHand } }))
-      set({ freeNotice: '最新进度未保存，请检查本机存储或其他标签页。' })
+    if (!spec || !checkTable()) return false
+    if (saveFree({ spec, snapshot: { ...snapshot, memoryHand } })) return true
+    if (checkTable()) set({ saveIssue: 'write' })
+    return false
   }
 
   /** Seat configs (id/name/stack) for players still holding chips, in seat order. */
@@ -443,7 +458,7 @@ export const useGame = create<GameState>((set, get) => {
   function saveLiveHand() {
     const { venue, hand, seats, buttonSeatId, handIndex } = get()
     if (!venue || !hand || !buttonSeatId) return
-    persistHand({
+    return persistHand({
       venueId: venue.id,
       seats,
       buttonSeatId,
@@ -512,6 +527,7 @@ export const useGame = create<GameState>((set, get) => {
 
   /** Advance the turn loop: schedule AI, or hand control to the human. */
   function progress() {
+    if (get().saveIssue || !checkTable()) return
     const { hand } = get()
     if (!hand) return
     if (isHandComplete(hand)) {
@@ -621,57 +637,60 @@ export const useGame = create<GameState>((set, get) => {
           return
         }
       }
-      pending = null
-      playActionSound(action, cur, accelerated || fast())
-      const next = applyAction(cur, action)
-      logMove(toAct.id, index, cur.street, action, result, accelerated)
-      recordStep(cur, action, next)
-      const source = result?.source ?? 'classic'
-      const cost = action.type === 'call' ? legalActions(cur)?.callAmount : action.amount
-      const observation: Observation = {
-        index: cur.actions.length,
-        playerId: toAct.id,
-        name: toAct.name,
-        street: cur.street,
-        type: action.type,
-        amount: cost,
-        allIn:
-          !!cost &&
-          (action.type === 'call'
-            ? cost === toAct.stack
-            : cost === toAct.stack + toAct.committedThisStreet),
-        source,
-        ms: elapsed,
-        ...(result?.source === 'llm'
-          ? {
-              model: result.modelLabel || result.backup || result.profile,
-              backup: !!result.backup,
-              summary: result.summary,
-            }
-          : {}),
-      }
+      await withTableLock(() => {
+        if (result?.source === 'cancelled' || !current() || !checkTable() || get().saveIssue) return
+        pending = null
+        playActionSound(action, cur, accelerated || fast())
+        const next = applyAction(cur, action)
+        logMove(toAct.id, index, cur.street, action, result, accelerated)
+        recordStep(cur, action, next)
+        const source = result?.source ?? 'classic'
+        const cost = action.type === 'call' ? legalActions(cur)?.callAmount : action.amount
+        const observation: Observation = {
+          index: cur.actions.length,
+          playerId: toAct.id,
+          name: toAct.name,
+          street: cur.street,
+          type: action.type,
+          amount: cost,
+          allIn:
+            !!cost &&
+            (action.type === 'call'
+              ? cost === toAct.stack
+              : cost === toAct.stack + toAct.committedThisStreet),
+          source,
+          ms: elapsed,
+          ...(result?.source === 'llm'
+            ? {
+                model: result.modelLabel || result.backup || result.profile,
+                backup: !!result.backup,
+                summary: result.summary,
+              }
+            : {}),
+        }
 
-      set({
-        hand: next,
-        observations: [...get().observations, observation],
-        seats: get().seats.map((s) =>
-          s.id === toAct.id
-            ? { ...s, lastMove: { source, ms: result?.ms ?? 0, backup: result?.backup } }
-            : s,
-        ),
-        freeNotice: accelerated
-          ? '已弃牌 · 传统 AI 加速结算'
-          : source === 'fallback'
-            ? result?.reason === 'quota'
-              ? '联网次数已用完，本次由传统 AI 接替'
-              : '联网暂不可用，本次由传统 AI 接替'
-            : result?.backup
-              ? '已切换至备用对手'
-              : null,
+        set({
+          hand: next,
+          observations: [...get().observations, observation],
+          seats: get().seats.map((s) =>
+            s.id === toAct.id
+              ? { ...s, lastMove: { source, ms: result?.ms ?? 0, backup: result?.backup } }
+              : s,
+          ),
+          freeNotice: accelerated
+            ? '已弃牌 · 传统 AI 加速结算'
+            : source === 'fallback'
+              ? result?.reason === 'quota'
+                ? '联网次数已用完，本次由传统 AI 接替'
+                : '联网暂不可用，本次由传统 AI 接替'
+              : result?.backup
+                ? '已切换至备用对手'
+                : null,
+        })
+        saveLiveHand()
+        progress()
+        if (!get().saveIssue) offerChat(cur, next, accelerated || fast())
       })
-      saveLiveHand()
-      progress()
-      offerChat(cur, next, accelerated || fast())
     }, 0)
   }
 
@@ -704,14 +723,21 @@ export const useGame = create<GameState>((set, get) => {
         bb: potSize(hand) / hand.bigBlind,
         fast: tableTempo(hand) === 0,
       })
-    if (
-      result &&
-      hand.players.some((p) => p.id === HUMAN_ID) &&
-      !recordFreeHand(memoryHand, hand.bigBlind, record.heroDelta)
-    )
-      set({ freeNotice: '本手战绩未保存，请检查本机存储。' })
-    remember(hand, seats, venue.free.profiles, memoryHand)
-    finishFreeHand(hand, nextSeats, stackById, potSize(hand))
+    const settle = () => {
+      if (!checkTable()) return
+      if (
+        (result &&
+          hand.players.some((p) => p.id === HUMAN_ID) &&
+          !recordFreeHand(memoryHand, hand.bigBlind, record.heroDelta)) ||
+        !remember(hand, seats, venue.free.profiles, memoryHand)
+      ) {
+        retry = settle
+        set({ saveIssue: 'write' })
+        return
+      }
+      finishFreeHand(hand, nextSeats, stackById, potSize(hand))
+    }
+    settle()
   }
   function finishFreeHand(
     hand: HandState,
@@ -728,7 +754,11 @@ export const useGame = create<GameState>((set, get) => {
     if (!humanAlive) {
       clearTimers()
       // Keep the last configuration without a live hand.
-      saveFree({ spec: venue.free })
+      if (!saveFree({ spec: venue.free })) {
+        retry = () => finishFreeHand(hand, nextSeats, stackById, pot)
+        if (checkTable()) set({ saveIssue: 'write' })
+        return
+      }
       set({
         seats: rebought,
         hand,
@@ -748,18 +778,23 @@ export const useGame = create<GameState>((set, get) => {
       (bigPot ? maybeTalk('win', winnerSeat, get().handIndex, 0.5) : null)
 
     heroLowTide = Math.min(heroLowTide, stackById.get(HUMAN_ID) ?? 0)
-    persistHand({
-      venueId: venue.id,
-      seats: rebought,
-      buttonSeatId: nextButtonSeatId(
-        rebought,
-        get().buttonSeatId,
-        rebought.filter((s) => s.stack > 0),
-      ),
-      handIndex: get().handIndex,
-      heroLow: heroLowTide,
-      reads: tableReads,
-    })
+    if (
+      !persistHand({
+        venueId: venue.id,
+        seats: rebought,
+        buttonSeatId: nextButtonSeatId(
+          rebought,
+          get().buttonSeatId,
+          rebought.filter((s) => s.stack > 0),
+        ),
+        handIndex: get().handIndex,
+        heroLow: heroLowTide,
+        reads: tableReads,
+      })
+    ) {
+      retry = () => finishFreeHand(hand, nextSeats, stackById, pot)
+      return
+    }
     set({
       seats: rebought,
       hand,
@@ -770,7 +805,7 @@ export const useGame = create<GameState>((set, get) => {
     })
   }
   function dealNextHand() {
-    if (get().freePaused || get().status !== 'handover') return
+    if (!checkTable() || get().saveIssue || get().freePaused || get().status !== 'handover') return
     const live = get().seats.filter((s) => s.stack > 0)
     const nextButton = nextButtonSeatId(get().seats, get().buttonSeatId, live)
     set({ message: null })
@@ -778,6 +813,17 @@ export const useGame = create<GameState>((set, get) => {
   }
 
   return {
+    checkTable,
+    retrySave: () =>
+      void withTableLock(() => {
+        if (!checkTable() || get().saveIssue !== 'write') return
+        set({ saveIssue: null })
+        const resume = retry
+        retry = null
+        if (resume) resume()
+        else if (get().status === 'playing' && saveLiveHand()) progress()
+      }),
+    saveIssue: null,
     fastForward: null,
     freePaused: false,
     freeNotice: null,
@@ -837,7 +883,9 @@ export const useGame = create<GameState>((set, get) => {
       // Human sits in the middle-ish of the table for a natural layout.
       const seats = [...aiSeats]
       seats.splice(Math.floor(aiSeats.length / 2), 0, humanSeat)
+      retry = null
       set({
+        saveIssue: null,
         fastForward: null,
         freePaused: false,
         freeNotice: null,
@@ -887,7 +935,9 @@ export const useGame = create<GameState>((set, get) => {
           ? { ...saved, recent: [] }
           : freshTalk()
       lastTalkHand = dialogue.last >= 0 ? dialogue.last : -TALK_MIN_GAP_HANDS
+      retry = null
       set({
+        saveIssue: null,
         fastForward: null,
         freePaused: false,
         freeNotice: null,
@@ -913,7 +963,7 @@ export const useGame = create<GameState>((set, get) => {
         !snapshot.memoryHand &&
         !saveFree({ spec: venue.free, snapshot: { ...snapshot, memoryHand } })
       )
-        set({ freeNotice: '无法保存本手标识，请检查本机存储。' })
+        set({ saveIssue: checkTable() ? 'write' : get().saveIssue })
       if (!live) {
         dealHand(snapshot.buttonSeatId)
         return
@@ -955,25 +1005,35 @@ export const useGame = create<GameState>((set, get) => {
       if (get().freePaused && !paused) return
       if (get().status !== 'playing' || !get().aiThinkingId) return
       if (paused) clearTimers()
-      else if (!pending) progress()
+      else if (!pending)
+        void withTableLock(() => {
+          if (!pending && !get().freePaused && get().status === 'playing') progress()
+        })
     },
 
     act: (action) => {
       const { hand } = get()
-      if (get().freePaused || !hand || isHandComplete(hand)) return
-      const toAct = hand.players[hand.toActIndex]
-      if (!toAct || toAct.id !== HUMAN_ID) return
-      playActionSound(action, hand)
-      const next = applyAction(hand, action)
-      recordStep(hand, action, next)
-      set({ hand: next, heroEquity: null })
-      saveLiveHand()
-      progress()
-      offerChat(hand, next, action.type === 'fold' && afterFold.read() !== 'watch')
+      void withTableLock(() => {
+        if (get().hand !== hand) return
+        if (!checkTable() || get().saveIssue || get().freePaused || !hand || isHandComplete(hand))
+          return
+        const toAct = hand.players[hand.toActIndex]
+        if (!toAct || toAct.id !== HUMAN_ID) return
+        playActionSound(action, hand)
+        const next = applyAction(hand, action)
+        recordStep(hand, action, next)
+        set({ hand: next, heroEquity: null })
+        saveLiveHand()
+        progress()
+        if (!get().saveIssue)
+          offerChat(hand, next, action.type === 'fold' && afterFold.read() !== 'watch')
+      })
     },
 
-    nextHand: dealNextHand,
+    nextHand: () => void withTableLock(dealNextHand),
     leave: () => {
+      retry = null
+      set({ saveIssue: null })
       sound.table(false)
       clearTimers()
       set({

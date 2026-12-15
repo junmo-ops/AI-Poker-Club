@@ -8,7 +8,6 @@ import '@/components/club/shell.css'
 import { TEXT_SCALE_BOOT_SCRIPT, TextScaleProvider } from '@/components/text-scale-provider'
 import { AppBoot } from '@/components/AppBoot'
 import { UpdatePrompt } from '@/components/UpdatePrompt'
-import { InstallBanner } from '@/components/InstallBanner'
 import { INSTALL_BOOT_SCRIPT } from '@/lib/installBanner'
 
 const geistSans = Geist({
@@ -75,7 +74,6 @@ export default function RootLayout({
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: static, self-authored boot script */}
         <script dangerouslySetInnerHTML={{ __html: INSTALL_BOOT_SCRIPT }} />
 
-        <InstallBanner />
         <TextScaleProvider>{children}</TextScaleProvider>
         <AppBoot />
         <UpdatePrompt />

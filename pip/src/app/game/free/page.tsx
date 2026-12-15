@@ -213,7 +213,7 @@ function Builder({ models, slot }: { models: PublicModel[]; slot: ReturnType<typ
         <summary>
           高级设置 · 盲注 {bb / 2}/{bb} · {bb * depth} 筹码
         </summary>
-        <div className="grid gap-4 pt-4">
+        <div className="grid grid-cols-1 gap-4 pt-4">
           <Row title="小盲 / 大盲">
             <Segmented
               options={blinds.map((value) => ({ value, label: `${value / 2}/${value}` }))}

@@ -318,8 +318,18 @@ body:has([data-felt], [data-safe-top], .club-shell) {
 /* Dialogs centre in, and cap their height to, the area between the notch and
    the home bar. Every dialog is ui/dialog.tsx's popup. */
 [data-slot="dialog-content"] {
-  top: calc(50% + (env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 2);
-  max-height: calc(100dvh - 2rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  top: calc(
+    var(--club-top, 0px) +
+    (var(--club-height, 100dvh) + env(safe-area-inset-top) - env(safe-area-inset-bottom)) /
+    2
+  );
+  max-height: calc(
+    var(--club-height, 100dvh) -
+    2rem -
+    env(safe-area-inset-top) -
+    env(safe-area-inset-bottom)
+  );
+  overscroll-behavior-y: contain;
 }
 
 /* The store app only (mobile/). `data-pip-app` is set on <html> by AppBoot.

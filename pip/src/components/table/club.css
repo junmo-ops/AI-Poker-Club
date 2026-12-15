@@ -14,7 +14,8 @@
   color: var(--cream);
 }
 [data-portrait-club] .club-header {
-  background: radial-gradient(ellipse at top, #211913, transparent 77%);
+  /* Fade to the same felt background at both the safe area and the rail. */
+  background: radial-gradient(ellipse 62% 50% at center, #211913, transparent);
   color: var(--cream);
 }
 :where([data-portrait-club]) .club-header .text-muted-foreground {

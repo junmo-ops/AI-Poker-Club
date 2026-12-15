@@ -21,7 +21,7 @@ export function Segmented<T extends number>({
 }) {
   const track = useId()
   return (
-    <div className="flex gap-1 rounded-2xl bg-foreground/[0.06] p-1">
+    <div data-segmented className="flex gap-1 rounded-2xl bg-foreground/[0.06] p-1">
       {options.map((option) => {
         const picked = option.value === value
         return (

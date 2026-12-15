@@ -7,6 +7,7 @@ import { useProfile } from '@/store/profile'
 import { ensurePlayer } from '@/components/onboarding/firstSeat'
 import { suggestName } from '@/lib/newPlayer'
 import { BrandLogo } from '@/components/BrandLogo'
+import { InstallBanner } from '@/components/InstallBanner'
 import { Splash } from '@/components/Splash'
 
 const links = [
@@ -44,12 +45,42 @@ export function Shell({
     window.addEventListener('pageshow', show)
     return () => window.removeEventListener('pageshow', show)
   }, [])
+  useEffect(() => {
+    const viewport = window.visualViewport
+    if (!viewport) return
+    // Mobile keyboards can pan and shrink only the visual viewport. Share
+    // its bounds with portalled dialogs without resizing the poker table.
+    const style = document.documentElement.style
+    const sync = () => {
+      if (viewport.scale !== 1) return
+      style.setProperty('--club-height', `${viewport.height}px`)
+      style.setProperty('--club-top', `${viewport.offsetTop}px`)
+      const field = document.activeElement
+      if (field?.matches('input:not([type]), input[type="text"], textarea')) {
+        field.scrollIntoView({ block: 'nearest' })
+      }
+    }
+    sync()
+    viewport.addEventListener('resize', sync)
+    viewport.addEventListener('scroll', sync)
+    return () => {
+      viewport.removeEventListener('resize', sync)
+      viewport.removeEventListener('scroll', sync)
+      style.removeProperty('--club-height')
+      style.removeProperty('--club-top')
+    }
+  }, [])
   if (state === 'loading') return <Splash />
   const active =
     path === '/game/free' ? '/game' : path === '/settings' || path === '/stats' ? '/game/me' : path
   return (
     <div className="club-shell">
-      <main>
+      <InstallBanner />
+      <main
+        onScroll={({ currentTarget }) => {
+          currentTarget.toggleAttribute('data-scrolled', currentTarget.scrollTop > 0)
+        }}
+      >
         {path === '/game' ? (
           <header className="club-brand">
             <h1>

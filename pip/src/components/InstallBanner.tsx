@@ -99,7 +99,7 @@ export function InstallBanner() {
 
 function Row({ onClose, onInstall }: { onClose: () => void; onInstall: () => void }) {
   return (
-    <div className="relative z-40 border-b border-foreground/10 bg-background/95 backdrop-blur">
+    <div className="shrink-0">
       <div className="mx-auto flex max-w-2xl items-center gap-3 px-3 py-2.5">
         <button
           type="button"

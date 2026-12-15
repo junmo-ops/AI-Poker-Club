@@ -4,7 +4,13 @@
   --dim: #bcaf9f;
   --edge: #c99e653b;
   --dark: var(--brand-surface);
-  min-height: 100dvh;
+  position: fixed;
+  inset: var(--club-top, 0px) 0 auto;
+  height: var(--club-height, 100dvh);
+  container: club / inline-size;
+  padding-top: env(safe-area-inset-top);
+  display: flex;
+  flex-direction: column;
   background:
     linear-gradient(
       to bottom,
@@ -22,9 +28,18 @@
   line-height: 1.5;
 }
 .club-shell main {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
   max-width: 32rem;
-  margin: auto;
-  padding: calc(env(safe-area-inset-top) + 0.85rem) 1.1rem calc(env(safe-area-inset-bottom) + 6rem);
+  margin: 0 auto;
+  padding: 0.85rem min(1.1rem, 5vw) 1rem;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  overflow-wrap: anywhere;
+}
+.club-shell main[data-scrolled] {
+  mask-image: linear-gradient(to bottom, transparent, black 12px);
 }
 .club-shell main > header,
 .club-shell .split,
@@ -53,10 +68,7 @@
 }
 .club-shell nav {
   display: flex;
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  flex: none;
   z-index: 10;
   justify-content: center;
   border-top: 1px solid var(--edge);
@@ -70,27 +82,6 @@
   gap: 0.25rem;
   font-size: 0.78rem;
   color: var(--dim);
-}
-@media (display-mode: standalone) {
-  .club-shell {
-    position: fixed;
-    inset: 0;
-    display: flex;
-    min-height: 0;
-    flex-direction: column;
-  }
-  .club-shell main {
-    flex: 1;
-    width: 100%;
-    min-height: 0;
-    margin: 0 auto;
-    overflow-y: auto;
-    padding-bottom: 1rem;
-  }
-  .club-shell nav {
-    position: static;
-    flex-shrink: 0;
-  }
 }
 .club-shell nav [aria-current],
 .club-shell .quiet,
@@ -350,6 +341,7 @@
   text-align: left;
 }
 .club-shell header small {
+  text-align: right;
   margin-left: auto;
   font:
     0.68rem Georgia,
@@ -358,11 +350,53 @@
   color: var(--gold);
 }
 
+.club-shell fieldset {
+  min-width: 0;
+}
+.club-shell [data-segmented] {
+  flex-wrap: wrap;
+}
+.club-shell [data-segmented] button {
+  flex-basis: auto;
+  max-width: 100%;
+}
+.club-shell [data-segmented] .truncate {
+  white-space: normal;
+}
+@container club (width < 18rem) {
+  .club-shell main > header:not(.club-brand) small {
+    display: none;
+  }
+  .club-shell .identity,
+  .club-shell .profile-line {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .club-shell .identity label {
+    flex-basis: 55%;
+  }
+  .club-shell .identity button:last-child {
+    margin-left: auto;
+  }
+  .club-shell .profile-line > div:last-child {
+    max-width: 100%;
+  }
+  .club-shell .profile-line strong {
+    white-space: normal;
+    flex: 1 0 50%;
+  }
+  .club-shell .preview-row {
+    flex-wrap: wrap;
+  }
+  .club-shell .preview-seat {
+    flex-basis: 30%;
+  }
+}
 .club-shell .regulars button {
   grid-template-columns: minmax(0, 1fr);
 }
 .club-shell :is(input, select, button, summary) {
-  scroll-margin-bottom: 10rem;
+  scroll-margin-block: 0.75rem;
 }
 
 .club-builder .preview-row {
@@ -450,28 +484,11 @@
 }
 /* Reserve the real navigation height first. Only the table illustration
    stretches, so the extra local-play option also fits above the tabs. */
-.club-shell:has(.club-brand) {
-  display: flex;
-  flex-direction: column;
-  position: fixed;
-  inset: 0;
-  min-height: 0;
-}
-.club-shell:has(.club-brand) nav {
-  position: static;
-  flex: none;
-}
 .club-shell main:has(> .club-brand) {
   container: lobby / size;
   display: flex;
   flex-direction: column;
-  flex: 1;
-  min-height: 0;
-  width: 100%;
-  margin: 0 auto;
   padding-bottom: 0.75rem;
-  overflow-y: auto;
-  overscroll-behavior-y: contain;
 }
 .club-shell main:has(> .club-brand) > * {
   flex: none;

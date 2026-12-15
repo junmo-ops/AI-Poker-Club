@@ -21,13 +21,18 @@ self.addEventListener('install', (event) => {
     caches.open(CACHE).then((cache) =>
       Promise.all(
         [...pages, ...assets].map(async (path) => {
-          const r = await fetch(path, { cache: 'reload' })
-          if (
-            !safe(r) ||
-            pages.includes(path) !== Boolean(r.headers.get('content-type')?.includes('text/html'))
-          )
-            throw Error('shell')
-          await cache.put(path, r)
+          try {
+            const r = await fetch(path, { cache: 'reload' })
+            if (
+              !safe(r) ||
+              pages.includes(path) !== Boolean(r.headers.get('content-type')?.includes('text/html'))
+            )
+              throw Error('shell')
+            await cache.put(path, r)
+          } catch (error) {
+            // Portraits have an offline SVG fallback. Retry on the next request.
+            if (!path.startsWith('/portraits/')) throw error
+          }
         }),
       ),
     ),

@@ -43,7 +43,7 @@ const assets = new Set([
 const portraits = JSON.parse(
   readFileSync(new URL('../src/config/portraits.json', import.meta.url), 'utf8'),
 )
-for (const id of portraits) {
+for (const id of [...portraits.cast, ...portraits.players]) {
   assets.add(`/portraits/${id}.webp`)
 }
 const hash = createHash('sha256').update(src)

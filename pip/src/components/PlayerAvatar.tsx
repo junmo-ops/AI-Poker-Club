@@ -6,6 +6,21 @@ import type { AvatarRing } from '@/config/cosmetics'
 import { avatarDataUri, type AvatarSpec } from '@/lib/avatar'
 import { cn } from '@/lib/utils'
 
+export const playerPortraits = portraits.players
+
+// Explicit choices use the existing seed field. Old local identities get a
+// stable portrait without rewriting the profile or the table snapshot.
+export function portraitId(seed: string) {
+  if (seed.startsWith('pip-cast-')) {
+    const id = seed.slice('pip-cast-'.length)
+    return portraits.cast.includes(id) ? id : undefined
+  }
+  if (playerPortraits.includes(seed)) return seed
+  let hash = 0
+  for (const char of seed) hash = (Math.imul(31, hash) + char.charCodeAt(0)) >>> 0
+  return playerPortraits[hash % playerPortraits.length]
+}
+
 export function PlayerAvatar({
   spec,
   size = 48,
@@ -25,10 +40,9 @@ export function PlayerAvatar({
    */
   ring?: AvatarRing
 }) {
-  // Existing snapshots store the cast seed. Only known seeds map to local files.
-  const id = spec.seed.startsWith('pip-cast-') ? spec.seed.slice('pip-cast-'.length) : ''
+  const id = portraitId(spec.seed)
   const [failed, setFailed] = useState<string>()
-  const custom = portraits.includes(id) && failed !== id
+  const custom = id && failed !== id
   const src = useMemo(
     () => (custom ? `/portraits/${id}.webp` : avatarDataUri(spec, size)),
     [custom, id, spec, size],

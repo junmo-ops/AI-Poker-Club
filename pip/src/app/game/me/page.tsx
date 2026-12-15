@@ -1,13 +1,13 @@
 'use client'
 import { brandTitle } from '@/config/brand'
 import { useState } from 'react'
-import { ChevronRight, Settings, Eye, Database, Info, Shuffle } from 'lucide-react'
+import { ChevronRight, Settings, Eye, Database, Info, Pencil, Check } from 'lucide-react'
 import { Shell } from '@/components/club/Shell'
 import { Results } from '@/components/club/Results'
-import { PlayerAvatar } from '@/components/PlayerAvatar'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { PlayerAvatar, playerPortraits, portraitId } from '@/components/PlayerAvatar'
 import { ObserverSwitches } from '@/components/settings/sections'
 import { useProfile } from '@/store/profile'
-import { randomAvatar } from '@/lib/avatar'
 import { clearResults } from '@/lib/freeStats'
 import { removeTable } from '@/lib/freeSave'
 import { manageMemory } from '@/lib/llm/longMemory'
@@ -15,7 +15,8 @@ import { manageMemory } from '@/lib/llm/longMemory'
 function Identity() {
   const p = useProfile()
   const [name, edit] = useState(p.name)
-  const [avatar, change] = useState(p.avatar)
+  const avatar = p.avatar
+  const [choosing, setChoosing] = useState(false)
   const [note, set] = useState('')
   return (
     <form
@@ -25,7 +26,6 @@ function Identity() {
         if (!name.trim() || !avatar) return
         try {
           p.setName(name.trim())
-          p.setAvatar(avatar)
           set('已保存')
         } catch {
           set('无法保存，请检查本机存储')
@@ -36,14 +36,55 @@ function Identity() {
         <button
           type="button"
           aria-label="更换头像"
-          onClick={() => {
-            change(randomAvatar())
-            set('')
-          }}
+          aria-haspopup="dialog"
+          onClick={() => setChoosing(true)}
         >
           {avatar && <PlayerAvatar size={64} spec={avatar} />}
-          <Shuffle size={15} />
+          <Pencil size={15} />
         </button>
+        {avatar && (
+          <Dialog open={choosing} onOpenChange={setChoosing}>
+            <DialogContent className="sm:max-w-sm">
+              <DialogHeader>
+                <DialogTitle>选择头像</DialogTitle>
+              </DialogHeader>
+              <div className="grid grid-cols-4 gap-3">
+                {playerPortraits.map((seed, index) => {
+                  const selected = portraitId(avatar.seed) === seed
+                  const spec = { ...avatar, seed }
+                  return (
+                    <button
+                      type="button"
+                      key={seed}
+                      className="relative rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 aria-pressed:ring-2 aria-pressed:ring-[var(--brand-gold)] aria-pressed:ring-offset-2 aria-pressed:ring-offset-popover"
+                      aria-label={`头像 ${index + 1}`}
+                      aria-pressed={selected}
+                      onClick={() => {
+                        try {
+                          if (!selected) p.setAvatar(spec)
+                          set('头像已保存')
+                        } catch {
+                          set('无法保存，请检查本机存储')
+                        }
+                        setChoosing(false)
+                      }}
+                    >
+                      <PlayerAvatar spec={spec} size={80} className="aspect-square h-auto w-full" />
+                      {selected && (
+                        <Check
+                          aria-hidden
+                          size={17}
+                          className="absolute bottom-0 right-0 rounded-full bg-[var(--brand-gold)] p-0.5 text-background"
+                        />
+                      )}
+                    </button>
+                  )
+                })}
+              </div>
+              <p className="text-center text-xs text-muted-foreground">点选后自动保存到本机</p>
+            </DialogContent>
+          </Dialog>
+        )}
         <label>
           <small>本机昵称</small>
           <input

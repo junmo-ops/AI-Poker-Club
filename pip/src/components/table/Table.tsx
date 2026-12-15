@@ -87,6 +87,8 @@ export function Table() {
   }, [live, spoken])
   const cardBack = cardBackById(useProfile((s) => s.cardBack))
   const showOdds = useProfile((s) => s.showOdds)
+  // The seat in a resumed hand may predate the local portrait selection.
+  const profileAvatar = useProfile((s) => s.avatar)
   const ring = avatarRingById(useProfile((s) => s.avatarRing))
   const dealerButton = dealerButtonById(useProfile((s) => s.dealerButton))
   const tableStyle = useMemo(() => ({ ring, button: dealerButton }), [ring, dealerButton])
@@ -337,7 +339,7 @@ export function Table() {
       <HeroPanel
         club={club}
         hero={hero}
-        avatar={heroMeta.avatar}
+        avatar={profileAvatar ?? heroMeta.avatar}
         hand={hand}
         equity={heroEquity}
         hideOdds={!showOdds}
@@ -511,7 +513,7 @@ export function Table() {
                 <div className="flex w-44">
                   <HeroPanel
                     hero={hero}
-                    avatar={heroMeta.avatar}
+                    avatar={profileAvatar ?? heroMeta.avatar}
                     hand={hand}
                     equity={heroEquity}
                     hideOdds={!showOdds}

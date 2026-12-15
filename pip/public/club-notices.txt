@@ -2,7 +2,8 @@ AI 德州俱乐部 · AI Poker Club · 开源许可与素材说明
 
 ────────────────────
 
-头像设计 Notionists · Zoish · CC0 1.0
+角色及玩家肖像由项目使用 AI 生成。
+备用头像设计 Notionists · Zoish · CC0 1.0
 https://www.dicebear.com/styles/notionists/
 牌桌音效 Kenney Vleugels、BMacZero、Joseph SARDIN、Daniel Tue · CC0 1.0
 https://creativecommons.org/publicdomain/zero/1.0/

@@ -154,6 +154,15 @@ class SoundEngine {
       this.samples()?.board(from, to, tempo)
     } catch {}
   }
+  fidget() {
+    if (!this.free || !this.real || this.hidden || this.muted || this.paused || !this.volume) return
+    try {
+      this.samples()?.fidget()
+    } catch {}
+  }
+  stopFidget() {
+    this.club?.stopFidget()
+  }
   preview(cue: Preview) {
     if (this.muted || this.hidden) return
     try {

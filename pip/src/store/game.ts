@@ -17,7 +17,9 @@ import { personaFor, freshTalk, type TalkMemory } from '@/lib/llm/persona'
 import { thinkingMs } from '@/lib/llm/thinking'
 import { PublicHistory } from '@/lib/llm/tableEvents'
 import { publicChat, requestChat, describeEvent, chatPrompt } from '@/lib/llm/chat'
-import { requestSeatMove, logMove } from '@/lib/llm/bridge'
+import { requestSeatMove, logMove, type Decision } from '@/lib/llm/bridge'
+import { decisionHealth, decisionWindow } from '@/lib/llm/decisionWindow'
+import { MAX_DECISION_MS } from '@/lib/llm/serverProfiles'
 import { create } from 'zustand'
 import type { AvatarSpec } from '@/lib/avatar'
 import { sound } from '@/lib/sound'
@@ -80,6 +82,8 @@ interface GameState {
   buttonSeatId: string | null
   heroEquity: number | null
   aiThinkingId: string | null
+  longThinking: boolean
+  localDecision: (() => void) | null
   message: string | null
   smallBlind: number
   bigBlind: number
@@ -125,6 +129,7 @@ let pending: AbortController | null = null
 let turnTimer: ReturnType<typeof setTimeout> | null = null
 function clearTimers() {
   cancelChat()
+  sound.stopFidget()
   if (turnTimer) clearTimeout(turnTimer)
   turnTimer = null
   pending?.abort()
@@ -265,6 +270,9 @@ function recordStep(prev: HandState, action: Action, next: HandState) {
 }
 
 export const useGame = create<GameState>((set, get) => {
+  const health = decisionHealth()
+  let timingHand: HandState | null = null
+  let turnStarted = 0
   let dialogue = freshTalk()
   const speechOn = () => useProfile.getState().tableTalk && modelTalkEnabled()
   let memoryHand = ''
@@ -274,6 +282,7 @@ export const useGame = create<GameState>((set, get) => {
     cancelChat('记忆设置变化')
     if (informed && pending === informed) {
       informed = undefined
+      sound.stopFidget()
       pending.abort()
       pending = null
       if (!get().freePaused && get().status === 'playing') progress()
@@ -428,7 +437,11 @@ export const useGame = create<GameState>((set, get) => {
     const owner = tableOwnership()
     if (owner === 'current') return true
     clearTimers()
-    set({ saveIssue: owner === 'conflict' ? 'conflict' : 'write' })
+    set({
+      saveIssue: owner === 'conflict' ? 'conflict' : 'write',
+      localDecision: null,
+      longThinking: false,
+    })
     return false
   }
   function persistHand(snapshot: TableSnapshot) {
@@ -550,9 +563,13 @@ export const useGame = create<GameState>((set, get) => {
     const accelerated = folded && afterFold.read() === 'classic'
     const fast = () => folded && (get().fastForward ?? afterFold.read() === 'fast')
 
-    const started = performance.now()
+    if (timingHand !== hand) {
+      timingHand = hand
+      turnStarted = performance.now()
+    }
+    const started = turnStarted
 
-    set({ aiThinkingId: toAct.id, heroEquity: null })
+    set({ aiThinkingId: toAct.id, heroEquity: null, longThinking: false, localDecision: null })
     pending?.abort()
     if (turnTimer) clearTimeout(turnTimer)
     if (typeof document !== 'undefined' && document.hidden) {
@@ -581,18 +598,63 @@ export const useGame = create<GameState>((set, get) => {
           : undefined
       informed = longReads ? turn : undefined
       const observe = observeMoves.read() === 'on'
-      const result = useModel
-        ? await requestSeatMove(
-            cur,
+      let waitingOn: string | undefined
+      const wait = useModel
+        ? await decisionWindow(
+            started,
             turn.signal,
-            current,
-            model,
-            persona,
-            decisionMode.read() === 'assisted' ? tableReads : undefined,
-            longReads,
-            observe,
+            (signal, deadline) =>
+              requestSeatMove(
+                cur,
+                signal,
+                current,
+                model,
+                persona,
+                decisionMode.read() === 'assisted' ? tableReads : undefined,
+                longReads,
+                observe,
+                {
+                  deadline,
+                  health,
+                  attempting: (id) => {
+                    waitingOn = id
+                  },
+                },
+              ),
+            (takeLocal) => {
+              if (current())
+                set({
+                  localDecision: takeLocal
+                    ? () => {
+                        if (current() && checkTable()) takeLocal()
+                      }
+                    : null,
+                })
+            },
+            () => {
+              if (!current()) return
+              if (!get().longThinking) set({ longThinking: true })
+              if (!fast()) sound.fidget()
+            },
           )
         : undefined
+      if (current() && useModel) {
+        sound.stopFidget()
+        set({ localDecision: null, longThinking: false })
+      }
+      if (wait && 'end' in wait && wait.end === 'deadline' && waitingOn && current())
+        health.note(waitingOn, 'timeout')
+      const result: Decision | undefined =
+        wait &&
+        ('value' in wait
+          ? wait.value
+          : {
+              source: wait.end === 'stale' ? ('cancelled' as const) : ('fallback' as const),
+              reason: wait.end,
+              profile: model!,
+              action: null,
+              ms: Math.round(performance.now() - started),
+            })
       if (!current() || result?.source === 'cancelled') {
         if (result)
           logMove(toAct.id, index, cur.street, null, {
@@ -609,7 +671,8 @@ export const useGame = create<GameState>((set, get) => {
       {
         const duration = thinkingMs(cur, action, actor, pace.read())
         const remaining = () =>
-          (accelerated ? 100 : fast() ? 150 : duration) - (performance.now() - started)
+          Math.min(MAX_DECISION_MS, accelerated ? 100 : fast() ? 150 : duration) -
+          (performance.now() - started)
         if (remaining() > 0)
           await new Promise<void>((resolve) => {
             const done = () => {
@@ -642,7 +705,15 @@ export const useGame = create<GameState>((set, get) => {
         pending = null
         playActionSound(action, cur, accelerated || fast())
         const next = applyAction(cur, action)
-        logMove(toAct.id, index, cur.street, action, result, accelerated)
+        logMove(
+          toAct.id,
+          index,
+          cur.street,
+          action,
+          result,
+          accelerated,
+          performance.now() - started,
+        )
         recordStep(cur, action, next)
         const source = result?.source ?? 'classic'
         const cost = action.type === 'call' ? legalActions(cur)?.callAmount : action.amount
@@ -680,9 +751,11 @@ export const useGame = create<GameState>((set, get) => {
           freeNotice: accelerated
             ? '已弃牌 · 传统 AI 加速结算'
             : source === 'fallback'
-              ? result?.reason === 'quota'
-                ? '联网次数已用完，本次由传统 AI 接替'
-                : '联网暂不可用，本次由传统 AI 接替'
+              ? result?.reason === 'manual'
+                ? null
+                : result?.reason === 'quota'
+                  ? '联网次数已用完，本次由传统 AI 接替'
+                  : '联网暂不可用，本次由传统 AI 接替'
               : result?.backup
                 ? '已切换至备用对手'
                 : null,
@@ -834,6 +907,8 @@ export const useGame = create<GameState>((set, get) => {
     buttonSeatId: null,
     heroEquity: null,
     aiThinkingId: null,
+    longThinking: false,
+    localDecision: null,
     message: null,
     smallBlind: 0,
     bigBlind: 0,
@@ -847,6 +922,8 @@ export const useGame = create<GameState>((set, get) => {
     sitDown: (venue, human) => {
       sound.table(true)
       clearTimers()
+      timingHand = null
+      health.reset()
       const stack = venue.startingStack
       heroLowTide = stack
       seatStatsLive = {}
@@ -915,6 +992,8 @@ export const useGame = create<GameState>((set, get) => {
     resumeTable: (venue, snapshot) => {
       sound.table(true)
       clearTimers()
+      timingHand = null
+      health.reset()
       const live = snapshot.live
       heroLowTide = snapshot.heroLow
       seatStatsLive = live ? { ...live.stats } : {}
@@ -990,7 +1069,10 @@ export const useGame = create<GameState>((set, get) => {
       )
         return
       const fast = !(fastForward ?? afterFold.read() === 'fast')
-      if (fast) cancelChat('主动快进')
+      if (fast) {
+        cancelChat('主动快进')
+        sound.stopFidget()
+      }
       set({ fastForward: fast })
       wakeTurn?.()
     },
@@ -1004,8 +1086,10 @@ export const useGame = create<GameState>((set, get) => {
       if (paused) cancelChat('暂停或离开页面')
       if (get().freePaused && !paused) return
       if (get().status !== 'playing' || !get().aiThinkingId) return
-      if (paused) clearTimers()
-      else if (!pending)
+      if (paused) {
+        clearTimers()
+        set({ localDecision: null, longThinking: false })
+      } else if (!pending)
         void withTableLock(() => {
           if (!pending && !get().freePaused && get().status === 'playing') progress()
         })
@@ -1032,6 +1116,8 @@ export const useGame = create<GameState>((set, get) => {
 
     nextHand: () => void withTableLock(dealNextHand),
     leave: () => {
+      timingHand = null
+      health.reset()
       retry = null
       set({ saveIssue: null })
       sound.table(false)
@@ -1041,6 +1127,8 @@ export const useGame = create<GameState>((set, get) => {
         freePaused: false,
         freeNotice: null,
         venue: null,
+        localDecision: null,
+        longThinking: false,
         seats: [],
         hand: null,
         status: 'idle',

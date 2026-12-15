@@ -190,8 +190,9 @@ export function Shell({
   )
 }
 
-export function useModels() {
+export function useModels(refresh = 0) {
   const [models, set] = useState<import('@/config/freeTable').PublicModel[] | null>(null)
+  // biome-ignore lint/correctness/useExhaustiveDependencies: refresh explicitly rechecks provider availability even at the same URL.
   useEffect(() => {
     let active = true
     const control = new AbortController()
@@ -210,7 +211,7 @@ export function useModels() {
       clearTimeout(timeout)
       control.abort()
     }
-  }, [])
+  }, [refresh])
   return models
 }
 

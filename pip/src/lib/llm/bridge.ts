@@ -5,6 +5,7 @@ import { assistance, type Assist } from './analysis'
 import type { TableMemory } from '../poker/ai/memory'
 import type { PublicModel } from '../../config/freeTable'
 import { MAX_DECISION_MS } from './serverProfiles'
+import type { DecisionHealth } from './decisionWindow'
 import type { Persona } from './persona'
 import { legalActions, potSize, presetRaiseTo, type HandState, type Action } from '../poker/engine'
 
@@ -54,7 +55,7 @@ export function view(h: HandState) {
 
 export type DecisionView = ReturnType<typeof view>
 type Attempt = { profile: string; ms: number; reason: string | null }
-type Decision = {
+export type Decision = {
   summary?: string
   modelLabel?: string
   attempts?: Attempt[]
@@ -174,11 +175,11 @@ export async function requestMove(
 
 // Discover alternatives only after a failure. Every attempt goes through the
 // same authenticated, quota-counted route and rechecks the original action menu.
-async function alternatives(signal: AbortSignal): Promise<PublicModel[]> {
+async function alternatives(signal: AbortSignal, budget: number): Promise<PublicModel[]> {
   const controller = new AbortController()
   const stop = () => controller.abort()
   signal.addEventListener('abort', stop, { once: true })
-  const timer = setTimeout(stop, 4000)
+  const timer = setTimeout(stop, Math.min(4000, budget))
   try {
     const r = await fetch('/api/models', {
       signal: controller.signal,
@@ -212,6 +213,7 @@ export async function requestSeatMove(
   reads?: TableMemory,
   hints?: ReadHint[],
   observe = false,
+  window?: { deadline: number; health: DecisionHealth; attempting: (id?: string) => void },
 ): Promise<Decision> {
   const start = performance.now()
   const attempts: Attempt[] = []
@@ -227,37 +229,49 @@ export async function requestSeatMove(
     attempts,
     ms: elapsed(),
   })
+  const remaining = () => (window?.deadline ?? Infinity) - performance.now()
   let reason: string | null = null
   for (const { id, name } of queue) {
     if (tried.has(id)) continue
     if (stale()) return cancelled()
+    if (remaining() <= 0) break
     tried.add(id)
-    const result = await requestMove(
-      h,
-      cancel,
-      current,
-      id,
-      undefined,
-      persona,
-      reads,
-      hints,
-      observe,
-    )
-    attempts.push({ profile: id, ms: result.ms, reason: result.reason })
-    if (stale() || result.source === 'cancelled') return cancelled()
-    if (result.action)
-      return {
-        ...result,
-        attempts,
-        ms: elapsed(),
-        backup: id === primary ? undefined : name || id,
-      }
-    reason = result.reason
+    const cooling = window?.health.reason(id)
+    if (cooling) {
+      reason = cooling
+    } else {
+      window?.attempting(id)
+      const result = await requestMove(
+        h,
+        cancel,
+        current,
+        id,
+        Math.min(MAX_DECISION_MS + 1000, remaining()),
+        persona,
+        reads,
+        hints,
+        observe,
+      )
+      attempts.push({ profile: id, ms: result.ms, reason: result.reason })
+      if (stale() || result.source === 'cancelled') return cancelled()
+      window?.attempting()
+      window?.health.note(id, result.reason)
+      if (result.action)
+        return {
+          ...result,
+          attempts,
+          ms: elapsed(),
+          backup: id === primary ? undefined : name || id,
+        }
+      reason = result.reason
+    }
     // Auth, invalid game data and shared limits apply to the whole route.
     if (['origin', 'invalid_request', 'quota', 'busy'].includes(reason ?? '')) break
-    if (id === primary) {
-      const others = await alternatives(cancel)
+    if (id === primary && remaining() > 0) {
+      const cached = window?.health.catalog()
+      const others = cached ?? (await alternatives(cancel, remaining()))
       if (stale()) return cancelled()
+      if (!cached && remaining() > 0) window?.health.catalog(others)
       queue.push(...others)
     }
   }
@@ -271,6 +285,7 @@ export function logMove(
   action: Action | null,
   decision?: Decision,
   accelerated = false,
+  totalMs?: number,
 ) {
   const source = decision?.source ?? 'classic'
   console.info(
@@ -284,6 +299,7 @@ export function logMove(
       profile: decision?.profile ?? null,
       attempts: decision?.attempts,
       ms: decision?.ms ?? 0,
+      ...(totalMs !== undefined ? { totalMs: Math.round(totalMs) } : {}),
       reason: decision?.reason ?? null,
       ...(accelerated ? { accelerated } : {}),
       degraded: source === 'fallback',

@@ -32,7 +32,8 @@ function Lounge() {
   const guests =
     snapshot?.seats.filter((s) => !s.isHuman) ?? spec.lineup?.map((g) => characterById(g.id)!)
   const local = spec.profiles.every((p) => !p)
-  const offline = models && spec.profiles.some((id) => id && !models.some((m) => m.id === id))
+  const offline =
+    models && (!models.length || spec.profiles.some((id) => id && !models.some((m) => m.id === id)))
   async function start(onlyLocal = false) {
     const base = onlyLocal
       ? { ...spec, mode: 'classic' as const, profiles: spec.profiles.map(() => null) }
@@ -101,7 +102,9 @@ function Lounge() {
             {!models
               ? '正在查看牌友状态…'
               : offline
-                ? '部分联网牌友暂不可用，可由本地对手接替。'
+                ? models.length
+                  ? '部分联网牌友暂不可用，可由本地对手接替。'
+                  : '联网暂不可用 · 可使用本地对手'
                 : local
                   ? models.length
                     ? '本地对手 · 无需联网'

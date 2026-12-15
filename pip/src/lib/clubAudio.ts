@@ -52,6 +52,7 @@ export class ClubAudio {
   private bed: GainNode
   private voices = new Set<AudioBufferSourceNode>()
   private loop?: AudioBufferSourceNode
+  private fidgetVoice?: AudioBufferSourceNode
   private previous = new Map<Clip, number>()
   private generation = 0
   private lastFast = -Infinity
@@ -104,6 +105,7 @@ export class ClubAudio {
     this.generation++
     for (const node of this.voices) node.stop()
     this.voices.clear()
+    this.fidgetVoice = undefined
     this.lastFast = -Infinity
   }
   private slice(key: Clip, delay = 0, gain = 1, max = 2, preview = false) {
@@ -152,10 +154,20 @@ export class ClubAudio {
     this.voices.add(node)
     node.onended = () => {
       this.voices.delete(node)
+      if (this.fidgetVoice === node) this.fidgetVoice = undefined
       node.disconnect()
       level.disconnect()
     }
     node.start(at, offset / 24000, length)
+    return node
+  }
+  fidget() {
+    // A brief quiet chip shuffle, never queue it behind a late sample load.
+    if (buffers.has('chips')) this.fidgetVoice = this.slice('sweep', 0, 0.13, 0.21)
+  }
+  stopFidget() {
+    this.fidgetVoice?.stop()
+    this.fidgetVoice = undefined
   }
   play(cue: Cue | Preview, timing: Timing = {}, preview = false) {
     const fast = timing.fast

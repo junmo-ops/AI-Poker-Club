@@ -68,6 +68,8 @@ export function Table() {
     pauseFree,
     fastForward,
     toggleFast,
+    longThinking,
+    localDecision,
     nextHand,
     leave,
   } = useGame()
@@ -233,6 +235,7 @@ export function Table() {
           avatarSpec={meta.avatar}
           isDealer={p.id === buttonPlayerId}
           isActive={activeId === p.id && !settled}
+          longThinking={longThinking && activeId === p.id && !settled}
           observe={free && openCards}
           reveal={revealAll && p.status !== 'folded' && p.status !== 'out'}
           action={seatActions[p.id]}
@@ -247,6 +250,15 @@ export function Table() {
     )
   })
 
+  const takeLocal = status === 'playing' && localDecision && (
+    <button
+      type="button"
+      onClick={localDecision}
+      className="mx-auto min-h-11 whitespace-nowrap rounded-full px-2 text-xs font-medium text-muted-foreground underline underline-offset-4 hover:text-foreground"
+    >
+      本次用本地 AI
+    </button>
+  )
   const actionArea = peeking ? (
     // The final hand, face up where it was dealt, with the line that says who
     // took it. The way back is to the end card, which holds every way out.
@@ -280,7 +292,12 @@ export function Table() {
     </motion.div>
   ) : watchingFold && foldedMode !== 'classic' ? (
     <div className="flex items-center justify-between gap-2 rounded-2xl bg-foreground/[0.04] px-3 py-1.5">
-      <span className="text-sm text-muted-foreground">{fast ? '正在快进' : '已弃牌 · 观战中'}</span>
+      {!takeLocal && (
+        <span className="text-sm text-muted-foreground">
+          {fast ? '正在快进' : '已弃牌 · 观战中'}
+        </span>
+      )}
+      {takeLocal}
       <button
         type="button"
         onClick={toggleFast}
@@ -290,7 +307,7 @@ export function Table() {
       </button>
     </div>
   ) : (
-    <ActionBar hand={hand} />
+    takeLocal || <ActionBar hand={hand} />
   )
 
   // Keep speech mounted in one place across bets, speaker changes and settlement.

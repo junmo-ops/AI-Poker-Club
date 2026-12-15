@@ -33,6 +33,7 @@ export function FeltSeat({
   avatarSpec,
   isDealer,
   isActive,
+  longThinking,
   reveal,
   observe = false,
   action,
@@ -54,6 +55,7 @@ export function FeltSeat({
   avatarSpec: AvatarSpec
   isDealer: boolean
   isActive: boolean
+  longThinking?: boolean
   observe?: boolean
   reveal: boolean
   action?: SeatAction
@@ -110,6 +112,7 @@ export function FeltSeat({
         className="club-seat"
         data-speaking={speaking || undefined}
         data-turn={isActive || undefined}
+        data-long-thinking={longThinking || undefined}
         data-folded={folded || out || undefined}
       >
         <div className="club-hand">
@@ -192,7 +195,8 @@ export function FeltSeat({
         <span
           aria-hidden
           style={observe && compact ? { width: size + 10 } : undefined}
-          className="absolute -inset-[5px] overflow-hidden rounded-full bg-foreground/15 shadow-[0_0_28px_-2px_color-mix(in_oklab,var(--foreground)_35%,transparent)]"
+          data-long-thinking={longThinking || undefined}
+          className="seat-ring absolute -inset-[5px] overflow-hidden rounded-full bg-foreground/15 shadow-[0_0_28px_-2px_color-mix(in_oklab,var(--foreground)_35%,transparent)]"
         >
           <span className="seat-turn absolute inset-0" />
         </span>

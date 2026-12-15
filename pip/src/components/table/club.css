@@ -588,3 +588,16 @@
     zoom: 0.8;
   }
 }
+
+/* Only the existing active-seat accent breathes; no new countdown or layout. */
+@media (prefers-reduced-motion: no-preference) {
+  .club-seat[data-turn][data-long-thinking] .club-move,
+  .seat-ring[data-long-thinking] {
+    animation: club-thinking 3s ease-in-out infinite;
+  }
+  @keyframes club-thinking {
+    50% {
+      opacity: 0.73;
+    }
+  }
+}

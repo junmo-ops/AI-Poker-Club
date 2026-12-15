@@ -48,7 +48,7 @@ with sync_playwright() as pw:
         return p.evaluate("Object.keys(localStorage).filter(k=>k.startsWith('club.results.v1.')).length")
     page.goto(origin + '/game/free')
     button(page, '2 人').click()
-    page.get_by_role('button', name=re.compile('开始游戏')).click()
+    page.get_by_role('button', name=re.compile('开始游戏|使用本地对手开始')).click()
     fold = button(page, '弃牌')
     expect(fold).to_be_enabled(timeout=30000)
     raw = slot(page)
@@ -73,7 +73,7 @@ with sync_playwright() as pw:
         second.on('dialog', lambda d: d.accept())
         second.goto(origin + '/game/free')
         button(second,'4 人').click()
-        second.get_by_role('button',name=re.compile('重新开桌')).click()
+        second.get_by_role('button',name=re.compile('重新开桌|使用本地对手开始')).click()
         second.wait_for_url('**/play/free')
         # Remove only this synthetic result so a second write is observable.
         page.evaluate("Object.keys(localStorage).filter(k=>k.startsWith('club.results.v1.')).forEach(k=>localStorage.removeItem(k))")
@@ -104,7 +104,7 @@ with sync_playwright() as pw:
     other.on('dialog', lambda d: d.accept())
     other.goto(origin + '/game/free')
     button(other,'4 人').click()
-    other.get_by_role('button', name=re.compile('重新开桌')).click()
+    other.get_by_role('button', name=re.compile('重新开桌|使用本地对手开始')).click()
     expect(button(page, '返回查看最新桌')).to_be_visible()
     before = counts(page)
     if fold.is_visible() and fold.is_enabled():

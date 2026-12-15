@@ -31,16 +31,29 @@ export default function Page() {
   )
 }
 function Create() {
-  const models = useModels()
+  const [refresh, setRefresh] = useState(0)
+  const models = useModels(refresh)
   const [slot] = useState(readSlot)
   if (slot.state !== 'ok') return <StorageWarning state={slot.state} />
-  return models ? <Builder models={models} slot={slot} /> : <p role="status">正在准备牌桌…</p>
+  return models ? (
+    <Builder models={models} slot={slot} refreshModels={() => setRefresh((n) => n + 1)} />
+  ) : (
+    <p role="status">正在准备牌桌…</p>
+  )
 }
 
 const modes = ['联网', '本地', '逐座设置']
-function Builder({ models, slot }: { models: PublicModel[]; slot: ReturnType<typeof readSlot> }) {
+function Builder({
+  models,
+  slot,
+  refreshModels,
+}: {
+  models: PublicModel[]
+  slot: ReturnType<typeof readSlot>
+  refreshModels: () => void
+}) {
   const saved = slot.value
-  const [spec, set] = useState<FreeSpec>(() => {
+  const [draft, set] = useState<FreeSpec>(() => {
     const previous = saved?.spec ?? defaultSpec(models)
     // Leave the previous table intact. Only substitute missing seats in the new preview.
     const profiles = previous.profiles.map((id) => (models.some((m) => m.id === id) ? id : null))
@@ -53,7 +66,11 @@ function Builder({ models, slot }: { models: PublicModel[]; slot: ReturnType<typ
     return { ...base, atmosphere, lineup: drawGuests(atmosphere, base.seats - 1) }
   })
   const [error, setError] = useState('')
-  const { seats, bb, depth, mode, profiles } = spec
+  const profiles = draft.profiles.map((id) => (models.some((m) => m.id === id) ? id : null))
+  const mode = !models.length || (draft.mode === 'all' && !profiles[0]) ? 'classic' : draft.mode
+  const spec: FreeSpec = { ...draft, mode, profiles }
+  const { seats, bb, depth } = spec
+  const local = !profiles.some(Boolean)
   const atmosphere = spec.atmosphere ?? 'club'
   // A temporarily empty model picker is valid while editing the lineup.
   const guests = freeOpponents(freeVenue({ ...spec, mode: 'custom' }))
@@ -62,8 +79,6 @@ function Builder({ models, slot }: { models: PublicModel[]; slot: ReturnType<typ
   }
   const first = models[0]?.id ?? null
   const current = mode === 'all' ? 0 : mode === 'classic' ? 1 : 2
-  const missing = profiles.some((id) => id !== null && !models.some((m) => m.id === id))
-  const canStart = !missing && (mode !== 'all' || !!profiles[0])
   function select(i: number) {
     const next = i === 0 ? 'all' : i === 1 ? 'classic' : 'custom'
     set({
@@ -89,16 +104,7 @@ function Builder({ models, slot }: { models: PublicModel[]; slot: ReturnType<typ
             })
           }
         >
-          {mode === 'custom' ? (
-            <option value="">传统 AI</option>
-          ) : (
-            !id && <option value="">暂无联网对手</option>
-          )}
-          {id && !models.some((m) => m.id === id) && (
-            <option disabled value={id}>
-              模型已下线
-            </option>
-          )}
+          {mode === 'custom' && <option value="">本地 AI</option>}
           {models.map((m) => (
             <option key={m.id} value={m.id}>
               {m.name} · {m.id}
@@ -109,7 +115,6 @@ function Builder({ models, slot }: { models: PublicModel[]; slot: ReturnType<typ
     )
   }
   async function start() {
-    if (!canStart) return
     setError(await withTableLock(() => beginFree(spec, slot)))
   }
   return (
@@ -211,7 +216,7 @@ function Builder({ models, slot }: { models: PublicModel[]; slot: ReturnType<typ
       </section>
       <details className="panel">
         <summary>
-          高级设置 · 盲注 {bb / 2}/{bb} · {bb * depth} 筹码
+          高级设置 · 盲注 {bb / 2}/{bb} · {bb * depth} 筹码 · {local ? '本地对手' : '含联网对手'}
         </summary>
         <div className="grid grid-cols-1 gap-4 pt-4">
           <Row title="小盲 / 大盲">
@@ -235,7 +240,9 @@ function Builder({ models, slot }: { models: PublicModel[]; slot: ReturnType<typ
             }
           >
             <Segmented
-              options={modes.map((label, value) => ({ label, value }))}
+              options={modes.flatMap((label, value) =>
+                models.length || value === 1 ? [{ label, value }] : [],
+              )}
               value={current}
               onPick={select}
             />
@@ -267,17 +274,21 @@ function Builder({ models, slot }: { models: PublicModel[]; slot: ReturnType<typ
         </p>
       )}
       <p className="connection">
-        {missing
-          ? '所选对手暂不可用，请在高级设置中改用本地对手。'
-          : profiles.some(Boolean)
-            ? '联网对手会收到自己的底牌和公开牌局信息。'
-            : models.length
-              ? '仅使用本地对手。'
-              : '联网暂不可用，本桌将使用本地对手。'}
+        {!local
+          ? '联网对手会收到自己的底牌和公开牌局信息。'
+          : models.length
+            ? '仅使用本地对手。'
+            : '联网暂不可用，可直接使用本地对手。'}
       </p>
+      {!models.length && (
+        <button type="button" onClick={refreshModels} className="quiet min-h-11">
+          刷新联网对手
+        </button>
+      )}
       {error && <p role="alert">{error}</p>}
-      <button disabled={!canStart} onClick={start} className="gold">
-        {saved?.snapshot || saved?.pending ? '重新开桌' : '开始游戏'} · {seats} 人桌
+      <button onClick={start} className="gold">
+        {local ? '使用本地对手开始' : saved?.snapshot || saved?.pending ? '重新开桌' : '开始游戏'} ·{' '}
+        {seats} 人桌
       </button>
     </div>
   )

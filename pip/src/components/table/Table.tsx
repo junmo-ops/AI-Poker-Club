@@ -11,7 +11,7 @@ import {
 import { useMemo, useState, useSyncExternalStore, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
-import { HelpCircle, History } from 'lucide-react'
+import { Eye, EyeOff, HelpCircle, History } from 'lucide-react'
 import { AppBar, AppBarAction } from '@/components/AppBar'
 import { ActionBar } from './ActionBar'
 import { TableKeysDialog, useTableKeyboard, useTableKeys } from './keys'
@@ -215,15 +215,6 @@ export function Table() {
     club && live
       ? opponents.find((p) => live.startsWith(`${metaById.get(p.id)?.name}：`))
       : undefined
-  const speakerPoint = speaker && seatPoint(speaker.id)
-  // An empty betting lane can host the top row's speech. Otherwise keep
-  // the line in the clear strip below the pot, aligned to the speaker.
-  const upperTalk =
-    speakerPoint &&
-    Number.parseFloat(speakerPoint.top) < 20 &&
-    (buttonPlayerId === 'hero' || Number.parseFloat(seatPoint(buttonPlayerId).top) > 30) &&
-    opponents.every((p) => !p.committedThisStreet)
-  const speakerX = Number.parseFloat(speakerPoint?.left ?? '50')
   const seatsOnRail = opponents.map((p, i) => {
     const meta = metaById.get(p.id)
     if (!meta) return null
@@ -302,7 +293,7 @@ export function Table() {
     <ActionBar hand={hand} />
   )
 
-  // At showdown the club uses the empty wager lane for speech.
+  // Keep speech mounted in one place across bets, speaker changes and settlement.
   const showResult = (status === 'handover' || (club && peeking)) && !!message
   const talkLine = (
     <AnimatePresence mode="wait">
@@ -409,7 +400,26 @@ export function Table() {
                 </span>
               </>
             }
-            actions={isMobile ? undefined : tableControls}
+            actions={
+              <>
+                {!isMobile && tableControls}
+                {free && (
+                  <button
+                    type="button"
+                    className="club-reveal grid size-10 place-items-center rounded-full text-muted-foreground hover:bg-foreground/5"
+                    aria-label="显示 AI 底牌"
+                    aria-pressed={openCards}
+                    title={openCards ? '隐藏 AI 底牌' : '显示 AI 底牌'}
+                    onClick={() => {
+                      sound.play('tap')
+                      showCards.pick(openCards ? 0 : 1)
+                    }}
+                  >
+                    {openCards ? <Eye size={19} /> : <EyeOff size={19} />}
+                  </button>
+                )}
+              </>
+            }
           />
 
           {saveIssue && (
@@ -464,9 +474,6 @@ export function Table() {
                     <span className="sr-only">庄家</span>D
                   </span>
                 )}
-                {showResult && talk && (
-                  <div className="club-talk club-showdown-talk">{talkLine}</div>
-                )}
                 <div className="club-streets">
                   {['翻牌前', '翻牌', '转牌', '河牌'].map((name, i) => (
                     <span
@@ -503,26 +510,20 @@ export function Table() {
             />
             {seatsOnRail}
 
-            {/* Table talk, quietly, under the pot. */}
-            <div
-              className="club-talk absolute z-10 w-[min(26rem,80%)] -translate-x-1/2 text-center"
-              data-speaker={
-                speaker && (speakerX < 42 ? 'left' : speakerX > 58 ? 'right' : 'center')
-              }
-              style={
-                club
-                  ? {
-                      left: '50%',
-                      top: upperTalk && !showResult ? '27%' : '64%',
-                      translate: '-50% -50%',
-                    }
-                  : {
-                      left: g.pot.left,
-                      top: `calc(${g.pot.top} + 1.5rem)`,
-                    }
-              }
-            >
-              {club && showResult ? (
+            {club ? (
+              <div className="club-talk">{talkLine}</div>
+            ) : (
+              !showResult && (
+                <div
+                  className="absolute z-10 w-[min(26rem,80%)] -translate-x-1/2 text-center"
+                  style={{ left: g.pot.left, top: `calc(${g.pot.top} + 1.5rem)` }}
+                >
+                  {talkLine}
+                </div>
+              )
+            )}
+            {club && showResult && (
+              <div className="club-settlement">
                 <div className="club-result" role="status">
                   {hand.result && hand.result.potsAwarded.length > 1
                     ? hand.result.potsAwarded.map(({ amount, winners }, i) => (
@@ -533,10 +534,8 @@ export function Table() {
                       ))
                     : resultText(message)}
                 </div>
-              ) : (
-                !showResult && talkLine
-              )}
-            </div>
+              </div>
+            )}
             {club && phoneHero}
           </div>
 

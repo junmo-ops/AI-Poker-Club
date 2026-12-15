@@ -1,0 +1,25 @@
+dialog 新牌桌会替换当前牌桌，原进度将无法继续。确定另开一桌？ true
+new table paused []
+old action 翻牌
+转牌
+河牌
+底池
+30
+10
+20
+玛吉
+1,980
+A
+♥
+8
+♣
+翻牌前
+你 · 1,990
+死人之手
+胜率 57%
+弃牌
+跟注 10
+加注
+stale settlement [ -10 ] new table preserved true
+recent 玛吉
+1 手

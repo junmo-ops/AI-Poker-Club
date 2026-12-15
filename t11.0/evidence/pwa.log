@@ -1,0 +1,8 @@
+install {
+  installabilityErrors: [ { errorId: 'in-incognito', errorArguments: [] } ]
+}
+cache [ [ 'pip-4e305610d3c948c0' ], 95 ]
+offline classic
+waiting on table
+after nav [ [ 'pip-4e305610d3c948c0', 'pip-review2' ], true ]
+same true

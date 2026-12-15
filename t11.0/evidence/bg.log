@@ -1,0 +1,36 @@
+frozen 0 0 1
+TimeoutError: locator.waitFor: Timeout 22000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: /^(过牌|跟注)/ }).first() to be visible[22m
+ 暂停
+自由牌桌
+盲注 10/20
+庄家
+D
+翻牌前
+翻牌
+转牌
+河牌
+底池
+30
+10
+20
+薇薇安
+2,000
+思考中
+格斯
+2,000
+罗莎
+2,000
+阿斯特丽德
+2,000
+弗兰克
+1,990
+罗莎不慌不忙地把筹码摞成了高塔。
+3
+♥
+J
+♠
+翻牌前
+你 · 1,980
+非同花

@@ -1,0 +1,71 @@
+2026-12-15  HEAD 1eadbde7c3f7c93ca607ddff535a4d96458326ac
+v24.15.0
+isolated archive / pip
+├ ○ /apple-icon.png
+├ ○ /game
+├ ○ /game/free
+├ ○ /game/me
+├ ○ /game/players
+├ ○ /icon.svg
+├ ○ /manifest.webmanifest
+├ ○ /opengraph-image
+├   /play/[venue]
+│ └ ● /play/free
+├ ○ /settings
+├ ○ /stats
+└ ○ /welcome
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+
+stamp-sw: cache keyed to pip-4e305610d3c948c0, 86 assets
+initial fixture omission
+  Error: ENOENT: no such file or directory, open '/private/tmp/poker11.anmwur/t05/quota.sql'
+rerun with same revision t05/quota.sql
+✅ Format check passed
+✅ Type check passed
+✅ Lint check passed
+  ✔ mobilePlay › only loopback development or a signed Access token on the configured origin passes (170ms)
+  ✔ mobilePlay › device preferences are independent and default to watching
+  ✔ mobilePlay › D1 reservation enforces both UTC windows, including rollover and missing storage
+  ✔ chatEvents › a quiet call passes, an open, a big raise, reraising and shoving are distinct
+  ✔ chatEvents › board facts need a newly exposed card; no hidden field is touched
+  ✔ chatEvents › only already shown hands establish a river reversal or a called high-card river bet
+  ✔ chatEvents › public behaviour changes and recent evidence expire; unrelated seats do not inherit it
+  ✔ freeTable › catalog lists only configured public aliases and prioritises DeepSeek
+  ✔ freeTable › all 36 fixed blind sizes use the ring engine without paying chips
+  ✔ llmProfiles › stable seat selection supports legacy, sharing, mixed classic and ambiguous entries
+  ✔ llmProfiles › two profiles in one hand use independent credentials, formats and hole cards
+  ✔ llmProfiles › unknown, missing and timed out profiles never borrow another model (104ms)
+  ✔ llmProfiles › Astra uses the local relay only on opt-in and never forwards credentials to it
+  ✔ llmProfiles › a timed out seat tries another profile once, then prefers its own on the next turn
+  ✔ llmProfiles › network, illegal menu choice and upstream failure exhaust distinct models before classic
+  ✔ llmProfiles › shared quota and cancelled turns never continue failover
+  ✔ llmProfiles › 30s server deadline, client headroom and a fresh budget reservation per provider
+  ✔ freeTable › free table pause, mixed map, reload, handover and exit preserve original escrow, review and stats (3.9s)
+  ✔ longMemory › 10,000 hands: one observer write, deduplication and bounded public history (2.2s)
+  ✔ longMemory › observer to observer memory, targeted deletion and disabled mode never read books
+  ✔ freeTable › bust ends only the free table and cannot buy chips from the Roll
+  ✔ freeTable › free pause cancels in flight and a missing profile falls back visibly exactly once (1.9s)
+  ✔ longMemory › batch, cooldown, in-flight settlements, previous read, switch models, failures (3.5s)
+  ✔ pots › single pot when everyone commits equally
+  ✔ pots › short all-in creates a side pot
+  ✔ pots › folded player's chips stay in the pot but they cannot win
+  ✔ pots › multiple all-ins stack into layered side pots
+  ✔ profileMigration › v13 → v14 leaves haptics off for an existing player
+  ✔ profileMigration › v20 → v21 adds the new cosmetics on their free defaults and hands out nothing
+  ✔ profileMigration › an ancient profile survives the whole chain
+  ✔ profileMigration › v25 → v26 keeps the win odds on for an existing player
+  ✔ profileMigration › a player who switched the win odds off keeps them off
+  ✔ longMemory › late response cannot undo off (724ms)
+  ✔ longMemory › late response cannot undo clear (730ms)
+  ✔ longMemory › late response cannot undo role (725ms)
+  ✔ longMemory › route: bounded inputs and decision autonomy across both formats
+  ✔ longMemory › 20 more ordinary hands, changed opinion across a fresh table and seat swap (2.1s)
+  567 tests passed
+✅ AVA tests passed
+✅ Knip check passed
+Severity: 1 low | 12 moderate
+✅ Audit passed
+✅ Everything passes!

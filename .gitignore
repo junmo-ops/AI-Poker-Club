@@ -1,11 +1,60 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
 .DS_Store
-node_modules/
-.env
-.env.*
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+# ...but the checked-in template is safe (no secrets) and documents the vars.
 !.env.example
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# agent planning workspace (local only)
+/agents/
+.nanocoder
+
+# wrangler pages dev cache
+.wrangler/
+
+# Pages local secrets
+.dev.vars
+
+node_modules/
 *.local
-
 .pnpm-store/
-
-# Stage acceptance screenshots
-/t[0-9][0-9]*/**/*.png
+__pycache__/
+/docs/stages/t*/**/*.png
+/tools/t*/**/*.png

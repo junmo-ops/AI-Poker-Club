@@ -1,5 +1,5 @@
 #!/bin/zsh
-cd "${0:A:h}/pip" || exit 1
+cd "${0:A:h}" || exit 1
 export PATH="/usr/local/bin:/opt/homebrew/bin:$PATH"
 ip=$(ipconfig getifaddr en0)
 if [[ -z "$ip" ]]; then
@@ -7,7 +7,7 @@ if [[ -z "$ip" ]]; then
   exit 1
 fi
 if [[ ! -f out/game.html || ! -x node_modules/.bin/wrangler ]]; then
-  echo "缺少游戏构建或依赖，请检查 pip 目录。"
+  echo "缺少游戏构建或依赖，请检查项目根目录。"
   exit 1
 fi
 typeset -a children
@@ -28,7 +28,7 @@ if ! poker_listening 127.0.0.1:8788; then
   children+=($!)
 fi
 if ! poker_listening "$ip:8788"; then
-  node ../t03/lan.cjs &
+  node scripts/lan.cjs &
   children+=($!)
 fi
 for n in {1..30}; do

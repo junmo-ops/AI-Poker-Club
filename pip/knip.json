@@ -1,6 +1,0 @@
-{
-  "$schema": "https://unpkg.com/knip@6/schema.json",
-  "entry": ["functions/**/*.ts", "scripts/openai-local.cjs"],
-  "ignore": ["public/**"],
-  "ignoreExportsUsedInFile": true
-}
